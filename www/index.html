@@ -17296,6 +17296,9 @@ function routeLeg(A,B,t0,V,smp,o){
   const dt=est<10?0.5:est<40?1:est<100?2:3, nHd=est<40?72:36, binW=est<10?2:1.5;
   const brg0=bearing(A,B), maxIt=Math.ceil(400/dt);
   let front=[{lat:A.lat,lon:A.lon,t:t0,p:null}], best=null, relaxed=0;
+  /* positions déjà atteintes plus tôt : on n'y revient pas, sinon devant une côte ou un balisage le calcul tourne en rond et rend un tracé en zigzags */
+  const cell=Math.max(0.15,Math.min(1,V*dt*0.2)),kLo=Math.cos(A.lat*D2R),seen=new Set(),cle=p=>Math.floor(p.lat*60/cell)+','+Math.floor(p.lon*60*kLo/cell);
+  seen.add(cle(A));
   for(let it=0;it<maxIt&&front.length&&!best;it++){
     const bins=new Map();
     let items=front.map(n=>({n,s:smp(n.lat,n.lon,n.t)}));
@@ -17318,12 +17321,14 @@ function routeLeg(A,B,t0,V,smp,o){
         const np={lat:n.lat+vy*dt/60,lon:n.lon+vx*dt/(60*Math.cos(n.lat*D2R)),t:n.t+dt*3600000,p:n,...info};
         if(blk&&blk(n,np))continue;
         if(tss&&tss(n,np,hdg))continue;
+        if(seen.has(cle(np)))continue;
         const ang=((bearing(A,np)-brg0+540)%360)-180; if(Math.abs(ang)>100)continue;
         const key=Math.round(ang/binW),d=hav(A,np),c=bins.get(key);
         if(!c||d>c.d){np.d=d;bins.set(key,np)}
       }
     }
     front=[...bins.values()];
+    front.forEach(p=>seen.add(cle(p)));
   }
   if(!best)return null;
   const path=[];for(let n=best;n;n=n.p)path.push(n);
