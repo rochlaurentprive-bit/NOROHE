@@ -6755,6 +6755,7 @@ vers l’extérieur|naar buiten|outboard|nach außen|hacia fuera
 Moteur quand la voile n’avance pas (face au vent, petit temps)|Motor wanneer zeilen niets oplevert (tegenwind, weinig wind)|Engine when sailing makes no headway (headwind, light airs)|Motor, wenn Segeln nicht vorankommt (Gegenwind, wenig Wind)|Motor cuando la vela no avanza (viento de proa, poco viento)
 Éoliennes connues évitées : vérifie les limites des parcs sur la carte officielle.|Bekende windturbines worden vermeden: controleer de grenzen van de parken op de officiële kaart.|Known wind turbines are avoided: check the wind farm limits on the official chart.|Bekannte Windräder werden gemieden: Prüfe die Grenzen der Windparks auf der amtlichen Karte.|Aerogeneradores conocidos evitados: comprueba los límites de los parques en la carta oficial.
 Service en ligne indisponible : rails et balisage vérifiés avec les seuls objets des cartes installées, contrôle la carte officielle.|Onlinedienst niet beschikbaar: verkeersscheidingsstelsels en betonning alleen gecontroleerd met de objecten van de geïnstalleerde kaarten; controleer de officiële kaart.|Online service unavailable: traffic lanes and buoyage checked with the installed charts only; check the official chart.|Online-Dienst nicht verfügbar: Verkehrstrennungsgebiete und Betonnung nur mit den installierten Karten geprüft; prüfe die amtliche Karte.|Servicio en línea no disponible: dispositivos de separación y balizamiento comprobados solo con las cartas instaladas; comprueba la carta oficial.
+Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.|Vaargeulen niet haalbaar op dit traject: die regel is losgelaten, cardinale boeien en losliggende gevaren worden nog steeds gerespecteerd. Controleer elk merkteken voor je de route volgt.|Channels cannot be respected on this passage: that rule was dropped, cardinal marks and isolated dangers are still respected. Check every mark before following the route.|Fahrwasser auf dieser Strecke nicht einhaltbar: Regel aufgegeben, Kardinalzeichen und Einzelgefahren werden weiterhin beachtet. Prüfe jedes Zeichen, bevor du der Route folgst.|No se pueden respetar los canales en este trayecto: se abandona esa regla; las cardinales y los peligros aislados se siguen respetando. Comprueba cada marca antes de seguir la ruta.
 Dernière position connue|Laatst bekende positie|Last known position|Letzte bekannte Position|Última posición conocida
 panneau {1} à plat|paneel {1} plat|panel {1} flat|Panel {1} flach|panel {1} plano
 panneau {1} pendant|paneel {1} hangend|panel {1} hanging|Panel {1} hängend|panel {1} colgando
@@ -17438,8 +17439,8 @@ function rtMarkZones(marks){
   const near=m=>{const out=[],i=Math.floor(m.lat*50),j=Math.floor(m.lon*30);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)out.push(...(cell.get((i+a)+','+(j+b))||[]));return out};
   const DIR={north:[0,-1],south:[0,1],east:[-1,0],west:[1,0]}; // vecteur (est, nord) vers le côté interdit
   for(const m of M){
-    if(DIR[m.type])Z.push({lat:m.lat,lon:m.lon,r:0.25,u:DIR[m.type],why:'cardinale'});
-    else if(m.type==='danger')Z.push({lat:m.lat,lon:m.lon,r:0.08,u:null,why:'danger'});
+    if(DIR[m.type])Z.push({lat:m.lat,lon:m.lon,r:0.35,u:DIR[m.type],why:'cardinale'});
+    else if(m.type==='danger')Z.push({lat:m.lat,lon:m.lon,r:0.15,u:null,why:'danger'});
     else if(m.type==='wind')Z.push({lat:m.lat,lon:m.lon,r:0.35,u:null,why:'éolienne'});   // cercles jointifs dans un parc : on ne le traverse pas
     else if(m.type==='port'||m.type==='stbd'){
       const k=Math.cos(m.lat*D2R);let best=null,bd=0.5;
@@ -18375,7 +18376,8 @@ async function computePlan(force){
     else if(!RS.T)common.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
     const eol=RS.W&&RS.W.length?rtMarkBlocker(RS.W,pts):null;
     if(eol){const c=blocked;blocked=Object.assign((a,b)=>(!!c&&c(a,b))||eol(a,b),{depthAt:c&&c.depthAt,coarse:c&&c.coarse});common.push('Éoliennes connues évitées : vérifie les limites des parcs sur la carte officielle.')}
-    const mk=RS.Z&&RS.Z.length?rtMarkBlocker(RS.Z,pts):null,blk0=blocked;
+    const mk=RS.Z&&RS.Z.length?rtMarkBlocker(RS.Z,pts):null,sur=(RS.Z||[]).filter(z=>z.why!=='chenal'),mkD=sur.length?rtMarkBlocker(sur,pts):null;
+    const nu=blocked,plus=(c,f)=>f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt,coarse:c&&c.coarse}):c,blk0=plus(nu,mkD);
     if(RS.offM)common.push('Respect du balisage désactivé : vérifie de quel côté passer chaque marque.');
     else if(!RS.Z)common.push('Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.');
     else if(RS.service===false)common.push('Service en ligne indisponible : rails et balisage vérifiés avec les seuls objets des cartes installées, contrôle la carte officielle.');
@@ -18389,7 +18391,8 @@ async function computePlan(force){
       let res=routeAll(pts,t0,V,smp,d.o),w=[];
       if(res.error&&gros){res=routeAll(pts,t0,V,smp,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
       if(res.error&&d.id==='sail'){res=routeAll(pts,t0,V,smp,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
-      if(res.error&&mk){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
+      if(res.error&&mk){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
+      if(res.error&&mkD){res=routeAll(pts,t0,V,smp,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
       if(res.error&&tss){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
       if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
@@ -26280,13 +26283,15 @@ async function computeWindow(){
     const blocked=(await rtGetMask(pts,m=>{st.textContent=m})).blocked;
     const RS=await rtGetTss(pts,m=>{st.textContent=m}),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
     if(RS.W&&RS.W.length){const eol=rtMarkBlocker(RS.W,pts),c=blocked;blocked=Object.assign((a,b)=>(!!c&&c(a,b))||eol(a,b),{depthAt:c&&c.depthAt})}
+    const sansM=blocked;if(RS.Z&&RS.Z.length){const mk=rtMarkBlocker(RS.Z,pts),c=blocked;blocked=Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt})}
     if(!RS.off&&!RS.T)notes.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
     const rows=[],n=Math.floor(range/step)+1;
     for(let i=0;i<n;i++){
       const t0=tStart+i*step*3600000;
       st.textContent=TF('Départ {1}/{2}…',i+1,n);await new Promise(r=>setTimeout(r,20));
       if(t0>horizon){rows.push({t0,out:true});continue}
-      const res=routeAll(pts,t0,V,smp,{motorBelow:motor,motorUp:$('#rMotorUp').checked,maxTws:maxW,maxHs:maxH,blocked,tss});
+      const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,maxTws:maxW,maxHs:maxH,blocked,tss};let res=routeAll(pts,t0,V,smp,od);
+      if(res.error&&blocked!==sansM){const sur=RS.Z.filter(z=>z.why!=='chenal'),f=sur.length?rtMarkBlocker(sur,pts):null,c=sansM;res=routeAll(pts,t0,V,smp,{...od,blocked:f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt}):c})}
       if(res.error){rows.push({t0,err:res.error});continue}
       const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH);
       rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c});

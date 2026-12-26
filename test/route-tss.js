@@ -41,4 +41,7 @@ assert.strictEqual(real(6, 90, { tws: 14, wdir: 0 }, { motorUp: true }).motor, f
 const champ = []; for (let la = 51.47; la <= 51.531; la += 0.008) for (let lo = 1.98; lo <= 2.021; lo += 0.012) champ.push({ type: 'wind', lat: la, lon: lo });
 const E = api.rtMarkZones(champ), eb = api.rtMarkBlocker(E, []), pe = api.routeLeg({ lat: 51.5, lon: 1.85 }, { lat: 51.5, lon: 2.15 }, 0, 6, () => ({ tws: 12, wdir: 0 }), { blocked: eb });
 assert(E.length === champ.length && pe, 'route autour du parc'); for (let i = 1; i < pe.length; i++) assert(!eb(pe[i - 1], pe[i])); ok('le parc éolien est contourné');
+// danger isolé : la route passe au large
+const dg = api.rtMarkBlocker(api.rtMarkZones([{ type: 'danger', lat: 51.7, lon: 2 }]), []);
+assert(dg({ lat: 51.7015, lon: 1.98 }, { lat: 51.7015, lon: 2.02 }), 'à moins de 0,15 NM du danger'); assert(!dg({ lat: 51.704, lon: 1.98 }, { lat: 51.704, lon: 2.02 }), 'au large du danger'); ok('danger isolé : marge de 0,15 NM');
 console.log('OK route-tss : ' + n + ' vérifications');
