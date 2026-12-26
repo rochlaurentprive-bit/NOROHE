@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q shapely requests pillow numpy pyshp
+      - run: pip install -q shapely requests pillow numpy pyshp tifffile imagecodecs
       - run: |
           cd cartes
           curl -sSfLo /tmp/z3.pkg https://github.com/${{ github.repository }}/releases/download/cartes-monde/3-belgique-zelande_standard.norohe.mbtiles
