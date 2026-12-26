@@ -58,37 +58,80 @@ voilier	sailing boat	seilbåt		usage courant, à confirmer
 équipage	crew	mannskap		usage courant, à confirmer
 pilote automatique	autopilot	autopilot		usage courant, à confirmer
 routage	weather routing	værruting		usage courant, à confirmer
-navire à propulsion mécanique	power-driven vessel			à sourcer
-navire à voile	sailing vessel			à sourcer
-navire en train de pêcher	vessel engaged in fishing			à sourcer
-navire qui n’est pas maître de sa manœuvre	vessel not under command			à sourcer
-navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre			à sourcer
-navire handicapé par son tirant d’eau	vessel constrained by her draught			à sourcer
-faisant route	underway			à sourcer
-visibilité réduite	restricted visibility			à sourcer
-navire qui en rattrape un autre	overtaking vessel			à sourcer
-navire non privilégié (qui doit s’écarter)	give-way vessel			à sourcer
+navire à propulsion mécanique	power-driven vessel	motorfartøy	snl.no/styringsreglene_-_sjøvesen	sourcé
+navire à voile	sailing vessel	seilfartøy	snl.no/styringsreglene_-_sjøvesen	sourcé
+navire en train de pêcher	vessel engaged in fishing	fiskefartøy	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire qui n’est pas maître de sa manœuvre	vessel not under command	fartøy som ikke er under kommando	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre	fartøy med begrenset evne til å manøvrere	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire handicapé par son tirant d’eau	vessel constrained by her draught	fartøy hemmet av sitt dypgående	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+faisant route	underway	underveis	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+visibilité réduite	restricted visibility	nedsatt sikt	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire qui en rattrape un autre	overtaking vessel	innhentende fartøy	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire non privilégié (qui doit s’écarter)	give-way vessel	fartøy som har vikeplikt	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
 navire privilégié	stand-on vessel			à sourcer
-feu de tête de mât	masthead light			à sourcer
-feux de côté	sidelights			à sourcer
-feu de poupe	sternlight			à sourcer
-feu de remorquage	towing light			à sourcer
-feu visible sur tout l’horizon	all-round light			à sourcer
-navire au mouillage	vessel at anchor			à sourcer
-navire échoué	vessel aground			à sourcer
-son bref	short blast			à sourcer
-son prolongé	prolonged blast			à sourcer
-vitesse de sécurité	safe speed			à sourcer
-veille	look-out			à sourcer
-chenal étroit	narrow channel			à sourcer
-dispositif de séparation du trafic	traffic separation scheme			à sourcer
-marque latérale	lateral mark			à sourcer
-marque cardinale	cardinal mark			à sourcer
-marque de danger isolé	isolated danger mark			à sourcer
-marque d’eaux saines	safe water mark			à sourcer
-marque spéciale	special mark			à sourcer
+feu de tête de mât	masthead light	topplanterne	snl.no/lanterne_-_lys_på_fartøy	sourcé
+feux de côté	sidelights	sidelanterner	snl.no/lanterne_-_lys_på_fartøy	sourcé
+feu de poupe	sternlight	akterlanterne	snl.no/lanterne_-_lys_på_fartøy	sourcé
+feu de remorquage	towing light	slepelys	snl.no/lanterne_-_lys_på_fartøy	sourcé
+feu visible sur tout l’horizon	all-round light	rundtlysende lanterne	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire au mouillage	vessel at anchor	fartøy til ankers	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+navire échoué	vessel aground	fartøy på grunn	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+son bref	short blast	kort støt	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+son prolongé	prolonged blast	langt støt	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+vitesse de sécurité	safe speed	sikker fart	snl.no/sjøveisreglene	sourcé
+veille	look-out	utkikk	snl.no/sjøveisreglene	sourcé
+chenal étroit	narrow channel	trangt farvann	snl.no/styringsreglene_-_sjøvesen	sourcé
+dispositif de séparation du trafic	traffic separation scheme	trafikkseparasjonssystem	snl.no/sjøveisreglene	sourcé
+marque latérale	lateral mark	lateralmerke	snl.no/sjømerker	sourcé
+marque cardinale	cardinal mark	kardinalmerke	snl.no/sjømerker	sourcé
+marque de danger isolé	isolated danger mark	frittliggende fare (grunne)	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+marque d’eaux saines	safe water mark	sikkert farvann	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
+marque spéciale	special mark	spesialmerke	kns.no, Kurshefte 1 (I. Dedekam), wp-content/uploads/2021/05/Kurshefte-1-Ivar-dedekam-1.pdf	sourcé
 détresse	distress			à sourcer
 urgence	urgency			à sourcer
 sécurité (message)	safety (message)			à sourcer
 points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations			à sourcer
-échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names			à sourcer
+échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names	stille, flau vind, svak vind, lett bris, laber bris, frisk bris, liten kuling, stiv kuling, sterk kuling, liten storm, full storm, sterk storm, orkan	hjelp.yr.no/hc/no/articles/360002022134 ; snl.no/vindens_virkninger_på_sjøen	sourcé
+feu de mouillage	anchor light	ankerlanterne	snl.no/lanterne_-_lys_på_fartøy	sourcé
+obligation de s’écarter	duty to keep out of the way	vikeplikt	snl.no/styringsreglene_-_sjøvesen	sourcé
+mouillage (manœuvre d’ancrage)	anchoring	ankring		usage courant, à confirmer
+quart	watch	vakt		usage courant, à confirmer
+écoute (cordage)	sheet	skjøt		usage courant, à confirmer
+drisse	halyard	fall		usage courant, à confirmer
+hauban	shroud	vant		usage courant, à confirmer
+bôme	boom	bom		usage courant, à confirmer
+rouf	coachroof	ruff		usage courant, à confirmer
+filière	guardrail	rekke (rekkverk)		usage courant, à confirmer
+winch	winch	vinsj		usage courant, à confirmer
+taquet	cleat	klampe		usage courant, à confirmer
+pare-battage	fender	fender		usage courant, à confirmer
+amarre	line, mooring line	trosse, fortøyning		usage courant, à confirmer
+garde (amarre)	spring	spring (forspring, akterspring)		usage courant, à confirmer
+pointe (amarre)	bow/stern line	baugende, akterende		usage courant, à confirmer
+catway	finger pontoon	utligger		usage courant, à confirmer
+box à pieux	box berth	boks med påler		usage courant, à confirmer
+ducs d’Albe	dolphins	dykdalber		usage courant, à confirmer
+pendille	lazy line	lazyline		usage courant, à confirmer
+coffre	mooring buoy	fortøyningsbøye		usage courant, à confirmer
+à couple	rafted	utenpå		usage courant, à confirmer
+pas d’hélice (effet)	prop walk	hjuleffekt		usage courant, à confirmer
+barre franche	tiller	rorkult		usage courant, à confirmer
+safran	rudder	ror		usage courant, à confirmer
+à la cape	heave-to	legge bi		usage courant, à confirmer
+lofer	luff up	loffe		usage courant, à confirmer
+abattre	bear away	falle av		usage courant, à confirmer
+alignement	transit	overett		usage courant, à confirmer
+amer	mark	landmerke, merke		usage courant, à confirmer
+dérive	leeway	avdrift		usage courant, à confirmer
+gisement	relative bearing	relativ peiling		usage courant, à confirmer
+droite de position	position line	stedlinje		usage courant, à confirmer
+point estimé	estimated position, DR	bestikkpunkt, anslått posisjon		usage courant, à confirmer
+chapeau (triangle)	cocked hat	feiltrekant		usage courant, à confirmer
+sonde (chiffre de carte)	sounding	dybdetall		usage courant, à confirmer
+isobathe	depth contour	dybdekurve		usage courant, à confirmer
+vive-eau / morte-eau	springs / neaps	spring / nipp		usage courant, à confirmer
+fusée parachute	parachute rocket	fallskjermrakett		usage courant, à confirmer
+feu à main	hand flare	håndbluss		usage courant, à confirmer
+grain	squall	byge		usage courant, à confirmer
+escale	stopover	anløp		usage courant, à confirmer
+cadran (affichage)	dial	måler		usage courant, à confirmer

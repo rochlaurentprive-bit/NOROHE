@@ -58,37 +58,77 @@ voilier	sailing boat	segelbåt		usage courant, à confirmer
 équipage	crew	besättning		usage courant, à confirmer
 pilote automatique	autopilot	autopilot		usage courant, à confirmer
 routage	weather routing	väderrouting		usage courant, à confirmer
-navire à propulsion mécanique	power-driven vessel			à sourcer
-navire à voile	sailing vessel			à sourcer
-navire en train de pêcher	vessel engaged in fishing			à sourcer
-navire qui n’est pas maître de sa manœuvre	vessel not under command			à sourcer
-navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre			à sourcer
-navire handicapé par son tirant d’eau	vessel constrained by her draught			à sourcer
-faisant route	underway			à sourcer
-visibilité réduite	restricted visibility			à sourcer
-navire qui en rattrape un autre	overtaking vessel			à sourcer
-navire non privilégié (qui doit s’écarter)	give-way vessel			à sourcer
-navire privilégié	stand-on vessel			à sourcer
-feu de tête de mât	masthead light			à sourcer
-feux de côté	sidelights			à sourcer
-feu de poupe	sternlight			à sourcer
-feu de remorquage	towing light			à sourcer
-feu visible sur tout l’horizon	all-round light			à sourcer
-navire au mouillage	vessel at anchor			à sourcer
-navire échoué	vessel aground			à sourcer
-son bref	short blast			à sourcer
-son prolongé	prolonged blast			à sourcer
-vitesse de sécurité	safe speed			à sourcer
-veille	look-out			à sourcer
-chenal étroit	narrow channel			à sourcer
-dispositif de séparation du trafic	traffic separation scheme			à sourcer
-marque latérale	lateral mark			à sourcer
-marque cardinale	cardinal mark			à sourcer
-marque de danger isolé	isolated danger mark			à sourcer
-marque d’eaux saines	safe water mark			à sourcer
-marque spéciale	special mark			à sourcer
+navire à propulsion mécanique	power-driven vessel	maskindrivet fartyg	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire à voile	sailing vessel	segelfartyg	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire en train de pêcher	vessel engaged in fishing	fartyg sysselsatt med fiske	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire qui n’est pas maître de sa manœuvre	vessel not under command	ej manöverfärdigt fartyg	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre	fartyg med begränsad manöverförmåga	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire handicapé par son tirant d’eau	vessel constrained by her draught	fartyg hämmat av sitt djupgående	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+faisant route	underway	på väg	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+visibilité réduite	restricted visibility	nedsatt sikt	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 3	sourcé
+navire qui en rattrape un autre	overtaking vessel	upphinnande fartyg	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 13 (Upphinnande)	sourcé
+navire non privilégié (qui doit s’écarter)	give-way vessel	väjande fartyg (ska hålla undan)	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 16	sourcé
+navire privilégié	stand-on vessel	fartyg som ska hålla kurs och fart	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 17	sourcé
+feu de tête de mât	masthead light	toppljus	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 21	sourcé
+feux de côté	sidelights	sidoljus	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 21	sourcé
+feu de poupe	sternlight	akterljus	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 21	sourcé
+feu de remorquage	towing light	bogserljus	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 21	sourcé
+feu visible sur tout l’horizon	all-round light	runtlysande ljus	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 21	sourcé
+navire au mouillage	vessel at anchor	fartyg till ankars	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 30	sourcé
+navire échoué	vessel aground	fartyg på grund	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 30	sourcé
+son bref	short blast	kort signal	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 32	sourcé
+son prolongé	prolonged blast	lång signal	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 32	sourcé
+vitesse de sécurité	safe speed	säker fart	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 6	sourcé
+veille	look-out	utkik	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 5	sourcé
+chenal étroit	narrow channel	trång farled	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 9	sourcé
+dispositif de séparation du trafic	traffic separation scheme	trafiksepareringssystem	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 10	sourcé
+marque latérale	lateral mark	lateralmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.2	sourcé
+marque cardinale	cardinal mark	kardinalmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.3	sourcé
+marque de danger isolé	isolated danger mark	punktmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.4	sourcé
+marque d’eaux saines	safe water mark	mittledsmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.5	sourcé
+marque spéciale	special mark	specialmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.6	sourcé
 détresse	distress			à sourcer
 urgence	urgency			à sourcer
 sécurité (message)	safety (message)			à sourcer
 points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations			à sourcer
-échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names			à sourcer
+échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names	0 stiltje, 1 nästan stiltje, 2 lätt bris, 3 god bris, 4 frisk bris, 5 styv bris, 6 hård bris, 7 styv kuling, 8 hård kuling, 9 halv storm, 10 storm, 11 svår storm, 12 orkan	smhi.se/kunskapsbanken/meteorologi/vind/skalor-for-vindhastighet (äldre sjöbenämningar)	sourcé
+marque de bâbord	port-hand mark	babordsmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.2	sourcé
+marque de tribord	starboard-hand mark	styrbordsmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.2	sourcé
+cardinale nord / est / sud / ouest	north/east/south/west cardinal	nordmärke / ostmärke / sydmärke / västmärke	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.3	sourcé
+voyant (balisage)	topmark	topptecken	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.1	sourcé
+espar	spar buoy	prick	TSFS 2017:66, transportstyrelsen.se, avsnitt 3.1.9	sourcé
+routes qui se croisent	crossing	skärande kurser	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 15	sourcé
+face à face	head-on	stäv mot stäv	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 14	sourcé
+rail (voie de circulation)	traffic lane	trafikstråk	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 10	sourcé
+s’écarter	keep out of the way	hålla undan	TSFS 2009:44 (konsoliderad, TSFS 2009_44k), transportstyrelsen.se, regel 16	sourcé
+sonde (carte), sondeur	charted depth, echo sounder	kartdjup, ekolod		usage courant, à confirmer
+isobathe	depth contour	djupkurva		usage courant, à confirmer
+amer	landmark	landmärke		usage courant, à confirmer
+alignement	transit	enslinje		usage courant, à confirmer
+droite de position	position line	ortlinje		usage courant, à confirmer
+point estimé	dead-reckoning position	dödräknad / uppskattad position		usage courant, à confirmer
+dérive (vent)	leeway	avdrift		usage courant, à confirmer
+loch	log	logg		usage courant, à confirmer
+garde (amarre)	spring	spring		usage courant, à confirmer
+pointe avant / arrière	bow / stern line	förtamp / aktertamp		usage courant, à confirmer
+maître-bau (taquet)	midship cleat	midskeppsknap		usage courant, à confirmer
+taquet	cleat	knap		usage courant, à confirmer
+catway	finger berth	Y-bom		usage courant, à confirmer
+box à pieux	box berth	pålplats		usage courant, à confirmer
+duc d’Albe	dolphin	dykdalb		usage courant, à confirmer
+pendille	lazy line	mooringlina		usage courant, à confirmer
+coffre	mooring buoy	förtöjningsboj		usage courant, à confirmer
+pare-battage	fender	fender		usage courant, à confirmer
+propulseur d’étrave	bow thruster	bogpropeller		usage courant, à confirmer
+pas d’hélice (effet)	prop walk	propellereffekt		usage courant, à confirmer
+barre franche	tiller	rorkult		usage courant, à confirmer
+barre à roue	wheel	ratt		usage courant, à confirmer
+à couple	rafted alongside	långsides		usage courant, à confirmer
+lofer / abattre	luff up / bear away	lova / falla		usage courant, à confirmer
+choquer / border	ease / sheet in	släcka / skota hem		usage courant, à confirmer
+mettre à la cape	heave-to	lägga bi		usage courant, à confirmer
+drisse	halyard	fall		usage courant, à confirmer
+chaîne (mouillage)	anchor chain	kätting		usage courant, à confirmer
+veille au mouillage	anchor watch	ankarvakt		usage courant, à confirmer
+déraper (ancre)	drag	dragga		usage courant, à confirmer
+quart	watch	vakt		usage courant, à confirmer

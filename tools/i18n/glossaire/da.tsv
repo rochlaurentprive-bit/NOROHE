@@ -2,7 +2,7 @@
 # Statuts : « sourcé » (trouvé dans la source citée) ; « usage courant, à confirmer » (vocabulaire courant des marins, pas encore vérifié dans une source : ne pas l'employer pour un texte réglementaire) ; « à sourcer » (rien n'est retenu : l'appli garde l'anglais).
 # Textes officiels à consulter pour cette langue : Søvejsreglerne (bekendtgørelse om søvejsregler, Søfartsstyrelsen) ; DMI (farvandsudsigter, Beaufort) ; Geodatastyrelsen (søkort, Kort 1 / INT 1).
 # Les mots de procédure radio (MAYDAY, PAN PAN, SÉCURITÉ, OVER, OUT, THIS IS, épellation) ne se traduisent jamais.
-# Aucune source lue à ce jour pour cette langue (étape 2).
+# Sources lues (via un outil de résumé web) : søvejsreglerne BEK 1083/2009 ; lex.dk (afmærkning, Beaufort) ; Dansk Fyrliste 2022 (début du document).
 fr	en	terme	source	statut
 bâbord	port	bagbord		usage courant, à confirmer
 tribord	starboard	styrbord		usage courant, à confirmer
@@ -58,37 +58,109 @@ voilier	sailing boat	sejlbåd		usage courant, à confirmer
 équipage	crew	besætning		usage courant, à confirmer
 pilote automatique	autopilot	autopilot		usage courant, à confirmer
 routage	weather routing	vejrrouting		usage courant, à confirmer
-navire à propulsion mécanique	power-driven vessel			à sourcer
-navire à voile	sailing vessel			à sourcer
-navire en train de pêcher	vessel engaged in fishing			à sourcer
-navire qui n’est pas maître de sa manœuvre	vessel not under command			à sourcer
-navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre			à sourcer
-navire handicapé par son tirant d’eau	vessel constrained by her draught			à sourcer
-faisant route	underway			à sourcer
-visibilité réduite	restricted visibility			à sourcer
-navire qui en rattrape un autre	overtaking vessel			à sourcer
-navire non privilégié (qui doit s’écarter)	give-way vessel			à sourcer
-navire privilégié	stand-on vessel			à sourcer
-feu de tête de mât	masthead light			à sourcer
-feux de côté	sidelights			à sourcer
-feu de poupe	sternlight			à sourcer
-feu de remorquage	towing light			à sourcer
-feu visible sur tout l’horizon	all-round light			à sourcer
-navire au mouillage	vessel at anchor			à sourcer
-navire échoué	vessel aground			à sourcer
-son bref	short blast			à sourcer
-son prolongé	prolonged blast			à sourcer
-vitesse de sécurité	safe speed			à sourcer
-veille	look-out			à sourcer
-chenal étroit	narrow channel			à sourcer
-dispositif de séparation du trafic	traffic separation scheme			à sourcer
-marque latérale	lateral mark			à sourcer
-marque cardinale	cardinal mark			à sourcer
-marque de danger isolé	isolated danger mark			à sourcer
-marque d’eaux saines	safe water mark			à sourcer
-marque spéciale	special mark			à sourcer
-détresse	distress			à sourcer
+navire à propulsion mécanique	power-driven vessel	maskindrevet skib	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire à voile	sailing vessel	sejlskib	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire en train de pêcher	vessel engaged in fishing	skib, der er i færd med at fiske	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire qui n’est pas maître de sa manœuvre	vessel not under command	skib, der ikke er under kommando	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire à capacité de manœuvre restreinte	vessel restricted in her ability to manoeuvre	skib, der er begrænset i sin evne til at manøvrere	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire handicapé par son tirant d’eau	vessel constrained by her draught	skib, der er hæmmet af sin dybgang	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+faisant route	underway	let	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+visibilité réduite	restricted visibility	nedsat sigtbarhed	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 3	sourcé
+navire qui en rattrape un autre	overtaking vessel	overhalende skib	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 13	sourcé
+navire non privilégié (qui doit s’écarter)	give-way vessel	skib, der skal gå af vejen	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 16	sourcé
+navire privilégié	stand-on vessel	skib, der skal holde kurs og fart	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 17	sourcé
+feu de tête de mât	masthead light	toplys	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 21	sourcé
+feux de côté	sidelights	sidelys	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 21	sourcé
+feu de poupe	sternlight	agterlys	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 21	sourcé
+feu de remorquage	towing light	slæbelys	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 21	sourcé
+feu visible sur tout l’horizon	all-round light	lys synligt hele horisonten rundt	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 21	sourcé
+navire au mouillage	vessel at anchor	skib til ankers	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 30	sourcé
+navire échoué	vessel aground	skib på grund	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 30	sourcé
+son bref	short blast	kort tone	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 32	sourcé
+son prolongé	prolonged blast	lang tone	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 32	sourcé
+vitesse de sécurité	safe speed	sikker fart	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 6	sourcé
+veille	look-out	udkig	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 5	sourcé
+chenal étroit	narrow channel	snævert løb	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 9	sourcé
+dispositif de séparation du trafic	traffic separation scheme	trafiksepareringssystem	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 10	sourcé
+marque latérale	lateral mark	sideafmærkning	lex.dk/farvandsafmærkning	sourcé
+marque cardinale	cardinal mark	kompasafmærkning	lex.dk/farvandsafmærkning	sourcé
+marque de danger isolé	isolated danger mark	isoleret fareafmærkning	lex.dk/farvandsafmærkning (la page écrit « isoleret afmærkning »)	usage courant, à confirmer
+marque d’eaux saines	safe water mark	midtfarvandsafmærkning	lex.dk/farvandsafmærkning	sourcé
+marque spéciale	special mark	specialafmærkning	lex.dk/farvandsafmærkning	sourcé
+détresse	distress	nød	BEK nr 1083 af 20/11/2009, søvejsreglerne, retsinformation.dk/eli/lta/2009/1083, regel 37 (nødsignaler)	sourcé
 urgence	urgency			à sourcer
 sécurité (message)	safety (message)			à sourcer
-points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations			à sourcer
-échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names			à sourcer
+points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations	N, NE, E, SE, S, SW, W, NW	Søfartsstyrelsen, Dansk Fyrliste 2022, § 1.1 (N, S, E, W)	sourcé
+échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names	stille, næsten stille, svag vind, let vind, jævn vind, frisk vind, hård vind, stiv kuling, hård kuling, stormende kuling, storm, stærk storm, orkan	lex.dk/Beauforts_vindskala	sourcé
+pare-battage	fender	fender		usage courant, à confirmer
+pare-battage d’étrave / défense d’étrave	bow fender	stævnfender		usage courant, à confirmer
+boule (pare-battage)	ball fender	kuglefender		usage courant, à confirmer
+planche à pare-battages	fender board	fenderbræt		usage courant, à confirmer
+amarre	mooring line	fortøjning		usage courant, à confirmer
+pointe avant	bow line	forfortøjning		usage courant, à confirmer
+pointe arrière	stern line	agterfortøjning		usage courant, à confirmer
+garde	spring	spring		usage courant, à confirmer
+garde avant	bow spring	forspring		usage courant, à confirmer
+garde arrière	stern spring	agterspring		usage courant, à confirmer
+garde au maître-bau	midships spring	midtskibsspring		usage courant, à confirmer
+taquet	cleat	klampe		usage courant, à confirmer
+winch	winch	spil		usage courant, à confirmer
+drisse	halyard	fald		usage courant, à confirmer
+écoute	sheet	skøde		usage courant, à confirmer
+amure (cordage du spi)	tack line	hals		usage courant, à confirmer
+bras (spi)	guy	bras		usage courant, à confirmer
+bôme	boom	bom		usage courant, à confirmer
+balancine	topping lift	bomdirk		usage courant, à confirmer
+haubans	shrouds	vant		usage courant, à confirmer
+barres de flèche	spreaders	sallinger		usage courant, à confirmer
+filières	guardrails	søgelænder		usage courant, à confirmer
+balcon avant	pulpit	pulpit		usage courant, à confirmer
+ligne de vie	jackline	jackstag		usage courant, à confirmer
+longe	tether	sikkerhedsline		usage courant, à confirmer
+sous-cutale	crotch strap	skridtrem		usage courant, à confirmer
+pieu	pile	pæl		usage courant, à confirmer
+box à pieux	box berth	pælebås		usage courant, à confirmer
+duc d’Albe	dolphin	duc d’albe		usage courant, à confirmer
+catway	finger pontoon	fingerbro		usage courant, à confirmer
+pendille	lazy line	lazyline		usage courant, à confirmer
+coffre, bouée d’amarrage	mooring buoy	fortøjningsbøje, bøje		usage courant, à confirmer
+à couple	rafted	udenpå		usage courant, à confirmer
+propulseur d’étrave	bow thruster	bovpropel		usage courant, à confirmer
+pas d’hélice (effet)	prop walk	hjuleffekt		usage courant, à confirmer
+safran, barre	rudder, helm	ror		usage courant, à confirmer
+barre franche	tiller	rorpind		usage courant, à confirmer
+barre à roue	wheel	rat		usage courant, à confirmer
+guindeau	windlass	ankerspil		usage courant, à confirmer
+gaffe	boathook	bådshage		usage courant, à confirmer
+cape (mettre à la)	heave-to	dreje bi		usage courant, à confirmer
+lofer	luff	luffe		usage courant, à confirmer
+abattre	bear away	falde af		usage courant, à confirmer
+choquer	ease	fire		usage courant, à confirmer
+voile à contre	aback	bak		usage courant, à confirmer
+fasseyer	flog	blafre		usage courant, à confirmer
+spi	spinnaker	spiler		usage courant, à confirmer
+capote	sprayhood	sprayhood		usage courant, à confirmer
+rouf	coachroof	ruf		usage courant, à confirmer
+tableau arrière	transom	agterspejl		usage courant, à confirmer
+bouée couronne, perche	lifebuoy, danbuoy	redningskrans, MOB-stang		usage courant, à confirmer
+amer	landmark	landmærke		usage courant, à confirmer
+alignement	transit	overet		usage courant, à confirmer
+gisement	relative bearing	sidepejling		usage courant, à confirmer
+point observé	observed fix	observeret position		usage courant, à confirmer
+point estimé	dead-reckoning position	gisset position		usage courant, à confirmer
+chapeau (triangle)	cocked hat	hatten		usage courant, à confirmer
+isobathe	depth contour	dybdekurve		usage courant, à confirmer
+sonde (chiffre de carte)	charted depth	kortdybde		usage courant, à confirmer
+vive-eau / morte-eau	springs / neaps	springtid / niptid		usage courant, à confirmer
+renverse	slack water	strømskifte		usage courant, à confirmer
+jusant	ebb	ebbe		usage courant, à confirmer
+bascule du vent	wind shift	vindspring		usage courant, à confirmer
+adonnante / refusante	lift / header	løft / knald		usage courant, à confirmer
+ligne de départ : comité / viseur	committee / pin end	dommerbåd / pinende		usage courant, à confirmer
+gazole	diesel	diesel		usage courant, à confirmer
+eaux noires	black water	sortvand		usage courant, à confirmer
+état de la mer (termes)	sea state	kruset, svag sø, let sø, moderat sø, grov sø, meget grov sø, høj sø		usage courant, à confirmer
+cirrocumulus (ciel pommelé)	mackerel sky	makrelskyer		usage courant, à confirmer
+cadran (appli)	dial	instrument	tools/i18n/traductions/da.tsv (déjà retenu)	usage courant, à confirmer
+entrée de journal	log entry	logpost	tools/i18n/traductions/da.tsv (déjà retenu)	usage courant, à confirmer
+routage (libellé)	routing	routing	tools/i18n/traductions/da.tsv (déjà retenu)	usage courant, à confirmer

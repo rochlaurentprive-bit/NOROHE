@@ -4,6 +4,7 @@ pEiZSx	Flyt i visningen
 cnGXkl	Sparing · målere 1 gang i sekundet
 FucfpN	Normal · målere 5 ganger i sekundet
 oa-99f	Jevn · målere 10 ganger i sekundet
+4EXS-2	Jevne visere: de glir fra én måling til den neste (maks én måling forsinket, ingen oppdiktede verdier)
 3tJYj2	Jevnere = kvikkere visere, men litt høyere batteribruk. Alarmene sjekkes hvert 4., 2. eller 1. sekund.
 K41dlX	Mer
 aSgV11	Språk og utseende
@@ -63,6 +64,7 @@ rMXI7e	gamle data
 3N9fUh	manglende data
 AIQbCN	utenfor området
 BjAKEW	manøver
+C47UXg	viker
 ANm_vE	nye målinger beholdt
 dKXwm2	for stor avstand mellom punktene
 xEL5Sk	generisk polar
@@ -78,7 +80,28 @@ JhOR3k	mest fart gjennom vannet, fart over grunn som reserve
 abpIf2	målinger beholdt
 -l8WP4	målinger
 OSE89i	Ruting
+veQUhv	Vis panelet
+WhD0Fo	Skjul panelet
+quzFkw	Kysten er bare kontrollert grovt: ruten kan skjære over et nes eller en holme, kontroller den mot det offisielle kartet.
+_6EXeT	Ingen rute følger kystdetaljene: denne ruten kan krysse land, ikke følg den uten å rette den (legg til “Via”-punkter).
 TNir93	Båten min
+vRqCyG	Tilkoblinger og instrumenter
+8bWKYp	Kurs og ankomsttid
+bTwP4E	Energi, batterier og tanker
+DhJFK1	Automatisk loggbokføring (vakt) hver
+JK1Up7	Mitt MMSI: i båtens identitet
+2iFdrB	Sikkerhetsdybde
+l-VjUA	endre
+NfNx4G	Én felles verdi: rødt på kartene, værruting, ankring, tidevann, vakt og målere.
+0-QA-c	EMODnet-data (europeiske hav, oppløsning etter områdets størrelse), høyde i forhold til sjøkartnull: kontroller mot et offisielt sjøkart.
+mg01ht	Værrutingen unngår land og grunner som er grunnere enn sikkerhetsdybden.
+fgazz2	Annen grense under kjølen (meter, tomt = sikkerhetsmargin)
+5i6GkX	Annen dybdegrense (m, tomt = sikkerhetsdybde)
+LEYoyQ	Annen grense under kjølen (m, tomt = sikkerhetsmargin)
+J5I1Sg	Vaktvarsel under sikkerhetsdybden
+_cGjX5	Annen vaktgrense (m, tomt = ingen)
+Eo4YZt	Beregner ruten
+XVilxd	Tilbake til ruting
 CJcoPh	Spill av
 LGx1UV	Avspilling — ikke nåværende posisjon
 oKl7Ma	Spill av
@@ -190,6 +213,7 @@ ed5iGD	DEMO · fiktive data
 dX7G8t	DEMO ×{1}
 1Hlq4k	demo
 EniTB3	pågår
+kqlakG	pågår
 Z0kREI	nå
 DsKcKM	stoppet
 sYfuDz	frakoblet
@@ -198,6 +222,7 @@ n_jV6v	← Tilbake
 aGhs9V	Lagre
 URaQAN	Slett
 XmImn-	Avbryt
+3tNCO7	Angre
 oY6MAG	↶ Angre
 4p1TIx	Importer
 pbyEy7	Fullfør
@@ -348,6 +373,7 @@ pSMeHx	Autopilotens kursmåler
 R9qja9	Advarsel: styring av autopiloten
 gX6ZDS	AUTOMATIKKEN ER AKTIV
 7wuSQL	korreksjon
+Bv4OU1	korreksjon
 _LdaAb	grense
 VICida	STOPP AUTOMATIKKEN
 y468zn	AUTOMATIKKEN STOPPET
@@ -700,6 +726,7 @@ FEDBXV	Notat
 Q9km_L	Kl.
 4n80Kr	Posisjon
 53UHaq	Start
+J2Vggo	Avreise
 HkacdY	Ankomst
 tKM6By	avgang
 XShJ1c	ankomst
@@ -709,6 +736,7 @@ PZIkPd	Målere
 s--dsF	Neste måler
 PULGwv	Målere: sveip til venstre eller høyre for å bytte
 NUHCR-	Relativ vind
+rbLIJ1	Relativ vind
 1W-isO	Sann vind
 eEOLfh	Vind
 fDtbU-	Vindkast
@@ -724,7 +752,10 @@ ROAJD6	Fart gjennom vannet
 BGBQ4t	Maks. fart
 NG538Q	fart over grunn
 GCqVoA	Kurs
+M_lSQ3	Kurs
 4ypMmQ	Kompasskurs
+G2OCy-	Kompasskurs
+KVjyLB	Kompasskurs
 -W-aoj	kompasskurs
 hFB-3B	Kurs over grunn
 gMQaW8	kurs over grunn
@@ -761,11 +792,14 @@ RNsE5j	Bølger (m)
 g3FPNh	Nedbør
 tmZg4n	Trykk
 EPmdBu	Motor
+7UkPat	Motorfartøy
 -LxVgs	Motorturtall
 juV0e0	Motortemperatur
 35oXWe	Motortemp.
 9ARPX-	Oljetrykk
 fCuJFy	Motortimer
+boFhW5	Energi
+iSzZtP	Motorforbruk og tanking
 m5x5yA	Land/sjø-maske…
 1iGmQV	Land/sjø-maske utilgjengelig: områder under havnivå (poldere) kan bli tatt for vann
 5kYGkV	Forsiktig reserveløsning aktiv: negative områder avskåret fra åpent hav behandles som land.
@@ -783,6 +817,7 @@ MmRdCq	Ferskvann
 0HMkMp	Vann
 s1KDNK	Forbruk
 tubsvp	Ror
+KxCfYY	Ror
 W5H7fV	Lufttemperatur
 BtuQFH	Vanntemperatur
 40p9bB	hPa
@@ -857,16 +892,20 @@ ucyJJN	Fold inn værpanelet
 mSie73	Minimer avspillingen
 wO-6vO	Utvid avspillingen
 u0leMO	Mine kart (MBTiles-filer)
+3spv7H	Appen inneholder ingen kart: legg til et NOROHE-kart (norohe.com) eller din egen MBTiles-fil av typen “bilde” (PNG, JPEG eller WebP). Et gammelt kart er ikke et oppdatert kart. Disse bildene brukes som bakgrunn: værrutingen leser verken land eller dybder i dem.
 _nVVBj	Legg til en fil
 j0J1-V	Visning av mine kart
 30oqSH	Oppå OpenStreetMap når det er Internett
 HNgm1c	I stedet for OpenStreetMap i det dekkede området
+4bGFHS	Moderne
+ddfSnc	Gjestehavn
 M4bMlu	Ingen kart lagt til.
 N0d6Fb	Kart lagt til.
 Lg9FTE	Leser filen…
 WUiD4e	Fil avvist:
 HXohga	Vis på kartet
 6vF54T	Vis på kartet
+2Ea9iB	Vis på kartet
 UqT36m	Tillat på nytt
 MBIKiD	område ikke oppgitt
 RVrFDQ	Fjerne dette kartet fra appen? Originalfilen slettes ikke.
@@ -908,6 +947,17 @@ LQRKYQ	Strøm kn/mot
 I9d2sC	Dybder utilgjengelig (utenfor Europa, frakoblet eller blokkert tjeneste): ruting uten å unngå land og grunner.
 F-uPau	Rutingen tar her ikke hensyn til land og grunner: sjekk ruten i det offisielle kartet.
 3pqHsn	Unngåelse slått av: rutingen tar ikke hensyn til land og grunner, sjekk ruten i det offisielle kartet.
+wVErSH	Følg trafikkseparasjonssystemene
+q322WH	Følg sjømerkene (kardinalmerker, leder)
+yl9nFN	Hensynet til sjømerkene er slått av: kontroller på hvilken side hvert merke skal passeres.
+ajEmLA	Sjømerkene er ikke kontrollert (frakoblet eller tjenesten utilgjengelig): sjekk det offisielle kartet.
+XebN0H	Sjømerker fra OpenStreetMap er tatt med (kardinalmerker, leder, isolerte farer): veiledende, sjekk det offisielle kartet.
+jrFafV	Umulig å ta hensyn til sjømerkene på denne turen: ruten er beregnet uten denne regelen, kontroller hvert merke før du følger den.
+VBM0_Z	Trafikkseparasjonssystemer…
+WpI6Ec	Reglene for trafikkseparasjon er slått av: kontroller kryssingene selv.
+fpD_3R	Trafikkseparasjonssystemene er ikke kontrollert (frakoblet eller tjenesten utilgjengelig): sjekk det offisielle kartet.
+EhBtR6	Umulig å følge trafikkseparasjonen på denne turen: ruten er beregnet uten denne regelen, ikke følg den uten å rette den.
+3qQuSe	Ruten krysser eller følger et trafikkfelt: under 20 m eller under seil må du ikke hindre fartøyene i feltet (regel 10). Hold utkikk på AIS og VHF, sjekk det offisielle kartet.
 tWVTDE	Land og dybder < {1} m (dypgående + margin) unngås (EMODnet, maske ≈ {2} NM). Grov maske, tidevann ikke tatt med: legg til “Via”-punkter nær kysten.
 yUlhcQ	Land unngås ikke; dybder < {1} m (dypgående + margin) unngås (EMODnet, maske ≈ {2} NM). Grov maske, tidevann ikke tatt med: legg til “Via”-punkter nær kysten.
 daup8O	{1}, {2} forespørsler mangler
@@ -1123,6 +1173,7 @@ UHbTkV	Loggbok (tabell)
 4kbcj8	rader
 GYDLc9	Ingen linjer.
 pPGk4i	Kurs over grunn
+yOiRsv	Kurs over grunn
 FDXYfg	Turens logg
 772WTY	Sann vindretning
 ygYiUy	sist for 
@@ -1197,6 +1248,19 @@ hhfO4c	Ingen historikk for denne sensoren ennå.
 8vtWzO	Sensorens batteri
 UpII4u	Svakt batteri
 sUCxv3	Plasser sensorene på planen
+mTFZ_7	Båtplan
+BYxw-1	Endre båtplanen
+0aOEkG	Trykk på et rom for å velge det, dra det for å flytte det, dra i det oransje håndtaket for å endre størrelsen. Baugen opp, babord til venstre.
+8GF5j7	3 lugarer
+seBFaG	2 lugarer
+ATQDtf	Andre siden
+egECUT	Bysse
+PfUVTr	Kartbord
+KoFTdM	Toalettrom
+yMSsbl	Motorrom
+VfH9EF	Nedgang
+qOKNyc	Stuerom
+dVbsNc	Ankerbrønn
 5I5vqR	Plan over båten, baugen øverst, med temperaturen i hver sone
 fXNzsv	Duggpunkt
 F8xLFX	Nær frysepunktet
@@ -1532,6 +1596,7 @@ PNZmN0	Antennehøyde
 ZgCsr9	Undertrykking av sidelober
 8npAtw	Kort tidskonstant (FTC)
 7lk44H	Undertrykking av hovedpulsen
+NWk5A-	Sjøtilstand
 3BZ7OZ	Tidsstyrt sending
 u-RT0F	Sektor uten sending
 QMFJOi	Driftsmodus
@@ -1546,8 +1611,10 @@ U3aa_S	Middels nivå
 0Ce33v	Middelvannstand
 SHsHkl	Høyt nivå
 -A9lp7	Manuell
+omPKCH	Sakte
 dfyruo	Kystnært
 jhVbyT	Til havs
+qwrAKP	Fra sjøen
 7LAf6Y	Fugler
 FgJc9t	Standby
 75Ne-6	Begge
@@ -1560,6 +1627,20 @@ uCAUWB	Cerbo tilkoblet (MQTT)
 5HFKVl	Cerbo avviste tilkoblingen
 8SyH_c	Kan ikke koble til
 eVOcdq	Forbindelsen lukket
+cUOv2G	skadet eller ufullstendig kartpakke
+D-bg1Q	Viste objekter (NOROHE-kart)
+Ni460u	Fortøyninger
+DEn3pW	Skilt og kilometermerker
+hwMqNE	Kaikonstruksjoner
+ob1MlN	Havner og tjenester
+cZCsBH	Sjøkabler og rørledninger
+RaZPB1	Områder og leder
+s8nPfV	Staker, fyr, farer, påler, broer og luftspenn vises alltid.
+DvRJW7	Skravert bakgrunn: ukjent dybde nær kysten. Regn det som grunt.
+e5ckhS	Mål en avstand
+bJ67I5	Trykk på punkt A
+bZ68th	Trykk på punkt B
+hLa2qo	Bredde-/lengdegradsnett
 10yuIQ	Sjømerker og fyrlys (OpenSeaMap)
 WPqFNY	Vanndybder i farger (EMODnet) · trykk på kartet for å lese av dybden
 lRO7Db	Ingen dybdedata her (utenfor EMODnet-området).
@@ -1724,8 +1805,10 @@ Qs8ut0	Vær langs ruten
 u1Oc7O	Min rute
 d7Y-kl	Herfra
 5Ep0sV	Strøm
+qH1GTH	Strøm
 yUeI44	Topp
 RTAJUU	Vis
+YQeTm0	Se
 rVREGO	vinkel
 92qOZR	motor
 gmXM7I	Forventet ankomst
@@ -1756,6 +1839,7 @@ taDc6L	Bølge-/dønningsmodell
 dP5gpc	Dønningsvarsel: forskyvning i timer
 WWy3ig	Strøm
 HMcRbi	Strøm (CMEMS-modellen, hvis den er med i nøkkelen din)
+Vbpf9V	Strøm (inkludert i Open-Meteo; med Windy hvis nøkkelen din omfatter det)
 c0ox7K	Strøm (knop)
 YNL7Xr	GFS (global)
 Nqpbqd	GFS Wave (global)
@@ -1972,6 +2056,7 @@ OCzqec	Vibrasjon:
 JmGH_Y	Kan ikke importere: 
 D3m_b9	Funksjoner
 ya1ED6	Ansvarlig navigasjon
+a2h_1z	Sjømannshåndbok
 Eu8j72	VHF
 aP8ZNF	Nød
 t5qobF	Bøyer
@@ -2164,6 +2249,7 @@ v2fh0J	Skrognummer (HIN / CIN)
 rXtPxp	Båten
 p57xeO	Båttype
 G9ukO8	Seilbåt
+mBACe6	Seilfartøy
 dqTP1x	Motorbåt
 vRJAwk	Største lengde (m)
 qWCsqS	Bredde (m)
@@ -2221,6 +2307,319 @@ t6twmY	Nasjonalitet
 6NHXbV	Dokumenttype
 lA6KYL	Pass
 mGeyl_	ID-kort
+zq2m6T	Annet dokument
+dzP8Hu	Dokumentnummer
+ZQnOtq	Dokumentets utløpsdato
+PDFOxT	Rolle om bord
+Wn7799	Telefon
+X6s5CX	Nødkontakt (navn og telefon)
+WVHW9h	Fjerne denne personen fra mannskapslisten?
+MPHWot	Ingen person “om bord” å hente inn.
+otp2-5	EPIRB-nødpeilesender
+-UVVQB	Personlig nødpeilesender (PLB)
+HGZl79	AIS-MOB-sender
+i8pIiD	Båtens EPIRB-sendere
+zS26lF	Personlige nødpeilesendere (PLB)
+2hlf9G	AIS-MOB-sendere
+vZmHV0	Legg til en EPIRB-sender
+4vESDY	Legg til en PLB-sender
+z4Jh29	Legg til en AIS-MOB-sender
+MjjCqz	Uventet format: en sender-ID (HEX ID / UIN) har 15 heksadesimale tegn, eller 23 for en 2. generasjons sender. Sjekk etiketten eller registreringsbeviset. Du kan lagre likevel.
+Udwq6i	Uventede tegn: en heksadesimal ID inneholder bare 0 til 9 og A til F. Sjekk etiketten eller registreringsbeviset. Du kan lagre likevel.
+cJoA3l	Et MMSI har 9 sifre. Sjekk nummeret. Du kan lagre likevel.
+G7v_PB	MMSI for en AIS-MOB-sender begynner normalt med 972 (970: AIS-SART, 974: EPIRB-AIS). Sjekk nummeret. Du kan lagre likevel.
+1hjQSb	til båten
+RnEgd-	tildelt et mannskap
+50r7ae	tildelt {1}
+E3Cll5	sender
+94KBDg	båtens sender
+kbyKLR	Batteri
+AOtpLW	Registrering
+Ss32KE	sjekk formatet
+iZdF1G	Registrert {1}
+uiJJQu	{1} sender(e)
+NvQK68	Ingen sender registrert.
+RUvQdR	Låst: ID-er og datoer forblir synlige; hvem en sender er tildelt, krypteres sammen med mannskapslisten.
+3mnQwS	ID-er og datoer kan leses uten passfrase (et nødanrop avhenger aldri av et passord); hvem en sender er tildelt, følger mannskapslisten.
+XVDIYu	Slette denne senderen?
+jmz-z2	Endre senderen
+v8oS-9	Legg til en sender
+NSZWT6	Navn (f.eks. rød vest)
+zJaLdn	Merke / modell (valgfritt)
+HA367v	HEX ID / UIN (15 heksadesimale tegn)
+TyXYwd	Senderens MMSI (9 sifre, begynner med 972)
+LwPmMH	På senderens etikett og på registreringsbeviset. 2. generasjons sendere har 23 tegn.
+A3DRp9	9-sifret nummer programmert i senderen: se bruksanvisningen eller etiketten.
+HHGuu9	Denne ID-en står allerede i listen.
+NNtDRu	Tildelt
+UJ4e6Y	Båten
+q6sNrO	Et mannskap (låst)
+WsfPxS	Batteriets utløpsdato
+LeUzkB	Registreringsdato
+p5nk16	Registreringen må fornyes innen (valgfritt)
+CVNAhB	Avhengig av myndigheten må registreringen bekreftes eller fornyes jevnlig (for eksempel hvert 2. år i USA, ifølge NOAA): fyll inn datoen hvis du har fått en.
+2HWlKh	Tildelte sendere
+-qhvUX	Ingen sender tildelt.
+dKkPXV	Sendere tildeles i Båtens identitet › Sikkerhetsutstyr.
+hJYrT3	ID-ene til senderne dine (ha dem for hånden, leses ikke høyt)
+Mld3HK	Registrerte AIS-MOB-sendere
+-dpaH3	Nødsendere
+3CGP29	Nytt ID-dokument
+I8xCd1	Endre ID-dokumentet
+8dS5jh	Utstedelsesland
+pe09ik	ID-dokumenter lagres alltid kryptert, synkroniseres aldri, og havner aldri på kartet eller i notatene.
+nyDARZ	Forsiden lagt til: skanne baksiden?
+R8eJFQ	Skann baksiden
+htVdAG	Kryptering slått på: trykk på Skann eller Importer igjen.
+U6XZBi	Kryptering ikke slått på: ingen bilder lagres for dette dokumentet. Tekstfeltene lagres.
+k97mqf	Dokument lagret uten bilde: krypteringen er ikke slått på, ingenting ble skrevet for bildet.
+oGDqWu	Radiosertifikat
+swSA95	Oppholdskort / visum
+BYGtdr	Annet ID-dokument
+k1eCRJ	Vis miniatyrbildene
+HMHfga	Trykk for å se
+9G7ebI	Alle personer
+VXq4_c	Person
+5MExmM	{1} skannede ID-dokument(er) er lagret uten kryptering.
+XP5gNt	Dette ID-dokumentet er lagret kryptert, men filen som deles eller eksporteres, går ukryptert ut av appen (ikke lenger beskyttet av passfrasen din). Fortsette?
+c1KPJ5	Et skannet ID-dokument skrives aldri ukryptert: slå på kryptering for å lagre det.
+sb5Noo	Kryptering er ikke tilgjengelig her: et ID-dokument kan ikke lagres med bilde. Tekstfeltene kan lagres.
+SoL_69	ID-dokumenter lagres kryptert. Skriv inn passfrasen din for å fortsette.
+BwHx4B	Krypteringen holder på å bli slått av: et ID-dokument kan ikke lagres med bilde.
+11lN6b	ID-dokumenter lagres alltid kryptert.
+qLWulK	Denne sikkerhetskopien inneholder {1} skannede ID-dokument(er): de kan bare gjenopprettes kryptert.
+pQhx-w	{1} skannede ID-dokument(er) ble ikke gjenopprettet: krypteringen er ikke slått på. Slå den på, og gjenopprett sikkerhetskopien på nytt.
+A-4YgH	Bilder av ID-dokumenter tas ikke med i en ubeskyttet sikkerhetskopi.
+dO-SAl	Uten kryptering lagres ikke bildet av dokumentet.
+_TPK3t	Skannede ID-dokumenter
+k3UID1	{1} skannede ID-dokument(er) er lagret. De skrives aldri ukryptert: slår du av kryptering, slettes de (bilder og kort).
+Uqbjsi	Vil du beholde dem, avbryt: krypteringen forblir på.
+BrVO3k	Slett dokumentene og fortsett
+PJFki6	Avbryt: behold kryptering
+bWdQHE	{1} ID-dokument(er)
+WttcRF	Ingen ID-dokument
+AW3yqu	nummer mangler
+Z39uKm	uten bilde: må legges til
+vGvFZy	Brukes til formalitetene
+JeGnlk	Slette dette ID-dokumentet og bildene? Dette kan ikke angres.
+WRIdMQ	Slett denne personen
+wU04gr	{1} ID-dokument(er) er knyttet til denne personen. Hva skal skje med dem?
+3c8eo2	Slett personen og dokumentene
+2GK4x8	Slett personen, behold dokumentene (uten tilknytning)
+vPv0OM	Dokumentene du beholder, blir liggende i fanen Dokumenter, fortsatt kryptert, uten tilknyttet person.
+GzEBZC	ID-dokumenter
+Qp4Guv	Legg til dokument
+1IJb_b	Skannet eller importert: et ID-dokument lagres alltid kryptert. Det vises også i fanen Dokumenter (kategorien Mannskap), uten dobbeltlagring.
+SfHcI0	Lagre personen først for å legge til ID-dokumentene.
+PMZXG5	Ingen ID-dokument for denne personen.
+xKRWLg	allerede utløpt
+17bDmy	utløper før reisedatoen
+75QA7x	Dokument brukt for hver person
+4TX9LQ	Velg meldingen som skal sendes
+FnhbTF	Lesemodus
+Oysdou	Fonetisk bokstavering under navnet og kallesignalet
+ZqOlEO	Bokstavering
+pYN54h	Hjelp til formuleringen: den erstatter verken opplæring, operatørsertifikat eller rutinene om bord. Appen sender ingenting. Internasjonale uttrykk beholdes (MAYDAY, THIS IS, OVER…).
+p89GI_	Båtens data
+2zXzOX	Endre identiteten
+BVPHL2	Kanaler og numre
+y1Y86y	Kanal 16: nød, hast, sikkerhet, anrop. Kanal 70: bare DSC-anrop, aldri tale. Havnekanaler: se almanakken eller havneguiden.
+ZGOZuW	Kanaltabell (Hjelp)
+Tk6h7Y	Meldingens språk
+B_u-YV	Type nød
+5Cgqmm	Ønsket assistanse
+ZPngYA	Arbeidskanal (valgfritt)
+nH7Tlb	f.eks. 67
+6SZK77	Type fare
+SCQd6Y	Drivende gjenstand
+cOg4oj	Slukket bøye eller fyr
+XF0OK3	Annen fare
+M-VMzh	Detaljer (valgfritt)
+md7ebO	Fartøy i nød
+wFZ9qk	Mottatt posisjon
+GKpcqh	Type
+7j4YxR	UTC-tid for mottak
+MrGqte	navn
+b0I6hH	f.eks. 51° 14′ N 002° 55′ E
+kaEDWf	f.eks. brann
+PetHA5	f.eks. øyeblikkelig hjelp
+FcASfx	tt:mm
+GVGgTB	UTC-tid for alarmen som skal avlyses
+HpIW16	Anropt stasjon
+S1xM-T	Hensikt med anropet
+jTKfxd	Plass i havnen
+N-djaq	Sluse
+8rrImk	Bro
+S5t1Oj	Annet fartøy eller annen forespørsel
+Y2SdD9	Beregnet ankomsttid
+uziCJg	Forespørsel (fritekst)
+iRTgAA	Kanal
+SKUxyk	f.eks. havnens navn
+R8nGnQ	f.eks. 9
+H5dOxu	f.eks. en annen båt
+t5CmOL	Kjent punkt (uten GPS)
+hkUnvt	Peiling (°)
+1jq4w_	Avstand (nautiske mil)
+ho6Sze	f.eks. … fyr
+rC30Qz	f.eks. 270
+Pcm233	f.eks. 3
+wf0U3e	DSC-alarm først
+7a4VP3	Løft det røde dekselet og hold DISTRESS-knappen inne til alarmen er sendt (ca. 5 sekunder på de fleste radioer: se bruksanvisningen); radioen går til kanal 70.
+_Q-L7q	Vent på DSC-kvitteringen, eller ca. 15 sekunder.
+Nbq8ba	Gå så, uten å vente lenger, over til tale på kanal 16: neste trinn.
+8xSrlm	Nødanrop (kanal 16)
+23WltO	Nødmelding
+RaLX1m	Deretter
+9uaBd2	Fortsett å lytte på kanal 16.
+K8cWW3	Uten svar eller kvittering: gjenta anropet (samme tekst).
+HWMA7-	Hvis du kan, slå på EPIRB-senderen og klargjør flåten etter rutinene om bord.
+H8Q3pB	Kallesignal
+ankVgA	Lengde (m)
+a1WeXO	Flåte (plasser)
+FIDpfP	må fylles ut
+9LJwkg	ukjent
+dfL_52	Personer om bord
+VrlEe4	Mann over bord aktiv
+CCghuU	meldingen “mann over bord” er forhåndsvalgt; MOB-posisjonen og båtens nåværende posisjon holdes adskilt.
+fvV7p8	DSC-hastealarm først
+6-jR6d	Send et DSC-hasteanrop “til alle skip” fra radiomenyen (ikke den røde DISTRESS-knappen); oppgi en arbeidskanal hvis radioen spør om det.
+3QMS6k	Gå så over til tale på kanal 16.
+xEM0R1	Hastemelding (kanal 16)
+9D8_iY	Hasteanrop, deretter arbeidskanal
+RU7CEo	DSC-sikkerhetsanrop (valgfritt)
+746eUV	Valgfritt: DSC-sikkerhetsanrop “til alle skip” fra radiomenyen (aldri DISTRESS-knappen).
+4AujXh	Deretter tale på kanal 16.
+eNtRDE	Sikkerhetsmelding (kanal 16)
+J3uhFO	Før du videreformidler
+urGuT6	Videreformidle bare en nødmelding du selv har HØRT og som ikke har fått svar, eller når fartøyet i nød ikke kan sende.
+HWFsgk	Noter navn, posisjon, type nød og UTC-tid for det du hørte: fyll ut feltene nedenfor.
+j3aW2N	Videreformidling av nødmelding (kanal 16)
+VWZUvu	Avlys DSC-alarmen
+rPqRKp	Hvis radioen din kan det, avlys DSC-alarmen med DSC (se bruksanvisningen). Avlys uansett også med tale.
+fAXxuX	Lytt på kanal 16 etterpå: svar på anrop om denne alarmen.
+CbcwZ8	Avlysning (kanal 16)
+w48KJY	Anrop
+02Wr1p	Etter svaret (ofte på en annen kanal)
+LpSnVR	Påminnelse
+s5vjoT	Anrop først på kanalen som er oppgitt for stedet (havnekontor, sluse, bro), eller på 16 hvis det ikke finnes noen: du blir henvist til en arbeidskanal.
+Q5RDLu	Etter tre ubesvarte anrop med to minutters mellomrom: stopp og prøv igjen senere (Rec. ITU-R M.1171).
+crWVdX	Greit å vite
+t8n7De	Unngå kanal 16 til prøver: bruk en kanal du har avtalt med en annen båt, eller kanalen til en gjestehavn eller et havnekontor (kilde: båtpressen, ikke en regel).
+8sF6l3	Bruk aldri DISTRESS-knappen til å teste.
+lMtY6w	Forrige
+dgkD5c	Forrige
+ns8Av5	Neste
+A5udEF	📻 VHF-meldinger klare til å leses (Mayday)
+OsepxM	VHF: radiomeldinger
+04ZtSo	Avlysning
+MmPB5u	Avlys en falsk nødalarm
+X0HPNK	Rutineanrop
+NO_veI	Havn, gjestehavn, sluse, bro, annet fartøy
+McHPbz	Radiotest
+6iDous	Sjekk rekkevidde og mottak
+BKg_nA	Nød: alvorlig og overhengende fare
+2zkr2u	Hast: alvorlig problem, ingen umiddelbar fare
+gWAEAc	Sikkerhetsmelding: fare for navigasjonen
+U8PUv1	Videreformidling av en hørt nødmelding
+WgNihb	Dokumenter
+j8rL8j	Dok.
+EB926d	Kategorier
+mbyDkk	Lås
+jGgntK	Sorter: frist
+9m2mZC	Sorter: tittel
+YOOK0E	Sorter: sist lagt til
+_qgufu	Sorter
+Hd62gN	Søk etter dokument
+trA68A	Alle
+OI5w1Y	Båt
+dPsrx8	Sikkerhet
+6NMlbq	Motor og utstyr
+nCUXRF	Diverse
+dYZ7Lg	Ingen dokumenter ennå
+eofJow	Fotografer eller importer båtens dokumenter: de blir på denne enheten, uten nett, med utløpsdatoene.
+HaTJnb	Legg til dokument
+0q7l-k	Forslag
+ufbK1J	Ingen dokumenter passer.
+hdYFu2	Velg et dokument for å se detaljene.
+-GoBsk	Må fornyes
+J3Y-70	Dokument som må fornyes
+9qZANq	Uten utløp
+Ay3ef2	Utløpt for {1} d siden
+sR1eM0	Utløper om {1} d
+FOcpm4	Utløper i dag
+DPXqpm	Gyldig til {1}
+0Z7jYN	Kategori
+toRm9K	Gjelder
+xdvkAf	Nummer
+c7060p	Utstedt
+ZlhJoR	Utløper
+QTYtEi	Åpne
+eh19lz	Del / eksporter
+TDnFTy	Del
+NAom0X	Forrige side
+8hZlqb	Neste side
+48q1FZ	Zoom ut
+uJam0u	Zoom inn
+8R3Myc	Side 1
+2SaP8J	Slette dette dokumentet og sidene? Dette kan ikke angres.
+Nldljj	PDF-visning er ikke tilgjengelig her: bruk “Del” for å åpne den i en annen app.
+Npb032	Nytt dokument
+y47rAP	Endre dokumentet
+8IjPHZ	Dokumenttype
+5JDyC1	Annet / valgfritt
+AMUuc0	Tittel
+GbZYpQ	Person eller utstyr det gjelder
+3zGw7-	Utstedelsesdato
+thmHqf	Utløpsdato
+feyrfy	Sider
+KabR6e	Ingen sider: fotografer eller importer dokumentet.
+Xkxf3y	Ta bilde
+q2q44_	Fil (bilde eller PDF)
+MRjW7A	Roter
+UrN_4D	Forbedre lesbarheten
+WguzAs	Fjern siden
+RwrxTg	Behandler bildene…
+Zc-TPZ	Gi dokumentet en tittel.
+_lIuX7	Nasjonalitetsbevis / flaggsertifikat / registreringsbevis
+p_HlKx	Båtforsikring
+sJiWVd	Konsesjon for radiostasjonen
+Qv9c8v	CE-samsvarssertifikat
+ge4ePE	Faktura / bevis på betalt mva.
+J4AtAk	Havnekontrakt
+2cYz-S	Båtførerbevis / ICC
+aci7uQ	Radiooperatørsertifikat (SRC)
+D-wdN4	Europeisk helsetrygdkort
+HKmHqk	Service på redningsflåten
+vJ_LaV	Brannslukkere
+3oIDAH	Nødbluss
+JOOAqC	Nødpeilesender (EPIRB)
+CLDYz7	Bruksanvisning
+tX_sKI	Garanti
+-xUOEa	Annet dokument
+CyL6oS	Gi nytt navn, legg til eller slett. Dokumentene i en slettet kategori flyttes til den første gjenværende kategorien.
+UOA4xI	Kategoriens navn
+-IPzrJ	Ny kategori
+1adaWb	Slette denne kategorien?
+IChUNw	Låsing av fanen
+wBHa5K	Enkel lokal skjermbeskyttelse: koden hindrer at fanen åpnes ved et uhell. Det er IKKE kryptering: filene kan fortsatt leses av den som har tilgang til enheten.
+puf8fu	Ny kode (4 til 8 sifre)
+6uoqI_	Slå på koden
+-kECFJ	Fjern koden
+FCbomy	Fjerne låsekoden?
+pwaKlq	Koden må ha 4 til 8 sifre.
+V-6t0W	Dokumentene er låst
+-i2MDZ	Lås opp
+Hpcsks	Lokal skjermbeskyttelse, ikke kryptering.
+srrEzz	Feil kode
+eV25FP	Kode
+2dkkMc	Båtdokumenter
+e2gjoO	Dokumentene (bilder, skanninger, PDF) lagres på denne enheten, i en egen lokal database. De synkroniseres aldri.
+5dxWsf	Oransje påminnelse: dager før fristen
+Nn4tp9	Rød påminnelse: dager før fristen
+MZt4DF	{1} dokument(er) · {2} brukt
+3DCwlJ	enhetens kvote ≈ {1}
+73_TtD	Åpne dokumentene
+ODymqh	Kodelås
 kdAnPJ	Ankomstformaliteter
 NgsFRQ	Avreiseland
 SuHwMd	Ankomstland
@@ -2323,6 +2722,339 @@ RVkPEt	Alle bildene
 T-4Ii_	Stedfestede bilder på kartet (runde nåler, gruppert når de overlapper)
 c7f5sO	Bildets posisjon
 hhpWPn	Eksporten mislyktes: 
+WRDMDZ	Paneler
+LtdZ1-	Båtens posisjon
+bPGtiZ	Ingen kjent posisjon: solen kan ikke beregnes. Skriv den inn én gang, den blir på denne enheten.
+2xlnmV	Bredde (grader, nord positiv)
+xKvOO8	Lengde (grader, øst positiv)
+-4EOcH	Bruk denne posisjonen
+baCU9L	Sett panelene på båten, så følger appen solen
+Dp-L9M	Beskriv hvert panel, plasser det med fingeren eller musen, og se sol og skygger gjennom dagen.
+VFwKEN	Legg til et panel
+odg8nd	Eksempel: to paneler på 110 Wp på rekkverket akter
+cOZDxI	Ovenfra
+iwFTn7	Profil
+mDUfQN	I 3D
+nUVxZK	Panel {1}
+S5lKBC	Panel {1}: dra for å flytte det
+MkthSl	Plassering av panel {1}
+EXxlSf	Fjerne panel {1}?
+xl50a3	Baugen opp
+UxOjbJ	Babord
+sVOFbx	Babord
+2KI4Nw	Styrbord
+SL3eou	midten
+nGsuY2	Båten sett ovenfra med panelene
+JQLpw5	Sett fra styrbord, baugen til høyre
+2LS5cK	Stiplet: panel på babord side
+LU_dSP	Båten sett fra siden med panelene
+l61fVf	3D-visning: båt, paneler, sol og skygger
+mbpojb	solen {1}° høyt
+jN223o	solen er nede
+zd_5wL	kurs {1}°
+D-pee5	solen bak panelet
+qeEyQa	i skyggen
+7xOavl	delvis skygge
+zJ93up	vendt mot solen
+ezdvpE	sol på skrå
+xF9GQH	streifende sol
+Ltp8HL	Henger
+zW8uLK	Flatt
+JeXPF-	Beregning for klar himmel, nå. Andelen for hvert panel er anslått ved beregning.
+cIulFX	Beregning for klar himmel med valgt klokkeslett og kurs. Andelen for hvert panel er anslått ved beregning.
+19iVmN	Dra et panel for å plassere det; det oransje håndtaket dreier det.
+fbEAWj	Dra et panel for å stille høyden; det oransje håndtaket vipper det.
+orxlzz	❚❚ Pause
+xo8URp	▶ Spill av dagen
+QpfAvE	Bytt visning
+IsZa3C	Dra for å rotere, knip eller bruk musehjulet for å zoome.
+GVxccl	Klokkeslett
+xLf7ap	Båtens kurs
+Mi5kaj	Målt kurs
+b2izff	Solcellepaneler
+WBdJ59	Toppeffekt (Wp)
+xR7Zpm	Plassering
+wAB3E2	Rekkverk akter, babord
+lkpGru	Rekkverk akter, styrbord
+ufvh7r	På biminien
+cSh0FK	Targabøyle eller pushpit
+NB8a2J	På ruffen
+2Hgj6s	Fordekk
+KXvvlF	Annet sted (plassert for hånd)
+6v8ldA	Helning
+FaJqun	Flatt, fast
+9-qIF0	Skrått, fast
+vvvjrD	Justerbart
+m101Av	Vinkel mot horisontalen (°)
+CCOKHb	Største utslag i grader fra “henger” (180 = halv omdreining, 90 = til flatt)
+hBJavd	Vendt mot (°, 0 = baugen, 90 = styrbord)
+HClydK	Kobling
+gp0-26	Parallelt
+qlw_ch	I serie
+Rm1__7	Laderegulator
+ikXcgx	Regulatorens maks. strøm (A)
+ddMT27	Panelets lengde (m)
+6t8u_F	Panelets bredde (m)
+Cufdtu	Høyde over vannet (m)
+Cir3jv	Den foreslåtte størrelsen er utledet av effekten: rett den til målene på panelet ditt.
+vFqyvH	Fjern dette panelet
+2FC7VK	Båtens omriss
+7fYQnm	En vanlig seilbåt tilpasset dine mål: den brukes til å beregne skyggene.
+MVknnq	Mast: høyde over dekk (m)
+RsGM4W	Bom: høyde over dekk (m)
+Iwrb2B	Bom: vinkel fra midtlinjen (°, + mot styrbord)
+b-Mt7O	Bimini: duk over dørken i cockpiten (m)
+d8Ftp9	Sprayhood
+dzV_5l	Oppe
+j6WkWk	Slått ned
+FQB5dH	Ingen bimini
+ObCU5p	Oppe
+DFGrgz	Nede
+Z8h8nF	Ingen sprayhood
+Ks25tv	slått ned med biminien
+gvBKDF	Biminien skygger for panel {1}.
+VPrInu	Bimini: lengde (m)
+RmjsZz	Bimini: bredde (m)
+J9_8Kt	Bimini: avstand fra hekken til midten (m)
+xS0zyl	I utgangspunktet går biminien fra rekkverk til rekkverk og dekker hele cockpiten, med duken 1,90 m over dørken. Dette er anslag: tilpass dem til din bimini.
+T5D0Mt	Lengde 10,5 m antatt: skriv inn din.
+KNBTY1	Forutsetninger og begrensninger i beregningen
+2dBje_	Solens posisjon beregnes på enheten ut fra dato, klokkeslett og posisjon.
+OyK6sE	Teoretisk klar himmel, deretter antatt virkningsgrad på 80 % (temperatur, salt, skitt, kabler, regulator) så lenge historikken ikke gjør det mulig å måle den.
+UqwsYd	Fleksible paneler blir varmere og eldes raskere enn stive: det virkelige avviket kan være mye større.
+hbkoZL	En liten skygge på seriekoblede celler koster mer enn arealet: beregningen trekker fra den skyggelagte andelen to ganger.
+7K0gKo	Ikke tatt med: krengning, rulling, panelets krumning, vant og tau, heiste seil, terreng og naboer som ikke er lagt inn.
+J9f8lA	Et nesten fullt batteri får regulatoren til å strupe: målingen blir da lavere enn det panelene kunne gitt.
+U1b5kI	Målt og forventet
+WeqGmN	Målt ved regulatoren (simulert i demo)
+j1_nsI	Målt ved regulatoren, totalt
+6HXQk4	Optimaliser
+CGDyRN	Beste innstilling nå
+rFlZze	Anslått produksjon: {1} W i stedet for {2} W.
+Os3V49	Gevinsten ligger innenfor usikkerheten i beregningen.
+Mshdp2	Panelene står allerede best mulig: omtrent {1} W.
+5BC8zf	Gjennomsnitt for den neste timen.
+C_G9Wd	Forventet med været nå
+8c2N_V	Beregning med værvarselet, nå. Andelen for hvert panel er anslått ved beregning.
+zXIG1_	Beregning med værvarselet for valgt klokkeslett og kurs. Andelen for hvert panel er anslått ved beregning.
+RkjNJV	Ventet produksjon med været
+m39EYX	Open-Meteo, modell {1}, hentet {2}.
+tfiDDv	Solvær ikke tilgjengelig (uten nett?): beregning for klar himmel.
+V4OKUa	Virkningsgrad brukt: {1} %, målt på anlegget ditt med observert vær.
+HnwFcK	Virkningsgrad brukt: {1} %, målt på anlegget ditt.
+WwF1tj	Virkningsgrad brukt: {1} % (demo).
+BLJBZ1	Virkningsgrad brukt: {1} %, standardverdi i påvente av målinger.
+lIoue5	Målt produksjon per dag, i snitt
+DQSeAd	Forventet ved klarvær
+iUJv0d	Målt / forventet nå
+alAbmq	Regulatoren måler bare totalen, her {1} W. Andelen for hvert panel er et anslag ved beregning:
+iZnt7i	anslag
+IyI7GC	Batteriet nesten fullt: regulatoren struper trolig produksjonen.
+TieMEf	Ingen måling fra solregulatoren ennå (Cerbo GX, Victron Energy Bluetooth eller Signal K). Beregningen er fortsatt tilgjengelig.
+-CcyvV	I dag, klar himmel, snitt for alle kurser
+czc6Fo	Produsert siden midnatt (simulert i demo)
+FQUvHf	Produsert siden midnatt (regulator)
+q7Sfdz	Virkningsgrad over {1} dager med historikk, skyer medregnet
+ROhJb5	Virkningsgrad de {1} klare dagene
+zJnM3j	Demohistorikk.
+U2wMGS	Sammenligningen bruker nåværende posisjon og panelenes nåværende stilling.
+b_RnyW	Historikken fylles av seg selv: den virkelige virkningsgraden vises etter noen dager med målinger.
+6stlMq	Målt og forventet produksjon per dag
+5X4Pv3	fylt: målt · omriss: klar himmel
+D1r2i8	Råd akkurat nå
+No4zHz	panel {1} (babord)
+hPdPXp	panel {1} (styrbord)
+HYypUY	panel {1}
+Ow-wBE	Solen er nede eller for lavt: ingenting å stille inn
+I34PUW	Se med solen midt på dagen
+-pddXf	Ingen justerbare paneler: ingenting å stille
+AXwGgp	legg {1} flatt
+I-aNJ8	la {1} henge
+Cj3Ksz	vipp {1} til {2}°, vendt utover
+iDocDd	vipp {1} til {2}°, vendt innover
+bITRWM	Vinkel på panel {1}
+lnkKb8	Vinkel målt fra horisontalen (0° = flatt). Glidebryter: “henger” til venstre, vendt innover til høyre.
+u4-4Kh	flatt, mot himmelen
+yP9xES	henger, vendt utover
+XEUkr9	loddrett, vendt innover
+GrRQot	vendt utover
+6Uko3P	vendt innover
+MKp0Y-	Panel {1}: 5° utover
+whzBXV	Panel {1}: 5° innover
+ihFWbv	Å vurdere: {1}
+xfWt6u	Anslått gevinst på omtrent {1} W (mellom {2} og {3} W) den neste timen.
+Q2T-Mo	Gjort: oppdater stillingene
+0b5qSO	Dagens stillinger er gode
+JBZ7pg	Ingen annen innstilling ville gitt merkbart mer den neste timen.
+D4otPD	Ukjent kurs: beregningen er et snitt over alle retninger.
+q8qJEr	Beregnet for nåværende kurs ({1}°).
+V4nOwu	Beregnet for nåværende kurs ({1}°). Til ankers svaier båten med vinden: se på rådet igjen hvis kursen endres.
+27RLjb	Før du endrer vinkelen på et panel, sjekk at det ikke er i veien: brygge, jolle, bølger, vind, ferdsel om bord.
+yd4NjZ	Trolig skygge på panel {1}: {2}.
+Qwemde	I parallell struper ikke et skyggelagt panel de andre.
+poZ3zn	Den målte produksjonen har ligget nær regulatorens grense (≈ {1} W) i flere minutter.
+_iKuSY	Den målte produksjonen har nådd regulatorens grense (≈ {1} W) i {2} timer på 30 dager.
+Iv28q2	Type simulering
+sqVgfi	Overfart
+NKQOjt	Til ankers, 3 dager
+a9xuxt	Til ankers
+PK9EDi	Simulerer batterinivået over tre dager uten å flytte seg.
+qv3Kys	Nåværende lading
+VMIhkE	skrevet inn for hånd
+BYj4qY	målt
+HKolcE	Gjennomsnittlig forbruk til ankers
+nRJbSF	din historikk til ankers ({1} t)
+UWPoae	forbruk målt akkurat nå
+qIn3vE	Batterikapasitet
+qbyYAc	eksempel (demo)
+CzYIfj	Grense å følge med på
+Go99an	Lading med motor
+tG46AN	ut fra historikken din
+w6Ifhf	Himmelen dag for dag
+DznrJR	ventet sol
+48EuaB	værvarsel for stedet
+9Z32R4	skydekke observert nå
+Qxh_Pr	50 % antatt: må stilles
+NfE-8M	Tilbake til appens verdier
+CK_zT9	nåværende lading
+RSh0on	gjennomsnittlig forbruk
+U8Z8xx	batterikapasiteten
+cFT_8s	Mangler: {1}.
+Pq3aHi	Fyll ut feltene: ingen verdi blir funnet på for deg.
+58OMHZ	Batteriene er allerede på {1} % eller lavere
+2rJHkZ	Batteriene på {1} % {2} rundt {3}
+Dqe1WU	Batteriene over {1} % til {2} kveld
+dlKqKk	Anslått laveste nivå: {1} % ({2} rundt {3}).
+RveB4q	Omtrent {1} t med motoren {2} rundt {3} bringer deg tilbake til {4} % og holder deg over {5} % til {6} kveld.
+sCLgpx	En lading på {1} t {2} rundt {3} bringer deg tilbake til {4} % og holder til {5} rundt {6}: deretter trengs en til.
+7eC95u	Den oppgitte motorladingen dekker ikke forbruket: reduser forbruket eller regn med å gå til kai.
+drG7K0	Det mangler omtrent {1} Wh. Oppgi motorens ladeeffekt for å få det i timer.
+S89Uqp	En annen mulighet: bruk omtrent {1} W mindre.
+pu3ydQ	Justerbare paneler lagt flatt: omtrent {1} Wh mer per dag (mellom {2} og {3} Wh), hvis ingenting er i veien.
+ogNbbs	Ventet solstrøm
+Gz6oF5	Vanlig forbruk
+2jB0a2	strålende sol
+ojyphi	lettvær
+Jx98p4	lettvær
+QDZSOR	overskyet
+4wGix8	resten av dagen
+c7As9N	Anslått batterinivå over tre dager
+rKfjQM	panelene dine (eksempelvirkningsgrad, demo)
+cu_OAf	panelene dine (antatt virkningsgrad på 80 %)
+7V1__R	panelene dine (målt virkningsgrad: {1} %)
+yM6v0U	soleffekten i Innstillinger (Wp), antatt virkningsgrad
+xYC-Do	Anslag
+d0AuAA	Himmel
+fcyzWm	Sol
+QaBQze	snitt til ankers
+PNYtZF	Anslag, ingen garanti: skyvarselet, forbruket og batterienes virkelige kapasitet kan avvike. Motorladingen går saktere når batteriet er nesten fullt.
+sNfM-K	Uten beskrevne paneler eller posisjon, skriv inn ventet solstrøm for hver dag. En tom dag teller som null.
+QSihUO	Bredde ved akterspeilet (m)
+Hh3iIC	Bom: lengde (m)
+kcnNO_	Utgangsverdiene for speilbredde og bom er anslag for en nyere serieprodusert turseiler, ikke mål fra din båt: tilpass dem.
+B4Ar3G	Bommen ville gått gjennom biminiduken: duken tegnes og beregnes {1} m over dørken i cockpiten. Sjekk høyden på bommen og biminien.
+6EVMsF	Bommen ville gått gjennom biminiduken: duken tegnes og beregnes forkortet til {1} m, bak bommen. Sjekk målene på bommen og biminien.
+EGqh9C	Bommen ville gått gjennom biminiduken: med disse målene blir biminien verken tegnet eller regnet med i skyggene. Sjekk målene på bommen og biminien.
+fIRF1Y	Bommen ville gått gjennom sprayhooden: den tegnes og beregnes nedslått. Sjekk høyden på bommen.
+43AO0B	Sett fra babord
+mKJ7xx	Sett fra styrbord
+qVe0Su	Side som vises
+2TZlBG	Sett fra babord, baugen til venstre
+uwJz5-	Stiplet: panel på styrbord side
+WnJqVe	Trykk på et panel for å flytte det med pilene. Dra ellers for å rotere, knip eller bruk musehjulet for å zoome.
+P9oX7m	Flytt forover eller akterover
+d5RPmt	Flytt mot babord eller styrbord
+EM7q_-	Flytt opp eller ned
+S4N0D7	Forover
+NTquDV	Før
+VwDbEy	Opp
+MI2uBb	Vipp
+Ud3EQ9	Drei
+qsE2xl	Angre siste flytting
+LY-6F6	Sett tilbake på rekkverket
+YF5qnM	Løsne panel {1} fra rekkverket? Det går over til fri plassering. “Sett tilbake på rekkverket” tar deg tilbake.
+H71SCi	Panel {1} går gjennom skroget eller ruffen: flytt det.
+5lXPsk	Panel {1} går gjennom biminiduken: flytt det eller slå ned biminien.
+d4qiRe	Panel {1} går gjennom bommen eller det beslåtte seilet: flytt det.
+4IBEeB	Plassering fra hekken (m)
+jxNX9j	Avstand fra midtlinjen (m, + mot styrbord)
+BUs_d6	Helning (°)
+H1LiFv	Retning (°, 0 = baugen)
+H58H-b	Flytt
+QLBVjk	Bevegelse på panelet
+8ef1e-	Panel {1}: plassering, vinkler og størrelse
+8JuvS_	Panel {1}: størrelse
+E1aVpc	Dra hjørnet: lengde og bredde
+8YG1Ef	Dra enden: lengde
+R_ECwa	Dra kanten: bredde
+gipvu9	Dra i et håndtak for å endre størrelsen; målet vises.
+_u-qD5	Holdepunkt: et vanlig panel gir omtrent 100 til 250 Wp per m². Panel {1}: {2} Wp for {3}, sjekk effekten du har skrevet inn (den endres ikke).
+WhZw1M	Bak
+8LRiBQ	Sett akterfra
+EcXwRr	Båten sett akterfra med panelene
+Rg7JMm	Panel {1}: skygge {2} %
+brtFXC	kl. {1}
+ZP7Cf5	målt kurs {1}°
+TNV-TS	Anlegg
+VzRPf5	Endre anlegget
+n2736q	Plass og størrelse
+wfGMDg	Paneldata
+QxmrTM	Bimini og bom
+y3TSCt	{1} på rekkverket
+UMqQE9	{1} paneler · {2} Wp totalt
+JgvD1c	Lengde {1} m · mast {2} m
+-Pabr8	Bimini {1} × {2} m, duk på {3} m
+JhZu12	Visningen bakfra brukes til vinkelen: for å flytte et panel, gå til visningen Ovenfra, Profil eller I 3D.
+WSai_1	Dra et panel for å stille høyden eller plasseringen.
+kLL_IX	Dra på tegningen for å rotere, knip eller bruk musehjulet for å zoome.
+-zIMRw	Du endrer anlegget
+YBG5id	innover
+KQmKBn	utover
+O88amn	utover
+WEhz48	Motor når seilene ikke gir framdrift (motvind, svak vind)
+sxAqu2	Kjente vindparker unngås: sjekk parkgrensene på det offisielle kartet.
+88OlYj	Nettjenesten er utilgjengelig: trafikkseparasjon og sjømerker er bare kontrollert mot objektene i de installerte kartene, sjekk det offisielle kartet.
+Z0KnHr	Umulig å følge ledene på denne turen: regelen er droppet, kardinalmerker og isolerte farer tas fortsatt hensyn til. Kontroller hvert merke før du følger ruten.
+Bs5976	Siste kjente posisjon
+_IbKrU	panel {1} flatt
+TyIxAq	panel {1} hengende
+S44Cpd	panel {1} på {2}°, vendt utover
+zt_PKw	panel {1} på {2}°, vendt innover
+FxH3Dw	Å vurdere: still inn {1} paneler
+jR9c3q	Naboer
+hGbFWN	til babord
+XBRkDS	foran
+11ey5k	bak
+gwT27S	seilbåt
+cKdQN_	motorbåt
+RiWeNz	kai eller mur
+q0QXgz	ingen rundt
+GBuZI1	Ingen rundt
+FUeXz2	Naboene rundt båten, sett ovenfra
+MRQl3S	Still inn: {1}
+Pi6g8d	Legg til en seilbåt {1}
+wmajYQ	Naboen {1}
+taR_Vy	Kai eller mur
+vaCy_J	Høyde over vannet
+eCtJuS	Mindre
+ZxJFjP	Som min
+lidaJy	Større
+WByATJ	Duk
+BGiHA3	Bimini
+epXrps	Mast (omtrentlig)
+Rt1LvX	Forskyvning mot baugen
+cKEvwc	Forskyvning mot styrbord
+nteIeG	Fjern denne naboen
+V_lhwc	Båten har flyttet seg: naboene du la inn, teller fortsatt.
+H57vtJ	Behold dem
+yV9ey0	Trykk på en plass for å legge til en seilbåt, trykk på den igjen for å stille den inn.
+LI6im8	I havn: seilbåter på begge sider
+as79b1	Anslag: forenklede former og omtrentlige størrelser. En mast skygger bare en smal stripe.
+jflJCl	Naboer: trolig skygge på panel {1}, {2}.
+y1NibF	Å vurdere: hev panel {1}, eller regn med panel {2} i mellomtiden.
+DpvNkG	Å vurdere: hev panel {1}.
+jr5SdN	I dag, klar himmel, med nåværende kurs, med naboene
+IcGXr3	Det skyggen fra naboene tar i dag
 6DoNHo	Nyttige numre
 Bwazjn	Fonetisk alfabet
 eyO-2N	Nødsignaler (Sjøveisreglene, vedlegg IV)
@@ -2334,6 +3066,7 @@ KKKI2_	Flagg fra det internasjonale signalsystemet
 ITn2oW	Sjøveisreglene (COLREG)
 bzMH4q	Hjelpemeny
 4gx9Pa	Hjelp og sikkerhet
+D7p9yg	Åpne hjelpen og sjømannshåndboken
 14w4g_	Språk i appen
 pc_Tv-	Jeg har forstått
 5T67Vn	Les mer
@@ -2377,13 +3110,18 @@ Upzdk7	siden utløsningen
 7qkfQS	om
 J1iZgt	Kopiert ✓
 -JByrp	Kopier koordinatene
+RTcxQF	Koordinater:
 rBhGdh	🆘 MANN OVER BORD
 KPC_pZ	MOB avsluttet
 gO1Qj7	Minimer
 9cgfDX	➜ Lag rute til MOB
 s7Em3U	Se kartet
+2a8j70	📻 VHF Mayday-anrop (sjømannshåndbok)
 GUjF62	Personen er berget
 moSgqZ	Falsk alarm
+NJbrO8	Personen er berget: avslutte MOB?
+EOpZXa	Utløst ved en feil: avbryte MOB?
+g5hLbM	MOB: posisjon ikke tilgjengelig
 6fYL5R	Vindmåler
 hFYkQr	Foretrukket lei til styrbord (forgrening)
 fW3LpN	Hold i 1 sekund
@@ -2406,8 +3144,10 @@ XJqSa5	Lo: viker
 3kGXeQ	Samme halser: båten i lo viker
 tQvr1M	Innhentet:
 38dv9g	holder kursen
+T3wmaY	holder kursen
 bU1fEO	Innhenter:
 SNF8EF	holder av veien
+_WnFNw	Begge svinger
 H9FvT3	til styrbord
 z8Ljgy	Overfart
 59wABm	babord mot babord
@@ -2456,8 +3196,10 @@ qFC1N5	Vind og bølger +10 %
 02A1Ek	🔎 Sammenlign avganger
 hU7qJY	Beregn ruten med denne avgangen
 _YGo4c	Varighet
+NuEFCE	Tid
 FUCS8Z	Natt
 3_x_sK	beste kompromiss mellom varighet og komfort
+cAjwL3	raskest
 LLXBQ-	mest komfortabel
 eHKVK7	minst natt
 f4nlpT	Tur
@@ -2509,6 +3251,7 @@ d9R3kO	hver
 jhJ1YR	Forfalt med
 VYi2Ya	Om
 7ww6fb	d
+Va5ZRJ	gjort den
 DmwSIg	Legg til et punkt
 Lt1FQi	Fjern alle kryss
 GKoQQL	Ny liste
@@ -2516,6 +3259,7 @@ uNzXHp	Rigg
 QCde3x	Seil
 lNZu8O	Skrog
 PJ2nk9	Elektrisk
+4zmz4o	Strøm
 FEmHLH	Vann / rør
 yMcx-B	Jolle
 RONdjz	Kl.
@@ -2527,6 +3271,7 @@ O1Jzed	Dato
 clG3Oe	Detaljer
 WdkiYK	Kostnad
 C-S2o3	Vedlikehold
+vJVnxn	punkter
 swcYJi	dager
 _ok_5a	måneder
 DCt89w	motortimer
@@ -2564,6 +3309,7 @@ CNLf67	Dieselfilter
 LW-ZlX	Reim
 AgiwUN	Impeller til sjøvannspumpen
 6hgy4S	Anoder
+UADHKR	Propell
 fNL1tf	Bunnstoff
 JR98U2	Riggkontroll
 1xhnNo	Seilservice
@@ -2619,6 +3365,7 @@ hkYUSI	Ankerplass
 4sU8xt	Havn
 bgC6PR	Sluse / port
 4aS3T5	Landemerke
+1PGO9o	Merke
 bEr_py	Skilt
 fyZkIH	Sidepanel
 TLNo--	Losstasjon
@@ -2685,6 +3432,7 @@ A0j2ko	Info utilgjengelig (frakoblet?)
 y0opld	Ingen sjøobjekter her (bøye, båke, vrak…). Zoom og trykk nærmere.
 LSrE8h	💾 Frakoblet kart
 4f6sRR	Frakoblet kart
+JA7Whl	Lagrer dybder og dybdekurver for området som vises, til bruk uten nett.
 BmhjO8	OpenStreetMap-bakgrunnen kan ikke lagres frakoblet.
 1SJmK5	Sjømerkene fra OpenSeaMap kan ikke lagres frakoblet.
 Z-tz1k	Ingen kart å laste ned: bare dybdene blir lagret.
@@ -2772,7 +3520,10 @@ SSpME2	3D-visninger: propellvann når motoren går
 8g05Oo	GRIB-vær (importerte filer)
 7d5b4B	Importer GRIB-filer for å navigere uten Internett. De går foran nettvarslene for ruting, sjøtilstand og 3D, der de dekker området.
 vtftG3	Filens opprinnelse
+kK4y6o	Annet program (OpenCPN, Météo Consult…)
+enHCyN	I Squid (programvare fra Great Circle, Rixensart) eksporterer du varslene (vind, bølger, strøm) i GRIB-format og importerer så filen her.
 V_eNEP	📂 Importer en eller flere GRIB-filer
+H5oaaX	Ingen GRIB-fil importert.
 ejGbbC	Bruk importerte GRIB-filer (ellers Windy)
 SKpzu_	Formater som støttes: GRIB 1 og GRIB 2, regelmessig rutenett i bredde/lengde, enkel eller kompleks komprimering. Støttes ikke: JPEG 2000, PNG og CCSDS (eksporter i så fall filen på nytt som “enkel” GRIB). Vind 10 m, vindkast, lufttrykk, bølger, dønning og strøm leses.
 sBdDs9	Vindmåler
@@ -2795,6 +3546,7 @@ wFw7v0	Unna vind
 2Vl0fG	En profil = målerne + 4 til 6 nøkkelverdier vist med store tall i “Direkte”.
 jtQP7i	Navn på profilen
 tC-WyB	Opprett
+ddTNCg	Gi nytt navn
 wJx0-A	Dupliser
 2LEWZx	Tilbakestill
 FvSlRM	Flytt opp
@@ -2994,6 +3746,7 @@ lVR_vz	Mannskap eller turnavn inneholder…
 f5npMZ	havblikk (glassy)
 ptdAgh	småkruset
 JH8aD5	smul sjø
+ZwQG2K	svak sjø
 tr0mXk	moderat sjø
 x259w4	grov sjø
 FuFFtl	meget grov sjø
@@ -3053,6 +3806,7 @@ e64g8B	(1 felt)
 wDoysa	({1} felt)
 G4CoMi	Avgangsskjema å fylle ut
 XGq0Z1	Åpne skjemaet
+CERo6I	Åpne kortet
 wSQKIr	✎ Åpne skjemaet
 1MCGqm	Skjemaet er ikke utfylt.
 GeKs6D	påkrevd: belgisk kgl. res. art. 6.1 §1; division 240, art. 240-1.02
@@ -3074,6 +3828,7 @@ ir8cFX	barn
 xL086s	personer
 pBqr5B	Navn på personene om bord
 e1iIqb	For- eller etternavn
+bK0CwK	Fornavn eller navn
 _smDvD	Ingen navn oppgitt.
 worrCV	Faste mannskap:
 OQcrJV	{1} navn oppført
@@ -3245,6 +4000,7 @@ jgProd	avviker fra innstillingen
 5u8Y5H	Innstillingen din beholdes.
 d1kfaQ	timeteller
 h4Gate	oppsummert tid med turtall
+ZeI5kG	skrevet inn
 MFg-My	motorens gjennomstrømning
 _ZxHDP	nivåmåler
 k5Kv5z	Endre registreringen
@@ -3285,19 +4041,29 @@ n4VzwS	I balanse
 M50q0S	lades ut
 MDoVMr	Rekkevidde
 I9IfKf	Land
+YI1e9D	Kai
 qJvn5s	Shunt Σ
+5SE-H9	Skjermer
 TPrxoJ	(kopi)
+lkiWbJ	Målersider
 LJ_SES	Vis panelet
 oM7l_O	Skjul panelet
+kHaZ4K	Fold inn panelet
 mZAr6-	Fest til venstre
 8zhRWV	Fest til høyre
 HPp5t8	Forminsk eller forstørr
+6D2Rlh	Side
+1K8KVD	Gi siden nytt navn
 sfZnnl	Slett siden
 wtOtt4	Legg til målere
 wcHqpA	Start fra en mal
+qFLLAo	Sidevalg
+vC3-ep	Ny side
+Mo90qn	Gjør om
 6TfhnJ	Tom side
 OK21Q2	Fra en mal
 ejbfNo	Importer en fil…
+1YTYtm	Skjerm
 wvTzki	Navn på siden
 VhkMhv	Dupliser siden
 n89W33	Flytt til venstre
@@ -3321,6 +4087,9 @@ eR8IyL	Måler lagt til
 rj_eg9	Denne siden er tom.
 EqiXiD	Størrelse
 qGjQFy	Innstillinger for måleren
+uMVBs2	Bibliotek
+Ber7mF	Målerbibliotek
+T0Lavg	Bibliotek og innstillinger
 t1vzX7	Etter data
 5hFGYV	Etter form
 ycKGsL	Søk
@@ -3331,6 +4100,7 @@ VbMKU3	Spesialmåler
 awAlYe	Forrige form
 trwcWV	Neste form
 SXDcr5	Legg til på siden
+h9G6kc	Legg til måler
 u8xhur	Måling
 WLKeR8	Trykk eller klikk på en måler for å stille inn data, enhet, grenser, fargesoner og varighet.
 nTAYZ9	Tittel (valgfritt)
@@ -3383,7 +4153,9 @@ Lex6C0	Regattastart
 dwPf6V	Justering
 ts_FSj	Midtstilt
 ItIFjH	Til venstre
+CsOK-z	Venstregående
 fKMc08	Til høyre
+uGUqvo	Høyregående
 3zX5LA	Standardformler, anslåtte verdier: se hjelpen “Egendefinerte skjermer og grafer”.
 ElMloj	Venter på data…
 oR40Rm	data mangler
@@ -3395,7 +4167,9 @@ PKfjua	Maks.
 ogx-sV	dominerende
 yegV6X	Tidevann utilgjengelig (sted eller data mangler)
 WtU-VD	Obs
+3Vn6ce	Obs
 rCyj2P	Klarsignal
+mlkZ-n	Forberedelse
 mDJ3xN	1 minutt
 qt-s6A	Nullstill
 r5HajK	5 min
@@ -3495,6 +4269,7 @@ QoZJzY	Vann under kjølen
 H3vj1b	Minste dybde (10 min)
 bvSC0K	Vanntemperatur
 99Z9vH	Tidevannshøyde
+6f0cMQ	Tidevannshøyde
 H5RJ-h	Neste høyvann (om)
 0iEH7R	Neste lavvann (om)
 gogYWy	Krengning (med fortegn)
@@ -3921,6 +4696,7 @@ RvkQ-N	24 måneder med langtidskjølevæsken produsenten spesifiserer
 EABRup	Din transmisjon
 kuHJtZ	Saildrive (S-drev)
 62ixsM	Akseldrift
+XvVQiC	Propellaksel
 bfe6sq	Jobbene for den andre transmisjonen er skjult.
 g9ioWw	Svar for å se jobbene som gjelder din transmisjon: uten svar foreslås de ikke.
 jFxlCe	Jeg har en uttrekkbar propell
@@ -3933,6 +4709,10 @@ wRuH1P	Håndboken oppgir 100 til 200 t, og minst hver 12. måned, avhengig av mo
 yksBb2	VCS-kjølevæske (gul): ikke bland ulike typer.
 TQApXk	Første service etter 20 til 50 t (eller 180 dager etter levering, eller slutten av første sesong): tømming av hoveddieselfilteret, sjøvannsfilter, girolje, luftfilter, kjølevæske, reimer, lyder og lekkasjer.
 -BJBoH	Oljeanalyse: intet intervall i håndboken, spør forhandleren.
+5Y9EK0	Skrifter og lisenser
+DwrvSF	NOROHE bruker to frie skrifttyper som følger med appen: de virker uten Internett. Unbounded brukes til navnet og de store overskriftene, Manrope til tekst og tall.
+3TFY58	Begge er utgitt under lisensen SIL Open Font License, versjon 1.1. Appens tall med fast bredde er et utdrag av Manrope, under samme lisens.
+7xKSGP	Offisiell lisenstekst (på engelsk):
 6W3535	Velg språk
 UOSTI5	enhetens språk
 DzhXmk	Automatisk oversettelse, ennå ikke gjennomlest av noen som har dette som morsmål. Feil kan forekomme, også i det maritime ordforrådet.
@@ -4015,7 +4795,9 @@ NdvuNg	Smarttelefon: rutenettet går til 4 kolonner og skjermen skroller loddret
 vV2SLD	Flere sider med navn: lag dem med “+ Ny side” i enden av fanelinjen (tittelen spørres det om med en gang; tom side eller mal: Tur, Kryss, Unna vind, Motor, Ankring, Natt, Energi, Regatta, Trender), gi nytt navn (trykk på tittelen til den aktive fanen, eller dobbeltklikk), og dupliser, flytt eller slett (med bekreftelse) med langt trykk på fanen eller fra menyen “…”. Gå fra side til side med et sveip, med ← → eller ved å trykke på fanen. En side kan knyttes til en seilstilling (kryss, unna vind, motor, ankring): appen bytter dit av seg selv etter 60 s med stabile forhold og 5 minutter etter ditt siste manuelle valg; fjern avkryssingen for “Automatisk bytte” for å slå det av. “Eksporter” skriver en JSON-fil, “Importer” leser den inn igjen nøyaktig likt. Sidene er med i JSON-sikkerhetskopien og synkroniseres med Raspberry Pi som de andre delte innstillingene.
 bSkJ72	Grafer over tid: historikken for hver måling som brukes (eller allerede registreres) holdes i minnet, også når skjermen ikke vises: 1 s over 30 minutter, 10 s over 24 t, 5 min over 48 t (min., snitt og maks. per steg). Den hentes inn igjen fra sporet til den pågående turen når det er mulig; barometeret for 48 t overlever omstart, resten begynner på null. Varigheter 5 min, 15 min, 1 t, 6 t, 24 t, 48 t: varighetsknapp, musehjul eller knip. En markør (hold over eller trykk) viser verdiene. Hull i dataene forblir tomme: ingen interpolasjon. “Vindgraf”: retning og styrke for sann vind, glidende snitt, vindkast og registrerte vindskift (avvik på minst 8° fra snittet over varigheten); “Bunnprofil”: dybde med dypgående og alarmterskel, farlig sone i rødt; barometer: fall på mer enn 1 hPa per time over 30 minutter merkes med rødt. Animasjonen følger valgt flyt, stopper når den ikke vises, og reduseres i “Sparing”-modus eller hvis systemet ber om mindre animasjon.
 UQV4eE	Regatta (anslag, beslutningsstøtte): “Start og stoppeklokke” gir nedtellingen 5-4-1-0; ved 4-minutters- eller ettminuttssignalet runder “Synk” gjenværende tid til helt minutt. “Startlinje”: sett pinnen og komitébåten ved båtens posisjon eller i midten av kartet; appen gir avstanden til linjen (negativ hvis den er passert), favoriseringen (enden lengst til lo er gunstigst, beregnet med gjennomsnittlig sann vind over 5 minutter), og tid å brenne = gjenværende tid minus tiden til linjen med nåværende fart og kurs. Løftende / senkende vindskift sammenligner vinden nå med snittet over 10 minutter, avhengig av halsene; tid til layline og til merket hentes fra laylines på kartet. Verdiene er anslag: de erstatter verken seilingsreglene for regatta eller utkikk.
+4wEsWh	Kartbakgrunner, sjømerker, dybder og dybdekurver velges i “Innstillinger › Kart”: “OpenStreetMap” eller “Ingen bakgrunn (uten nett)”, pluss OpenSeaMap-sjømerkene og EMODnet-dybdene (trykk på kartet for å lese dybden). Du kan også legge til egne kart (MBTiles-filer), blant annet NOROHE-kartene.
 3Pvl4y	Kartet viser posisjonen og sporet ditt, en kurslinje, en bunnlinje (faktisk kurs, med avdrift) og laylines (grensekurser mot vinden, beregnet med polaren). 3D-knappen skråstiller kartet i perspektiv og lar det følge båten (valg, av som standard). På smarttelefon har kartet bare tre små knapper (sentrer på båten, ankring, “⋯”); “⋯” åpner nederst et felt med alle de andre funksjonene, og du zoomer med knip. Laylines er kurser over grunn: de tar hensyn til målt strøm og anslått avdrift, med utjevnet vind. De sikter på neste punkt i ruten; kartet viser når du bør stagvende (eller jibbe) og tiden til merket, og et skravert område viser virkningen av de siste vindskiftene. Under Innstillinger › Kart velger du vinkelen (polar, faktisk vinkel eller manuelt), utjevning, avdrift og varighet for vindskiftene. Dette er anslag: uten logg og kompass måles ikke strømmen.
+IvtDWu	Zoom inn og trykk på en bøye, en stake, et fyr eller et vrak for å åpne kortet. Vil du ta med et område uten nettdekning, plasser kartet over det, trykk 💾 og velg detaljnivå: dybdene og de aktive dybdekurvene lagres, ikke OpenStreetMap-bakgrunnen eller OpenSeaMap-merkene. Dybdekurvene (2 til 2000 m) beregnes på noen sekunder når du zoomer.
 PKe8nX	Bakgrunner, sjømerker, dybder og dybdekurver er veiledende (grov maske, tidevann ikke korrigert): bruk dem aldri til å passere en grunne eller gå inn i en havn.
 vjNmzw	AIS og AIS-alarmer
 1Izlr0	En trekant er et mål i bevegelse (spissen = kurs, stiplet linje = kurs de neste 6 min): gul for klasse A (skip), cyan for klasse B (fritidsbåter). En rombe er et mål som ligger stille. Trykk på et mål for detaljer; ☆ setter det som favoritt (maks. 10).
@@ -4075,6 +4857,7 @@ o2JRJK	Notater, Statistikk, sjekklister og vedlikehold
 _aibVh	“Statistikk”: velg Totalt, Sesong, Måned, Uke eller Dag (‹ › for å bla), filtrer på type seilas (seil, blandet, motor) eller på mannskap. Sesongen går fra 1. april til 31. oktober som standard. Demoturer er utelatt.
 N5Ob1a	Innstillinger og tilkobling til båten
 Q4wmli	Under “Innstillinger › Båt og tilkobling” velger du “Datakilde”: YDWG-02 direkte (Wi-Fi fra Yacht Devices-enheten, adresse 192.168.4.1, port 1456) i Android-appen og Mac-appen, Signal K, eller demo for å prøve uten båt. Koble først til enhetens Wi-Fi; merkene øverst blir grønne når det kommer rammer.
+F24iej	Telefonens GPS kan supplere eller erstatte båtens (innstillingen “GPS-kilde (posisjon, fart og kurs over grunn)”, “Automatisk” som standard). “Test YDWG” sjekker tilkoblingen. Windy-nøklene, språket og sikkerhetskopien (“Sikkerhetskopi”) ligger også i “Innstillinger”; knappen “Åpne hjelpen og sjømannshåndboken” åpner denne hjelpen igjen.
 NOfesj	macOS-versjon
 Bm6cP3	Appen finnes for Mac (Apple Silicon): det er den samme appen i et eget vindu, med direkte forbindelse til YDWG-02. Navigasjonen er en kolonne til venstre, hver fane får plass i vinduet og “Innstillinger” er en liste med søk.
 aQRSAd	Mac-en må være på enhetens Wi-Fi, og ingen annen app må være koblet til porten. Mac-en har ingen GPS (posisjonen kommer fra båten) og foreløpig ingen systemvarsler.
@@ -4293,8 +5076,37 @@ QGV-iP	Regel 19 · Nedsatt sikt
 BDkFTd	Sikker fart, maskinen klar. Uten radar, unngå å dreie til babord for et skip forenom tvers (unntatt ved forbiseiling), og å dreie mot et skip tvers eller aktenfor tvers.
 u12MYi	Regel 2 · Ansvar
 xuzdiI	Reglene fritar ingen for ansvar. Du kan (og skal) fravike dem hvis det er nødvendig for å unngå umiddelbar fare.
+T601AY	Emner
+td_Vqn	Nyheter
+tn8on-	Det de siste versjonene har tilført.
+GfVg1j	Kom i gang
+b1qZOL	Grensesnitt, innstillinger, tilkobling til båten, begrensninger.
+yWHnjA	Instrumenter og skjermer
+rjBvc3	Målere, instrumentpaneler, grafer, polardiagrammer.
+y3x1_5	Kart og navigasjon
+gDUkVW	Kart, kurs, ankomst, uten GPS, manøvrer.
+yNla90	Sikkerhet og vakt
+Wv8O5_	AIS, ankring, vakt, sjømerker, VHF, radar.
+_Ft_En	Vind, tidevann, strøm, foreslått rute.
+8_xYId	Loggbok og papirer
+LfdvD_	Turer, anløp, mannskap, dokumenter, vedlikehold.
+nMCfJv	Energi og om bord
+bUaWZR	Batterier, motor, inneklima, Victron Energy.
+B1QIyV	Autopilot og ror
+pgPDzV	Raymarine-autopilot, rorråd, automatikk.
+dfClA7	kort
+gVy0or	kort
+Wwm_wG	I bilder
+W-NAP1	4F
 lh6TWF	Tidevann og strøm
 ZRKm9t	Holdepunkter
+8RNrU0	Søk i hjelpen
+lwOkmM	Mine favoritter
+iWOK4o	Resultater
+DJ9tE8	Ingen treff. Prøv et kortere ord eller et annet ord.
+vd8LKY	Ingen favoritter. Trykk på stjernen ☆ i et emne eller på et kort for å finne det igjen her.
+83BBT9	Legg til favoritter
+s9G_QD	Fjern fra favoritter
 bRAkYG	Ennå ikke kontrollert
 mSTBko	Kontrollert av utvikleren
 _rraYV	Kontrollert av en fagperson
@@ -4357,6 +5169,41 @@ KQ6Hu_	Synlige flammer om bord, som en brennende tjære- eller oljetønne (gamme
 trwNkb	For å bli sett fra luftfartøy: en oransje duk med en svart firkant og sirkel, eller et annet egnet symbol.
 U-BGb_	Fargestoff i vannet
 YseQQS	Et stoff som farger sjøen rundt deg, for å bli sett fra luften. Vedlegget fastsetter ikke fargen.
+2TLcy6	Når: alvorlig og overhengende fare, når noen kan se: fallskjermraketten for å varsle på lang avstand, håndblusset for å lede hjelp som allerede er i sikte.
+obF75u	Slik gjør du: les bruksanvisningen på hylsen, stå på le side, hold armen strak utenfor ripa, ikke sikt på noen; aldri rakett nær et helikopter. Sjekk utløpsdatoene før sesongen.
+-YJ76Y	Når: nød, for å tiltrekke oppmerksomheten til et skip eller folk på land, særlig om natten.
+kD6zs2	Slik gjør du: skyt dem opp én og én, med korte mellomrom, mot le, etter bruksanvisningen.
+aOnicf	Når: om dagen, når hjelp eller et fly er i sikte og må finne deg.
+YpIwiH	Slik gjør du: åpne det og slipp eller hold det på le side, etter modellen; hold det unna alt drivstoff.
+Y2uMgx	Når: på kort avstand, om dagen, for å vise en båt i nærheten eller folk på land at du trenger hjelp.
+vT-9cN	Slik gjør du: still deg godt synlig, helst med et lyst plagg i hånden, og fortsett til du får svar.
+lXQNi9	Når: om dagen, ved langvarig nød, så båter som passerer kjenner det igjen; i tillegg til radioen.
+oF3iMd	Slik gjør du: heis N over C i det mest synlige fallet, og ta dem ned så snart nødssituasjonen er over.
+8uLfw0	Når: om dagen, hvis du ikke har flaggene N og C.
+_rRMsG	Slik gjør du: heis et firkantet flagg med en rund fender rett over eller under.
+LE--Oz	Når: nød i tåke eller nær andre båter, når du vil bli hørt før du blir sett.
+Hj0EN7	Slik gjør du: la det lyde uten opphold, bytt på; spar på gassen hvis hornet går på gass.
+jKV7hA	Når: signal beregnet på skip som har utstyret; som fritidsbåtfører må du først og fremst kunne kjenne det igjen.
+PA0GLt	Slik gjør du: hører du det, noter tid og retning og varsle redningstjenesten.
+EtNsEJ	Når: nød uten brukbar radio, særlig om natten med en sterk lykt.
+9yTeqX	Slik gjør du: rett lykten mot skipet eller land, gjenta serien med en pause mellom hver.
+Mqo4e7	Når: alvorlig og overhengende fare for båten eller en person. Alvorlig problem uten umiddelbar fare: PAN PAN.
+pUb4df	Slik gjør du: kanal 16, høy effekt. “MAYDAY” ×3, “her er”, båtens navn ×3, kallesignal og MMSI; deretter “MAYDAY”, navn, posisjon, type nød, ønsket hjelp, antall personer, andre opplysninger, “over”. Slipp sendeknappen og lytt.
+dJlXwo	Når: det første du gjør i nød, hvis VHF-en har DSC: posisjon og identitet sendes på noen sekunder.
+KTuBtp	Slik gjør du: løft dekselet, velg type hvis du har tid, hold den røde knappen inne noen sekunder, og send deretter MAYDAY med tale på 16.
+6ar7yr	Når: alvorlig og overhengende fare, særlig utenfor VHF-rekkevidde, eller før båten forlates.
+yraCF-	Slik gjør du: aktiver den med antennen mot himmelen, ha den hos deg og slå den ikke av før redningstjenesten ber om det. Utløst ved en feil: slå den av og varsle redningssentralen straks. Den må være registrert.
+Yc6_tH	Når: nød til havs, hvis båten har en satellitterminal med alarmfunksjon.
+mfwaIv	Slik gjør du: følg terminalens rutine og vær tilgjengelig; lær den før avreise.
+4FbHmv	Når: når redningsfartøy med radar er ventet i området, særlig i flåten.
+tlL_QN	Slik gjør du: slå den på og fest den så høyt som mulig; la den stå på.
+Ym4nWk	Når: et gammelt signal for store skip. Tenn aldri bål om bord i en seilbåt for å signalisere.
+Q3YcYn	Slik gjør du: ser du flammer på en båt, behandle det som nød og varsle redningstjenesten.
+-Ft81j	Når: når et søk fra luften pågår eller er sannsynlig, om dagen.
+bVZMdo	Slik gjør du: legg det flatt ut på ruffen eller flåten og surr det godt fast.
+A08VDq	Når: om dagen, til sjøs eller nær flåten, når et fly eller helikopter søker.
+FWCAWx	Slik gjør du: hell det i vannet når luftfartøyet er i nærheten: flekken løses opp etter hvert.
+yqFr1f	Rekkefølge for varsling: 1. DSC-knappen og MAYDAY på 16 (eller 112 nær kysten); 2. nødpeilesender; 3. raketter, bluss og røyksignaler når noen kan se dem. Alvorlig problem uten umiddelbar fare: PAN PAN.
 B7c5_C	§ 2.1 laterale merker
 74SlNl	§ 2.2 kardinale merker
 OHv1Q8	Region B (Amerika, Japan, Korea, Filippinene): omvendte farger, samme former.
@@ -4386,6 +5233,531 @@ ZRy_9P	Aktenfra
 x_M37I	Signalfigurer
 9TaIWd	ingen påbudt
 Wi6JOm	Sektorer, sett ovenfra
+Bq5FEk	Babord side
+NDqtVY	Trykk på en posisjon rundt fartøyet: den store scenen viser hva du ville sett derfra.
+fm36CS	Region
+SwCG7S	sikkert farvann
+Gsw1cp	spisser opp
+9bOfGk	spisser ned
+QErGIY	spisser fra hverandre: rombe
+uUhqZP	spisser mot hverandre: timeglass
+qYH7Ux	De fire rytmene samlet, om natten: N uavbrutt, Ø 3 blink, S 6 og så ett langt, V 9. Som timene på en klokke: 12, 3, 6, 9.
+cTZpb_	De fire sektorene
+QbJaUn	Topplanterne (hvit): 225°, fra rett forut til 22,5° aktenfor tvers på begge sider.
+HQfHOk	Sidelanterner: grønn til styrbord, rød til babord, 112,5° hver. Akterlanterne (hvit): 135°.
+7Fk9Vj	Minste synsvidde for en båt under 12 m: topplanterne 2 nautiske mil, sidelanterner 1 mil, akterlanterne og rundtlysende lanterner 2 mil. Fra 12 til under 20 m: 3, 2 og 2.
+DPoGPy	Under 20 m kan sidelanternene og akterlanternen samles i én lykt i mastetoppen. Ellers, som valg: rødt over grønt i mastetoppen, aldri sammen med denne lykten.
+jppEAR	Seil og motor
+0njFb2	Seil oppe, men motoren i gir: du er et motorfartøy. Lys som motorfartøy; om dagen en kjegle med spissen ned, forut.
+5X-dxe	Under 12 m: en hvit rundtlysende lanterne og sidelanternene er nok. Under 7 m og høyst 7 knop: den hvite rundtlysende lanternen (og sidelanterner om mulig).
+ghYcNa	Motorfartøy, 50 m og mer
+XQ0Ose	To topplanterner, den andre høyere og lenger akter: avstanden mellom dem viser hvor fartøyet går.
+7cacI0	Sleping
+MJDFq4	To topplanterner over hverandre (tre hvis slepet er over 200 m), sidelanterner, akterlanterne og et gult slepelys over denne. Romben om dagen: slep på over 200 m. Gå aldri mellom de to.
+6GJZJ9	Det slepte fartøyet fører egne lys: sidelanterner og akterlanterne (og romben over 200 m).
+NT486V	Om dagen: to kjegler med spissene mot hverandre. Sidelanterner og akterlanterne bare hvis fartøyet gjør fart gjennom vannet.
+3aiDBA	Fiske (annet enn tråling)
+cufH2_	Rødt over hvitt, rundtlysende. Redskap mer enn 150 m ut: en hvit lanterne (om dagen en kjegle med spissen opp) på den siden.
+xQIBST	Til ankers fører det i tillegg ankerlanterne.
+gT0O_i	Fra 50 m: en hvit lanterne nummer to, lavere og akter. Under 7 m, ingen plikt utenfor trangt farvann, ankerplass eller trafikkert område.
+0GkMod	Under 12 m er de to røde lysene og de tre kulene ikke påbudt.
+XH0gSx	1 kort
+L0Gvco	Med høyst 2 minutters mellomrom.
+5TkqYB	Manøversignaler (i sikte)
+HbtLNW	Mellom fartøy i sikte av hverandre. Et hvitt rundtlysende lys kan ledsage 1, 2 eller 3 støt med like mange blink.
+OexC20	Lydsignaler ved nedsatt sikt
+694t9_	Under 12 m er disse signalene ikke påbudt, men da må det gis et annet effektivt lydsignal med høyst 2 minutters mellomrom.
+i1YnND	Lytt
+TJ9-g7	Jevn peiling = fare
+NKP6EU	Begge til styrbord
+6j44d2	135° akter
+GrizP0	Begge svinger til styrbord
+qRFQkr	Fisker
+Kvhuev	Sakk farten, lytt
+XkgVnz	Skipperen har fortsatt ansvaret
+Ojg9r8	Hvem viker?
+fyvo-9	Den som har vikeplikt, viker tidlig og tydelig (regel 16). Den andre holder kurs og fart, men manøvrerer hvis den første ikke gjør det (regel 17).
+yu1fqf	Stille
+fYwObB	Flau vind
+jAio_7	Svak vind
+UwBTsb	Lett bris
+xRQs4w	Laber bris
+5nUYmt	Frisk bris
+o2Hzqa	Liten kuling
+QMTzGv	Stiv kuling
+omsapH	Sterk kuling
+2bTPYf	Liten storm
+MmQTVH	Full storm
+tkDDLH	Sterk storm
+p498bs	Orkan
+hnR6w-	Speilblank sjø.
+Jmj4xK	Krusninger uten skum.
+8BRROo	Korte småbølger med glatte topper som ikke bryter.
+Mk2MnK	Toppene begynner å bryte, noen skumskavler.
+vVptn8	Små bølger som blir lengre, ganske mange skumskavler.
+MI9Ee1	Middels bølger, mange skumskavler.
+B-CryC	Store bølger bygger seg opp, brede skumkammer.
+vxmltQ	Sjøen øker, skummet legger seg i striper i vindretningen.
+QlY07T	Lengre bølger, toppene går over i sjørokk.
+nIwjZz	Høye bølger, tette striper; sjørokket kan redusere sikten.
+EVUeF-	Svært høye bølger med lange, overhengende kammer, sjøen hvit av skum.
+Ln10q-	Uvanlig høye bølger, som kan skjule små og middels store skip.
+u0VnEq	Luften full av skum og sjørokk, svært nedsatt sikt.
+jRcc5S	Météo-France, Guide marine
+HYLYH-	US National Weather Service, Beaufortskalaen
+rUC3L1	Met Office (bølgehøyder)
+jb52GX	Sjøen varmere
+lkxW_O	Sjøen kaldere
+uv7O3Y	Kaldere sjø
+OBPyzt	Land kaldere
+eX8a8P	Land oppvarmet
+lhSqRa	Vind fra fart
+hP-02c	Kryss: sterkere
+cvPN5D	Lens: svakere
+IHP6My	Mørkt vann: den kommer
+aWkw0f	Sterkere her
+-J32E4	Vindstille og kast
+wQvyE6	L
+xAv2zG	H
+MzA_IA	Lavtrykk
+k9LQ7c	Høytrykk
+GXCuGo	Nordlige halvkule (sørlige: omvendt)
+fGlaJZ	Spring
+jeSxCq	Nipp
+715I6v	nipp
+KiQNBe	spring
+X2Q9GJ	Kartdybde
+_D5Nj1	Klaring under kjøl
+Xt7g-K	Maks: halvtidevann
+DKmFDX	Stille: 0
+lciEGk	Motsatt vei
+s7y5vE	Grunn
+gBl4XE	Bunn
+WPK-m_	Baugen opp mot strømmen
+NAm2Zx	Utgående fjære
+mnS5H_	Barre
+_9al1i	Anker
+tq_2B0	Kjetting + båt
+kNOH41	På grunn: tre tydelige klokkeslag, rask ringing ≈ 5 s, tre tydelige slag, minst hvert minutt
+TE0PdP	Fra 100 m kommer gongongen i tillegg akter. Et passende fløytesignal kan også legges til.
+FybOZu	Til ankers, valgfritt signal i tillegg til klokken: kort, lang, kort
+BatCe-	Til ankers, 100 m og mer: klokke forut ≈ 5 s, deretter gongong akter ≈ 5 s, minst hvert minutt
+P5rjCr	Gjenta
+rZRpJt	Hører du ingenting? Stille modus eller medievolumet på telefonen kan være årsaken.
+ja3sfN	Lyd er ikke tilgjengelig på denne enheten.
+3Yns5e	Test øret mitt
+vjdse4	Hva betyr dette signalet?
+5VEnqa	Hvilken lyd passer til denne betydningen?
+hF8lVX	Vis mønsteret
+QsDSG_	Lyd
+_Hgb3k	Kjenne igjen
+cukcrz	Hva den varsler
+55TABB	Følg med på
+_vvwQK	Det som ofte kommer etterpå
+21wVqB	Verdier og tidsfrister er veiledende.
+b135jx	Sky
+l2QA2T	Skyatlas: de tre etasjene
+7WwwYA	Trykk på en sky for å åpne kortet.
+pP-zKo	Høye skyer
+d28VWw	Middels høyde
+3Lx_TY	Lave
+vCUxGv	Størrelsesorden for tempererte breddegrader (WMO): lave skyer 0 til 2 km, middels høye 2 til 7 km, høye 5 til 13 km.
+jhJxfa	Test meg: skyene
+IT06Fz	Hvilken sky er dette?
+dyri-I	Hva varsler den?
+CygzQ0	tynne · hvite · trevlete
+LoGPeO	Ofte fint vær der og da; dekker de himmelen, kan en varmfront være på vei.
+PBn7ev	Skyslør som tykner, fallende barometer, vind som dreier.
+AVha21	Cirrocumulus (makrellskyer)
+hz11B5	små korn · rekker · svært høyt
+tXCtqC	Som regel brukbart vær; kan av og til komme før tordenvær.
+fmnRTL	Utviklingen på himmelen de neste timene og barometeret.
+iuArik	slør · gjennomsiktig · halo
+cSs2Ok	En varmfront kan være på vei: vedvarende regn mulig, ofte i løpet av dagen.
+bI4f4L	Slør som synker og tykner, barometeret, vind som frisker eller dreier.
+S_uPkv	små dotter · hvitgrå · middels
+7FXGCE	Ofte rolig vær, sjelden regn; kan varsle ustabilitet og torden senere.
+jp9D5d	Små tårn som vokser opp over dottene, barometeret.
+LHCbfS	Altostratus
+Mveked	grått teppe · blek sol · ingen halo
+1Lqmvg	Ofte foran en varmfront: den kan tykne og gi vedvarende regn.
+0DYjKP	Solen som forsvinner, de første dråpene, sikten.
+DNgQcj	Nimbostratus
+zY79JR	mørk · tykk · jevnt regn
+LEzcne	Vedvarende regn (eller snø), ofte i flere timer; nedsatt sikt i regnet.
+wNJTRt	Sikten, frontpassasjen: brått vindskifte og barometeret.
+sU0AtH	Stratocumulus
+jhfG-Z	valker · lave · gråhvite
+RrHiIK	Som regel lite eller ikke noe regn, høyst yr; vanlig før eller etter en front.
+g4-8Pz	En skybase som mørkner eller synker.
+9RlaaT	Stratus
+69tzgo	jevnt grå · svært lav · uten form
+f8waqe	Grått vær, av og til yr; helt nede på vannet er det tåke.
+7EU-On	Sikten og en skybase som synker.
+QssdMA	Godværscumulus
+6gwIPj	små · flat bunn · hvite
+6GqfBO	Som oftest fint vær uten regn.
+QtynPF	De som vokser seg høyere enn brede.
+3-xnm1	Tårnende cumulus (congestus)
+SuYkof	tårn · blomkål · mørk base
+b5XltR	Byger mulig; den kan bli en tordensky.
+vwi7sP	Toppen som stiger, blir uskarp eller brer seg ut.
+yZt8kr	enorm · ambolt · svart base
+5dA-pD	Byge eller torden: kraftig regn, hagl, lyn, voldsomme vindkast; svært nedsatt sikt under bygen.
+g-ps6M	Retningen den går, regnteppet, vinden som dreier, luften som blir kjøligere.
+PWwgfF	Linseformet altocumulus
+M0Uuux	linse · glatt · nær fjell
+SpRLzu	Bølger i luften i le av høyt terreng: vinden kan være ujevn der.
+n78wTH	Vindkast nær fjellkyst.
+MdHyxG	Altocumulus castellanus (med tårn)
+SGHYWx	tårn · på rekke · felles base
+Bn1U4E	Ustabil luft: kan komme før tordenvær.
+jRZirR	Cumulusskyene som vokser etterpå, barometeret, værmeldingen.
+4vaLUM	poser · hengende · under tordenskyen
+aOPAGw	Knyttet til en tordensky: kraftig regn, hagl eller lyn mulig i nærheten; de lager ikke uværet selv.
+cpIcz2	Hvor cumulonimbusen er og hvor den går.
+NVpXxY	Arcus (rullesky eller hylleformet sky)
+AQBQXg	lang valk · lav · foran bygen
+llGLlf	Forkanten av en byge: kraftige vindkast og brått vindskifte mulig svært raskt, deretter regn.
+NW9iOo	Hvor fort den nærmer seg; vannflaten som mørkner.
+1jJXQo	Virga (fallstriper under skyen)
+Rjowea	striper · hengende · når ikke sjøen
+NQAP8X	Regnet fordamper før det når ned; fallvinder mulig under.
+1K9Srs	Plutselige vindflager under skyen.
+q_zaSE	Mild, fuktig luft
+9vFlcH	Avkjølt land, klar himmel
+nKNk5K	Varm luft
+i6OA5_	Kald luft
+Xfl7eC	Det du ser passere over deg (dra)
+lLDNma	Rekkefølgen på tegnene, uten klokkeslett: hvor fort en front går, varierer.
+9ZPt4g	Så
+87WEZ7	Ved passering
+tJrUJw	Etter
+n_E6sy	Baro.
+3LFrtZ	Sikt
+LrZp99	dreier mot høyre
+bKn9JG	ofte NW
+UHmKsN	faller
+dbs2X-	forverres
+_USV_N	god utenom byger
+f0bMub	tykkende skydekke
+-Ppb5h	kraftige byger, mulig torden, vindkast
+2Qg2QX	kaldere luft
+HHfTGD	mildere vær
+_5iyha	vedvarende regn
+AP9k31	Varmfront
+VAhdQI	Kaldfront
+-0Vcvl	Tett: sterk vind
+OPO8EO	Spredt: svak
+ThrqPu	↓ raskt: dårlig
+mBoaBN	Veiledende tegning: bølgehøyden avhenger ikke bare av vindstyrken.
+IYAaSf	Lytt rundt meg (forsøk)
+xU9JXn	Lytt med mikrofonen
+4nk_J4	Stopp lyttingen
+KOgrMB	Lyden analyseres på enheten: ingenting tas opp eller sendes.
+bKq2WL	Vind i mikrofonen, motor, avstand, stemmer eller musikk kan forstyrre lyttingen. Appen vet verken hvem som gir signalet eller hvorfra. Klokke og gongong gjenkjennes ikke. Dette er en hjelp til å lære og til å avklare tvil, aldri en visshet.
+0kWsas	En klokke ser ut til å ha blitt hørt.
+x4Q5LL	For mye støy rundt signalet.
+LVerM6	Lytter…
+8-BVtP	Passer til
+qz8_1a	Ukjent sekvens.
+RdccjT	Sikkerhetsgrad
+FNCJoy	(ved nedsatt sikt)
+32Quwd	Mikrofonen lytter bare mens dette kortet er åpent. Den slås av så snart du forlater det, appen går i bakgrunnen eller sekvensen er ferdig.
+raWN_G	Lyden analyseres på enheten. Ingenting tas opp eller sendes.
+-vH22M	Funksjon på forsøksstadiet: den kan ta feil eller ikke høre noe. Den erstatter verken lytting etter lydsignaler eller COLREG.
+NqDbEG	Enheten din kan deretter spørre om tillatelse til å bruke mikrofonen.
+mSMTdO	Ikke nå
+zyu-f9	Ikke tilgjengelig på denne tilkoblingen: nettleseren gir bare mikrofonen til en side med HTTPS, eller en som er åpnet på selve maskinen (localhost). Resten av appen virker.
+lzivVU	Ingen mikrofon kan brukes (mangler, eller er allerede i bruk av et annet program). Resten av appen virker.
+cUFZj6	Mikrofonen er ikke tillatt. Slik tillater du den igjen: telefonens innstillinger › Apper › NOROHE › Tillatelser › Mikrofon. Resten av appen virker.
+sFh1pq	Mikrofonen er ikke tillatt. Slik tillater du den igjen: Innstillinger › NOROHE › Mikrofon. Resten av appen virker.
+pfyWPY	Mikrofonen er ikke tillatt. Slik tillater du den igjen: Systeminnstillinger › Personvern og sikkerhet › Mikrofon, og start NOROHE på nytt. Resten av appen virker.
+wBPzC8	Mikrofonen er ikke tillatt. Slik tillater du den igjen: Windows-innstillinger › Personvern og sikkerhet › Mikrofon. Resten av appen virker.
+ExLJM7	Mikrofonen er ikke tillatt. Slik tillater du den igjen: nettleserens innstillinger for denne siden (ikonet ved siden av adressen) › Mikrofon, og last siden på nytt. Resten av appen virker.
+8Xf-Tn	Mikrofonen brukes bare til “Lytt rundt meg” (Sjømannshåndbok › Lyder), en funksjon på forsøksstadiet, og først etter at du har sagt ja. Den lytter mens kortet er åpent og slås av så snart du forlater det eller appen går i bakgrunnen: aldri lytting i bakgrunnen.
+PI2AyN	Lyden analyseres på enheten: ingenting tas opp eller sendes. Denne hjelpen erstatter verken lytting etter lydsignaler eller COLREG. Du kan når som helst trekke tillatelsen tilbake i innstillingene for systemet eller nettleseren, under Mikrofon; resten av appen fortsetter å virke.
+qfMrlk	Mikrofon og personvern
+5iUkbP	NOAA JetStream, sjøbris og landbris
+2YG7eX	Météo Consult (Figaro Nautisme), værfeller langs kysten
+jseN_9	Beaufortskalaen
+Z_kYsJ	Tegningen av seilføringen er veiledende: hver båt rever til sin tid.
+Uysz1C	Vindstyrke, middelvind i knop. Vindkastene går langt over.
+AJJkyB	{1} knop · {2} km/h · {3} m/s
+w7t1zm	Bølgehøyde på åpent hav, veiledende: omtrent {1} m.
+V70vzj	Sann vind, relativ vind
+pOU141	Den relative vinden, den du kjenner og som vindmåleren måler, er summen av den sanne vinden og vinden fra båtens fart.
+KCY_gm	På kryss virker den sterkere og mer forfra; på lens og slør virker den svakere: pass på når du går opp mot vinden.
+d-nrKT	Definisjon av relativ vind (vektorsum), Wikipedia “Apparent wind”
+zbs4xa	Vindkast og vindflager
+WlEH-w	En mørk flekk som beveger seg over vannet, varsler en vindflage.
+vRe9Bk	Størrelsesorden (Météo-France): vindkastene kan være 40 til 50 % sterkere enn middelvinden.
+43SvU2	Sjøbris (dag)
+mEUuX1	Land varmes opp raskere enn vann: luften stiger der, og kjølig luft fra sjøen erstatter den. Vinden kommer fra sjøen.
+7LOHTW	Landbris (natt)
+1NsMc-	Om natten blir land kaldere enn sjøen: kald luft siger ut mot vannet. Den er som regel svakere enn sjøbrisen.
+Qumptb	Nesvirkning
+oW9NRl	Når vinden følger kysten og møter et nes, presses den sammen og øker, av og til merkbart.
+IEzXC6	Korridoreffekt
+UIpbxc	Mellom to høydedrag, i et sund eller ved utløpet av en dal øker vinden.
+8lKfUL	Vindskygge under høy kyst
+7dneUP	Under en klippe eller et fjell: virvler og nesten vindstille områder, deretter et voldsomt kast på få sekunder.
+sDCNjI	Buys Ballots lov
+pdTOwW	Nordlige halvkule: med ryggen mot vinden har du lavtrykket til venstre og høytrykket til høyre.
+C0acwb	Tilnærmet regel: nær bakken og på lave breddegrader er vinkelen ikke nøyaktig.
+1v4Dsk	Buys Ballots lov, Wikipedia “Buys Ballot’s law”
+NmcroU	Vind mot strøm
+0Z4Pk9	Vind og strøm mot hverandre: sjøen blir krapp, kort og brytende, særlig i sund og trange passasjer.
+WzU2m8	Wikipedia “Warm front”, “Cold front”
+9Nzj5V	NWS, skykart; UCAR, skyer og fronter
+v2SL3d	Cirrus
+t7r_9O	Cirrostratus
+kNyafe	Cumulus
+t4o8qC	Cumulonimbus
+nn09B8	Lese isobarer
+G1CM2m	En isobar forbinder punkter med samme lufttrykk. Jo tettere de ligger, desto sterkere vind.
+ZP4fQU	Nordlige halvkule: vinden dreier mot klokken rundt et lavtrykk og med klokken rundt et høytrykk, omtrent langs isobarene.
+NMQFdZ	Passering av en varmfront
+Jp3RPs	Før: cirrus, deretter slør, stadig lavere og tykkere skyer, vedvarende regn, fallende barometer, dårligere sikt.
+x10OTT	Ved passering (nordlige halvkule): vinden dreier med klokken, trykket stabiliserer seg. Etter: mildere vær, lettvær.
+C5qwXs	Passering av en kaldfront
+45EBAh	Før: fallende barometer, tykkende skydekke. Ved passering: kraftige byger, mulig torden, vindkast, skiftende vind.
+qaEEGF	Etter (nordlige halvkule): vinden dreier mot høyre, ofte til nordvest, trykket stiger, luften er kaldere og sikten god, unntatt i bygene.
+CRKb-D	Hvite trevler svært høyt. Dekker de himmelen og tykner, kan en varmfront være på vei.
+jZ8gZe	Cirrostratus og halo
+-BO6q0	Tynt slør, av og til med en halo rundt solen eller månen. I rekken foran en varmfront kommer det etter cirrus: regn kan følge.
+lYf6oc	Altocumulus
+xtrHOg	Skyer i middels høyde i små dotter eller banker. Alene sier de ikke alt: følg utviklingen og barometeret.
+VqqQiE	Cumulonimbus og ambolt
+dK5dRI	Svært høy tordensky med toppen bredt ut som en ambolt: kraftig regn, torden, voldsomme vindkast, særlig under skyen.
+2GFGdv	Barometertendens
+MQvs4c	Noter trykket hver time: det er endringen over 3 timer som forteller noe. Raskt fall varsler et uvær; et lavtrykk som blir dypere må følges med.
+naIp8r	Met Office sine grenser, i hPa per 3 t: langsomt 0,1 til 1,5; uten adverb 1,6 til 3,5; raskt 3,6 til 6; meget raskt over 6.
+1hhkTz	Adveksjonståke
+Yh9jTv	Mild, fuktig luft strømmer over kaldere sjø og avkjøles. Tåken kan holde seg selv med vind.
+KPNXdF	Strålingståke
+UFhP43	Klare, stille netter avkjøles land, og luften nærmest også. Tåken løser seg som regel opp etter soloppgang.
+OzsHOa	Byger og tordenvær
+5MMgT9	Tegn: voksende sky, mørk himmel, regnteppe, brått vindskifte, luften blir kjøligere.
+qB_2u1	Ser du den komme: søk havn hvis du rekker det; hvis ikke, hold deg mest mulig inne uten å røre metall eller apparater. Den varer som regel kort.
+OPeWEs	NWS, “Safe boating: during”; Météo-France, Guide marine
+FW1008	Sjøtilstand og dønning
+ffHnmB	Høyder: kruset sjø inntil 0,1 m; smul 0,1 til 0,5; svak 0,5 til 1,25; moderat 1,25 til 2,5; grov 2,5 til 4; meget grov 4 til 6; høy 6 til 9; meget høy 9 til 14; enorm over det.
+cU9iD3	Dønningen kommer fra vind langt borte: kort når perioden er under 8 s, middels fra 8 til 12 s, lang over det. Total sjø omfatter dønning og vindsjø.
+jBf2QD	I værmeldingene: god (over 5 nautiske mil), moderat (2 til 5), dårlig (0,5 til 2), meget dårlig (under 0,5 mil).
+_uBZ03	Kulingvarsler og tidsfrister
+m3u1JO	7 stiv kuling, 8 sterk kuling, 9 liten storm, 10 full storm, 11 sterk storm, 12 orkan.
+f3qVYk	Britiske værmeldinger: “imminent” innen 6 t, “soon” fra 6 til 12 t, “later” etter mer enn 12 t.
+HH2_jY	Eksempel: endre verdiene, så følger regnestykket.
+nWZs9e	Vanndybde
+BRbXlu	Under kjølen
+RL667x	Vinkel mellom styrt kurs og kurs over grunn
+uZxCtP	SHOM (REFMAR), tidevannsark
+tMNqR8	Spring og nipp
+XxNi1v	Nymåne eller fullmåne, sol og måne på linje: stor tidevannsforskjell (spring). Første og siste kvarter: liten forskjell (nipp).
+TpfNZj	De største kommer en til to dager etter nymåne eller fullmåne (SHOM).
+TaUPZ7	Tidevannskoeffisient (fransk)
+2VJUEP	I Frankrike angir et tall fra 20 til 120 hvor stort tidevannet er; det beregnes for Brest.
+9_8-Qc	Holdepunkter (SHOM): 45 midlere nipp, 70 grensen mellom de to, 95 midlere spring.
+ihp2pN	Tolvdelsregelen
+5Z0P_e	Mellom lavvann og høyvann stiger vannet omtrent 1, 2, 3, 3, 2, 1 tolvdeler av tidevannsforskjellen, time for time.
+pBZU-S	American Canoe Association, tilnærminger for tidevann og strøm; “Sea kayak navigation”, Depth of tide
+kkcQvw	Lavvann (m)
+ZwWnBF	Høyvann (m)
+j_jWlL	Vanndybde og klaring under kjølen
+-qZgqG	Vanndybde = dybdetallet i kartet + tidevannshøyden. Trekk fra dypgående: det som er igjen, er klaringen under kjølen.
+CLuS0E	En tørrfallshøyde skrives inn som negativ.
+iFsxGs	Kartdybde (m)
+GNg-QO	Tidevannshøyde (m)
+04Q4lR	Strømstille og halvtidevann
+Y8ho6Q	Ved strømstille stopper strømmen før den går motsatt vei. Den er som regel sterkest midt i perioden.
+iqe238	“Sea kayak navigation”, Variation of flow; American Canoe Association
+uCUOUj	Tredelsregelen (strøm)
+SpsWci	Etter strømstille, time for time: omtrent 1/3, 2/3, 3/3, 3/3, 2/3, 1/3 av maksimal strøm.
+bjtQH4	“Sea kayak navigation”; American Canoe Association
+tzTA-U	Maksimal strøm (kn)
+0myf1v	Kurs og kurs over grunn
+3aH5sr	Baugen viser styrt kurs; GPS-en gir den kursen du faktisk følger over grunnen. Strømmen (retningen den setter, og farten) utgjør forskjellen.
+k2mbyj	Wikipedia “Set and drift”
+OqduZq	Fartstrekanten
+oQCkQF	Sett båtens fart gjennom vannet og strømmen etter hverandre: pilen som lukker trekanten, er bevegelsen over grunnen.
+dXyPvP	Wikipedia “Set and drift” (vektortrekant)
+z5s5p4	Fart gjennom vannet (kn)
+U3XRWl	Strøm (kn)
+veXG8H	Vinkel kurs / strøm (°)
+VRjFe7	Tverrstrøm ved et innløp
+3aJpfc	Foran et innløp med strøm på tvers må baugen holdes litt opp mot strømmen, så kursen over grunnen blir i aksen. Se på land om merkene flytter seg.
+_5VlGu	Wikipedia “Set and drift” (sammensetning av kurs og strøm)
+4MfanP	Terskler og barrer
+ZYBLEu	På en grunne i et elveutløp kan bølgene reise seg og bryte selv i tilsynelatende rolig vær. Fallende vann er det farligste.
+Mg6I7Q	Spør lokalt (havnekontoret, losbeskrivelsen). I tvilstilfelle: ikke gå inn.
+GfTXZm	Delstatsregjeringen i New South Wales, “Crossing coastal bars”
+yAv9GI	M
+KNoszu	dykker i vannet: hold god avstand, gå sakte
+0wtIy8	farlig gods
+DLLOYG	mann over bord
+vc-Q7z	fartøyet er friskt, ber om fri praktika
+Uzg38b	los om bord
+VVxm6v	trenger assistanse
+LobVUq	trenger medisinsk hjelp
+1ilJJS	Flagg du bør kunne
+HvhuKo	Internasjonale signalflagg (International Code of Signals); Wikipedia “International maritime signal flags”
+8xcZt5	Jevn peiling
+ye5jEv	Samme vinkel, nærmere
+No3Vsv	Hvis peilingen til en båt som nærmer seg ikke endrer seg merkbart, er det fare for sammenstøt. I tvilstilfelle: regn med at faren finnes.
+92gcTE	Sikt mot den over et fast punkt på båten (scepter, vant), uten å flytte deg eller endre kurs.
+p3_KWh	regel 7
+TKCLzs	Hvor langt unna ses et fyr?
+jGREZ5	Geografisk rekkevidde (nautiske mil) ≈ 2,08 × (√H + √h): H fyrlysets høyde, h øyehøyden din, i meter. Det er grensen som skyldes jordens krumning.
+CZen_c	Sjøkartet oppgir nominell rekkevidde (ved 10 mils sikt). Lysrekkevidden avhenger av sikten der og da. Du ser lyset på den minste av de to avstandene, geografisk eller lysrekkevidde. Omtrentlig verdi.
+AZ62YS	RYA Yachtmaster (sammendrag); Wikipedia “Horizon”; IALA-ordboken, “Nominal range”
+h_sHvu	Lysets høyde (m)
+1pOosx	Øyehøyde (m)
+Kc_CFK	Raske omregninger
+Q2e88c	En nautisk mil er 1852 m; en knop er en nautisk mil i timen.
+1T5cTE	Ett breddeminutt er omtrent en nautisk mil (1843 til 1862 m): mål avstander på breddeskalaen, i din egen høyde.
+opdZpt	Wikipedia “Nautical mile”
+BGpdE8	Mil
+mirWDJ	Knop
+fw_Sqx	Grader
+oL8Bh0	Ankring: kjettinglengde
+RfD7OJ	Holdepunkter, ikke regler: minst 3 til 4 ganger vanndybden i rolig vær, 5 til 7 ganger når vinden, strømmen eller sjøen øker.
+I8y_nA	Begrensning: avhenger av bunnen, ankeret, kjettingens vekt og plassen. Ved tidevann: sjekk dybden ved lavvann og lengden ved høyvann.
+Vq7VAf	Transport Western Australia, “Anchors”; Yachting Monthly (RYA-holdepunktet 4:1)
+HilX48	Vanndybde (m)
+LgK4VV	Ankring: svairadien
+SPDLq8	Båten svinger rundt ankeret med vinden og strømmen. Sirkelen blir ikke større enn utlagt kjetting pluss båtens lengde: hold dette området fritt for farer og naboer.
+gzYm5x	Appen har ankervakt (innstillingene, “Ankervakt”): den hjelper, men erstatter ikke utkikken.
+Nmfx29	Geometri (øvre grense); Transport Western Australia, “Anchors” (svaiplass)
+Xt2elT	Huskeliste. Hver båt og hvert mannskap har sin metode: den velges og øves inn før man trenger den. Skjematiske tegninger og baner, laget for hånd.
+1HyJBP	Trinn
+TpzXg3	Start: personen faller
+mCV3W_	Spill av
+TJPpRx	Forrige trinn
+lAsXh6	Neste trinn
+-rJUeS	fri
+VzB-0R	forover, sakte
+vvr-Z5	kort støt akterover, så fri
+YQW5fy	brukes ikke her
+Aukz6A	storseil trimmet
+Bb0ylD	storseil skjøtet midtskips
+8w9TMB	storseil slakket
+aez7KC	storseil nede
+Qifdc8	genoa trimmet
+ES3wM7	genoa bakk
+bOleb3	genoa blafrer
+2u2cSv	genoa rullet inn eller berget
+ShjKm5	spinnaker satt
+iCV_hN	spinnaker blafrer
+RES4-a	spinnaker berget
+il9fb4	Ovenfra
+lisAsl	Nærbilde
+mMi1yx	MAYDAY-melding (mann over bord)
+CxpLjz	Be om medisinske råd (PAN PAN)
+EfJ2YR	Rop, kast livbøyen og markeringsstangen. Ett mannskap peker på personen. Loff opp mot kryss.
+3SsNY8	Gå over stag uten å røre skjøtene: genoaen blir stående bakk og bremser.
+KJVLb5	Fortsett å svinge, genoaen bakk, til vinden kommer aktenfor tvers.
+7SXDk2	To–tre båtlengder på slør, så nesten lens. Berg eller rull inn genoaen, hold storseilet nær midtlinjen.
+jGk8OD	Når personen er aktenfor tvers, jibb med storseilet skjøtet inn.
+a2k1DM	Kom opp til 45–60° mot vinden, slakk for å bremse, og stopp båten ved siden av personen.
+YZR6EU	Kast livbøyen, la noen peke. Hold halvvind noen båtlengder; på kryss, slakk for å komme over på halvvind.
+zAY7sd	Gå over stag (ikke jibb). La genoaen stå, eller rull den inn.
+z2BV-b	Fall av til slør for å komme i le av personen.
+3Wh-WJ	Loff opp på slakk bidevind mot personen: der kan storseilet slakkes helt ut.
+ep8ZgL	Slakk for å ta av farten og stopp: personen er på le side av båten.
+KXVpRD	Kast livbøyen. Fortsett to–tre båtlengder uten å miste personen av syne.
+BVEwC8	Gå over stag uten å slippe genoaen: den blir stående bakk.
+O7XEUx	Ror for å gå opp mot vinden, storseilet slakket: båten legger bi. Tau klare, motoren startklar i fri.
+MTCw97	La båten drive mot personen. Kast en line så snart den rekker; driver du forbi, korriger og begynn på nytt.
+eNsSQS	Seilene berget eller rullet inn. Drei hekken bort fra personen: roret mot den siden personen er på, motoren i fri.
+bOcZ4w	Sjekk at ingen tau ligger i vannet, snu og legg deg i le av personen.
+NPWuBH	Gå tilbake mot personen mot vinden, sakte, med baugen først: aldri bakk mot personen.
+buFs--	Ved siden av personen: ta av farten og sett i fri før personen er nær hekken.
+DleBq0	Livbøyen i vannet. Loff til spinnakeren blafrer mot vantene.
+lyMNoP	Berg den ned på dekk, skjøt og hals fastholdt. Ingen tau i vannet.
+tYbrJX	Når propellen er klar, gå tilbake for motor og seil mot lo side av personen, mot vinden.
+9-Nn5K	Gå sakte opp mot personen; fri ved kontakt.
+qJwmhj	Kast livbøyen, gå opp og brems nær personen. Ta fram den flytende løfteslyngen.
+xA0_-q	Fir ut slyngen akter og kjør en stor sirkel rundt personen med linen på slep; genoaen bakk hjelper i svingen.
+2XxPg7	Stram inn med en runde til, til personen får tak i linen.
+K7TSB2	Personen trer slyngen under armene: stopp båten mot vinden, motoren i fri.
+AeshIH	Berg eller rull inn, og dra personen forsiktig inn langs siden.
+9AZmWu	De første sekundene
+u8faKR	Rop “Mann over bord!” og hvilken side.
+lJQ6Pr	Kast straks livbøyen og markeringsstangen; andre flytende gjenstander markerer banen.
+ZQTE4K	Ett mannskap gjør bare dette: holder øye med personen og peker.
+wQPGNG	MOB: hold inne MOB-knappen i appen og trykk på MOB-knappen på kartplotteren eller VHF-en. Noter tid og posisjon.
+i8vuse	Varsle uten å vente: DSC-nødanrop, deretter MAYDAY på kanal 16.
+0yVZTq	Om natten: livbøye med automatisk lys, søkelys på personen.
+U0sO2T	Ikke hopp i vannet: da er det to personer å berge. Noen kilder vurderer at noen går i vannet bare hvis personen er bevisstløs, med et mannskap sikret i line og nok folk om bord.
+vPy8cY	Hurtigstopp (quick stop)
+stkCTa	Når: mannskapet er på dekk; man holder seg tett ved personen. Med en jibb.
+YB4Tfl	Fallgruver: jibb i sterk vind; tau i vannet før motoren startes; noen båter jibber ikke med storseilet skjøtet inn.
+V4spC4	Kildene er uenige: berge genoaen eller holde den bakk; avslutte med personen i lo (World Sailing, RORC) eller i le; jibbe eller svinge med stagvendinger (US Sailing, variant i frisk vind).
+FL8FYI	Halvvind, stagvending, slør (åttetall)
+YHJJbF	Når: sterk vind, lite mannskap, eller hvis jibben bekymrer. Ingen jibb.
+QQVknA	Fallgruver: å gå for langt bort og miste personen av syne; å komme tilbake for høyt (umulig å bremse) eller for lavt (man må krysse).
+Ob62ZT	Kildene er uenige: begynne med å gå over stag (US Sailing) eller med å falle av til slakk slør (US Naval Academy); her ender personen i le av båten (RYA), andre foretrekker i lo.
+UELJms	Legg bi og driv ned mot personen
+Z3TRoi	Når: på kryss, alene eller to; manøveren gjøres uten å røre genoaen og frigjør hendene.
+aIv28Y	Fallgruver: avdriften går forbi; hver båt legger bi på sin måte; skroget kan slå mot personen i grov sjø.
+tjCPiK	Kildene er uenige: drive ned på personen slik (FFVoile, på kryss) eller legge seg i le av personen; motoren startklar i fri eller ikke.
+-vyfEP	For motor, seilene nede
+J2p8Id	Når: seilene er allerede berget eller kan berges svært raskt, lite mannskap.
+212IPF	Fallgruver: propellen nær personen; tau i propellen; å komme for fort. Fri ved kontakt.
+B-G4dU	Kildene er uenige: nærme seg mot vinden, fra lo (skipperguide) eller fra le; ved kontakt, fri eller stoppet motor (RYA).
+K9iCm9	Med spinnaker eller på lens
+Wjij8S	Når: personen faller over bord på lens. Avstanden øker raskt: livbøye og utkikk før alt annet.
+ZyXvOG	Fallgruver: et spinnakertau under båten eller i propellen; at båten skjærer opp; å ville manøvrere før seilet er berget.
+PQdJuY	Kildene er uenige: berge på dekk (US Sailing); i lite vind, la den blafre (FFVoile, opp til styrke 3); over det, la skjøter, bras og fall løpe ut i sjøen (FFVoile), noe som gir tau i vannet: bruk motoren med stor forsiktighet.
+1MOJhO	Sirkel med flytende løfteslynge (Lifesling)
+_caX_6	Når: lite mannskap; man når personen med en line uten å stoppe helt ved siden av, og samme slynge kan brukes til å heise personen opp.
+lBnSRH	Fallgruver: line i propellen (motoren i fri); å slepe personen for fort; å gå for tett på. Personen må være ved bevissthet.
+y07DzD	Kildene er uenige om avstanden ved passering (FFVoile oppgir 3 til 5 m) og om når seilene skal berges.
+zzSc9w	Siste tilnærming
+VFfI-S	A: båten ligger i lo av personen. Den skjermer mot bølgene og driver mot personen; pass på at skroget kommer mot personen.
+a1jclh	B: båten ligger i le av personen. Den driver bort fra personen; man må få kontakt med en line straks.
+_nm3Yt	I rødt: hekken og propellen. Fri før personen kommer dit; noen kilder sier at motoren skal stoppes.
+dezq8C	Null fart ved siden av personen. Kast kastelinen så snart den rekker, og hold deretter alltid forbindelse.
+pvjrWG	Kildene er uenige om siden: A (World Sailing, RORC, RYA “i lo av personen”, FFVoile) eller B (RYA seilbåt, joy-sailing: roligere og lavere fribord; noen velger etter båtens vekt og avdrift). Prøv begge på øvelse.
+bhN7y0	Få personen om bord igjen
+qEzlql	Ofte det vanskeligste: med armkraft er det nesten umulig. Forbered metoden før dere drar.
+sUKFJ7	Slynge og fall
+E6POMa	Løfteslynge eller bergingssele under armene (eller vestens løftepunkt).
+k-BEeI	Fall, eller talje med 3 til 4 parter festet i fallet; også fra bommen holdt oppe av dirken.
+qk4J3G	Vinsj: heis jevnt uten rykk. Pass på at ingenting hekter seg.
+-ZTGjD	Vannrett stilling: anbefales når det er mulig (World Sailing, SNSM, RYA, joy-sailing). RYA presiserer at det viktigste fortsatt er å få personen opp av vannet.
+rVnVyt	Ved bevissthet: personen kan hjelpe til, med stige eller slynge. Bevisstløs: man må hekte i et løftepunkt og heise; noen andre enn skipperen må kunne gjøre det.
+rrGoTy	Vugge: nett eller seil (“parbuckle”)
+yMKcn7	Nett eller seil festet i skandekklisten, som henger ned i vannet.
+DymdRV	Personen flyter inn i det; fallet løfter den frie kanten og ruller personen flatt opp mot dekket.
+bmEeSv	På vinsjen, uten rykk.
+jszuwY	Stige, badeplattform, flåte, jolle
+TN2xsW	Badestige eller nødleider midtskips: bare hvis personen fortsatt kan klatre.
+i6_7j_	Badeplattformen: i grov sjø løfter den seg og faller ned på personen. Bare i rolig vær.
+yTMiuO	Flåte eller jolle: et mulig mellomtrinn når man ikke kommer om bord.
+U7OOC5	Etter bergingen
+-MiiEA	Varsle redningstjenesten og be om medisinske råd på radio, selv om personen virker å ha det bra.
+sWDJy4	Ingen andre medisinske råd her: den delen venter på gjennomlesing av helsepersonell.
+gRzCgq	Alene eller to: forebygge og øve
+9L42Wg	Jackstag rigget fra baug til hekk.
+roJemh	Livline kort nok til at du ikke går over bord, haket i et solid punkt, helst innover.
+hJc51S	Vest med skrittstropp, fløyte, lys; personlig AIS-sender eller PLB på kroppen.
+xsvafQ	Autopilot: en fjernkontroll eller sender som stopper den eller får båten til å gå opp hvis man faller over bord, der anlegget tillater det.
+OEV6Es	Når dere er to: den som er igjen, gjør alt. Trykk MOB og varsle først, og velg en metode som kan utføres alene. Alene om bord: å komme seg opp uten hjelp er svært usannsynlig uten flat sjø, alt avgjøres på forhånd: hold deg fast.
+enPDEx	Øv: med en flytende gjenstand (for eksempel en fender med lodd), ved hvert mannskapsbytte og minst en gang i året; helt til heisingen, og med hvert mannskap til rors.
+jGggmn	Hvis det er du som faller over bord
+_xTFZf	Vesten blåst opp, lys og sender slått på, hetten opp hvis vesten har en.
+rWihF2	Rop idet du faller; bruk så fløyten, og gi signaler når en båt kan se dem.
+x56rMm	Sammenkrøket: hodet over vann, armene tett mot brystet, beina i kryss, knærne trukket opp.
+eaiCj2	Ikke svøm etter båten; svøm bare mot livbøyen som er kastet, hvis den er helt nær. Behold klærne på.
+Ye6Uyr	Uten vest: RNLI råder til å flyte på ryggen med ørene i vannet til du har fått igjen pusten, før noe annet.
+Iyuuoy	Slepes du i livlinen: hvis båten ikke stopper, vurderer noen kilder å hekte seg av eller kutte linen.
+4mvp0X	Til orientering: motorfartøy
+iIwsc6	Williamson: roret hardt over til den siden fallet skjedde; 60° fra opprinnelig kurs, roret hardt over til motsatt side; rett opp 20° før motsatt kurs. Fører tilbake i kjølvannet, nyttig i dårlig sikt.
+ZZxgkO	Anderson: én runde på omtrent 250°; raskest når man ser personen.
+wzZt4f	Scharnow: 240°, så roret til motsatt side til 20° før motsatt kurs; når fallet oppdages senere.
+Ef_JYW	Disse manøvrene er beskrevet for motorfartøy. De erstatter ikke metodene for en seilbåt.
 dmK6zF	Været sjekket, seilingsvinduet bekreftet
 AEN-cm	Rute og forventet ankomsttid delt med en på land
 3qiTQd	Nok drivstoff og ferskvann
@@ -4544,6 +5916,30 @@ X0jz1g	Glemt passfrase = tapte data. Glemmer du passfrasen, er dokumentene dine 
 Ilcttp	Bruk: Dokumenter-fanen, mannskapsboken, de personlige kontaktene og Formaliteter ber om passfrasen; når det er låst opp, holdes nøkkelen bare i minnet (aldri skrevet, aldri synkronisert eller loggført). Appen låses igjen etter en innstillbar tid uten aktivitet (5 minutter som standard), etter ett minutt i bakgrunnen, eller med “Lås nå”. Etter 5 feil passfraser kommer en økende ventetid (30 s, 1 min, 2 min… opptil 15 min). Dette er alltid i klartekst, slik at et nødanrop aldri avhenger av et passord: båtens navn, kallesignal, MMSI, beskrivelse av båten, antall personer om bord (VHF-meldingene, også MAYDAY, er altså fortsatt komplette). Når det er låst, virker påminnelsesmerket på Dokumenter-fanen fortsatt med bare fristdatoene (uten tittel); antall dokumenter er synlig. Den gamle skjermkoden er bare en visningslås: den krypterer ingenting, og erstattes av passfrasen når kryptering er på.
 pK5SjE	Sikkerhetskopi: er “Ta med identitet, mannskap og dokumenter” krysset av og kryptering på, går disse dataene kryptert ut i filen (med parameterne og den innpakkede nøkkelen); gjenoppretting krever sikkerhetskopiens passfrase. Er kryptering ikke på, tilbyr appen likevel å beskytte denne delen med en passfrase. Resten av sikkerhetskopien (turer, notater, bilder) krypteres aldri. Å dele eller eksportere et dokument til en annen app sender det ut i klartekst: det er meningen, men den andre appen og mottakeren ser det.
 Df4h01	Begrensninger, uten store løfter: krypteringen beskytter ikke en enhet som alt er låst opp med appen åpen og opplåst, mot skadelig programvare på enheten, eller et dokument som alt er delt. Bilder tatt med kameraet blir også liggende i telefonens galleri: slett dem fra galleriet etter importen. Systemet kan ha spor av eldre versjoner i klartekst i det interne lageret til plassen brukes på nytt. En kort passfrase eller en som kan gjettes, svekker hele opplegget: velg en lang. Appen påstår ikke at dataene blir uknekkelige; den reduserer risikoen hvis enheten mistes eller stjeles.
+OtVNSP	— velg —
+uJ95Ii	Antall netter
+OPiZXv	Gå til kanal {n} og gi meldingen din (posisjon, type, ønsket assistanse, personer om bord).
+1v7Ejo	Beskriv situasjonen
+weaXxF	Huskeliste: erstatter ikke radioopplæring.
+CZvC3o	Medisinsk konsultasjon
+vAHxRp	Anmodning om sleping
+Om4hzu	Er et liv eller båten i alvorlig og umiddelbar fare?
+Ci23vq	Hva skjer?
+04-KBU	Hva trenger du?
+IKZ-6O	Ja
+VN9v13	Jeg vet ikke
+utZlur	En fare for andres navigasjon
+y97MJu	Du svarte “Jeg vet ikke”: for sikkerhets skyld forbereder appen MAYDAY (nød). Hvis det ikke er alvorlig og umiddelbar fare, velg PAN PAN.
+7Ns8Y-	Tilpassede VHF-meldinger (Mayday, Pan Pan, Sécurité…)
+wJbW2Q	VHF-skjermen (radioikonet i toppfeltet, arket “Mer” eller knappen “VHF-meldinger klare til å leses” i MOB) lager teksten du skal lese for: Mayday, Pan Pan, Sécurité, Mayday Relay, avlysning av falsk alarm, rutineanrop (havn, sluse, bro, annet fartøy) og radiotest. Teksten fylles ut med båtens identitet, nåværende posisjon lest direkte, antall personer om bord og type nød. Et tomt felt vises som en tydelig luke [kallesignal] med en lenke for å fylle det ut: ingenting blir funnet på.
+XBI0wd	Posisjon: lest direkte (grader og desimalminutter, UTC-tid for fiksen). Hvis GPS-en ikke er fersk, står det “posisjon ukjent” og du får tilbud om peiling og avstand fra et kjent punkt: en gammel posisjon vises aldri som gjeldende. Med aktiv MOB er meldingen “mann over bord” forhåndsvalgt, og MOB-posisjonen holdes adskilt fra nåværende posisjon. Lesemodus viser teksten med svært store bokstaver, trinn for trinn, med fonetisk bokstavering som valg; den er lesbar også i rødt tema.
+hWVuIh	Struktur (tale, kanal 16): MAYDAY ×3, THIS IS, båtens navn ×3, kallesignal, MMSI; deretter MAYDAY, navn, kallesignal, MMSI, posisjon, type nød, ønsket assistanse, personer om bord, andre opplysninger, OVER (ITU, radioreglementet, art. 32; gov.uk, GMDSS VHF DSC for småbåter; RYA). Pan Pan og Sécurité: PAN PAN eller SECURITE ×3, ALL STATIONS ×3, THIS IS, navn ×3, kallesignal, MMSI, melding, OVER (art. 33). Mayday Relay og avlysning (“PLEASE CANCEL MY DISTRESS ALERT OF … UTC”): art. 32. Rutineanrop: Rec. ITU-R M.1171. De internasjonale uttrykkene oversettes aldri; bare innholdet oversettes (FR, EN, NL, DE, ES).
+ZJLsE-	Begrensninger: hjelp til formuleringen, den erstatter verken opplæring, operatørsertifikat eller rutinene om bord; appen sender ingenting. Kildene avviker litt: ITU (art. 32) har ikke “THIS IS” i selve nødmeldingen, og appen følger ITU. I nød er det første du gjør fortsatt DSC-alarmen (rødt deksel, DISTRESS-knappen holdt inne, ca. 5 s avhengig av radioen), deretter tale på kanal 16. Havnekanaler blir ikke funnet på: du skriver dem inn selv. Nasjonale varianter (“ICI”, “A VOUS”) er ikke bekreftet av kildene vi har sett: ikke brukt.
+oKWeBL	Båtdokumenter (skanninger, bilder, utløpsdatoer)
+P-SiKA	Fanen “Dokumenter” (sidemenyen på stor skjerm, “Mer” på smarttelefon) samler papirene til båten og mannskapet: nasjonalitets- eller registreringsbevis, forsikring, radiokonsesjon, mva-bevis, pass, sertifikater, service på flåten, garantier… Kategoriene kan endres. For å legge til: ta bilde, velg fra galleriet eller importer et bilde eller en PDF; et dokument kan ha flere sider. Etter opptak eller import kan du i et beskjæringsbilde plassere dokumentets 4 hjørner (automatisk kantgjenkjenning foreslås, aldri garantert: juster hjørnene); appen retter så opp perspektivet og gir en rektangulær side i farger, “dokument” eller svart-hvitt. Den ubeskårne originalen beholdes så lenge du ikke velger “Erstatt originalen” (kan stilles, plassbruken vises). “Skann” kjører opptak, beskjæring og “Neste side” etter hverandre for et dokument på flere sider; du kan også importere flere bilder på én gang, endre rekkefølgen ved å dra miniatyrene, ta om eller beskjære en side, “Legge til sider” i et eksisterende dokument og eksportere alt som én PDF.
+KhFT_R	Hvert dokument har tittel, kategori, personen eller utstyret det gjelder, et nummer, utstedelsesdato og utløpsdato. En prikk viser fristen: grønn (gyldig), oransje (under 90 dager som standard), rød (under 30 dager eller utløpt); grensene stilles i Innstillinger › Båtdokumenter. Listen “Må fornyes” samler dokumentene nær fristen, og fanen får en oransje eller rød prikk; et varsel vises ved oppstart. Søk, filter på kategori og sortering etter frist finnes.
+DEExsT	Visning i fullskjerm med zoom (musehjul, knip, knapper, dobbelttrykk for å tilpasse) og blaing mellom sidene. “Del / eksporter” åpner delingsarket på Android og lagrer filen på Mac og i nettleser: nyttig for å sende et dokument til et havnekontor. PDF-filer vises i visningen på Mac og i nettleser; på Android bruker du “Del” for å åpne dem i en annen app.
+a2jgfO	Lagring: lokal IndexedDB-database på enheten (synkroniseres aldri med Raspberry Pi), bilder i JPEG med god kvalitet (lengste side 2400 px) så de forblir lesbare, også et pass. Brukt plass vises. Sletting krever bekreftelse. Valgfri kodelås: enkel lokal skjermbeskyttelse, IKKE kryptering. Dokumentene er med i JSON-sikkerhetskopien bare hvis du huker av “Ta med identitet, mannskap og dokumenter”. Direkte fotografering avhenger av enheten: på Mac tilbyr appen filvelgeren.
 ZLcUS3	Mellom to Schengen-land er det ingen systematisk personkontroll ved grensene, men stikkprøver kan forekomme: ha legitimasjon for alle om bord lett tilgjengelig.
 wqBDoF	Direkte ankomst fra et land utenfor Schengen: alle om bord, uansett nasjonalitet, mannskap og passasjerer, skal gjennom grensekontroll. Innreisen skjer via et maritimt grenseovergangssted, i dets åpningstid.
 VB_7PB	Unntak i Frankrike: enkelte havner (53 på den offisielle listen) kan brukes uten å være grenseovergangssted, hvis skipperen ber havnekontoret om tillatelse og sender det grensekontrollskjemaet (personer om bord og tekniske data om båten) minst 24 t før ankomst, eller, for en overfart på under 24 t, ved avgang fra havnen utenfor Schengen. Det samme skjemaet sendes når man forlater Frankrike til et land utenfor Schengen.
@@ -4571,3 +5967,1341 @@ VCh3eI	Norge: Schengen-land, men utenfor EUs tollunion: norske tollformaliteter 
 imqdyI	Besetningsmedlemmer som ikke er EU-borgere: det kan være nødvendig med visum eller tillatelse avhengig av nasjonalitet og land; sjekk med innvandringsmyndigheten i ankomstlandet før avreise.
 x85GNG	Dokumenter som vanligvis kreves: nasjonalitetsbevis eller registreringsbevis, forsikring, radiokonsesjon, bevis på båtens mva-/EU-status, pass eller ID-kort for alle om bord, sertifikater (ICC, SRC). Den nøyaktige listen avhenger av landet: må bekreftes med myndighetene.
 R2z36W	Land ikke på listen: appen har ikke noe ark for “{1}”. Generell sjekkliste: forhør deg hos tollmyndigheten, grensepolitiet og havnekontoret i den første havnen; sjekk om landet er med i Schengen og EU, nødvendige visum eller tillatelser, innreisehavner, Q-flagg, båtens mva-status og dyr. Nettsteder som Noonsite eller båtforeninger kan brukes til å kryssjekke.
+FRin5V	Formaliteter ved ankomst til et nytt land
+l2YqP1	Fra Dokumenter › “Ankomstformaliteter”: velg avreiseland, ankomstland og dato. Appen lager en tilpasset sjekkliste (før avreise, immigrasjon, toll og mva., flagg, dokumenter du må ha, koblet til fanen Dokumenter: finnes, mangler eller utløpt), en mannskapsliste som kan eksporteres til PDF eller skrives ut, et informasjonsark du kan kopiere fra til offisielle nettskjemaer, og en knapp for å føre “innklarering utført” i loggboken. Appen sender INGENTING og kobler seg ikke til noen tjeneste; de offisielle lenkene åpnes i nettleseren.
+I4nQsK	Første sett med land: Belgia, Nederland, Frankrike, Storbritannia, Kanaløyene (Jersey, Guernsey), Tyskland, Danmark, Irland, Spania, Portugal, Norge, for en båt under belgisk flagg og et mannskap fra EU. Hver regel har merkelappen “bekreftet” (sett i en offisiell kilde) eller “må sjekkes” (ikke bekreftet her: lenken til myndigheten er oppgitt). Kontrolldatoen og kildene står på arket. Et land som mangler, gir en generell sjekkliste. Dataene ligger i én tabell (FORMAL.DATA) som er lett å oppdatere.
+0Nt70e	Begrensninger og ærlighet: reglene endres, og dette er ikke juridisk rådgivning; sjekk med myndigheten før avreise. Q-flagget: bekreftet for Storbritannia, Jersey og Guernsey, må sjekkes andre steder. For flere land (Nederland, Tyskland, Danmark, Irland, Spania, Portugal, Norge) kunne reglene for innreise sjøveien ikke leses på en tilgjengelig offisiell side: arket sier det og viser til myndigheten. Mannskapslisten er en generell mal inspirert av IMOs FAL-liste, ikke et offisielt skjema. Utskrift avhenger av enheten: på Android går du via PDF.
+hxM6wN	Vaktliste
+DWr2vp	På vakt nå
+ufHrdz	Avløsning om
+9nwZq_	Start om
+dQ_oqJ	Første vakt
+h8PK1U	Overfarten er over
+p5S-Yu	Mannskap
+1JEb1S	Trykk for å legge til (mannskapsliste, avgangsskjema)
+S936K8	Fjern {1}
+o7yCNP	Vaktens lengde (timer)
+vJTqDk	Personer på vakt
+gq95qz	Første vakt starter
+_pO4lV	Forventet varighet på overfarten (timer)
+QwNnW2	Avløsningsalarm
+4_SV2d	Uten alarm
+dOzOib	Ved avløsning
+zcfqQB	{1} minutter før og på tidspunktet
+B9Mkyr	Lag rotasjonen
+KZWnAs	Lage rotasjonen på nytt? Endringer gjort for hånd går tapt.
+pcFBQr	Det trengs minst 2 mannskap, en vaktlengde (minst 0,5 t), et antall personer på vakt (ikke flere enn mannskapet), en start og en varighet på overfarten (høyst 240 vakter).
+Mi_whX	På vakt
+29FPSp	Fri
+A8w6e1	Lengste hvile
+1IKZJs	Trykk på en rute for å endre for hånd.
+8dOEPt	Endre innstillingene
+QqLdrm	Tilbake til listen
+GqV_g1	Del bildet
+uVz24I	Slett listen
+YbQHr2	Slette denne vaktlisten?
+zevDnh	Navnene blir på denne enheten. Hver avløsning føres i loggen under en tur. Hjelp til organiseringen: skipperen avgjør fortsatt hvordan utkikken holdes.
+8Vhz3y	Vaktskifte ({1}): {2}
+OsZVmC	Avløsning kl. {1}: {2}
+PUyvZs	Vaktskifte: {1}
+9B9auv	{1} av {2}
+pF_foB	Avgangsskjema (eller Loggbok, eller kortet “Vakt”) › Vaktliste: velg mannskap, vaktens lengde, antall personer på vakt, start og varighet på overfarten. Appen fordeler vaktene likt; trykk på en rute for å endre.
+kmhXYc	Avløsningen varsles i alarmfeltet (kan stilles) og føres i loggen under en tur. Listen kan deles som bilde eller PDF. Navnene blir på enheten; vaktovervåkingen (nedtelling, alarmer) virker som før.
+hLzYM1	Raymarine Quantum-radar (Doppler)
+4V5ugN	Dette trengs om bord: Quantum-radaren (Q24D) koblet med Ethernet (Raymarines kabel og adaptere RayNet til RJ45), en switch og en Raspberry Pi som kjører en fri radartjener (Mayara) med radargrensesnittet til Signal K. Appen fanger ikke opp radaren alene: den leser bildet fra denne tjeneren. Oppgi adressen i Innstillinger → Radar hvis den ikke er den samme som for Signal K.
+HxhKuq	I demomodus virker alt uten radar: et simulert bilde (kyst, bøyer, AIS-mål med Doppler, regnbyge, sjøekko) viser skjermen, laget på kartet, vaktsonen og betjeningen. Merket “Demonstrasjon” vises alltid.
+0OrcOw	Slik leser du skjermen: toppen er kursen (eller nord, etter valg), ringene gir avstanden, den stiplede linjen er kurslinjen. Doppler: mål som nærmer seg er røde, mål som fjerner seg grønne (tegnforklaring under bildet). Trykk på bildet: peiling og avstand (EBL / VRM). AIS-målene og vektorene legges oppå ekkoet så du kan sammenligne.
+dxtny-	Vaktsone: velg en sektor og to avstander; en alarm går hvis et ekko blir der i flere antenneomdreininger på rad (et flyktig ekko utløser ingenting). Lag på kartet: knappen “📡”; gjennomsiktigheten stilles i Innstillinger → Radar. Det er ikke tilgjengelig i 3D-visning.
+UxxiyA	Sikkerhet: radaren sender ut mikrobølger. Gå over til sending bare når ingen er nær antennen: hold knappen inne; status som vises, er alltid den som leses fra radaren, aldri antatt. Mistes forbindelsen, fryses bildet og gråtones, med alder.
+sbCMTs	Begrensninger: støtten for Quantum i den frie tjeneren vedlikeholdes av frivillige og må fortsatt prøves om bord; radarens Wi-Fi støttes ikke (Ethernet-kabel påkrevd); bildet i appen kan være noen sekunder forsinket. Kartplotteren er fortsatt referansen, og appen erstatter aldri visuell utkikk.
+oIwx46	Anløp
+0qtSw3	Uthavn
+PTCpF5	Bøye
+xu7Fav	Offentlig kai
+30CSAU	havner i år
+UUlk-_	netter om bord
+EWkqXW	ankerplasser og bøyer
+cs4ZJB	1 natt
+xO5Z3X	{1} netter
+U185um	uten natt
+Si-cln	1 besøk
+StcGJ-	{1} besøk
+ujBQIN	Pris per natt
+VA0sQt	Adkomst og terskel
+iFz-Zx	Tidligere anløp
+Zkjptl	Sorter etter
+9qaipj	Netter
+7I8LuH	Besøk
+adsX4y	Ingen anløp. Et forslag kommer når en tur stopper, eller opprett det for hånd.
+FxeJ7q	Nytt anløp
+RgzDeX	Se alle anløp på kartet
+0WuWkN	Notatene dine blir på enheten og kommer tilbake når du nærmer deg samme sted. De er med i sikkerhetskopien.
+TBgSPz	Innstillinger for anløp
+OBY_XU	Foreslå et anløp etter en stopp på (minutter, 0 = aldri)
+US5b0J	Radius for gjenkjenning av et anløp (nautiske mil)
+nDREaZ	Vis anløpene på kartet
+8gydti	Lagre dette anløpet?
+wXB1I3	Tilbake i {1}?
+QVd0b6	Du nærmer deg {1}
+-FBN_h	Legg til besøk
+8-2j7h	Navn (havn eller ankerplass)
+-f2R3N	Skriv inn et navn og velg type.
+Pwc5Ea	Besøksdatoer
+qEr8no	Avreise (tom = pågår)
+HFOTpf	Legg til dato
+7kIkFj	Båtens nåværende posisjon
+6DFahC	Slett anløpet
+Gx9XSq	Slette dette anløpet og bildene?
+xKn4OV	Båten er her
+qNwELY	Siste anløp
+TXlgCR	Anløp i perioden
+kEUl7e	Anløp: {1}, {2}
+O0X1YW	Anløpsbok
+t0Kjl3	Loggbok › Anløp: ett kort per havn eller ankerplass (navn, type, VHF-kanal, pris, adkomst og terskel, diesel, vann, strøm, notater, bilder, datoer og netter). Alt skriver du inn selv; appen har ingen havnedatabase.
+npIURu	Kortet foreslås ved slutten av en tur eller etter en lengre stopp (tiden kan stilles), og kommer tilbake når båten passerer i nærheten. Kortene er med i sikkerhetskopien og kan eksporteres til Excel eller PDF.
+EaXwri	FIKTIVT KART
+j7JECX	Spovebukta
+zi6e7e	Målestokk 1 : 50 000
+c4ZxX9	Dybder i meter
+C2rQZD	Øvelse: ikke til navigasjon
+_b7HCa	SPOVEBUKTA
+92cGKB	Vaktodden
+jPSx2-	Spoveøya
+gp3raQ	Lochvika
+xj0K6Q	Midtgrunnen
+8U4C3Z	Tennene
+jJLwE1	Spir
+3S7ssv	Vanntårn
+fzOxJU	Båke
+aiGiZg	Bredde: sett den ene passerspissen på punktet (her båken), den andre på nærmeste breddeparallell.
+CCQ1lT	Uten å endre åpningen, flytt passeren til breddeskalaen i siden av kartet, fra samme parallell: 47°25,8′ N.
+qP49_9	Lengde: samme grep mot nærmeste meridian…
+cjLSKb	… og så på lengdeskalaen, øverst eller nederst: 9°22,6′ W.
+jPUvyX	Avstand: åpne passeren fra båken til vraket.
+gnrltE	Flytt den til BREDDEskalaen, i høyde med målingen: 2,9 minutter = 2,9 nautiske mil. Aldri lengdeskalaen: minuttene der er kortere.
+3zaZgJ	Dybdetallet 3₇: 3,7 m vann når sjøen står på sjøkartnull, nivået for de laveste lavvann. Virkelig vanndybde = dybdetall + tidevannshøyde.
+xFvFgp	Dybdekurvene forbinder punkter med samme dybde: her 5, 10, 20 og 50 m. Ligger de tett, stiger bunnen bratt.
+82qEuI	Blåfargene viser grunt vann; det grønne båndet er fjæresonen, som oversvømmes og tørrlegges med tidevannet.
+cR3dbM	Et understreket tall er en tørrfallshøyde: (1₄) = skjæret stikker 1,4 m opp når sjøen står på sjøkartnull.
+pyWviW	Bokstavene angir bunnforholdene: S sand, M mudder, R fjell, G grus, Sh skjell. Nyttig ved ankring og for å finne igjen posisjonen med ekkoloddet.
+1QnO-9	Skjær: kors med prikker, i vannflaten ved sjøkartnull; stjerne, tørrfall; enkelt kors, alltid under vann og farlig. Den prikkede linjen omslutter faren.
+FwC46o	Vrak (Wk): omgitt av en farelinje er det farlig for seilas i overflaten.
+5u0K2x	Stjerne og magenta flamme: et fyr. Teksten oppgir karakter, periode, høyde og rekkevidde.
+vWxmxa	Overett: to lys bak hverandre. Den heltrukne linjen er den delen du skal følge, med peilingen sett fra sjøen: 020°.
+sNzPNt	Bøyer: form, toppmerke og farger med bokstaver (YB: gul over svart, søndre kardinalmerke; R rød; G grønn), deretter lyset.
+O9oIjH	Landmerker: kirkespir, vanntårn, båke. Godt synlige fra sjøen og avmerket i kartet, brukes de til peilinger.
+lHBb4z	Anker: ankringsområde. Se på dybden og bunnforholdene rundt.
+HelVTV	Tre blink i gruppe: lyset varer kortere enn mørket, og gruppen gjentas.
+u-GgDx	Hvitt. På kartet skrives W bare for sektorfyr eller vekslende lys: uten fargebokstav er lyset hvitt.
+L1wR6K	Periode: 15 sekunder for en hel syklus, fra første blink i en gruppe til første i neste. Ta tiden for å identifisere fyret.
+mOmlwI	Høyde: lyskilden er 20 m over kartets referansenivå for høyder. Den brukes til å beregne hvor langt unna fyret ses.
+FTPxwY	Nominell rekkevidde: 12 nautiske mil ved 10 mils sikt. Om natten og i klarvær ser du det så langt bare hvis øyet er høyt nok.
+eup-jr	Den ytre ringen er gradert fra geografisk nord, slik meridianene på kartet: der leser og tegner du rettvisende kurser og peilinger.
+zebh2Q	Den indre ringen er dreid med misvisningen: pilen viser magnetisk nord, det et kompass uten deviasjon viser.
+jGrT0t	“3°10′W 2026 (8′E)”: misvisning 3°10′ vest i 2026, som endres 8′ mot øst hvert år. Korriger for inneværende år.
+NFFrYq	Geografisk nord
+cWaGRm	Magnetisk nord
+8hWYw7	Styrekompasset viser 050°: det er kompasskursen, regnet fra kompassets nord.
+hHZ4_7	Legg kompassets deviasjon til denne kursen (her 4° øst: + 4°). Du får magnetisk kurs: 054°.
+6CIwhD	Legg til stedets misvisning (her 6° vest: − 6°). Du får rettvisende kurs, den du tegner i kartet: 048°.
+ZcFEKO	Andre veien, fra kart til kompass, trekker du fra: kompasskurs = rettvisende kurs − misvisning − deviasjon. Øst positiv, vest negativ.
+7hFvQA	Kompassnord
+zMDhlc	Magnetisk nord
+xTo44S	Geogr. nord
+ROQfQN	Magn. kurs
+3QFL5Q	Magnetisk kurs
+DlnNxs	Rettv. kurs
+91USD-	Rettvisende kurs
+q-Nm44	Jern og strøm om bord avviser kompasset. Denne deviasjonen endrer seg med kursen: båten dreier, og massene dreier med den.
+nUfCxf	Den måles kurs for kurs på en kjent overettlinje: deviasjon = overettlinjens magnetiske peiling (kart) − peilingen lest på kompasset.
+rr1vfW	Kurven oppbevares ved kartbordet: gå inn med kompasskursen, les av deviasjonen. Et peilekompass holdt langt fra all metallmasse antas å være uten deviasjon.
+D8A9iK	Deviasjon
+WxgKha	Eksempel
+jhB21D	Baugen peker på rettvisende kurs, 070°. Men vinden skyver også båten sidelengs.
+cQWJRJ	Båten glir mot le: kjølvannet danner en vinkel med båtens akse. Det er avdriften, her 8°.
+7PGnuV	Kurs gjennom vannet = rettvisende kurs ± avdrift, alltid mot le side: 070° + 8° = 078°. Det er den du tegner i bestikkregningen.
+X8c6Dd	Strømmen flytter så hele vannmassen: kurs gjennom vannet + strøm = kurs over grunn. Se “Fartstrekanten”.
+XQxjOX	Kurs i vannet
+G72Otb	Finn landmerket to ganger: i virkeligheten og på kartet. Her fyret på odden.
+6jtu4P	Hold peilekompasset langt unna alt metall (vant, motor, telefon, briller) og sikt på merket over kompasshuset.
+lHjxT4	La kompassrosen falle til ro og les av under streken: 010° på kompasset. Noter klokkeslettet med en gang.
+sNNB2h	Før du tegner, legg til misvisningen (her 3° vest: − 3°): 007° rettvisende.
+NdpI2W	Velg tre landmerker avmerket i kartet, godt spredt: her vanntårnet, fyret og båken. Noter klokkeslett og logg.
+7gQH1U	Peil dem raskt etter hverandre, det tvers ut til slutt: 050°, 010°, 271° på kompasset.
+iomoIE	Korriger før du tegner: rettvisende peiling = kompasspeiling + deviasjon + misvisning. Her misvisning 3° vest (− 3°), ingen deviasjon: 047°, 007°, 268°.
+Q5UmzE	Cras-linjal: en kant på vanntårnet, pilen mot det. Før midten av den sørligste gradskiven til en meridian, drei til du leser 047°, og tegn utover mot sjøen.
+wIBuL1	Fyret: 007°. Linjen går nesten nord–sør: legg midten på en parallell og les tallet som står rett vei. To linjer krysser: et punkt, men ingenting kontrollerer det.
+aZFPZD	Tredje linje på båken: 268°. Den kontrollerer de to andre.
+bD0gx8	De tre linjene danner en liten trekant, feiltrekanten. Liten: noter posisjonen med klokkeslett. Stor: feil i avlesning, merke eller korreksjon, begynn på nytt.
+_gDuHM	To merker bak hverandre: her de to lysene ved innløpet. Så lenge de står forskjøvet, er du ikke på linjen gjennom dem.
+jfqmwk	Når du går videre, nærmer de seg hverandre…
+djCOD2	Den ene under den andre: du er på overettlinjen, helt sikkert og uten kompass. Det er den mest nøyaktige stedlinjen.
+3Do68y	I kartet står overettlinjens peiling: 020°. Sammenlign med kompasset: avviket, minus misvisningen, er deviasjonen på denne kursen.
+WybVmK	fremre
+N6elhY	bakre
+ypRbPG	På overettlinjen
+fH0fk_	Bare ett merke i sikte: peil det og tegn linjen. Du er et sted på den.
+pPcLag	Les ekkoloddet og før målingen tilbake til sjøkartnull: avlest dybde − tidevannshøyde. Her 22,6 m − 2,6 m = 20 m.
+FP0ARf	Der linjen krysser 20 m-kurven: en sannsynlig posisjon. Det er bare en anslått posisjon: den gjelder bare hvis bunnen faller tydelig og linjen krysser kurven godt.
+3D2ef8	Ekkolodd
+W4qVqH	Anslått posisjon
+2_-hl9	Bestikkpunkt
+Y3UjMY	Om natten i klarvær: før selve fyret ser man lysskjæret sveipe over himmelen over horisonten.
+_-fM6d	Fyret “dukker opp”: det vises tydelig i horisonten. Peil det straks, noter klokkeslettet, sjekk karakteren.
+5mbL_7	I det øyeblikket er avstanden til fyret 2,08 × (√lyshøyde + √øyehøyde): her 2,08 × (√9 + √2) = 9,2 nautiske mil.
+AervHx	Ta 9,2 minutter på breddeskalaen og tegn sirkelbuen med sentrum i fyret.
+vE_q_W	Peilingen skjærer buen: det er posisjonen din, å regne som anslått. Den forutsetter god sikt, svak sjø og lyshøyde korrigert for tidevannet.
+H6c4Fz	Lysskjæret
+yIPmqh	Selve lyset
+FL_n-q	Anslått posisjon
+JISt6z	10:00: bare ett merke. Peil det (037° rettvisende), tegn linjen, noter klokkeslett og logg.
+wkzxbJ	Hold kurs og fart: kurs 090°, 5 knop. På 30 minutter: 2,5 nautiske mil.
+0N4vxw	10:30: peil samme merke (357° rettvisende) og tegn den andre linjen.
+5SaO3l	Fra et vilkårlig punkt på den første linjen, sett av seilt kurs og distanse: 090°, 2,5 nautiske mil.
+0NHblN	Gjennom dette punktet tegner du en parallell til den første linjen: det er linjen “forflyttet” til 10:30.
+EnMiYT	Den krysser den andre linjen: din posisjon kl. 10:30. Den er ikke bedre enn kursen og distansen: feil anslått strøm eller avdrift forvrenger den.
+ENCDcy	Merket ligger 30° fra baugen (relativ peiling). Noter klokkeslett og logg, hold kurs og fart.
+DeRYvp	Når den relative peilingen er doblet, 60°, les loggen: 2 nautiske mil utseilt.
+ENXZHN	Trekanten har to like vinkler, altså to like sider: avstanden til merket er lik utseilt distanse, 2 nautiske mil.
+BbYubA	Spesialtilfellet 45° og så 90°: utseilt distanse er avstanden du passerer merket med tvers ut.
+gv2ieY	Begrensning: beregningen forutsetter kjent kurs og fart over grunnen. Strøm og avdrift forvrenger den.
+XliknP	Tvers
+LOx5LB	Uten merke eller GPS: hold jevn kurs og noter ekkoloddet med jevne mellomrom (her hver halve mil), ført tilbake til sjøkartnull.
+rxzdKA	På et gjennomsiktig ark tegner du kursen i kartets målestokk og fører dybdene inn langs streken.
+8_L2Ak	Legg arket nær den anslåtte posisjonen, med streken rettet som kursen, og skyv det uten å dreie til dybdene passer med kartets.
+8Fd39z	Siste punkt på arket gir en sannsynlig posisjon: en anslått posisjon. Den gjelder bare over en bunn med tydelige trekk; over flat bunn passer flere steder.
+vQn2GS	10:00: siste sikre posisjon, med en sirkel rundt. Noter klokkeslett, kurs og logg: bestikkregningen starter der.
+9plQy0	Tegn kursen gjennom vannet: rettvisende kurs 300°, minus 5° avdrift (vinden kommer fra styrbord): 295°.
+AQEa_Y	Distanse = fart × tid: 5 knop i 1 time, 5 nautiske mil tatt på breddeskalaen. Bestikkpunktet kl. 11:00 merkes med en halvsirkel.
+NMSF1s	Legg til strømmen: den setter mot 240° med 1 knop, altså 1 nautisk mil på en time. Det korrigerte bestikkpunktet merkes med en firkant.
+jPQLUN	Det er bare et anslag: tvilen øker med tid og distanse. Tegn den som en sirkel og korriger så snart en observert posisjon er mulig.
+B0ZWZO	ANSLÅTT
+jo0ZPU	Hver hele time: noter klokkeslett, kurs og logg, og før bestikkpunktet inn i kartet.
+HX3mc1	Ved hver endring av kurs eller fart: en linje i loggboken, et punkt i kartet.
+DOcYod	Etter hver observert posisjon: bestikkregningen starter på nytt derfra, og avviket fra bestikkpunktet viser hvor gode kurs, logg og strøm var.
+aegnDT	Og etter hver enkelt stedlinje. Legg til vind, barometer, seilføring: under en tur skriver appen denne loggen selv.
+_pq7dJ	Tegn ønsket kurs over grunnen, fra start mot målet: 038°.
+nqwicN	Fra start, sett av en times strøm: den setter mot 090° med 1,5 knop, altså 1,5 nautisk mil.
+kyVRUe	Fra enden av strømmen, med passeren åpnet til farten gjennom vannet (5 mil på en time), skjær kursen over grunnen.
+MGxLZm	Denne siden gir den rettvisende kursen du skal holde: 024°. Baugen peker opp mot strømmen så kursen over grunnen blir riktig.
+n-ncHP	Langs kursen over grunnen, fra start til skjæringspunktet: farten over grunnen, 5,8 knop. Så gjenstår å gå fra rettvisende kurs til kompasskurs (avdrift, misvisning, deviasjon).
+mWVy7S	For sterk strøm: umulig kurs
+yycVLA	Distanse = fart × tid. Med 5 knop i 30 minutter (en halvtime): 2,5 nautiske mil.
+QopW0e	Seks minutter er en tidels time: på seks minutter går man en tidel av farten. Med 5 knop: 0,5 nautisk mil.
+tAjlVF	Åpne passeren til 0,5 minutt på breddeskalaen, og “gå” langs kursen: ett skritt hvert sjette minutt.
+nO9wA0	Etter en overfart på bestikk vet du ikke på hvilken side du kommer inn. Sikt bevisst til den ene siden av innløpet, her øst.
+o265O8	Når du når kysten eller den valgte dybden, vet du hvilken vei du skal svinge: her til venstre. Følg 10 m-kurven med ekkoloddet på, til innløpet.
+6s_VDT	Sikringspeiling: en linje fra fyret lar Tennene ligge vest for seg. Så lenge du peiler fyret i mindre enn 348°, er du på den trygge siden.
+hfusJr	I tåke: sakk farten, hold utkikk med øyne og ører, lydsignaler, ekkolodd. Er du i tvil, hold deg til sjøs eller ankre, og vent.
+9wxG8u	Innløp
+LVYRKj	Siktet ved siden
+DiF1Zz	Trinn for trinn
+JeZlEQ	Trinn {1} av {2}
+Ot_hoG	{1} trinn: start avspillingen eller gå trinn for trinn.
+7bOkFq	Din tur: endre verdiene, så følger tegningen og resultatet.
+2n_zqj	Vind fra babord
+pGRHOx	Vind fra babord
+Tn_lDt	Vind fra styrbord
+BCOSF2	Vind fra styrbord
+egzIDk	Fart gjennom vannet
+3bPt0t	Avdrift
+6t0ioa	Strøm: setter mot
+RvsgXL	Strøm: fart
+rgbUBr	Startbredde
+tfZKhf	Startlengde
+ExIhZ-	Korrigert bestikkpunkt
+39fr2w	Usikkerhet (størrelsesorden)
+XrNqtC	Tvil: andel av distansen
+JZ4daH	Tvil: ukjent strøm
+0ya6SK	Umulige verdier: sjekk det du har skrevet.
+CFI8ih	båtens nettverk
+fdqUM0	magnetisk modell WMM
+V2NKvN	verdi fra innstillingene
+xG9ruj	Jeg søker
+F2GPeW	På 6 minutter
+34325o	Retning
+NvMcvv	Kompass → rettv.
+RAB2GF	Rettv. → kompass
+MspXkH	Startkurs
+aZ09e0	Kompassfeil (misvisning + deviasjon)
+ICrUs2	Misvisning foreslått av appen
+6qDq3l	Begrensning: deviasjonen avhenger av kompasskursen; hent den fra båtens kurve. Rund av til hele grader: man styrer ikke bedre.
+O4At__	Kartets misvisning
+B3Jc3W	Kartets årstall
+CjRwkq	Årlig endring
+7D8j6g	Ønsket år
+seXHqY	Begrensning: den trykte årlige endringen gjelder i noen år; deretter må du bruke et oppdatert kart eller en ny magnetisk modell.
+RvT8rb	Begrensning: avdriften avhenger av båten, seilingen, vinden og sjøen. Mål den på din båt (vinkelen mellom kjølvannet og midtlinjen) og noter den.
+EIMKTU	Begrensning: plan bestikkregning, gyldig for korte distanser. Tvilen er en justerbar størrelsesorden (bare én tallfestet kilde): den garanterer ingenting.
+YkaI4S	For sterk strøm til å holde denne kursen.
+vCh5vw	Rettvisende kurs å holde
+O53M_U	Begrensning: strømmen antas konstant på turen. Over flere timer må strømmen settes sammen time for time. Avdrift, misvisning og deviasjon gjenstår.
+cLr-7M	Utseilt distanse
+V11S9d	Avstand til merket ved andre peiling
+6FIEp0	Avstand tvers ut
+fbsFSP	Begrensning: kurs og fart over grunnen antas kjent og konstant mellom de to peilingene.
+0N8gCn	Første peiling (rettv.)
+3EwBXD	Andre peiling (rettv.)
+GEQ9fU	Første relative peiling
+0M8e2y	Andre relative peiling
+JGJzX7	Vinkelen er doblet: avstanden ved andre peiling er lik utseilt distanse.
+s-uvU-	Fyrets høyde
+v65jxW	Øyehøyde
+aerJsQ	Avstand når fyret dukker opp
+9vKf3Z	Begrensning: omtrentlig verdi (gjennomsnittlig refraksjon). Fyret ses bare på denne avstanden hvis lysrekkevidden der og da når dit; tidevannet endrer høyden; dønningen løfter og senker øyet.
+NEkrAf	Bowditch, The American Practical Navigator (NGA), ch. 3 “Nautical Charts”
+9Jm-lu	Bowditch, ch. 8 “Piloting”
+MQ6JkR	Bowditch (utg. 2019), ch. 9 “Dead Reckoning”
+9AFFt0	Bowditch, ch. 23, art. 2304
+_fY5N2	Bowditch, ch. 24 “The Sailings”, art. 2402, 2412, 2415
+Bo274m	IHO / SHOM, INT 1 (verk 1D), utg. 7
+T95QYx	F.-X. Ricardou, “Utiliser une règle Cras” (Bateaux.com / BoatsNews, 2023)
+9nbwbC	D. Willemsen og M. Wagener, navigasjonskurs (sailingissues.com), ch. 5
+_L_u1X	D. Burch (Starpath), “Ocean Dead Reckoning”
+WufjZY	I. Bárány, W. Steiger, S. Toledo, “The cocked hat” (2020)
+Kpm4Tc	D. Everitt, “Clearing bearings” (Practical Boat Owner, 2015)
+UGA9Mx	P. Strike, “Course to steer” (Yachting Monthly, 2022)
+Oen_ZJ	J. Morton, “Easy yacht navigation” (Yachting Monthly, 2024)
+QgarOO	Wikipedia “TVMDC”
+1cOKY6	Fransk Wikipedia “Cap (navigation)”
+IEgUsh	“Sea kayak navigation”, § 4.5.2; J. Jamieson, “Offset landfall” (2017)
+oOIbJ-	Fransk Wikipedia “Règle Cras”
+pn7ETJ	trekantens geometri (sinussetningen)
+VmLe8w	kortet “Hvor langt unna ses et fyr?”
+SImFdI	Huskeliste og regnehjelp: det offisielle, oppdaterte kartet, de nautiske publikasjonene og skipperens vurdering gjelder. En anslått posisjon forblir et anslag.
+8xYL-y	Naviger uten GPS på kartet
+b_Qp6z	Uten GPS: metoden
+IcZjn2	Tre vaner er nok: kunne lese kartet, føre bestikk hele tiden (kurs, fart, tid), og korrigere så snart en observert posisjon er mulig (peilinger, overett, lodd).
+MF_qEJ	Om bord, utenfor skjermen: oppdatert papirkart for området, en Cras-linjal eller gradskive, en passer med to spisser, en blyant, et peilekompass, en klokke og loggboken.
+RFnp4_	Bredde, lengde og avstander
+ypazRt	På et Mercator-kart er meridianene parallelle, og breddeparallellene ligger lenger fra hverandre jo høyere bredde: en kurs med fast retning er der en rett linje.
+fEhYLi	Ett breddeminutt er svært nær en nautisk mil: breddeskalaen på sidene er avstandslinjalen. Man måler i høyde med egen posisjon, for skalaen endrer seg fra nederst til øverst på kartet.
+1mDy26	Se også: raske omregninger
+MXHf69	Dybdetall, dybdekurver og bunnforhold
+yxjK_S	Dybdene regnes fra sjøkartnull; høydene på fyr og landmerker fra et annet nivå, høydedatumet. Kartet oppgir begge.
+QfI8Zl	Et dybdetall er fra oppmålingstidspunktet: over bevegelig eller gammel oppmåling, hold margin.
+VrOjlw	Se også: vanndybde og klaring under kjølen
+2BJimm	De viktigste karttegnene
+eioAWF	Tegnene i sjøkart er standardiserte: INT 1 viser dem alle. Ha den om bord sammen med kartet.
+aEXcgQ	Fiktivt kart tegnet til øvelsen: på et ekte kart må du også lese tittelen, advarslene og datoen for siste rettelser.
+IuOe9V	Lese teksten ved et fyr
+pk3SWl	Eksempel: Fl(3) W 15s 20m 12M. På kart i liten målestokk forkortes teksten: høyden forsvinner først, deretter perioden.
+8ZasqY	Se også: hvor langt unna ses et fyr?
+iPEFUi	Kompassrosen og misvisningen
+sI0jHj	Misvisningen endres fra sted til sted og fra år til år: les den på den nærmeste rosen til din posisjon.
+bvRoug	Rettvisende, magnetisk og kompasskurs
+Sizrne	Tre nordretninger, tre kurser: kartet arbeider med rettvisende, kompasset viser sin egen. Fra kompass til kart legger man til deviasjon og så misvisning, øst positiv, vest negativ; fra kart til kompass trekker man dem fra.
+oadNCV	Huskeregel på engelsk: “Can Dead Men Vote Twice At Elections”: Compass, Deviation, Magnetic, Variation, True, Add East. Fra kompass til rettvisende legger man til øst.
+GMHSZr	Deviasjonskurven
+lqACrA	Eksempelkurve, oppdiktet: din båts kurve ser ikke slik ut. Lag den på nytt etter enhver endring om bord (elektronikk, motor, metallgjenstander nær kompasset).
+PiHHPt	Avdrift, kurs gjennom vannet, kurs over grunn
+Rsgu4O	Vinden får båten til å gli sidelengs: det er avdriften. Strømmen flytter selve vannet. Den ene etter den andre fører fra rettvisende kurs til kurs over grunn.
+dWr1L1	Se også: fartstrekanten
+78dDJf	Peile et merke med kompass
+m6_T98	En peiling er vinkelen mellom nord og retningen til merket, sett fra båten. Tegnet i kartet fra merket gir den en linje du befinner deg på.
+IovKZE	Posisjon med tre peilinger
+8o_1WI	Tre merker med god spredning (ideelt ca. 60° eller 120° mellom dem); med bare to, sikt på nær 90°. En bøye kan ha flyttet seg: velg heller faste merker.
+X9w_45	Feiltrekanten forteller ikke alt: den sanne posisjonen kan ligge utenfor (med feil uten skjevhet ligger den inni bare én av fire ganger). Nær en fare skal du regne deg i hjørnet nærmest faren.
+tl2YAS	Overett: linjen uten kompass
+EfefGb	To merker avmerket i kartet, sett bak hverandre, plasserer deg på linjen gjennom dem. Ingen instrumenter, ingen korreksjon: det er også den beste kompasskontrollen.
+23x9aC	Kryss overettlinjen med en peiling eller en dybde for å få en posisjon.
+3rrGXV	Peiling og dybde
+JJYuzJ	Når bare ett merke er synlig, gir ekkoloddet en opplysning til: dybdekurven du befinner deg på.
+Ugie9C	Fyret som dukker opp: peiling og avstand
+O_mqUM	En peiling og en avstand til samme merke gir en posisjon. Avstanden kan komme fra et fyr som passerer horisonten; det gjelder også når det går ned idet du fjerner deg.
+uXhOaw	Løpende peiling
+injj1u	Ett merke er nok hvis man peiler det to ganger, noen titalls minutter fra hverandre, og kjenner kursen og distansen i mellomtiden.
+hwdGg2	Dobling av vinkelen, avstand tvers ut
+2j_HKL	To relative peilinger av samme merke og utseilt distanse mellom dem gir avstanden til merket, uten å tegne noe.
+r1kL6u	Loddlinje
+fSgxrk	En rekke dybder målt underveis tegner bunnprofilen: den sammenlignes med kartet.
+k6NRgT	Bestikkpunktet
+w3ZmsH	Kurs, fart og tid siden siste sikre posisjon gir bestikkpunktet; korrigert for avdrift og strøm er det det korrigerte bestikkpunktet.
+17bhmC	Størrelsesorden på tvilen, justeres etter båten: omtrent 5 % av utseilt distanse, pluss en ukjent strøm på omtrent en halv knop. Bare én tallfestet kilde: det er ingen garanti.
+A4EZ31	Føre bestikk
+COOWeQ	Et bestikk er ikke bedre enn hvor jevnlig man noterer. Uten notatene er det umulig å gjenskape ruten når elektronikken dør.
+axNuig	Åpne loggboken
+zx3oas	Kurs å styre i strøm
+IUJlZh	For at kursen over grunnen skal bli riktig, må baugen peke opp mot strømmen. Trekanten bygges for én time, i kartets målestokk.
+yqlvDo	Fart, distanse, tid
+ML7Y38	En knop er en nautisk mil i timen: distanse (nautiske mil) = fart (knop) × tid (timer).
+5Zu2Uw	Anduve land uten GPS
+TJE6Xm	Anduvningen er tidspunktet der bestikket er eldst og kysten nærmest: forbered den før du er der.
+SM7ZxK	Se også: lydsignalene
+lU3MSI	Kartnavigasjon
+85c7BW	Naviger uten GPS
+M5XWbq	Tegnehjelp: det offisielle, oppdaterte kartet og skipperens vurdering gjelder. En anslått posisjon er et anslag.
+oZRLNu	Peilinger
+EQE4IH	Bestikk
+EsUIyW	Trykk på merket i kartet
+2-NU5R	Trykk på merket i kartet…
+C98yaD	Avlest peiling
+os-sok	Referanse
+WdKPJo	Kompass
+6kEomO	Tegn linjen
+Ewn_Ij	Velg først merket og skriv inn peilingen.
+Hy6iab	Én linje: du er et sted på den. Legg til et merke til.
+74XshG	Posisjon fra 2 peilinger (ingen kontroll: legg til et tredje merke om mulig)
+MV1TX5	Posisjon fra 3 peilinger, midten av feiltrekanten
+yXHQwI	Feiltrekant
+tnIi6t	Nesten parallelle linjer: ingen pålitelig posisjon.
+ElLNeE	Lagre som observert posisjon
+_-JoLc	Slett linjene
+MJF9Q5	Observert posisjon lagret
+OQ9H-X	og notert i turloggen
+gIVGgX	Observert posisjon
+Mx-bJU	OBS
+lLmV85	ANSLÅTT
+1uxoID	Start for bestikket
+ANP2bA	Siste GPS-posisjon
+kzW6sA	Siste observerte
+-s_ZBy	Trykk på kartet
+pnaru2	Ingen startposisjon: velg en.
+hBX-w3	GPS
+jHub4Q	observert posisjon
+R4SbWl	valgt punkt
+_reHZj	bestikkpunkt
+Fg8VWO	Foreslått av båtens instrumenter
+XbYwod	Bruk disse verdiene
+dXhtP4	rettvisende kurs
+16xGrp	fart gjennom vannet
+5uDDg4	Start bestikket
+pCWkA_	Ny kurs eller ny fart
+nQYvHY	Noter i loggen
+JyLugQ	Stopp bestikket
+atfemi	ANSLÅTT posisjon
+ohaNYL	tvil
+M9Q2ec	Ingen tur pågår: beholdes i denne modusen og i sikkerhetskopien.
+2FXTJX	Notert i loggen.
+3zDa8M	Ingen GPS-posisjon på {1} min.
+JolnhJ	Naviger med bestikk
+IWFr4u	Bestikket er korrigert til den observerte posisjonen.
+tzU0eq	størrelsesorden
+KR2_bX	Kart › “Naviger uten GPS” (under “⋯” på telefon) åpner et sammenleggbart panel med to faner. “Peilinger”: trykk på et merke i kartet, skriv inn avlest peiling (kompass eller rettvisende: korreksjonen for deviasjon og misvisning vises), linjen tegnes; to eller tre linjer gir posisjonen og “feiltrekanten”, som du kan lagre som observert posisjon.
+1bc41z	“Bestikk”: fra siste GPS-posisjon, en observert posisjon eller et punkt du trykker på i kartet, flytter appen et ANSLÅTT punkt med kursen, farten, avdriften og strømmen du skriver inn (kurs og fart fra instrumentene foreslås, men brukes aldri automatisk). Det tegnes som et fiolett kvadrat med en tvilssirkel som vokser; tvilen er en justerbar størrelsesorden, ingen garanti. En ny observert posisjon korrigerer bestikket.
+58tQmo	Når GPS-en er taus i mer enn ett minutt, foreslår appen denne modusen uten noen gang å åpne den selv. Observerte og anslåtte posisjoner går inn i loggen for turen som pågår og i JSON-sikkerhetskopien. Alt virker uten nett. Tegnehjelp: det offisielle, oppdaterte kartet, de nautiske publikasjonene og skipperens vurdering gjelder. Metodene forklares i Hjelp › Sjømannshåndbok › Kartnavigasjon.
+ImsF2C	Legge til i lite vind
+4Z5iOK	Legge til (kai eller brygge)
+rzhj81	Ledig kai, lite vind og strøm
+5YWbuN	Fendere i riktig høyde på kaisiden
+CGhLyc	Fortøyninger klare, ført utenpå rekka
+Mf73Je	Alle kjenner oppgaven sin; ingen hopper i land
+t6nk6A	Gå sakte inn med en vinkel på 20 til 30 grader.
+JiTO5c	sakte forover i korte støt
+jGJ8ap	midtstilt
+EC7fwf	skipper
+Ru7LVI	Omtrent en halv båtlengde unna, rett opp mot parallelt.
+kfyEhV	bort fra kai
+CE2qLj	Brems i revers; båten stopper langs kaien.
+tL88NF	revers
+Z7SQsm	Sett først midtskipsspringen (eller akterenden), deretter endene.
+UEamBW	mannskap
+01w__G	Midtskipsspring
+atZyPO	Baugende
+Pv18g3	Akterende
+VYIf_t	Båten dreier om et punkt aktenfor masten: retter du opp tidlig, slår ikke hekken i kaien.
+RNiM2L	Med høyregående propell trekker reversen hekken mot babord: gunstig med babord side til kai.
+RK0c_f	Komme inn for fort
+9gfeNl	Rette opp for sent
+wMKfkt	Gå ut igjen forover og begynn på nytt.
+k5O747	Legge til med vind fra kaien, midtskipsspring
+6vxRpC	Vinden blåser fra kaien og ut
+_mH5c9	Klampe midtskips
+l31U6V	Spring klargjort dobbelt, fra midtskips til en vinsj
+O486YO	Gå mer bestemt inn, med 30 til 45 grader, mot stoppunktet.
+B-y1lw	sakte forover
+3tzNJk	Rett opp og brems helt inne ved kaien; legg springen over klampen på kaien aktenfor midtskips.
+h9zCq6	Sett sakte forover mot springen, roret litt bort fra kai: båten legger seg inntil kaien.
+DPRlKo	Behold motoren i gir, sett på endene, og sett så i fri.
+-9wqgS	Propellskyvet drar i springen aktenfor klampen; dreiemomentet presser båten inntil, og roret holder den parallell.
+9HBJLw	Springen må være satt kort før du setter i gir.
+CAE5Js	Ror mot kai: hekken går ut
+f-j58R	Spring for lang
+G0vIJ1	Kast loss springen, gå ut og gjør et nytt, mer bestemt anløp.
+cj5M2K	Legge til med vind fra kaien, uten klampe midtskips: hekken først
+2ceyHM	Vind fra kaien, ingen klampe midtskips
+DbhyzL	Stor fender på låringen, kaisiden
+PaAqkv	Kom inn i revers, med tydelig vinkel mot kaien.
+v_BGIB	sakte akterover
+KGuaa6	Før låringen nær kaien og legg akterenden på.
+q4oHH1	Fortøyningen belagt, sakte forover med ror mot kai: baugen går inn.
+olUC2m	mot kai
+rT2opP	Sett på baugenden og springene.
+iHlAD0	Baugen, svært utsatt for vinden, kan ikke styres så snart farten avtar; derfor festes hekken først.
+KkLmTL	Prøv ute på åpent vann hvilken vei reversen trekker.
+Oa8YXJ	Komme inn parallelt og miste baugen
+EkBxdg	Kast loss og gå ut forover.
+YW2Qcs	Legge til med pålandsvind: la båten drive inn
+3OiVwd	Vinden blåser inn mot kaien
+MlLkTS	Mange fendere
+aUup_r	Doble fendrene
+TfIYBf	Gå langs kaien med omtrent halvannen båtbredde avstand.
+zuAWjO	Stopp parallelt, rett utenfor plassen.
+B3F0xC	La vinden føre båten inn; korriger baugen med små støt på motoren.
+Jgy9Wt	Når båten hviler på fendrene, sett på fortøyningene.
+d-NLos	En seilbåt uten fart legger seg tvers og baugen faller fortest; stopper du med baugen litt ut, legger den seg flatt inntil.
+MPd_RJ	Stikk aldri en arm eller et bein mellom skrog og kai.
+DhV-hY	Stoppe for nær: baugen treffer først
+rtR0gn	Før det er for sent, sett forover med ror fra kai for å komme ut.
+312gru	Legge til med pålandsvind: akterenden først
+0Pj1Gs	Vind som presser inn, trang plass
+kwoevp	Stor fender på låringen
+VnNron	Kom inn slik at hekken når kaien før baugen (bestemt ror bort fra kai).
+dSnjWi	Legg akterenden på fra cockpiten.
+sl3AH7	Vinden strammer akterenden og legger baugen forsiktig inntil.
+F2Y55s	Sett på de andre fortøyningene uten hast.
+QklgHl	Pålandsvinden setter strekk i den første fortøyningen og holder båten i ro mot kaien.
+00ETaR	Beskytt låringen.
+00GBpz	Begynne foran: hekken går ut med propellen
+Dh3mP1	Gå ut akterover på akterenden lagt på slipp.
+NSNsC-	Legge til med vind forfra
+n_S6Ju	Vind langs kaien, forfra
+-qfMEZ	Gå inn mot vinden: farten kan styres fint.
+U_Xkg3	Rett opp og stopp langs kaien.
+Lb801Z	kort revers
+MwK1dn	Sett først baugenden (eller akterspringen): den hindrer at båten går bakover.
+QxTv3e	Legg til akterenden og springene.
+R-XMNc	Akterspring
+JXrrq6	Motvinden bremser båten; den første fortøyningen må holde den fra å gå bakover.
+cOJGXY	Baugen kan bli drevet ut: ikke nøl.
+q3f5wv	Feste hekken først og la baugen gå ut
+KkOoFp	La båten sige ut på åpent vann og begynn på nytt.
+2AWeOH	Legge til med vind aktenfra (når man ikke kan komme mot vinden)
+adWsRC	Vind langs kaien, aktenfra
+CLySXI	Sjekk først om det er mulig å legge til den andre veien, mot vinden
+QF83hz	Gå inn på tomgang, ofte i fri: vinden gir nok fart.
+d3TWvG	Brems tidlig og bestemt i revers.
+XVSfNq	Legg først på midtskipsspringen eller akterenden: den holder båten fra å gå forover.
+OH-7HT	Sett på resten.
+MbpwFn	Med vinden i ryggen er det bare en fortøyning som går bakover, som stopper båten.
+NqrrNg	Farten over grunnen er høyere enn den virker.
+grtVnk	Bremse for sent
+aSco59	Feste baugen først: hekken svinger ut
+Ga1OM4	Gå ut forover og kom tilbake mot vinden.
+TcG8qm	Legge til med strøm langs kaien
+FHzb01	Merkbar strøm parallelt med kaien
+SgljF7	Kom alltid inn mot strømmen
+7Cpv1O	Still deg mot strømmen utenfor plassen, med nesten null fart over grunnen.
+k9kN4_	forover etter strømmen
+NeleE1	Åpne vinkelen mot kaien bare litt: strømmen skyver båten sidelengs inn.
+7wkWyp	Helt inne ved kaien, rett opp og hold null fart over grunnen.
+cT9A_u	Sett på baugenden og akterspringen, og gi deretter forsiktig av på gassen.
+NyiCwG	Mot strømmen har roret vannstrøm selv om båten står stille i forhold til kaien.
+Q--Nbs	Strømmen betyr ofte mer enn vinden: sammenlign dem.
+b7CzQ5	Komme inn med strømmen
+uo1Onl	Gi gass, gå ut mot strømmen og begynn på nytt.
+bEErwv	Inn i en luke mellom to båter, forover på spring
+MMIuHy	Kort plass (1,3 til 1,6 båtlengder)
+h8AA3r	Baugfender
+7DkrzY	Fender i baugen
+WLHCeI	Passer nær hekken på båten bak, med 30 til 40 grader.
+g9ty-Y	Sett baugen mot kaien og legg på en spring fra baugen og akterover.
+2x4e4r	Meget sakte forover, ror bort fra kai: hekken går inn i plassen.
+YKaM3v	Sett på endene og sett i fri.
+V-zl8g	Forspring
+8RlQof	Springen stopper framdriften; propellstrømmen mot roret skyver så hekken inn mot kaien.
+LUl17l	Baugrekkverket kan treffe en høy kai.
+hU5jzT	Gå for langt inn: ikke mer plass til å dreie
+2gWdZd	Kast loss springen og rygg ut.
+kE9soC	Inn i en luke akterover
+bmFhr7	Kort plass, ingen gunstig hjuleffekt
+c7oFsE	Trygg i revers
+P8Hff6	Legg deg parallelt med båten foran, en meter unna.
+_Qw_0h	Rygg med hekken vinklet inn mot plassen.
+sBpyKL	Når baugen har passert båten foran, gi motror for å få baugen inn.
+rP6TXn	Stopp med et lite støt forover og fortøy.
+qCI48i	kort forover
+rNEKgz	I revers flytter dreiepunktet seg bakover mot cockpiten: hekken kan plasseres nøyaktig.
+YwZLfr	Hold øye med baugen og båten foran.
+Q0y0tV	Tro at roret virker fra første øyeblikk i revers
+_VRCho	Gå forover tilbake til utgangspunktet.
+JYKBcK	Legge til med baugpropell
+FapenY	Baugpropell montert
+erQ6AX	Baugpropell, ladede batterier
+aDmth2	Gå inn med liten vinkel.
+9dgY_O	Rett opp og brems.
+KjjK4Z	Legg baugen inntil med små støt på baugpropellen.
+vJHPq2	Sett på akterenden, så baugenden.
+ciegPi	Baugpropellen flytter baugen uten at båten trenger fart.
+am9Yub	Korte støt: elmotoren blir fort varm.
+RDc_Jq	Stole på baugpropellen i sterk vind
+Rkgqrg	Gå tilbake til springteknikken.
+6ElKm3	Legge fra med vind fra kaien eller stille
+lTTUML	Legge fra en kai
+tZFUOx	Vinden hjelper deg ut
+rm6d0m	Varm motor, fri vei ut, vind- og strømretning sjekket
+PT4Emd	Fortøyningene lagt på slipp (tilbake om bord) før du kaster loss
+F5XWcH	Helst ingen i land
+K9EZim	Kast loss springene, behold endene på slipp.
+dGojw2	Kast loss begge endene; ta baugen først for å gå ut forover.
+G2qVgX	La vinden føre båten ut.
+FAcyYZ	Sakte forover, liten vinkel ut fra kaien.
+qKQx-O	Vinden gjør jobben; vent med å svinge til det er plass til hekken.
+HqYaSE	Gi ror forsiktig: hekken går mot kaien når man svinger.
+ymX_gb	Svinge for hardt med en gang
+ZF-2-I	Gå tilbake til fri og la båten drive lenger ut.
+7nIlUR	Legge fra på forspring (ut akterover)
+L4pdHX	Vanlig tilfelle, svak vind eller moderat pålandsvind
+QncPpm	Fender på stevnen
+wEk1-d	Klampe i baugen
+-vnaMg	Stor fender forut, kaisiden
+g7KC-O	Behold bare forspringen, på slipp.
+U6lyxu	Sakte forover, ror mot kai: hekken går ut.
+-kvdUr	Fortsett til 30 til 45 grader, etter vinden.
+wnUj-7	Fri, kast loss springen uten å la den henge ut mot propellen.
+Ao5VWl	Bestemt revers for å komme ut før vinden legger båten tilbake.
+OK3nef	Springen virker som en vektarm foran; propellstrømmen mot det utslåtte roret skyver hekken ut.
+v9DN5K	Springen må kunne løpe fritt: ingen knute i enden.
+5sDnHS	For liten vinkel
+GCMjBS	Springen i propellen
+U-Jnqs	Setter springen seg fast: fri, la båten sige tilbake, løsne den og begynn på nytt.
+1EAis9	Legge fra på akterspring (ut forover)
+aD5ehU	Svak vind eller motvind
+IwG6bt	Fender på låringen
+Zy6A8s	Fender på låringen, kaisiden
+_f9Bb3	Behold bare akterspringen, på slipp.
+4caUgM	Sakte akterover, roret midtstilt: baugen går ut.
+5VxEtc	Ved 30 grader: fri og kast loss springen.
+pHnasx	Sakte forover, uten brå rorutslag.
+Sisjea	Skyvet akterover, ved siden av festepunktet, gir et dreiemoment som åpner baugen.
+ihO0Wh	Hekken, nær kaien, kommer nærmere hvis man gir mye ror bort fra kai.
+FEV16j	Styre bort fra kaien for tidlig
+ZJcswg	La båten sige tilbake og gå over til forspringen.
+fubPFi	Legge fra når vinden presser hardt inn
+5U_GrL	Frisk tverrvind inn mot kaien
+aV9dg4	Stor fender på stevnen
+kgBXEo	Vinsj til springen om nødvendig
+0qf4eT	En akterende beholdes alene først og slakkes så
+0iEfDC	Kast loss alt unntatt akterenden, vent til den ikke lenger har strekk, og klargjør så forspringen.
+LA71Ew	Forover på spring, ror mot kai; øk gassen gradvis.
+enFeT6	kraftig forover
+xhjD95	Sikt på stor vinkel, 45 grader eller mer.
+kPQqRd	Kast loss og gå ut i bestemt revers, mot vinden.
+wcwy5l	kraftig akterover
+D4S2Ob	Går du ut akterover og nesten mot vinden, byr båten ikke lenger på siden.
+ZivOTI	Stort strekk i springen: stå ikke i linje med den.
+VuzZ8M	Nøle etter å ha kastet loss
+zJaCZN	Gi opp, fortøy igjen og vent til det løyer, eller be om hjelp.
+lXTEYA	Legge fra med vind forfra: vinden åpner baugen
+irLuGM	Motvind langs kaien
+Y1ow8G	Behold bare akterspringen og baugenden.
+1vjXvI	Kast loss baugenden og la baugen gå ut.
+btRnBn	Kast loss akterspringen.
+RFUvW6	Sakte forover.
+BDuQY_	Vinden fra siden på baugen får den til å falle ut av seg selv.
+ePOMeN	Sette i gir før baugen er langt nok ute
+G8_tNn	Ta springen igjen og få baugen inn med motoren.
+Tl-yiI	Legge fra med vind aktenfra: vinden åpner hekken
+oRtKQo	Vind aktenfra langs kaien
+T5wcEo	Behold forspringen og akterenden.
+uzKb_l	Kast loss akterenden: vinden fører hekken ut.
+Psjr87	Kast loss forspringen.
+KOLTAY	Sakte akterover til du er klar.
+H-BWhd	Vinden aktenfra skyver hekken ut så snart den er løs, mens baugen holdes igjen.
+Q_y6BM	Fenderen på stevnen må bli på plass.
+rN8uue	Gå ut forover: vinden fører deg tilbake mot kaien
+XuCNbK	Sett på akterenden igjen og begynn på nytt.
+3_wTZk	Gå forover inn til en utligger, midtskipstrosse
+STqAfh	Utligger- og boksplasser
+zew5vC	Svak vind eller vind langs plassen
+l_cME0	Fendere på begge sider, pluss en på stevnen
+-tsD3M	Midtskipstrosse klar, lagt dobbelt
+mKvZu3	Finn klampen ytterst på utliggeren
+httDBO	Kom sakte inn og ta svingen vidt nok til å gå rett inn.
+NzGjb6	innover
+Sqkowi	Gå rett inn; ytterst på utliggeren legger du midtskipstrossen over klampen.
+VI4gVo	meget sakte forover
+BGjrMX	Meget sakte forover mot denne trossen, ror bort fra utliggeren: båten retter seg opp og stopper.
+Z8tz0J	bort fra utliggeren
+7SS9rw	Sett på endene og sett så i fri.
+BZdilt	Midtskipstrosse til enden av utliggeren
+kSt0rV	Andre baugende
+YMkc77	Holdt midtskips og skjøvet av propellen blir båten liggende inntil utliggeren uten å gå framover.
+kOivJ8	Korte utliggere er skjøre ytterst.
+Mn8TAb	Hoppe i land
+fQoNHh	Gå inn på skrå
+mrCN-v	Kast loss, rygg rett ut og begynn på nytt.
+5Ubk1-	Utligger med tverrvind fra utliggeren
+cmWRJi	Vinden skyver deg bort fra utliggeren
+IUxPyN	Kom inn i en sving fra lo side, nær enden av utliggeren.
+hnCi-r	Gå inn med litt fart, tett langs utliggeren.
+jA4-of	Legg straks midtskipstrossen på enden av utliggeren.
+t7Z6bG	Sakte forover mot trossen: båten går tilbake til utliggeren til tross for vinden.
+xwE4fY	Sett på ender og springer.
+FHwTQI	Én trosse midtskips med motoren forover erstatter to mannskap som skulle holdt i endene.
+4TgSPq	Vær rask: vinden driver baugen ut.
+Tzz9yn	Feste baugen først
+dMl8tt	Rygg bestemt, gå ut mot vinden og begynn på nytt.
+sHW6Is	Utligger med vind inn mot utliggeren
+qz0mf8	Vinden presser deg mot utliggeren
+fBhZHP	Fendere på utliggersiden
+Vn4kBa	Gå inn på motsatt side av utliggeren, i lo halvdel av plassen.
+UdGobQ	Gå rett fram uten å nøle.
+P6CFrM	Brems og la vinden legge båten mot fendrene.
+5Gn_-P	Sett på fortøyningene.
+DKwWc2	Vinden fører selv båten til utliggeren: det holder å starte fra lo halvdel.
+-M-xBi	Pass på nabobåten i lo.
+9QztG8	Streife enden av utliggeren på vei inn
+_lpQGk	Rygg rett ut midt i den ledige naboplassen eller ut i leia.
+igSeq7	Gå akterover inn til en utligger
+Nn3qWk	Plassen synlig, hjuleffekten tatt med
+XT0mjA	Gå litt forbi plassen forover og stopp.
+zKMwRl	Få fart akterover, og når roret virker, rett inn hekken mot plassen.
+y2dAhk	Rygg rett inn; legg midtskipstrossen på enden av utliggeren.
+g1IsKy	meget sakte akterover
+68bANC	Brems med et støt forover og fortøy.
+n-uYp1	Midtskipstrosse
+geKCUO	I revers med litt fart styrer roret godt, og baugen følger vinden uten overraskelser.
+AqXYkc	Hold godt i roret: akterover kan det slå ut av hånden.
+JhFvWV	Prøve å styre uten fart
+bk4fv4	Gå forover igjen ut i leia.
+Ov-I_r	Rygge ut fra en utligger i lite vind
+U7XsbK	Vanlig tilfelle
+FrB0F6	Kast loss endene, behold en midtskipstrosse på slipp.
+yfkCiU	Sakte akterover, kast loss så snart båten går rett.
+KPjByH	Gå rett ut til baugen er klar av enden på utliggeren.
+QTx-Ke	Sving, og gå så forover.
+i1OcGN	etter hvilken vei du skal ut
+IP0Nhr	Så lenge baugen ikke er ute, rygger man rett: svinger man for tidlig, tar hekken eller baugen i.
+vkRe3I	Regn med hjuleffekten når du starter i revers.
+eVCglW	Svinge for tidlig
+CHzKAB	Fri, gå så forover inn på plassen igjen.
+_Xk3sz	Forlate en utligger i tverrvind
+3HYblg	Tverrvind på plassen
+w2pUb8	Fendere på le side
+QHb-6m	Avgjør hvilken vei baugen vil falle, og gå ut deretter
+BdMB2X	Behold én trosse i lo på slipp, kast loss resten.
+ll5-OY	Kast loss i siste øyeblikk og rygg bestemt.
+d1vQEo	La baugen falle av mot le når enden av utliggeren er passert.
+gAZ2K3	Fortsett akterover hvis leia er trang, og gå deretter forover.
+FLSPO8	Farten begrenser avdriften; baugen, som vinden tar med seg, hjelper til å styre ut.
+-V_kJA	Sjekk naboen i le.
+c90FfK	Gå ut for forsiktig
+9UJM5W	La båten legge seg på naboens fendere mens du setter på en trosse igjen.
+H1lAkW	Gå forover inn i en boks med påler, lite vind
+vNlq6t	Nederlandsk eller tysk boksplass, lite vind
+pvESnf	To aktertrosser kveilet med en stor løkke, akter
+gHZ80Q	To baugtrosser klare ved stevnen
+Uk21if	Fendrene inne for å passere pålene, klare til å settes ut igjen
+CYqBCW	Finn pålen i lo
+B0R01y	Kom foran boksen og gå sakte rett inn mellom pålene.
+4zEPLH	Når pålene passeres, i høyde med cockpiten, legg de to aktertrossene over.
+t10aK5	La aktertrossene løpe til brygga og brems med dem eller med revers.
+EQLLy1	Sett på baugtrossene, lo først.
+QUJmFM	Juster de fire trossene og sett ut fendrene igjen.
+VTWE_D	Aktertrosse til lo påle
+LcLVv6	Aktertrosse til le påle
+AVaPWX	Baugtrosse i lo
+k2QNUG	Baugtrosse i le
+ywxuVI	Aktertrossene holder og sentrerer båten før den treffer brygga.
+yPcS3J	Ingen trosse må slepe nær propellen.
+Hmr_Ij	Glemme en aktertrosse: for sent når man er inne
+W-wrRH	Rygg rett ut og begynn på nytt.
+GEhi_C	Boksplass med tverrvind: lo påle først
+8N5rOQ	Tverrvind ved boksen
+oRORlM	Klampe i lo akter innen rekkevidde fra rattet
+cM1j42	Kom om mulig inn mot vinden, tett inntil lo påle.
+KvtwWO	Legg aktertrossen over lo påle.
+kVO7ZN	mannskap eller rormann
+uOQeI9	Gå inn med litt fart; brems med trossen før brygga.
+Z9NZmn	Sakte forover mot trossen belagt på klampen, styr for å holde midten.
+S8FDQN	korriger mot vinden
+2WdtNF	Sett på baugtrossen i lo, så i le, så den andre pålen.
+YEHgjz	Holdt i lo påle og skjøvet av propellen ligger båten stabilt midt i boksen.
+IPmXjI	Ikke stopp mellom pålene: uten fart svarer ikke roret.
+NyeHVE	Ta le påle først
+RenkIA	Stoppe for tidlig
+ixnfXM	Rygg mens du tar inn trossen, og gå ut mot vinden. Nødløsning: legg deg godt beskyttet inntil naboen i le og hal deg derfra.
+8kwe9I	Boksplass: to springer på lo påle
+YY9Aua	Tverrvind, to om bord
+wQaLU2	Ha begge trossene klare i høyde med cockpiten
+VPoLAq	Kom opp til boksen tett inntil lo påle.
+53CC_D	I høyde med cockpiten, legg begge trossene på lo påle.
+yMDpGg	Gå inn og kontroller baugen med den ene og hekken med den andre.
+4bAkaj	Ta baugtrossen til brygga, deretter aktertrossen i le.
+rfr00m	Trosse fra pålen til baugen
+PHJ8EG	Trosse fra pålen til hekken
+MirWAt	Aktertrosse i le
+3n2I-Q	Med begge ender festet til samme påle i lo kan vinden ikke lenger legge båten tvers.
+dsEN1E	Juster stadig lengden på begge trossene.
+YmFsOj	La en trosse komme under skroget
+mngWWQ	Rygg ut med begge trossene og begynn på nytt.
+FRjYCH	Gå akterover inn i en boks med påler
+VI6qQc	Man foretrekker hekken mot brygga
+m0YOTF	Her går trossene til pålene fra baugen
+qbsWCK	Gå forbi boksen forover, og få så fart akterover.
+hsMoxW	forover, så akterover
+GZ_RrT	Rett inn og gå mellom pålene; legg lo baugtrosse over når stevnen er ved pålen.
+Xj6ZhG	Fortsett akterover; legg over på den andre pålen.
+JTwUBf	Brems med forover og ta aktertrossene til brygga.
+oAyql2	Baugtrosse til lo påle
+UYEbi1	Baugtrosse i le
+AXxUHh	Aktertrosse i lo
+KY7VCS	Aktertrosse i le til brygga
+e78-5Y	Roret styrer i revers; pålene holder deretter baugen.
+ir4T4j	Ror og autopilot nær brygga: stor fender akter.
+T0sGUx	Slå roret i brygga
+0cMiMd	Gå ut forover igjen og ta inn trossene.
+iWcNCK	Forlate en boksplass i tverrvind
+WzkIWm	Fendrene inne eller under oppsikt
+h23_Ry	Begge lo trosser på slipp
+wNKUyv	Kast loss trossene i le først (baug og påle).
+fE11oz	Sakte akterover mens du tar inn trossen til lo påle; kast loss baugtrossen.
+pj8uBS	Rygg rett ut til lo påle ved hjelp av trossen.
+Zy1p-0	Slipp påletrossen og rygg ut med nok fart.
+-wPsG6	Når du er klar, sving og gå.
+gcIZcl	Lo trosse hindrer avdrift inn på naboen så lenge båten er mellom pålene.
+ekSKrg	Trossen du kaster loss, må ikke slepe.
+pn4w6o	Kaste loss lo side først
+0vBHG0	Sakte forover og tilbake til brygga på lo trosse.
+0cuZBn	Gå ut av en boks ved å dreie rundt lo påle
+74nG51	Trang lei, man vil ut mot vinden
+Tpqdz1	Fender mot pålen
+95eoCZ	Kast loss baugtrossene og le side; rygg rett ut mens du tar inn lo påle.
+mMbYOS	Når pålen er i høyde med cockpiten, ta en spring rundt den.
+ymidso	Sakte forover mot springen: båten dreier mot vinden rundt pålen.
+RxGSKf	mot vinden
+nzdHc1	Ta inn slakken, kast loss og gå sakte.
+dTz2HZ	Trosse fra lo påle til baugen
+SijS1H	Pålen blir et dreiepunkt: springen hindrer framdrift og gjør skyvet om til rotasjon.
+dgtPrQ	Stor belastning på pålen og klampen.
+ES1lCM	La skroget gnure mot pålen uten beskyttelse
+li4bM9	Fri, rygg rett ut i leia.
+25_Dil	Komme inn med hekken mot kai med lazyline
+QtlTVX	Kai med lazyline
+y8D9BP	Hansker
+T1WAGB	Båtshake
+1SMyeh	Fendere på begge sider
+mXbua4	To aktertrosser klare
+0-pLxB	Fender akter
+3CmiVj	Rygg mot plassen med fart, godt på linje.
+evV3r3	Sett først lo aktertrosse til kaien.
+5Gnsub	Sakte forover for å holde båten; sett på den andre aktertrossen.
+oWtx6I	Sett i fri, ta opp lazylinen med båtshaken og før den forut.
+ye2h6o	Stram lazylinen og juster aktertrossene.
+aYidqz	Lazyline forover
+fALfa_	Lo aktertrosse
+brXvyT	Lo trosse stopper avdriften, deretter holder lazylinen baugen i stedet for et anker.
+Fr4kWm	Motoren i fri så lenge lazylinen ligger i vannet nær propellen.
+j-UJ1a	Sette i gir med lazylinen under skroget
+a6642w	Kast loss akter og gå ut forover igjen, lazylinen etterlatt på bunnen.
+P2lBt2	Forlate en kai med lazyline
+rTpIyk	Hekken mot kai på lazyline
+-_7jcV	Fendrene på plass til du er klar
+HDQ-y2	Aktertrosser på slipp, motoren i fri.
+smUzPL	Kast loss lazylinen og la den synke helt.
+sB2SN8	Kast loss le først, lo til slutt.
+5cyS05	Bestemt, men avmålt forover, rett fram til du er klar.
+wcLHGC	Vent til lazylinen ligger på bunnen, så den ikke går i propellen.
+HAX0Lb	Naboenes bunnkjettinger krysser hverandre på bunnen.
+O8TnZ8	Sette i gir for tidlig
+9JlPB2	Fri straks hvis noe berører kjølen eller propellen.
+UKsnCV	Fortøye langs dykdalber
+37XLAF	To dykdalber i stedet for kai
+m0BRWy	Lange trosser
+K0ZV8A	Fenderplanke
+fyYoaK	Kom inn med liten vinkel og sikt mellom de to dykdalbene.
+uhEAEP	Legg en trosse på den aktre dykdalben, fra midtskips.
+lZw-dA	Før baugen i høyde med den andre dykdalben og legg over.
+LKeVkt	Sett til akterenden og plasser planken mot dykdalbene.
+aZ1ZOO	Midtskipstrosse på første dykdalb
+DZgIX_	Bare to støttepunkter: planken fordeler kontakten som fendere alene ville bommet på.
+5o9eAC	Doble trosser så man kan gå uten å gå i land.
+v9MS9Q	Fendere som glir forbi stolpen
+mA2zDh	Gå ut og begynn på nytt.
+U6I413	Ta en bøye over baugen
+jAa4-3	Fortøyningsbøye
+TOODGC	To om bord
+bkP8eT	Avtalte tegn
+Cgss83	Trosse klargjort forut, under baugrekkverket
+VO6DHW	Finn ut hva som styrer: vind eller strøm (se på båtene som alt ligger fortøyd)
+atdWDD	Gå opp mot det sterkeste elementet, med bøyen litt på én side av stevnen.
+-xg5eM	Mannskapet viser avstand og retning med armen.
+QZXHvY	Stopp bøyen ved siden av baugen; hekt i ringen.
+6_jSKH	Tre trossen gjennom ringen og ta den om bord igjen.
+bYBPj7	Bøyetrosse
+czCOxr	Mot vinden eller strømmen stopper båten av seg selv og kan manøvreres til siste meter.
+VOZGuE	Ikke hold båten igjen med båtshaken.
+oPFCQY	Miste bøyen under stevnen
+GBnZxw	Slipp båtshaken, gå rundt og begynn på nytt.
+wkV1P9	Ta en bøye alene, fra midtskips eller akter
+k5g9qc	Alene om bord eller høyt fribord forut
+dZy3x4	Lang trosse
+eGqHyc	Lang trosse festet forut, ført tilbake til cockpiten utenfor alt
+RvseYy	Gå opp mot det sterkeste elementet.
+mqWzJm	Stopp bøyen langs siden, i høyde med cockpiten.
+VCcVb5	Kast en løkke over, eller hekt i og tre trossen.
+fEMCWo	Gå forover mens du tar inn slakken; båten legger seg mot bøyen.
+MwieQ2	Trosse i løkke, fra baugen til cockpiten
+5CaD9R	I cockpiten er man lavt og nær rattet; den klargjorte trossen flytter så belastningen forut.
+4yEkvq	Propellen i fri så lenge trossen flyter.
+8IYgIK	Trosse ført innenfor rekka
+HeYkVc	Ta trossen om bord før du setter i gir igjen.
+XsMaj3	Forlate en bøye
+cmb-Hz	Varm motor, velg vei ut
+bek2Jt	Legg trossen i enkel løkke på slipp.
+1nguWV	Slipp og ta hele trossen om bord.
+ofZGUB	La båten sige bakover til du ser bøyen.
+d7eVEo	Sakte forover forbi den.
+68-x6U	mot den frie siden
+zkTW20	Bøyetrosse på slipp
+_Wld6g	Å rygge først gjør at man ikke går over bøyen og kjettingen.
+ILbRoE	Følg med på flytende liner.
+ZZh7RD	Sette i forover med en gang du kaster loss
+RlBhRG	Fri og la båten drive.
+beD_X3	Legge utenpå
+be41le	Utenpå
+mGikHc	Ingen ledig kaiplass
+P_GD7a	To lange trosser til land
+mSLlf-	Spør naboen om lov
+2qfTqQ	Forskyv mastene
+FF9ksT	Kom inn som mot en kai, mot vinden eller strømmen.
+YALHw6	Stopp parallelt; sett på springen og så endene hos naboen.
+KWxPJv	Ta landfortøyningene i land, forut og akter.
+TSgHXO	Sjekk at salingshornene ikke kan treffe hverandre.
+Ijook4	Baugende til naboen
+zpbLiB	Akterende til naboen
+nm_I5w	Landtrosse forut
+hmmFlP	Landtrosse akter
+9KquR_	Landtrossene bærer vekten av båtene; de til naboen holder dem bare sammen.
+SlqyHP	Gå over naboens båt foran masten.
+521p3s	Glemme landtrossene
+KPLp6e	Gå ut og kom tilbake.
+7Esbot	Forlate flåten av båter når man ligger ytterst
+rgajej	Man er ytterste båt
+GRYFM_	Ta inn landtrossene.
+NDXh5T	Behold bare enden som hindrer avdrift, etter vinden eller strømmen.
+SB_Opp	Kast loss akter først og la hekken gå ut.
+S0f54D	Kast loss og gå ut akterover.
+rzUyfU	Man går ut på den siden der vinden eller strømmen åpner vinkelen av seg selv.
+BjY3fK	Ikke ta med naboens trosser.
+9f4_10	Kaste loss alt på én gang
+Gk8otz	Få en trosse tilbake på naboen.
+oPM5pr	Gå ut når en båt ligger utenpå deg
+3XOwze	Inneklemt mellom kai og nabo
+160o1g	Naboens samtykke og hjelp
+nH13Y2	Avgjør hvilken ende du går ut med: den siden strømmen eller vinden kommer fra
+oAzN9m	Si fra til naboen; klargjør den lange trossen hans for å holde ham.
+jm6hmq	nabo og mannskap
+1gQH1r	Naboen kaster loss begge trossene dine på valgt side; båten hans glir litt ut.
+Jyls-T	nabo
+V4zat9	Kast loss dine egne trosser og gli ut av plassen med strømmen eller vinden.
+jufsWD	Naboen tar båten inn til kaien og fortøyer.
+1DOidk	Ytterbåtens landtrosse (lang)
+7mP2ZD	Din baugende
+6jP0Wy	Din akterende
+G3Y3Py	Strømmen mellom de to skrogene skyver dem forsiktig fra hverandre og åpner veien.
+3-Gn7C	Rigg og rekkverk.
+Px9ZJU	Handle uten naboen om bord
+pdv9JA	Fortøy begge båtene igjen som før.
+4maTfW	Snu ved hjelp av hjuleffekten
+i72253	Trange steder
+VMTtzL	Omtrent 1,5 til 2 båtlengder bredt
+TfItBP	Kjent hjuleffekt
+rYdVs4	Med høyregående propell, sving mot styrbord (omvendt med venstregående)
+KuLkbp	Hold tett til siden motsatt svingeretningen
+qR2tBw	Fullt ror mot svingsiden, bestemt støt forover.
+CB4Gjp	fullt mot svingsiden
+CdPY5m	Uten å røre roret, sett i revers: hjuleffekten fortsetter å svinge båten.
+EpIt1l	Nytt støt forover.
+pXTMHN	Gjenta til ønsket kurs, og gå så videre.
+7F4x1Y	Forover svinger propellstrømmen mot roret båten; akterover fortsetter hjuleffekten svingen samme vei.
+5aOllp	Umulig mot hjuleffekten.
+VE9RPS	Svinge feil vei
+ngu-j5	La båten få for stor fart
+6KuloE	Fortsett i tre trekk med roret lagt motsatt i revers.
+4QBjnQ	Snu i tre trekk (liten hjuleffekt)
+sZGPnB	Seildrev eller to ror
+vSCysm	Hold tett til den ene siden før du begynner
+EgOrff	Sakte forover, sving bestemt.
+G8bMxA	mot svingen
+AD1tj0	Brems før kanten, sett i revers og legg om roret når farten er der.
+IGsWpg	motsatt
+80iYIg	Gå forover igjen, ror mot svingen.
+8vAHpc	Roret virker begge veier så snart det er fart: man kjører to buer etter hverandre.
+EhwkG4	Start i le eller lo etter avdriften: sett av margin.
+GBjHaK	Legge om roret før båten har fart akterover
+hjZ6me	Rygg rett til et bredere sted.
+f6YN9R	Vent på stedet mot vinden eller i revers
+F5xCd0	Venting på plass, bro eller sluse
+AY8hzw	Velg et åpent område utenfor leia
+-5rKIL	Legg deg mot strømmen, eller med hekken mot vinden hvis du rygger godt.
+UpeB9a	forover i støt
+F5-jf2	Hold et merke tvers så du ikke driver.
+p9vG2t	støt
+C9O9Z-	La båten legge seg litt på tvers, og korriger så med en bue.
+PDDV3z	En seilbåt uten fart legger seg tvers; i revers mot vinden følger baugen naturlig og holder seg på linje.
+AF3DNi	Se bakover.
+MjZcCv	Ville ligge helt i ro
+5QLlIg	Kjør i store sirkler.
+jTo_NW	Gå inn og ligge i en sluse
+kjr0lJ	Sluser og broer
+2FpL0P	To eller flere om bord
+KkaZLX	Fendere på begge sider
+B1YEBE	Vent på lys og beskjed om å gå inn
+FJU4d3	Lange trosser forut og akter, på begge sider
+nuNz0y	Vester
+590hx_	Gå sakte inn uten å passere båter; følg anvisningene.
+nhdttq	Stopp langs veggen og legg aktertrossen rundt en pullert eller en stige beregnet til det.
+h8kHco	Legg baugtrossen rundt, ta den tilbake om bord, sett i fri.
+G5o-dR	Følg med opp eller ned: ta inn eller fir for hånd, uten noen gang å låse.
+w9kkNv	mannskapet
+IZDLdd	Når portene åpnes, vent på tur, kast loss og gå forsiktig ut.
+Lrik8Z	Baugtrosse på slipp til veggen
+ib4Bno	Aktertrosse på slipp
+X3q1Ko	Én trosse midtskips
+ESt2EN	Trosser på slipp følger vannstanden og kan tas inn fra båten.
+4-Cxqz	Belegg aldri fast; i Frankrike skal man ikke fortøye i sikkerhetsstigene.
+oJNP9A	Sterke virvler på vei opp.
+A_lZB1	Låse en trosse på vei ned: båten blir hengende
+2BjiQP	Slakk eller kutt den fastkilte trossen og varsle slusevakten.
+HMX8EV	Sluse alene, trosse midtskips
+t9ntiw	Alene om bord
+QCTTg3	Pullert innen rekkevidde
+OrUmua	Si fra til slusevakten at du er alene
+nAVGQN	Lang trosse fra midtskipsklampen, på slipp
+nROYB6	Legg båten langs veggen.
+0M6wWo	Stopp og legg midtskipstrossen rundt.
+5oXSJY	Sett i fri og hold trossen i hånden; ta inn eller fir med vannstanden.
+uo0KHN	Går baugen eller hekken ut: meget sakte forover mot trossen, ror for å rette opp (bare hvis det er tillatt).
+EJqSF9	Ett punkt midtskips er nok til å holde begge ender hvis båten ligger rett.
+ylOj1A	VNFs regler krever fri gir under slusingen: korreksjon med motor er ikke tillatt overalt.
+3Bj8CS	Slippe roret og trossen samtidig
+ZExV82	Be slusevakten fylle saktere.
+dvjdHk	Ligge ved en ventebrygge for bro eller sluse
+dhoLfo	Kort venting
+jkn-qF	Fendere, motoren klar til å gå igjen
+LFicG3	Lytt på broens eller slusens VHF-kanal
+t8Wsuf	Kom inn mot strømmen eller vinden.
+OrYj6N	Stopp og legg bare én trosse fra midtskips.
+y7maxC	Bli om bord, motoren i gang.
+oT_ggo	På signal, kast loss og gå forsiktig ut.
+h1Ke6g	En enkelt trosse kastes loss på få sekunder ved åpningen.
+Qzv19Y	Ikke oppta brygga lenger enn nødvendig.
+0IiKBI	Stoppe motoren og gå glipp av åpningen
+88NEWN	Vent utenfor, se F03.
+a_ohBs	Hekken mot kai på eget anker
+yuWyN3	Hekken mot kai på anker
+8sTfBt	Middelhavet (valgfritt)
+2OXXS0	Kai uten lazyline
+7osWmT	Nok anker og kjetting
+ese0c4	Ankerspill
+yA8W1x	Sjekk hvor naboenes kjettinger ligger
+Nz_8-f	Still deg i linje, tre–fire båtlengder fra kaien.
+VJoyQX	Dropp ankeret og rygg mens du firer jevnt på kjettingen.
+KUaZwI	Brems kjettingen så ankeret får tak, og hold kursen.
+KUDmlx	Sett på aktertrossene, lo først, og stram så kjettingen.
+G6wf7Q	Ankerkjetting
+_7L3a9	Den stramme kjettingen foran erstatter et fast punkt og hindrer hekken i å treffe kaien.
+xcXTyX	Ikke kryss naboenes kjettinger.
+XqNKdE	Ankre for nær
+FhLNrc	Fire kjetting i rykk
+KtvMA1	Ta opp ankeret og begynn på nytt lenger ute.
+1olO5i	Ingen forslag til manøver inn til plass. Vent, velg en annen havn eller be om hjelp (havnevakten). Bare bøye- og ventemanøvrene kan fortsatt slås opp.
+QYVUJy	Ingen forslag: plassen er for kort. Finn en annen plass eller legg deg utenpå.
+r-X01Q	Ingen forslag: vent på strømstille eller spør havnen om råd.
+YwFzs0	Ingen forslag inne i en plass; vent på strømstille.
+cjV7mN	Ingen forslag.
+IEp6Uj	Sett sakte forover mot springen, rorkulten bestemt litt bort fra kai: båten legger seg inntil kaien.
+VFPNpp	Rorkulten bort fra kai: hekken går ut
+pLcL0_	Trossen belagt, sakte forover med rorkulten bestemt bort fra kai: baugen går inn.
+Y1k6El	Før det er for sent, sett forover med rorkulten bestemt mot kai for å komme ut.
+_c6yJi	Meget sakte forover, rorkulten bestemt mot kai: hekken går inn i plassen.
+ttvZuj	Sakte forover, rorkulten bestemt bort fra kai: hekken går ut.
+M9A2Er	Hekken, nær kaien, kommer nærmere hvis man skyver rorkulten hardt mot kai.
+axnCOg	Skyve rorkulten mot kai for tidlig
+WvQzbZ	Forover på spring, rorkulten bestemt bort fra kai; øk gassen gradvis.
+N0aLcW	Meget sakte forover mot denne trossen, rorkulten bestemt mot utliggeren: båten retter seg opp og stopper.
+yMtem8	Rorkulten helt over motsatt av svingsiden, bestemt støt forover.
+0evWFK	Gå forover igjen, rorkulten motsatt av svingsiden.
+hTaf1B	Hjelp til havnemanøvrer
+X4QTH0	Manøvrer
+xDdVSl	Dette er en hjelp, ikke ufeilbarlig: hver båt reagerer på sin måte, og skipperen bestemmer.
+HOUioq	Spørsmål
+omBNlB	Tegn scenen
+J9KIDT	Alle manøvrer
+IY4Loh	Sann vind målt av instrumentene: {1} knop. Det er bare et utgangspunkt, må sjekkes.
+8b-qqa	Simulert vind (demo): {1} knop. Må sjekkes.
+ZLW7rm	Bruk denne styrken
+AQzlTo	Vindstyrke
+LbGZC1	Mannskap om bord
+-JrqNK	Alene
+4g1iT1	To
+9IUlwx	Tre eller flere
+wUThQK	Jeg vil
+HhJj5B	Komme inn
+FE5XD7	Dra ut
+Afww6B	Snu
+wA5FLA	Vente
+bm2rqM	Ikke oppgitt
+goVt59	Type plass
+lEtK02	Brygge
+LCObCU	Utligger
+aCaqdP	Utligger
+d0zHiS	Boks med påler
+ojvXn2	Dykdalber
+8KaV7j	Hekk til kai, lazyline
+pG8HZt	Bøye
+fIS0pS	Trangt sted
+YeCPGV	Ventebrygge
+M1mmcf	Utligger på hvilken side?
+98D7YM	Nabo på hvilken side?
+zQOV8B	Side mot kai
+-5tQff	Antall ratt
+UC_mVg	midtskips
+7BaRgz	siden avhenger av situasjonen
+Z2BVfm	Ror
+yaXjd9	Ror
+roz5zq	hjuleffekt
+tF7WbH	Vinden, når du er på plass
+2LedTK	Tvers, fra venstre
+yjtUNi	Tvers, fra høyre
+3HBc-b	Forfra
+3jksMl	Aktenfra
+rLSGRH	Blåser mot utliggeren
+GlHicw	Blåser mot kaien
+wthEX6	Blåser fra utliggeren
+0l15VP	Blåser fra kaien
+CdLcWF	Venstre og høyre forstås når du ser mot kaien øverst i skissen.
+E67EC0	Strømretning
+zawR8L	Tvers, inn mot
+H5QOjR	Tvers, ut fra
+hv5u0g	Ledig luke mellom to båter (m)
+XjF9Nd	La stå tomt hvis kaien er ledig
+889hNl	Tilgjengelig bredde (m)
+ubTf86	Ligger en båt utenpå deg?
+1rXFLr	Virvler i slusen
+SoAjIe	Svake
+NUBL7a	Sterke
+J1tSgs	Tilgjengelig dybde (m), hvis kjent
+ggP5Xs	Båtens lengde er ikke oppgitt: plassen i meter kan ikke sammenlignes (fanen “Båten min”).
+9wDyms	Motorstopp, trosse i propellen, rorskade, person i vannet
+Kwr1Jv	Disse tilfellene faller utenfor manøverassistenten. Se nødkortene og VHF.
+Un1nA7	Hjelpekort
+zxBD2y	Et felt som ikke er fylt ut, antas aldri: manøvrene som trenger det, foreslås ikke.
+0mY7LN	Baugpropell
+XkiLLl	Propellretning
+MfNy-g	Liten effekt
+eqS_BY	Drivlinje
+KE_bKw	Antall ror
+QPvrVo	Terskler for vind, strøm og plass
+FTpl5X	Terskler foreslått av NOROHE, uten kilde, må godkjennes av en instruktør. Du kan endre dem.
+aquOGJ	Grenser for vindklassene (knop)
+RRR193	Grenser for strømklassene (knop)
+UhePmP	Grense {1}
+JJ-J7J	Minste luke (båtlengder)
+Nt-Dud	Gjenopprett originalverdiene
+lsBdqR	Luke: {1} båtlengder
+GSfGBh	Bredde: {1} båtlengder
+Ja_AzW	Dybde: {1} m
+jg9RUI	for lite mannskap (minst {1})
+kf6P70	gjelder når man er ytterste båt
+EovBdQ	en grunne ligger i banen
+gYQTi6	vindstyrke utenfor grensene
+kXwqht	strømstyrken passer ikke
+YO3Fu_	krever strøm fra en annen retning
+6usWji	krever vind fra en annen retning
+MQJhoV	krever en oppgitt plass på minst {1} båtlengder
+COMwXE	krever en oppgitt bredde på minst {1} båtlengder
+SEpGFt	krever klampe midtskips
+5GDTvy	krever baugpropell
+Z0xNjA	krever trygg manøvrering i revers
+C2TH5h	krever gunstig hjuleffekt på denne siden
+UahJdL	krever en tydelig og kjent hjuleffekt
+YZDvx8	gjelder når en båt ligger utenpå deg
+uJpQCq	passer ikke til denne situasjonen
+ciwX17	Endre situasjonen
+LL1GBG	Jeg mangler opplysninger. Ingenting antas for deg.
+9_GKhj	Type plass
+GcVPKF	Hva du vil gjøre
+X9Y2Xx	Vindstyrken
+a_iZPf	Vindretningen
+RxyUBE	Antall personer om bord
+xVhSig	Din situasjon
+XQlYSi	Dypgående er større enn oppgitt dybde.
+XBJAYd	En grunne ligger i banen.
+pxfA07	Ingen forslag: mannskapet er for lite til manøvrene som ville passet. Be om hjelp fra land.
+pdhdRB	Ingen forslag: ingen manøver i biblioteket oppfyller vilkårene i denne situasjonen.
+I9Y1Jg	Ingen forslag
+Ow6ikn	Manøvrer som kan gjøres alene
+DRKzLX	Bare til oppslag: de foreslås ikke for din situasjon.
+qXUuTp	{1} forslag, rangert
+tLE_jA	1 forslag
+K61nH6	Løsning {1} av {2}
+1Jz5cd	Ingen manøver i biblioteket gjelder dette tilfellet.
+bmoDGN	Utelatte manøvrer og hvorfor ({1})
+3Q_DEk	Grunnene sammenlignes med baner tegnet for hånd: hold god margin.
+bfZfTQ	Godkjent av forfatteren på egen båt
+hSVRYt	Lest gjennom av en skipper
+xROQO6	Vanskelighet {1} / 3
+v9FvQ1	Mannskap: minst {1}
+H4yrVy	Beskrivelse: solid
+ZcILpt	Beskrivelse: middels
+W24q04	Beskrivelse: må sjekkes
+OCD9a9	Animert skisse: {1}
+npgiMX	Bane tegnet for hånd, uten fysisk simulering. Den viser prinsippet, ikke hva båten din vil gjøre.
+EQ7jNB	Redusert bevegelse: gå trinn for trinn.
+ZsA0qy	“Mot kai” eller “bort fra kai”: den siden baugen ville gått ved fart forover. Med rorkult er bevegelsen omvendt.
+Mytu3a	En annen løsning
+pH6yK8	Og hvis det går galt?
+1i568w	Dette trengs
+4zQhGj	Trosser
+VevNJd	Hvorfor
+GXP9tT	Pass på
+WK9bfY	Vanlige feil
+Y8mpqW	Tilbake til forslagene
+tmAweG	Utenfor forslagene: denne manøveren passer ikke til den beskrevne situasjonen. Bare til oppslag.
+pqaXJd	Ikke lest gjennom ennå: denne manøveren er ikke godkjent av noen.
+_VI3Xg	Beskrivelsen må sjekkes: kildene er svake for denne manøveren.
+f3sDvP	Ingen andre forslag for denne situasjonen.
+ko8rqT	Biblioteket viser til {1}, som ikke passer her: {2}.
+sFyOMF	{1} animerte manøvrer, hvorav {2} godkjente. Fritt oppslag: dette er ikke forslag for din situasjon.
+yVPLsV	Klampe
+NkYaPu	Dykdalb
+j-fpgC	Bøye
+QU3O3p	Lazyline
+sc9uWx	Grunne
+xZN5y0	Nabobåt
+OgdiJ0	Slusevegg
+WckGEw	Trykk på et objekt for å velge det, dra det for å flytte det. Pilene viser hvor vinden og strømmen går; stevnen viser hvordan du skal ligge fortøyd.
+cP91C1	Sving til venstre
+yqeaeb	Sving til høyre
+SMR9r6	Legg vindpilen på scenen og drei den. Uten pil er retningen ukjent.
+Sznw_W	Lagrede plasser ({1})
+w5g8v2	Bare omgivelsene hentes: vind, strøm og mannskap spørres det om hver gang.
+4dabYJ	Plassens navn
+Mgz1eS	Lagre denne plassen
+2abwAS	Slette denne lagrede plassen?
+umjt0P	En båt utenpå deg
+g4cpa9	Fordi:
+9F37U2	Obs:
+Rl2HNU	Passer særlig
+2K-p2J	pålandsvind
+zeHVdS	fralandsvind
+w4trou	tverrvind
+he_vwB	vind forfra
+LSLbt4	vind aktenfra
+W6Tf2b	ingen vind
+6PtpgT	vind {1}
+_GKjRk	strøm {1}
+oM-xjW	ingen strøm
+-YsZA8	uten strøm
+Qg_47b	strøm inn mot
+ck5TlA	strøm ut fra
+UpscgT	strøm forfra
+yMM6qj	strøm aktenfra
+LJ5agk	fortøyning med lazyline
+ffLrgj	fortøyning på anker
+Sjts0z	klampe midtskips
+T5qNzO	baugpropell
+0cU8N9	gunstig hjuleffekt på denne siden
+6WnYn-	tydelig hjuleffekt
+qbbLhx	to ror
+FbgXkI	trygg i revers
+M-Er6p	sterke virvler
+OZXxf7	med: {1}
+rXvXyD	i svak vind
+x-mKOq	i svak til moderat vind
+D2oxN5	i moderat vind
+Cl-mmE	i moderat til frisk vind
+bJ358M	i frisk vind
+ejCox8	unntatt sterk vind
+rsliiH	i svak strøm
+68cxu1	i strøm
+2_3YPx	Reserveløsning: hvis du ikke kan bruke midtskipsklampen
+lwoeV7	Kort plass: se også manøvrene for trange luker
+aWtgBJ	Ratt
+jyCP5N	Rorkult
+jGngrB	Ratt
+0l7dkV	Anvisningene gjelder rattet ditt: drei det til den oppgitte siden. Forover går baugen den veien.
+xPJ8zb	Anvisningene gjelder rorkulten din: skyv den til den oppgitte siden. Forover går baugen motsatt vei.
+h60e3s	(retningen må bekreftes)
+wyn6VZ	mot utliggeren
+wAs7dv	bort fra vinden
+hVBTdH	bort fra den frie siden
+h7UfP9	helt over motsatt av svingen
+j_LGgO	motsatt av svingen
+FFbfMD	Girspak
+tKHJLT	Gass
+PNU6uh	AKT
+ONU0br	FOR
+r8HQYZ	kort støt
+fBdKVa	i støt
+Vt2Ukv	én, så den andre
+3Aptkq	For trinn 1
+l3Y436	Motorkontroll
+WuntM4	Én spak
+lXx2Ba	To spaker
+4i0Hry	Motorkontroll ikke oppgitt: skisse med én spak. Du kan oppgi den i “Båten min”.
+pA5rz-	Fendere
+Hq28w4	Sylinderfender
+MnkDpg	Kulefender
+TUdZD-	Baugfender
+cZwHO5	Flatfender
+zECEtj	Løs fender, holdt for hånd
+oVVOPc	stor
+X1slnQ	begge sider
+2cG5TX	fra baug til hekk
+KSPRDQ	midtskips
+EH4rLh	forover
+sx15y1	på låringen
+FCRAob	justert til kaikanten
+EU9kvk	lavt, for brygge eller utligger
+0f01i9	justert til naboskroget
+hE3D1D	mot sluseveggen
+wk9u7A	mot pålen
+meKuxM	mot dykdalbene
+c4n7CP	i høyde med det man berører
+qJ_Q1Y	omtrent {1}
+9zzLb0	omtrent {1} per side
+08GpXS	doblet
+dhP7YQ	Hentet fra biblioteket
+4Tgcot	Forslag fra NOROHE
+59BdeO	Fenderplassering: ikke lest gjennom ennå
+XhP6Kf	Fenderplassering: godkjent av forfatteren på egen båt
+SjXtJE	Ingen plassering: biblioteket nevner ingen, og NOROHE foreslår ingen for denne manøveren.
+8Rsz1n	Stiplet: tatt inn for å passere mellom pålene.
+4hZyhX	Det er siden som berører: fenderne samles rundt midtskips, der skroget er bredest.
+bF5CBG	Hekken nærmer seg kaien eller blir nær den: låringen kan ta i først.
+7wdxBi	Båten dreier på akterspringen: låringen støtter mot kaien.
+0IwNPJ	Båten dreier på forspringen eller kommer inn med baugen på skrå: stevnen kan ta i.
+6sQCP8	Baugen nærmer seg brygga.
+um36p-	De blir liggende så lenge skroget fortsatt kan ta i.
+1e49fd	Naboer, vegger eller brygger på begge sider.
+_Gwx6S	En båt kan komme eller ligger allerede på den siden.
+HC5zos	Vinden kan skyve båten mot den siden under manøveren.
+IB-iU-	Tatt inn for å passere mellom pålene, og satt ut igjen når båten er på plass.
+EqlUXS	Holdes for hånd der skroget vil ta i, i en trang passasje.
+n1_SKv	Båten dreier mens den støtter seg mot pålen.
+1YIfoL	Hekken er helt nær kaien eller brygga.
+ZQVJRj	Planken ligger an mot stolpene; fenderne blir bak den.
+cDyXIp	denne manøveren har godt av flere sylinderfendere enn du har oppgitt.
+Bkvjl6	denne manøveren har godt av en kulefender.
+Q69C1k	denne manøveren har godt av en baugfender.
+THk3Qe	denne manøveren har godt av en fenderplanke.
+K5KaIu	krever en fender i baugen: du har oppgitt at du verken har baugfender eller kulefender
+EZqyqq	krever en fenderplanke: du har oppgitt at du ikke har en
+9N7U8P	Mine fendere
+cFwYED	Sylinderfendere om bord (antall)
+fwmspY	Plassen
+dPa6ga	Vind og strøm
+H3K0wr	Mannskap og naboer
+5nExdc	Trinn i beskrivelsen
+H8n_Gq	Se forslagene
+f5E95N	Båten min: ingenting oppgitt
+CqHbQd	{1}: nei
+F8rXEX	Beskriv båten din én gang: noen manøvrer avhenger av den.
+5x5j33	Beskriv båten min
+2Ikg2x	Bruk forrige plass
+QpCOPs	Måte å beskrive situasjonen på
+_qdjDp	Flere objekter
+KWYHTn	Reduser
+rNDp74	Øk
+SjoPKH	Forslagene vises her.
+w6xCk5	Skrog og propell
+o6kR6F	Ror og motorkontroll
+p3PX-m	C08
+m3PFFg	C04
+mnPDg-	C07
+8f98jr	Menyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
+vwe7BI	Dette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.

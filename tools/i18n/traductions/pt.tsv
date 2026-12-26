@@ -4,6 +4,7 @@ pEiZSx	Fluidez do ecrã
 cnGXkl	Económico · mostradores 1 vez por segundo
 FucfpN	Normal · mostradores 5 vezes por segundo
 oa-99f	Fluido · mostradores 10 vezes por segundo
+4EXS-2	Agulhas fluidas: deslizam de uma medida para a seguinte (atraso máximo de uma medida, nenhum valor inventado)
 3tJYj2	Mais fluido = agulhas mais vivas, mas a bateria é um pouco mais solicitada. Os alarmes são verificados a cada 4, 2 ou 1 segundos.
 K41dlX	Mais
 aSgV11	Idioma e aspeto
@@ -79,7 +80,28 @@ JhOR3k	sobretudo velocidade na água, velocidade no fundo como recurso
 abpIf2	amostras guardadas
 -l8WP4	amostras
 OSE89i	Routing
+veQUhv	Mostrar o painel
+WhD0Fo	Reduzir o painel
+quzFkw	Costa verificada apenas em malha larga: o traçado pode cortar uma ponta ou um ilhéu, verifica-o na carta oficial.
+_6EXeT	Nenhum traçado respeita o detalhe da costa: este traçado pode cortá-la, não o sigas sem o corrigir (adiciona pontos “Via”).
 TNir93	O meu barco
+vRqCyG	Ligações e instrumentos
+8bWKYp	Proa e hora de chegada
+bTwP4E	Energia, baterias e tanques
+DhJFK1	Linha automática do diário de bordo (quarto) a cada
+JK1Up7	O meu MMSI: na identidade do barco
+2iFdrB	Profundidade de segurança
+l-VjUA	modificar
+NfNx4G	Um único valor: vermelho nas cartas, routing, fundeio, marés, quarto e mostradores.
+0-QA-c	Dados EMODnet (mares da Europa, resolução conforme o tamanho da zona), altura em relação ao zero hidrográfico: a verificar numa carta náutica oficial.
+mg01ht	O routing evita a terra e os fundos inferiores à profundidade de segurança.
+fgazz2	Outro limite abaixo da quilha (metros, vazio = margem de segurança)
+5i6GkX	Outro limite de profundidade (m, vazio = profundidade de segurança)
+LEYoyQ	Outro limite abaixo da quilha (m, vazio = margem de segurança)
+J5I1Sg	Alerta de quarto abaixo da profundidade de segurança
+_cGjX5	Outro limite de quarto (m, vazio = nenhum)
+Eo4YZt	Cálculo do routing em curso
+XVilxd	Voltar ao routing
 CJcoPh	Rever
 LGx1UV	Revisão — não é a posição atual
 oKl7Ma	Reproduzir
@@ -776,6 +798,8 @@ juV0e0	Temperatura do motor
 35oXWe	Temp. motor
 9ARPX-	Pressão do óleo
 fCuJFy	Horas de motor
+boFhW5	Energia
+iSzZtP	Energia
 m5x5yA	Máscara terra / mar…
 1iGmQV	Máscara terra / mar indisponível: as zonas situadas abaixo do nível do mar (polders) podem ser tomadas por água
 5kYGkV	Recurso prudente ativo: as zonas negativas isoladas do mar aberto são tratadas como terra.
@@ -868,10 +892,13 @@ ucyJJN	Recolher o painel meteo
 mSie73	Recolher a revisão
 wO-6vO	Abrir a revisão
 u0leMO	As minhas cartas (ficheiros MBTiles)
+3spv7H	A aplicação não inclui nenhuma carta: adiciona uma carta NOROHE (norohe.com) ou o teu próprio ficheiro MBTiles de “imagem” (PNG, JPEG ou WebP). Uma carta antiga não é uma carta atualizada. Estas imagens servem de fundo: o routing não lê nelas nem a terra nem as profundidades.
 _nVVBj	Adicionar um ficheiro
 j0J1-V	Apresentação das minhas cartas
 30oqSH	Por cima do OpenStreetMap quando há Internet
 HNgm1c	Em vez do OpenStreetMap na zona coberta
+4bGFHS	Moderno
+ddfSnc	Marina
 M4bMlu	Nenhuma carta adicionada.
 N0d6Fb	Carta adicionada.
 Lg9FTE	A ler o ficheiro…
@@ -920,6 +947,17 @@ LQRKYQ	Corrente kn/para
 I9d2sC	Profundidades indisponíveis (fora da Europa, sem ligação ou serviço bloqueado): routing sem evitar a terra nem os baixios.
 F-uPau	O routing ignora aqui a terra e os baixios: verifica o traçado na carta oficial.
 3pqHsn	Evitar desativado: o routing ignora a terra e os baixios, verifica o traçado na carta oficial.
+wVErSH	Respeitar os traffic separation schemes
+q322WH	Respeitar a balizagem (cardinal marks, canais)
+yl9nFN	Respeito da balizagem desativado: verifica de que lado passar cada marca.
+ajEmLA	Balizagem não verificada (offline ou serviço indisponível): verifica a carta oficial.
+XebN0H	Balizagem OpenStreetMap tida em conta (cardinal marks, canais, isolated danger marks): indicativa, verifica a carta oficial.
+jrFafV	Não é possível respeitar a balizagem nesta viagem: rota calculada sem esta regra, verifica cada marca antes de a seguir.
+VBM0_Z	Traffic separation schemes…
+WpI6Ec	Regras dos traffic separation schemes desativadas: verifica tu os cruzamentos.
+fpD_3R	Traffic separation schemes não verificados (offline ou serviço indisponível): verifica a carta oficial.
+EhBtR6	Não é possível respeitar os traffic separation schemes nesta viagem: rota calculada sem esta regra, não a sigas sem a corrigir.
+3qQuSe	A rota cruza ou segue uma traffic lane: abaixo de 20 m ou à vela, não deves estorvar os navios na via (regra 10). Vigia AIS e VHF, verifica a carta oficial.
 tWVTDE	Terra e fundos < {1} m (calado + margem) evitados (EMODnet, malha ≈ {2} NM). Malha grosseira, maré não considerada: adiciona pontos “Via” junto às costas.
 yUlhcQ	Terra não evitada e fundos < {1} m (calado + margem) evitados (EMODnet, malha ≈ {2} NM). Malha grosseira, maré não considerada: adiciona pontos “Via” junto às costas.
 daup8O	{1}, {2} pedidos em falta
@@ -1210,6 +1248,19 @@ hhfO4c	Ainda não há histórico para este sensor.
 8vtWzO	Pilha do sensor
 UpII4u	Pilha fraca
 sUCxv3	Colocar os sensores na planta
+mTFZ_7	Planta do barco
+BYxw-1	Modificar a planta do barco
+0aOEkG	Toca numa divisão para a escolher, arrasta-a para a deslocar, puxa a pega laranja para a redimensionar. Proa em cima, bombordo à esquerda.
+8GF5j7	3 cabinas
+seBFaG	2 cabinas
+ATQDtf	Outro bordo
+egECUT	Cozinha
+PfUVTr	Mesa de cartas
+KoFTdM	Casa de banho
+yMSsbl	Casa das máquinas
+VfH9EF	Gaiúta
+qOKNyc	Paiol
+dVbsNc	Paiol da amarra
 5I5vqR	Planta do barco, proa em cima, com a temperatura de cada zona
 fXNzsv	Ponto de orvalho
 F8xLFX	Quase a gelar
@@ -1576,6 +1627,20 @@ uCAUWB	Cerbo ligado (MQTT)
 5HFKVl	Ligação recusada pelo Cerbo
 8SyH_c	Ligação impossível
 eVOcdq	Ligação fechada
+cUOv2G	pacote de cartas danificado ou incompleto
+D-bg1Q	Objetos apresentados (cartas NOROHE)
+Ni460u	Amarrações
+DEn3pW	Painéis e marcos
+hwMqNE	Obras de cais
+ob1MlN	Portos e serviços
+cZCsBH	Cabos e condutas submarinos
+RaZPB1	Zonas e canais
+s8nPfV	Balizas, luzes, perigos, estacas, pontes e cabos aéreos ficam sempre visíveis.
+DvRJW7	Fundo tracejado: profundidade desconhecida junto à costa. Considera-o pouco profundo.
+e5ckhS	Medir uma distância
+bJ67I5	Toca no ponto A
+bZ68th	Toca no ponto B
+hLa2qo	Grelha latitude / longitude
 10yuIQ	Balizas e luzes marítimas (OpenSeaMap)
 WPqFNY	Profundidades da água a cores (EMODnet) · toca no mapa para ler a profundidade
 lRO7Db	Sem dados de profundidade aqui (fora da zona EMODnet).
@@ -1774,6 +1839,7 @@ taDc6L	Modelo de ondas / ondulação
 dP5gpc	Previsão da ondulação: desfasamento em horas
 WWy3ig	Correntes
 HMcRbi	Correntes (modelo CMEMS, se incluído na tua chave)
+Vbpf9V	Correntes (incluídas no Open-Meteo; no Windy, se a tua chave as incluir)
 c0ox7K	Correntes (nós)
 YNL7Xr	GFS (mundial)
 Nqpbqd	GFS Wave (mundial)
@@ -1990,6 +2056,7 @@ OCzqec	Vibração:
 JmGH_Y	Importação impossível: 
 D3m_b9	Funcionalidades
 ya1ED6	Navegação responsável
+a2h_1z	Memento náutico
 Eu8j72	VHF
 aP8ZNF	Distress
 t5qobF	Boias
@@ -2761,6 +2828,23 @@ J9f8lA	Uma bateria quase cheia leva o regulador a limitar: a medida é então in
 U1b5kI	Medido e esperado
 WeqGmN	Medido no regulador (simulado na demo)
 j1_nsI	Medido no regulador, total
+6HXQk4	Otimizar
+CGDyRN	Melhor regulação agora
+rFlZze	Produção estimada: {1} W em vez de {2} W.
+Os3V49	O ganho fica dentro da margem de incerteza do cálculo.
+Mshdp2	Os teus painéis já estão no melhor: cerca de {1} W.
+5BC8zf	Média na próxima hora.
+C_G9Wd	Esperado com a meteo do momento
+8c2N_V	Cálculo com a meteo prevista, agora. A parte de cada painel é estimada pelo cálculo.
+zXIG1_	Cálculo com a meteo prevista para a hora e a proa escolhidas. A parte de cada painel é estimada pelo cálculo.
+RkjNJV	Produção prevista com a meteo
+m39EYX	Open-Meteo, modelo {1}, carregado em {2}.
+tfiDDv	Meteo do sol indisponível (offline?): cálculo com céu limpo.
+V4OKUa	Rendimento considerado: {1} %, medido na tua instalação com a meteo observada.
+HnwFcK	Rendimento considerado: {1} %, medido na tua instalação.
+WwF1tj	Rendimento considerado: {1} % (demonstração).
+BLJBZ1	Rendimento considerado: {1} %, valor por defeito enquanto não há medições.
+lIoue5	Produção medida por dia, em média
 DQSeAd	Esperado com céu limpo
 iUJv0d	Medido / esperado agora
 alAbmq	O regulador mede apenas o total, aqui {1} W. A parte de cada painel é uma estimativa por cálculo:
@@ -2782,6 +2866,7 @@ No4zHz	o painel {1} (bombordo)
 hPdPXp	o painel {1} (estibordo)
 HYypUY	o painel {1}
 Ow-wBE	Sol posto ou demasiado baixo: nada a regular
+I34PUW	Ver com o sol do meio-dia
 -pddXf	Nenhum painel orientável: nada a regular
 AXwGgp	pôr {1} plano
 I-aNJ8	deixar pender {1}
@@ -2924,6 +3009,13 @@ WSai_1	Arrasta um painel para regular a altura ou a posição.
 kLL_IX	Arrasta no desenho para rodar, junta os dedos ou usa a roda para ampliar.
 -zIMRw	Estás a alterar a instalação
 YBG5id	para dentro
+KQmKBn	para fora
+O88amn	para fora
+WEhz48	Motor quando a vela não avança (vento de proa, vento fraco)
+sxAqu2	Turbinas eólicas conhecidas evitadas: verifica os limites dos parques na carta oficial.
+88OlYj	Serviço online indisponível: traffic lanes e balizagem verificadas apenas com os objetos das cartas instaladas, verifica a carta oficial.
+Z0KnHr	Não é possível respeitar os canais nesta viagem: regra abandonada, cardinal marks e isolated danger marks continuam respeitadas. Verifica cada marca antes de seguir a rota.
+Bs5976	Última posição conhecida
 _IbKrU	painel {1} plano
 TyIxAq	painel {1} pendurado
 S44Cpd	painel {1} a {2}°, face para fora
@@ -2974,6 +3066,7 @@ KKKI2_	Bandeiras do Código Internacional
 ITn2oW	Regras de manobra (RIEAM / COLREG)
 bzMH4q	Menu de ajuda
 4gx9Pa	Ajuda e segurança
+D7p9yg	Abrir a ajuda e o memento náutico
 14w4g_	Idioma da aplicação
 pc_Tv-	Compreendi
 5T67Vn	Saber mais
@@ -3023,6 +3116,7 @@ KPC_pZ	MOB terminado
 gO1Qj7	Reduzir
 9cgfDX	➜ Criar a rota para o MOB
 s7Em3U	Ver o mapa
+2a8j70	📻 Chamada VHF Mayday (memento náutico)
 GUjF62	Pessoa recuperada
 moSgqZ	Falso alarme
 NJbrO8	Pessoa recuperada: terminar o MOB?
@@ -3338,6 +3432,7 @@ A0j2ko	Informações indisponíveis (sem ligação?)
 y0opld	Nenhum objeto marítimo aqui (boia, baliza, naufrágio…). Faz zoom e toca mais perto.
 LSrE8h	💾 Carta offline
 4f6sRR	Carta offline
+JA7Whl	Guarda, para a zona apresentada, as profundidades e as isobatimétricas, para usar sem ligação.
 BmhjO8	O fundo OpenStreetMap não pode ser guardado offline.
 1SJmK5	As balizas OpenSeaMap não podem ser guardadas offline.
 Z-tz1k	Nenhuma carta para descarregar: apenas as profundidades serão guardadas.
@@ -4614,6 +4709,10 @@ wRuH1P	O manual indica 100 a 200 h, e pelo menos a cada 12 meses, consoante o ti
 yksBb2	Líquido VCS (amarelo): não misturar tipos diferentes.
 TQApXk	Primeira revisão após 20 a 50 h (ou 180 dias após a entrega, ou no fim da primeira época): esvaziar o filtro de gasóleo primário, filtro de água salgada, óleo da transmissão, filtro de ar, líquido de refrigeração, correias, ruídos e fugas.
 -BJBoH	Análise do óleo: sem intervalo no manual, ver com o concessionário.
+5Y9EK0	Tipos de letra e licenças
+DwrvSF	A NOROHE utiliza dois tipos de letra livres, integrados na aplicação: funcionam sem Internet. O Unbounded serve para o nome e os títulos grandes, o Manrope para o texto e os algarismos.
+3TFY58	Ambos são publicados sob a licença SIL Open Font License, versão 1.1. Os algarismos de largura fixa da aplicação são um extrato do Manrope, sob a mesma licença.
+7xKSGP	Texto oficial da licença (em inglês):
 6W3535	Escolher o idioma
 UOSTI5	idioma do aparelho
 DzhXmk	Tradução automática, ainda não revista por uma pessoa que tenha este idioma como língua materna. São possíveis erros, incluindo no vocabulário náutico.
@@ -4696,7 +4795,9 @@ NdvuNg	Smartphone: a grelha passa a 4 colunas e o ecrã desloca-se na vertical. 
 vV2SLD	Várias páginas com nome: cria-as com “+ Nova página” na ponta da barra de separadores (o título é pedido logo; página vazia ou modelo: Cruzeiro, Bolina, Popa, Motor, Fundeio, Noite, Energia, Regata, Tendências), muda o nome (toca no título do separador ativo, ou duplo clique), depois duplica, move, elimina (com confirmação) com um toque longo no separador ou no menu “…”. Passa de uma página para outra deslizando, com ← → ou tocando no separador. Uma página pode estar ligada a uma mareação (bolina, popa, motor, fundeio): a app muda para ela sozinha após 60 s de condição estável e 5 minutos depois da tua última escolha manual; desmarca “Mudança automática” para a desativar. “Exportar” escreve um ficheiro JSON, “Importar” volta a lê-lo de forma idêntica. As páginas são incluídas na cópia de segurança JSON e sincronizadas com o Raspberry Pi como as outras definições partilhadas.
 bSkJ72	Gráficos ao longo do tempo: o histórico de cada medida usada (ou já a ser registada) é mantido em memória, mesmo quando o ecrã não está visível: 1 s em 30 minutos, 10 s em 24 h, 5 min em 48 h (mín., média e máximo por passo). É recarregado a partir do traçado da viagem em curso quando possível; o barómetro de 48 h sobrevive aos reinícios, o resto recomeça do zero. Durações de 5 min, 15 min, 1 h, 6 h, 24 h, 48 h: botão de duração, roda do rato ou juntar os dedos. Um cursor (ao passar por cima ou tocar) mostra os valores. As falhas de dados ficam vazias: sem interpolação. “Gráfico do vento”: direção e força do vento real, média móvel, rajadas e rotações assinaladas (desvio de pelo menos 8° em relação à média na duração); “Perfil do fundo”: profundidade com calado e limite de alarme, zona perigosa a vermelho; barómetro: descida de mais de 1 hPa por hora em 30 minutos marcada a vermelho. A animação segue a fluidez escolhida, para fora do ecrã e é reduzida no modo “Económico” ou se o sistema pedir menos animações.
 UQV4eE	Regata (estimativas, ajuda à decisão): “Partida e cronómetro” faz a contagem decrescente 5-4-1-0; no sinal dos 4 minutos ou do minuto, “Sinc.” arredonda o tempo restante ao minuto inteiro. “Linha de partida”: marca o pin e o barco da comissão na posição do barco ou no centro do mapa; a app dá a distância à linha (negativa se ultrapassada), o viés (a extremidade mais a barlavento = favorável, calculado com o vento real médio de 5 minutos) e o tempo a queimar = tempo restante menos o tempo para chegar à linha à velocidade e proa atuais. A rotação favorável / desfavorável compara o vento atual com a média de 10 minutos conforme as amuras; o tempo até à layline e até à marca retoma as laylines do mapa. Estes valores são estimativas: não substituem nem o regulamento de regata nem a vigia.
+4wEsWh	Os fundos de carta, as balizas, as profundidades e as isobatimétricas escolhem-se em “Definições › Carta”: “OpenStreetMap” ou “Sem fundo (offline)”, mais as balizas OpenSeaMap e as profundidades EMODnet (toca na carta para ler a profundidade). Também podes adicionar as tuas cartas (ficheiros MBTiles), incluindo as cartas NOROHE.
 3Pvl4y	O mapa mostra a tua posição e o teu traçado, uma linha de proa, uma linha de rumo sobre o fundo (rota real, com o abatimento) e as laylines (proas limite a barlavento, calculadas com a polar). O botão 3D inclina o mapa em perspetiva e faz com que siga o barco (opção desativada por defeito). No smartphone, o mapa fica apenas com três pequenos botões (centrar no barco, fundeio, “⋯”); “⋯” abre em baixo uma faixa com todas as outras funções, e o zoom faz-se juntando os dedos. As laylines são rumos sobre o fundo: têm em conta a corrente medida e um abatimento estimado, com um vento suavizado. Apontam ao próximo ponto da rota; o mapa indica quando virar por davante (ou cambar) e o tempo até à marca, e uma zona sombreada mostra o efeito das rotações de vento recentes. Em Definições › Carta, escolhes o ângulo (polar, ângulo real ou manual), a suavização, o abatimento e a duração das rotações. São estimativas: sem odómetro nem bússola, a corrente não é medida.
+IvtDWu	Faz zoom e toca numa boia, numa baliza, numa luz ou num naufrágio para abrir a sua ficha. Para levar uma zona sem rede, coloca a carta sobre ela, toca em 💾 e escolhe o nível de detalhe: as profundidades e as isobatimétricas ativas são guardadas, mas não o fundo OpenStreetMap nem as balizas OpenSeaMap. As isobatimétricas (2 a 2000 m) calculam-se em poucos segundos ao fazer zoom.
 PKe8nX	Os fundos, balizas, profundidades e isobatimétricas são indicativos (malha grosseira, maré não corrigida): nunca os uses para passar sobre um baixio ou entrar num porto.
 vjNmzw	AIS e alarmes AIS
 1Izlr0	Um triângulo é um alvo em movimento (ponta = proa, linha a tracejado = rota a 6 min): amarelo para a classe A (navios), ciano para a classe B (recreio). Um losango é um alvo parado. Toca num alvo para ver a ficha; ☆ adiciona-o aos favoritos (10 no máximo).
@@ -4756,6 +4857,7 @@ o2JRJK	Notas, Stats, check-lists e manutenção
 _aibVh	“Stats”: escolhe Total, Época, Mês, Semana ou Dia (‹ › para navegar), filtra por tipo de navegação (vela, mista, motor) ou por tripulação. A época vai de 1 de abril a 31 de outubro por defeito. As viagens de demonstração são excluídas.
 N5Ob1a	Definições e ligação ao barco
 Q4wmli	Em “Definições › Barco e ligação”, escolhe a “Fonte de dados”: YDWG-02 direto (Wi-Fi do equipamento Yacht Devices, endereço 192.168.4.1, porta 1456) na app Android e na app Mac, Signal K, ou demo para experimentar sem barco. Liga-te primeiro ao Wi-Fi do equipamento; os indicadores no topo ficam verdes quando chegam tramas.
+F24iej	O GPS do telemóvel pode complementar ou substituir o do barco (definição “Fonte do GPS (posição, velocidade e rumo sobre o fundo)”, “Automático” por defeito). “Testar o YDWG” verifica a ligação. As chaves Windy, o idioma e a cópia de segurança (“Cópia de segurança”) também estão em “Definições”; o botão “Abrir a ajuda e o memento náutico” reabre esta ajuda.
 NOfesj	Versão macOS
 Bm6cP3	A aplicação existe para Mac (Apple Silicon): é a mesma aplicação numa janela dedicada, com uma ligação direta ao YDWG-02. A navegação é uma coluna à esquerda, cada separador cabe na janela e “Definições” é uma lista com pesquisa.
 aQRSAd	O Mac tem de estar no Wi-Fi do equipamento e nenhuma outra app pode estar ligada à sua porta. Por agora, não há GPS no Mac (a posição vem do barco) nem notificações do sistema.
@@ -4974,6 +5076,28 @@ QGV-iP	Regra 19 · Restricted visibility
 BDkFTd	Safe speed, máquina pronta. Sem radar, evita guinar para bombordo por um navio avante do través (salvo ultrapassagem) e guinar em direção a um navio pelo través ou para ré.
 u12MYi	Regra 2 · Responsabilidade
 xuzdiI	O regulamento não isenta ninguém da sua responsabilidade. Podes (e deves) afastar-te dele se for necessário para evitar um perigo imediato.
+T601AY	Temas
+td_Vqn	Novidades
+tn8on-	O que as últimas versões trouxeram.
+GfVg1j	Primeiros passos
+b1qZOL	Interface, definições, ligação ao barco, limites.
+yWHnjA	Instrumentos e ecrãs
+rjBvc3	Mostradores, painéis, gráficos, polares.
+y3x1_5	Carta e navegação
+gDUkVW	Carta, proa, chegada, sem GPS, manobras.
+yNla90	Segurança e vigia
+Wv8O5_	AIS, fundeio, quarto, balizas, VHF, radar.
+_Ft_En	Vento, marés, correntes, rota aconselhada.
+8_xYId	Diário e documentos
+LfdvD_	Viagens, escalas, tripulação, documentos, manutenção.
+nMCfJv	Energia e bordo
+bUaWZR	Baterias, motor, clima, Victron Energy.
+B1QIyV	Piloto e leme
+pgPDzV	Piloto Raymarine, conselhos de leme, automatismos.
+dfClA7	fichas
+gVy0or	ficha
+Wwm_wG	Em imagens
+W-NAP1	4F
 lh6TWF	Maré e corrente
 ZRKm9t	Referências
 8RNrU0	Procurar na ajuda
@@ -5045,6 +5169,41 @@ KQ6Hu_	Chamas visíveis a bordo, como um barril de alcatrão ou de óleo a arder
 trwNkb	Para ser localizado por uma aeronave: uma lona laranja com um quadrado e um círculo pretos, ou outro símbolo apropriado.
 U-BGb_	Corante na água
 YseQQS	Um produto que tinge o mar à tua volta, para seres localizado do céu. O anexo não fixa a cor.
+2TLcy6	Quando usar: perigo grave e iminente, quando alguém pode ver: o foguete com paraquedas para alertar ao longe, o facho de mão para guiar um socorro que já está à vista.
+obF75u	Como fazer: lê o modo de utilização impresso no invólucro, coloca-te a sotavento, braço esticado para fora do bordo, sem apontar a ninguém; nunca um foguete perto de um helicóptero. Verifica as datas de validade antes da época.
+-YJ76Y	Quando usar: distress, para chamar a atenção de um navio ou da costa, sobretudo de noite.
+kD6zs2	Como fazer: dispara-os um a um, a curtos intervalos, a sotavento, seguindo as instruções.
+aOnicf	Quando usar: de dia, quando um socorro ou uma aeronave está à vista e precisa de te localizar.
+YpIwiH	Como fazer: abre-o e larga-o ou segura-o a sotavento, conforme o modelo; afasta-o de qualquer combustível.
+Y2uMgx	Quando usar: a curta distância, de dia, para fazer perceber a um barco próximo ou à costa que precisas de ajuda.
+vT-9cN	Como fazer: põe-te bem à vista, com uma peça de roupa clara na mão se possível, e continua até teres resposta.
+lXQNi9	Quando usar: de dia, distress que se prolonga, para que os barcos que passam a reconheçam; como complemento do rádio.
+oF3iMd	Como fazer: iça N por cima de C na adriça mais visível e arria-os logo que o distress termine.
+8uLfw0	Quando usar: de dia, se não tiveres as bandeiras N e C.
+_rRMsG	Como fazer: iça uma bandeira quadrada com uma defensa redonda logo acima ou abaixo.
+LE--Oz	Quando usar: distress com nevoeiro ou perto de outros barcos, quando te vão ouvir antes de te ver.
+Hj0EN7	Como fazer: faz soar sem interrupção, revezando-se; guarda uma reserva se a buzina for a gás.
+jKV7hA	Quando usar: sinal previsto para os navios equipados; no recreio, deves sobretudo saber reconhecê-lo.
+PA0GLt	Como fazer: se o ouvires, anota a hora e a direção e avisa o socorro.
+EtNsEJ	Quando usar: distress sem rádio utilizável, sobretudo de noite com uma lanterna potente.
+9yTeqX	Como fazer: aponta a lanterna ao navio ou à costa, repete a série com uma pausa entre cada uma.
+Mqo4e7	Quando usar: perigo grave e iminente para o barco ou uma pessoa. Problema sério sem perigo imediato: PAN PAN.
+pUb4df	Como fazer: canal 16, potência alta. “MAYDAY” ×3, “THIS IS”, nome do barco ×3, indicativo de chamada e MMSI; depois “MAYDAY”, nome, posição, natureza do distress, ajuda pedida, número de pessoas, outras informações, “OVER”. Larga o botão e escuta.
+dJlXwo	Quando usar: em primeiro lugar em caso de distress, se o VHF tiver DSC: posição e identidade partem em poucos segundos.
+KTuBtp	Como fazer: levanta a tampa, escolhe a natureza se tiveres tempo, mantém premido o botão vermelho durante alguns segundos e depois lança o MAYDAY em fonia no 16.
+6ar7yr	Quando usar: perigo grave e iminente, sobretudo fora do alcance VHF ou antes de abandonar o barco.
+yraCF-	Como fazer: ativa-a com a antena virada para o céu, mantém-na junto de ti e só a desligues a pedido do socorro. Acionada por engano: desliga-a e avisa de imediato o centro de salvamento. Tem de estar registada.
+Yc6_tH	Quando usar: distress ao largo, se houver a bordo um terminal de satélite com função de alerta.
+mfwaIv	Como fazer: segue o procedimento do terminal e mantém-te contactável; aprende-o antes de partir.
+4FbHmv	Quando usar: quando se esperam na zona meios de socorro com radar, nomeadamente na jangada.
+tlL_QN	Como fazer: liga-o e fixa-o o mais alto possível; deixa-o ligado.
+Ym4nWk	Quando usar: sinal antigo para os grandes navios. Nunca acendas fogo a bordo de um veleiro para fazer sinais.
+Q3YcYn	Como fazer: se vires chamas num barco, trata o caso como um distress e alerta o socorro.
+-Ft81j	Quando usar: quando há ou é provável uma busca aérea, de dia.
+bVZMdo	Como fazer: estende-a bem aberta sobre a cabina ou a jangada e amarra-a com firmeza.
+A08VDq	Quando usar: de dia, no mar ou junto à jangada, quando uma aeronave está à procura.
+FWCAWx	Como fazer: deita-o na água quando a aeronave estiver próxima: a mancha dispersa-se com o tempo.
+yqFr1f	Por que ordem alertar: 1. botão DSC e MAYDAY no 16 (ou 112 perto da costa); 2. radiobaliza de socorro; 3. foguetes, fachos e sinais de fumo quando alguém os puder ver. Problema sério sem perigo imediato: PAN PAN.
 B7c5_C	§ 2.1 lateral marks
 74SlNl	§ 2.2 cardinal marks
 OHv1Q8	Região B (Américas, Japão, Coreia, Filipinas): cores invertidas, mesmas formas.
@@ -5316,6 +5475,7 @@ sFh1pq	Microfone não autorizado. Para o voltar a autorizar: Definições › NO
 pfyWPY	Microfone não autorizado. Para o voltar a autorizar: Definições do Sistema › Privacidade e segurança › Microfone, e depois reinicia o NOROHE. O resto da app funciona.
 wBPzC8	Microfone não autorizado. Para o voltar a autorizar: Definições do Windows › Privacidade e segurança › Microfone. O resto da app funciona.
 ExLJM7	Microfone não autorizado. Para o voltar a autorizar: definições do navegador para esta página (ícone ao lado do endereço) › Microfone, e depois recarrega a página. O resto da app funciona.
+8Xf-Tn	O microfone só serve para “Escutar à minha volta” (Memento náutico › Sons), uma função experimental, e apenas depois do teu acordo. Escuta enquanto a ficha está aberta e desliga-se assim que a fechas ou que a aplicação passa para segundo plano: nunca há escuta em segundo plano.
 PI2AyN	O som é analisado no aparelho: nada é gravado nem enviado. Esta ajuda não substitui a vigia auditiva nem o RIEAM. Podes retirar a autorização a qualquer momento nas definições do sistema ou do navegador, secção Microfone; o resto da app continua a funcionar.
 qfMrlk	Microfone e privacidade
 5iUkbP	NOAA JetStream, sea and land breeze
@@ -6219,6 +6379,7 @@ IWFr4u	Estima corrigida pela posição observada.
 tzU0eq	ordem de grandeza
 KR2_bX	Carta › “Navegar sem GPS” (em “⋯” no telemóvel) abre um painel recolhível com dois separadores. “Azimutes”: toca numa conhecença na carta, introduz o azimute lido (agulha ou verdadeiro: a correção de desvio e declinação é apresentada), a linha traça-se; duas ou três linhas dão a posição e o “chapéu”, que podes guardar como posição observada.
 1bc41z	“Estima”: a partir da última posição GPS, de uma posição observada ou de um ponto tocado na carta, a app faz avançar uma posição ESTIMADA com o rumo, a velocidade, o abatimento e a corrente que introduzires (o rumo e a velocidade dos instrumentos são propostos, nunca aplicados automaticamente). É desenhada como um quadrado violeta com um círculo de dúvida que cresce; essa dúvida é uma ordem de grandeza regulável, não uma garantia. Uma nova posição observada corrige a estima.
+58tQmo	Quando o GPS fica calado mais de um minuto, a aplicação propõe este modo sem nunca o abrir por si. Os pontos observados e estimados vão para o diário da viagem em curso e para a cópia de segurança JSON. Tudo funciona offline. Ajuda ao traçado: a carta oficial atualizada, os documentos náuticos e o discernimento do chefe de bordo prevalecem. Os métodos são explicados em Ajuda › Memento náutico › Navegação na carta.
 ImsF2C	Atracar com vento fraco
 4Z5iOK	Atracar (cais ou pontão)
 rzhj81	Cais livre, pouco vento e corrente
@@ -6468,3 +6629,679 @@ jA4-of	Encapelar logo o cabo de meia-nau na ponta do finger.
 t7Z6bG	Avante devagar contra o cabo: o barco volta ao finger apesar do vento.
 xwE4fY	Passar lançantes e regeiras.
 FHwTQI	Um só cabo a meio, com o motor avante, substitui dois tripulantes a segurar as extremidades.
+4TgSPq	Agir depressa: o vento empurra a proa.
+Tzz9yn	Passar primeiro pela proa
+dMl8tt	Recuar com decisão, voltar a sair de proa ao vento e recomeçar.
+sHW6Is	Finger com vento que empurra para o finger
+qz0mf8	O vento encosta ao finger
+fBhZHP	Defensas do lado do finger
+Vn4kBa	Entrar mantendo-se do lado oposto ao finger, na metade de barlavento do lugar.
+UdGobQ	Avançar a direito, sem se demorar.
+P6CFrM	Travar e deixar o vento pousar o barco nas defensas.
+5Gn_-P	Passar os cabos.
+DKwWc2	O próprio vento leva o barco ao finger: basta partir da metade de barlavento.
+-M-xBi	Atenção ao barco vizinho a barlavento.
+9QztG8	Rasar a ponta do finger à entrada
+_lpQGk	Recuar a direito até ao meio do lugar vizinho livre ou para o canal.
+igSeq7	Entrar de popa num finger
+Nn3qWk	Lugar à vista, efeito do hélice tido em conta
+XT0mjA	Ultrapassar ligeiramente o lugar avante e parar.
+zKMwRl	Ganhar seguimento à ré e, quando o leme responder, alinhar a popa com o lugar.
+y2dAhk	Recuar a direito; encapelar o cabo de meia-nau na ponta do finger.
+g1IsKy	ré muito devagar
+68bANC	Travar com um toque avante e amarrar.
+n-uYp1	Cabo de meia-nau
+geKCUO	Em marcha à ré com algum seguimento, o leme governa bem e a proa segue o vento sem surpresas.
+AqXYkc	Segurar o leme com firmeza: a ré pode fugir.
+JhFvWV	Querer governar sem seguimento
+bk4fv4	Sair de novo avante para o canal.
+Ov-I_r	Sair de um finger à ré com vento fraco
+U7XsbK	Caso corrente
+FrB0F6	Largar os lançantes, manter um cabo de meia-nau dobrado.
+yfkCiU	Ré devagar, largar assim que o barco andar a direito.
+KPjByH	Sair a direito até a proa passar a ponta do finger.
+QTx-Ke	Virar e seguir avante.
+i1OcGN	conforme o lado de saída
+IP0Nhr	Enquanto a proa não tiver saído, recuar a direito: virar cedo demais faz bater a popa ou a proa.
+vkRe3I	Antecipar o efeito do hélice ao engrenar a ré.
+eVCglW	Virar cedo demais
+CHzKAB	Ponto morto, voltar avante para o lugar.
+_Xk3sz	Sair de um finger com vento de través
+3HYblg	Vento de través no lugar
+w2pUb8	Defensas do lado de sotavento
+QHb-6m	Decidir para que lado a proa vai cair e sair em função disso
+BdMB2X	Manter um cabo de barlavento dobrado, largar o resto.
+ll5-OY	Largar no último momento e recuar com decisão.
+d1vQEo	Deixar a proa cair a sotavento depois de passar a ponta do finger.
+gAZ2K3	Continuar à ré se o canal for estreito e depois seguir avante.
+FLSPO8	A velocidade limita o abatimento; a proa, levada pelo vento, ajuda a orientar a saída.
+-V_kJA	Verificar o vizinho a sotavento.
+c90FfK	Sair com pouca decisão
+9UJM5W	Deixar-se apoiar nas defensas do vizinho o tempo de retomar um cabo.
+H1lAkW	Entrar de proa num box de estacas, vento fraco
+vNlq6t	Box holandês ou alemão, pouco vento
+pvESnf	Dois cabos de popa colhidos com uma laçada grande, à popa
+gHZ80Q	Dois lançantes de proa prontos na roda de proa
+Uk21if	Defensas recolhidas para passar as estacas, prontas a voltar
+CYqBCW	Identificar a estaca de barlavento
+B0R01y	Apresentar-se em frente ao box e entrar a direito entre as estacas, devagar.
+4zEPLH	Ao passar as estacas, à altura do poço, encapelar os dois cabos de popa.
+t10aK5	Deixar correr os cabos de popa até ao pontão e travar com eles ou com a ré.
+EQLLy1	Passar os lançantes de proa, o de barlavento primeiro.
+QUJmFM	Ajustar os quatro cabos e voltar a pôr as defensas.
+VTWE_D	Cabo de popa na estaca de barlavento
+LcLVv6	Cabo de popa na estaca de sotavento
+AVaPWX	Lançante de proa a barlavento
+k2QNUG	Lançante de proa a sotavento
+ywxuVI	Os cabos de popa seguram e centram o barco antes que toque no pontão.
+yPcS3J	Nenhum cabo deve andar solto perto do hélice.
+Hmr_Ij	Esquecer um cabo de popa: tarde demais já lá dentro
+W-wrRH	Recuar a direito e recomeçar.
+GEhi_C	Box com vento de través: estaca de barlavento primeiro
+8N5rOQ	Vento de través no box
+oRORlM	Cunho de popa de barlavento ao alcance do leme
+cM1j42	Aproximar, se possível, de proa ao vento, rente à estaca de barlavento.
+KvtwWO	Encapelar o cabo de popa na estaca de barlavento.
+kVO7ZN	tripulante ou timoneiro
+uOQeI9	Deixar correr mantendo seguimento; travar no cabo antes do pontão.
+Z9NZmn	Avante devagar contra o cabo voltado no cunho, leme para manter o eixo.
+S8FDQN	corrigir para o vento
+2WdtNF	Passar o lançante de proa de barlavento, depois o de sotavento, depois a segunda estaca.
+YEHgjz	Preso à estaca de barlavento e empurrado pelo hélice, o barco fica estável no meio do box.
+IPmXjI	Não parar entre as estacas: sem seguimento, o leme deixa de responder.
+NyeHVE	Tomar primeiro a estaca de sotavento
+RenkIA	Parar cedo demais
+ixnfXM	Recuar recolhendo o cabo e voltar a sair de proa ao vento. Variante de recurso: apoiar-se no vizinho de sotavento, bem protegido, e depois alar-se.
+8kwe9I	Box de estacas: duas regeiras na estaca de barlavento
+YY9Aua	Vento de través, tripulação de dois
+wQaLU2	Preparar os dois cabos à altura do poço
+VPoLAq	Apresentar-se em frente ao box, rente à estaca de barlavento.
+53CC_D	À altura do poço, pôr os dois cabos na estaca de barlavento.
+yMDpGg	Entrar controlando a proa com um e a popa com o outro.
+4bAkaj	Levar o lançante de proa ao pontão e depois o cabo de popa de sotavento.
+rfr00m	Cabo da estaca para a proa do barco
+PHJ8EG	Cabo da estaca para a popa
+MirWAt	Cabo de popa de sotavento
+3n2I-Q	Com as duas pontas ligadas à mesma estaca de barlavento, o vento já não consegue atravessar o barco.
+dsEN1E	Ajustar constantemente o comprimento dos dois cabos.
+YmFsOj	Deixar um cabo prender-se debaixo do casco
+mngWWQ	Recuar mantendo os dois cabos e recomeçar.
+FRjYCH	Entrar à ré num box de estacas
+VI6qQc	Prefere-se a popa ao pontão
+m0YOTF	Aqui os cabos das estacas partem da proa
+qbsWCK	Passar o box avante e depois ganhar seguimento à ré.
+hsMoxW	avante e depois ré
+GZ_RrT	Alinhar e passar entre as estacas; encapelar o cabo de proa de barlavento quando a proa chegar à estaca.
+Xj6ZhG	Continuar à ré; encapelar a outra estaca.
+JTwUBf	Travar avante e levar os lançantes de popa ao pontão.
+oAyql2	Cabo de proa na estaca de barlavento
+UYEbi1	Cabo de proa a sotavento
+AXxUHh	Lançante de popa a barlavento
+KY7VCS	Lançante de popa a sotavento
+e78-5Y	O leme governa em marcha à ré; depois as estacas seguram a proa.
+ir4T4j	Leme e piloto perto do pontão: defensa grande à popa.
+T0sGUx	Bater com o leme no pontão
+0cMiMd	Sair de novo avante, com os cabos recuperados.
+iWcNCK	Sair de um box de estacas com vento de través
+WzkIWm	Defensas recolhidas ou vigiadas
+h23_Ry	Os dois cabos de barlavento dobrados
+wNKUyv	Largar primeiro os cabos de sotavento (proa e estaca).
+fE11oz	Ré devagar recolhendo o cabo da estaca de barlavento; largar o lançante de proa.
+pj8uBS	Recuar a direito até à estaca de barlavento, com a ajuda do seu cabo.
+Zy1p-0	Largar a estaca e recuar com velocidade suficiente.
+-wPsG6	Uma vez safo, virar e partir.
+gcIZcl	O cabo de barlavento impede de abater sobre o vizinho enquanto o barco está entre as estacas.
+ekSKrg	O cabo largado não deve andar solto.
+pn4w6o	Largar primeiro o lado de barlavento
+0vBHG0	Avante devagar e regresso ao pontão no cabo de barlavento.
+0cuZBn	Sair de um box rodando à volta da estaca de barlavento
+74nG51	Canal estreito, quer-se sair de proa ao vento
+Tpqdz1	Defensa contra a estaca
+95eoCZ	Largar os cabos de proa e de sotavento; recuar a direito recolhendo o da estaca de barlavento.
+mMbYOS	Quando a estaca estiver à altura do poço, dar volta a uma regeira nela.
+ymidso	Avante devagar contra a regeira: o barco roda para o vento à volta da estaca.
+RxGSKf	para o vento
+nzdHc1	Recolher a folga, largar e sair devagar.
+dTz2HZ	Cabo da estaca de barlavento para a proa
+SijS1H	A estaca torna-se um pivô: a regeira impede o avanço e transforma o impulso em rotação.
+dgtPrQ	Grande esforço na estaca e no cunho.
+ES1lCM	Deixar o casco roçar a estaca sem proteção
+li4bM9	Ponto morto, recuar a direito para o canal.
+25_Dil	Chegar de popa ao cais com cabo-guia
+QtlTVX	Cais com cabos-guia
+y8D9BP	Luvas
+T1WAGB	Bicheiro
+1SMyeh	Defensas dos dois bordos
+mXbua4	Dois cabos de popa prontos
+0-pLxB	Defensa de popa
+3CmiVj	Recuar para o lugar com seguimento, bem alinhado.
+evV3r3	Passar primeiro para o cais o cabo de popa de barlavento.
+5Gnsub	Avante devagar para se aguentar; passar o outro cabo de popa.
+oWtx6I	Desengrenar, apanhar o cabo-guia com o bicheiro e levá-lo à proa.
+ye2h6o	Tesar o cabo-guia e regular os cabos de popa.
+aYidqz	Cabo-guia para a proa
+fALfa_	Cabo de popa de barlavento
+brXvyT	O cabo de barlavento trava o abatimento; depois o cabo-guia segura a proa em vez de uma âncora.
+Fr4kWm	Motor desengrenado enquanto o cabo-guia estiver na água perto do hélice.
+j-UJ1a	Engrenar com o cabo-guia debaixo do casco
+a6642w	Largar à popa e sair avante, deixando o cabo-guia no fundo.
+P2lBt2	Deixar um cais com cabo-guia
+rTpIyk	Popa ao cais sobre cabo-guia
+-_7jcV	Defensas no lugar até à saída
+HDQ-y2	Cabos de popa dobrados, motor em ponto morto.
+smUzPL	Largar o cabo-guia e deixá-lo afundar por completo.
+sB2SN8	Largar o de sotavento e, por último, o de barlavento.
+5cyS05	Avante com decisão mas com medida, a direito até estar safo.
+wcLHGC	Espera-se que o cabo-guia chegue ao fundo para não o apanhar no hélice.
+HAX0Lb	As correntes-mãe dos vizinhos cruzam-se no fundo.
+O8TnZ8	Engrenar cedo demais
+9JlPB2	Ponto morto imediato se algo tocar na quilha ou no hélice.
+UKsnCV	Amarrar ao longo de duques d’alba
+37XLAF	Dois duques d’alba em vez de um cais
+m0BRWy	Cabos compridos
+K0ZV8A	Tábua de defensas
+fyYoaK	Aproximar com pequeno ângulo, apontando entre os dois duques.
+uhEAEP	Encapelar um cabo no duque de ré, a partir do meio do barco.
+lZw-dA	Levar a proa à altura do segundo duque e encapelar.
+LKeVkt	Juntar o lançante de popa e colocar a tábua contra os duques.
+aZ1ZOO	Cabo de meia-nau no primeiro duque
+DZgIX_	Só dois pontos de apoio: a tábua distribui o contacto que as defensas sozinhas falhariam.
+5o9eAC	Cabos dobrados para sair sem desembarcar.
+v9MS9Q	Defensas que passam ao lado do poste
+mA2zDh	Afastar-se e recomeçar.
+U6I413	Apanhar uma boia de amarração pela proa
+jAa4-3	Boias de amarração
+TOODGC	Tripulação de dois
+bkP8eT	Sinais combinados
+Cgss83	Cabo preparado à proa, por baixo dos púlpitos
+VO6DHW	Determinar o que manda: vento ou corrente (observar os barcos já amarrados)
+atdWDD	Aproximar de proa ao elemento mais forte, com a boia ligeiramente para um lado da proa.
+-xg5eM	O tripulante indica a distância e a direção com o braço.
+QZXHvY	Parar com a boia ao lado da proa; engatar a argola.
+6_jSKH	Passar o cabo pela argola e trazê-lo de volta a bordo.
+bYBPj7	Cabo da boia
+czCOxr	De proa ao vento ou à corrente, o barco para sozinho e mantém-se manobrável até ao último metro.
+VOZGuE	Não aguentar o barco com o bicheiro.
+oPFCQY	Perder a boia debaixo da proa
+GBnZxw	Largar o bicheiro, contornar e recomeçar.
+wkV1P9	Apanhar uma boia sozinho, pelo meio ou pela popa
+k5g9qc	Sozinho a bordo ou bordo livre alto à proa
+dZy3x4	Cabo comprido
+eGqHyc	Cabo comprido fixo à proa, trazido ao poço por fora de tudo
+RvseYy	Aproximar de proa ao elemento mais forte.
+mqWzJm	Parar com a boia encostada ao costado, à altura do poço.
+VCcVb5	Encapelar em laço ou engatar e passar o cabo.
+fEMCWo	Caminhar para a proa recolhendo a folga; o barco vem ficar de proa à boia.
+MwieQ2	Cabo em laçada, da proa ao poço
+5CaD9R	No poço está-se baixo e perto do leme; o cabo preparado transfere depois o esforço para a proa.
+4yEkvq	Hélice em ponto morto enquanto o cabo flutuar.
+8IYgIK	Cabo passado por dentro da balaustrada
+HeYkVc	Recolher o cabo a bordo antes de voltar a engrenar.
+XsMaj3	Deixar uma boia de amarração
+cmb-Hz	Motor quente, escolher o lado de saída
+bek2Jt	Passar o cabo em volta simples.
+1nguWV	Largar e trazer todo o cabo para bordo.
+ofZGUB	Deixar-se recuar até ver a boia.
+d7eVEo	Avante devagar ao passar ao lado.
+68-x6U	para o lado livre
+zkTW20	Cabo da boia dobrado
+_Wld6g	Recuar primeiro evita passar por cima da boia e da sua corrente.
+ILbRoE	Vigiar os cabos flutuantes.
+ZZh7RD	Engrenar avante logo ao largar
+RlBhRG	Ponto morto e deixar derivar.
+beD_X3	Atracar de braço dado
+be41le	De braço dado
+mGikHc	Nenhum lugar livre no cais
+P_GD7a	Dois cabos compridos para terra
+mSLlf-	Pedir autorização ao vizinho
+2qfTqQ	Desencontrar os mastros
+FF9ksT	Aproximar como de um cais, de proa ao vento ou à corrente.
+YALHw6	Parar em paralelo; passar a regeira e depois os lançantes para o vizinho.
+KWxPJv	Levar os cabos a terra, à proa e à popa.
+TSgHXO	Verificar que os vaus não se podem tocar.
+Ijook4	Lançante de proa ao vizinho
+zpbLiB	Lançante de popa ao vizinho
+nm_I5w	Cabo de proa para terra
+hmmFlP	Cabo de popa para terra
+9KquR_	Os cabos para terra suportam o peso dos barcos; os do vizinho só os mantêm juntos.
+SlqyHP	Passar pelo barco vizinho à proa do mastro.
+521p3s	Esquecer os cabos para terra
+KPLp6e	Afastar-se e voltar.
+7Esbot	Sair de um grupo de braço dado quando se está por fora
+rgajej	É-se o barco de fora
+GRYFM_	Recolher os cabos de terra.
+NDXh5T	Manter apenas o lançante que impede a deriva, conforme o vento ou a corrente.
+SB_Opp	Largar primeiro à popa e deixar a popa abrir.
+S0f54D	Largar e partir à ré.
+rzUyfU	Parte-se pelo lado onde o vento ou a corrente abre o ângulo sozinho.
+BjY3fK	Não levar os cabos do vizinho.
+9f4_10	Largar tudo ao mesmo tempo
+Gk8otz	Voltar a passar um cabo ao vizinho.
+oPM5pr	Sair quando um barco está amarrado de braço dado convosco
+3XOwze	Preso entre o cais e um vizinho
+160o1g	Acordo e ajuda do vizinho
+nH13Y2	Decidir por que ponta sair: do lado de onde vem a corrente ou o vento
+oAzN9m	Avisar o vizinho; preparar o seu cabo comprido para o segurar.
+jm6hmq	vizinho e tripulante
+1gQH1r	O vizinho larga os vossos dois cabos do lado escolhido; o barco dele afasta-se um pouco.
+Jyls-T	vizinho
+V4zat9	Largar os vossos cabos e deslizar para fora do lugar com a corrente ou o vento.
+jufsWD	O vizinho traz o barco de volta ao cais e amarra.
+1DOidk	Cabo para terra do barco de fora (comprido)
+7mP2ZD	O vosso lançante de proa
+6jP0Wy	O vosso lançante de popa
+G3Y3Py	A corrente entre os dois cascos afasta-os suavemente e abre a passagem.
+3-Gn7C	Aparelhos e púlpitos.
+Px9ZJU	Agir sem o vizinho a bordo
+pdv9JA	Voltar a amarrar os dois barcos como antes.
+4maTfW	Inverter o rumo com o efeito do hélice
+i72253	Espaços apertados
+VMTtzL	Cerca de 1,5 a 2 comprimentos de largura
+TfItBP	Sentido do passo conhecido
+rYdVs4	Com passo direito, virar para estibordo (o inverso com passo esquerdo)
+KuLkbp	Encostar ao lado oposto ao sentido de rotação
+qR2tBw	Leme todo para o lado da rotação, aceleração franca avante.
+CB4Gjp	a fundo para a rotação
+CdPY5m	Sem mexer no leme, engrenar à ré: o efeito do hélice continua a fazer rodar.
+EpIt1l	Nova aceleração avante.
+pXTMHN	Repetir até à proa desejada e seguir.
+7F4x1Y	Avante, o fluxo no leme faz virar; à ré, o efeito lateral do hélice continua a rotação no mesmo sentido.
+5aOllp	Impossível contra o efeito do hélice.
+VE9RPS	Virar para o lado errado
+ngu-j5	Deixar o barco ganhar demasiado seguimento
+6KuloE	Continuar em três tempos, com o leme invertido à ré.
+4QBjnQ	Inversão em três tempos (pouco efeito de passo)
+sZGPnB	Saildrive ou dois lemes
+vSCysm	Encostar a um lado antes de começar
+EgOrff	Avante devagar, virar com decisão.
+G8bMxA	para a rotação
+AD1tj0	Travar antes da margem, engrenar à ré e inverter o leme quando houver seguimento.
+IGsWpg	invertido
+80iYIg	Voltar avante, leme para a rotação.
+8vAHpc	O leme atua nos dois sentidos desde que haja velocidade: encadeiam-se dois arcos.
+EhwkG4	Começar a sotavento ou a barlavento conforme a deriva: prever margem.
+GBjHaK	Inverter o leme antes de ter seguimento à ré
+hjZ6me	Recuar a direito até um sítio mais largo.
+f6YN9R	Esperar no local de proa ao vento ou em marcha à ré
+F5xCd0	Espera por um lugar, uma ponte, uma eclusa
+AY8hzw	Escolher uma zona livre, fora da passagem
+-5rKIL	Pôr-se de proa à corrente, ou de popa ao vento se o barco recuar bem.
+UpeB9a	avante aos toques
+F5-jf2	Guardar uma referência de través para não derivar.
+p9vG2t	aos toques
+C9O9Z-	Deixar atravessar um pouco e depois corrigir com um arco.
+PDDV3z	Um veleiro parado atravessa-se; em marcha à ré contra o vento, a proa segue naturalmente e fica alinhada.
+AF3DNi	Olhar para trás.
+MjZcCv	Querer ficar perfeitamente imóvel
+5QLlIg	Fazer voltas largas.
+jTo_NW	Entrar e aguentar-se numa eclusa
+kjr0lJ	Eclusas e pontes
+2FpL0P	Tripulação de dois ou mais
+KkaZLX	Defensas dos dois bordos
+B1YEBE	Esperar pela luz e pela ordem de entrada
+FJU4d3	Cabos compridos à proa e à popa, dos dois bordos
+nuNz0y	Coletes
+590hx_	Entrar devagar, sem ultrapassar os barcos; seguir as instruções.
+nhdttq	Parar ao longo da parede e passar o cabo de popa à volta de um cabeço ou de uma escada prevista para o efeito.
+h8kHco	Passar o cabo de proa, trazê-lo a bordo, desengrenar.
+G5o-dR	Acompanhar a subida ou a descida: recolher ou folgar à mão, sem nunca bloquear.
+w9kkNv	tripulação
+IZDLdd	Ao abrirem as portas, esperar a vez, largar e sair suavemente.
+Lrik8Z	Cabo de proa dobrado na parede
+ib4Bno	Cabo de popa dobrado
+X3q1Ko	Um só cabo a meia-nau
+ESt2EN	Os cabos dobrados acompanham o nível e recuperam-se de bordo.
+4-Cxqz	Nunca dar volta de forma fixa; em França não amarrar às escadas de segurança.
+oJNP9A	Remoinhos fortes na subida.
+A_lZB1	Prender um cabo na descida: o barco fica pendurado
+2BjiQP	Folgar ou cortar o cabo preso e avisar o operador da eclusa.
+HMX8EV	Eclusa sozinho, cabo a meia-nau
+t9ntiw	Sozinho a bordo
+QCTTg3	Cabeço acessível
+OrUmua	Avisar o operador da eclusa de que se está sozinho
+nAVGQN	Cabo comprido a partir de meia-nau, dobrado
+nROYB6	Apresentar-se ao longo da parede.
+0M6wWo	Parar e passar o cabo de meia-nau.
+5oXSJY	Desengrenar e segurar o cabo à mão; recolher ou folgar com o nível.
+uo0KHN	Se a proa ou a popa abrir, avante muito devagar contra o cabo, leme para alinhar (só se for permitido).
+EJqSF9	Um ponto a meio chega para segurar as duas pontas se o barco ficar alinhado.
+ylOj1A	As regras VNF pedem para desengrenar durante a eclusagem: a correção com o motor não é permitida em todo o lado.
+3Bj8CS	Largar o leme e o cabo ao mesmo tempo
+ZExV82	Pedir ao operador da eclusa para encher mais devagar.
+dvjdHk	Aguentar-se num pontão de espera de ponte ou eclusa
+dhoLfo	Espera curta
+jkn-qF	Defensas, motor pronto a partir
+LFicG3	Escuta no VHF da ponte ou eclusa
+t8Wsuf	Aproximar de proa à corrente ou ao vento.
+OrYj6N	Parar e passar um só cabo a meia-nau.
+y7maxC	Ficar a bordo, motor ligado.
+oT_ggo	Ao sinal, largar e afastar-se suavemente.
+h1Ke6g	Um único cabo larga-se em poucos segundos à abertura.
+Qzv19Y	Não ocupar o pontão além do necessário.
+0IiKBI	Desligar o motor e falhar a abertura
+88NEWN	Esperar ao largo, ver F03.
+a_ohBs	Popa ao cais sobre a própria âncora
+yuWyN3	Popa ao cais sobre âncora
+8sTfBt	Mediterrâneo (opção)
+2OXXS0	Cais sem cabos-guia
+7osWmT	Âncora e corrente suficientes
+ese0c4	Molinete
+yA8W1x	Verificar onde estão as correntes dos vizinhos
+Nz_8-f	Alinhar-se a três ou quatro comprimentos do cais.
+VJoyQX	Fundear e depois recuar, dando corrente de forma regular.
+KUaZwI	Travar a corrente para a âncora unhar e manter a proa.
+KUDmlx	Passar os cabos de popa, o de barlavento primeiro, e tesar a corrente.
+G6wf7Q	Corrente da âncora
+_7L3a9	A corrente tesa à proa substitui um ponto fixo e impede a popa de tocar no cais.
+xcXTyX	Não cruzar as correntes dos vizinhos.
+XqNKdE	Fundear demasiado perto
+FhLNrc	Dar corrente aos solavancos
+KtvMA1	Suspender a âncora e recomeçar, partindo de mais longe.
+1olO5i	Sem proposta de manobra para o lugar. Esperar, escolher outro porto ou pedir ajuda (responsável do porto). Só as manobras de boia e de espera continuam disponíveis para consulta.
+QYVUJy	Sem proposta: lugar demasiado curto. Procurar outro lugar ou atracar de braço dado.
+r-X01Q	Sem proposta: esperar pelo estofo da maré ou pedir conselho ao porto.
+YwFzs0	Sem proposta para um lugar; esperar pelo estofo da maré.
+cjV7mN	Sem proposta.
+IEp6Uj	Engrenar avante devagar contra a regeira, cana do leme ligeiramente para fora: o barco encosta ao cais.
+VFPNpp	Cana do leme para fora: a popa abre
+pLcL0_	Cabo volteado, avante devagar com a cana para fora: a proa aproxima-se.
+Y1k6El	Antes que seja tarde, engrenar avante com a cana do leme para o cais para se afastar.
+_c6yJi	Avante muito devagar, cana do leme para o cais: a popa entra no lugar.
+ttvZuj	Avante devagar, cana do leme para fora: a popa abre.
+M9A2Er	A popa, junto ao cais, aproxima-se se se empurrar com força a cana do leme para o cais.
+axnCOg	Empurrar a cana para o cais cedo demais
+WvQzbZ	Avante sobre a regeira, cana do leme para fora; acelerar progressivamente.
+N0aLcW	Avante muito devagar contra esse cabo, cana do leme para o finger: o barco alinha e para.
+yMtem8	Cana do leme toda para o lado oposto ao da rotação, aceleração franca avante.
+0evWFK	Voltar avante, cana do leme para o lado oposto ao da rotação.
+hTaf1B	Ajuda às manobras de porto
+X4QTH0	Manobras
+xDdVSl	É uma ajuda e não é infalível: cada barco reage à sua maneira e quem decide é o skipper.
+HOUioq	Perguntas
+omBNlB	Desenhar a cena
+J9KIDT	Todas as manobras
+IY4Loh	Vento real medido pelos instrumentos: {1} nós. É apenas um ponto de partida, a verificar.
+8b-qqa	Vento simulado (demo): {1} nós. A verificar.
+ZLW7rm	Usar esta força
+AQzlTo	Força do vento
+LbGZC1	Tripulação a bordo
+-JrqNK	Sozinho
+4g1iT1	Dois
+9IUlwx	Três ou mais
+wUThQK	Quero
+HhJj5B	Chegar
+FE5XD7	Partir
+Afww6B	Inverter o rumo
+wA5FLA	Esperar
+bm2rqM	Não indicado
+goVt59	Tipo de lugar
+lEtK02	Pontão
+LCObCU	Finger
+aCaqdP	Finger
+d0zHiS	Box com estacas
+ojvXn2	Duques d’alba
+8KaV7j	Popa ao cais, cabo-guia
+pG8HZt	Boia
+fIS0pS	Espaço apertado
+YeCPGV	Pontão de espera
+M1mmcf	Finger de que lado?
+98D7YM	Vizinho de que lado?
+zQOV8B	Bordo ao cais
+-5tQff	Número de rodas de leme
+UC_mVg	ao meio
+7BaRgz	lado conforme a situação
+Z2BVfm	Leme
+yaXjd9	Lemes
+roz5zq	efeito do hélice
+tF7WbH	O vento, já no lugar
+2LedTK	De través, vindo da esquerda
+yjtUNi	De través, vindo da direita
+3HBc-b	Vem da proa
+3jksMl	Vem da popa
+rLSGRH	Empurra para o finger
+GlHicw	Empurra para o cais
+wthEX6	Afasta do finger
+0l15VP	Afasta do cais
+CdLcWF	Esquerda e direita entendem-se olhando para o cais no topo do esquema.
+E67EC0	Sentido da corrente
+zawR8L	De través, empurra
+H5QOjR	De través, afasta
+hv5u0g	Espaço livre entre dois barcos (m)
+XjF9Nd	Deixar vazio se o cais estiver livre
+889hNl	Largura disponível (m)
+ubTf86	Há um barco amarrado de braço dado convosco?
+1rXFLr	Remoinhos na câmara
+SoAjIe	Fracos
+NUBL7a	Fortes
+J1tSgs	Profundidade disponível (m), se conhecida
+ggP5Xs	O comprimento do barco não está preenchido: não é possível comparar o lugar em metros (separador “O meu barco”).
+9wDyms	Motor avariado, cabo no hélice, avaria no leme, pessoa na água
+Kwr1Jv	Estes casos saem do assistente de manobra. Vê as fichas de urgência e usa o VHF.
+Un1nA7	Fichas de ajuda
+zxBD2y	Um campo por preencher nunca é presumido: as manobras que precisam dele não são propostas.
+0mY7LN	Hélice de proa
+XkiLLl	Passo do hélice
+MfNy-g	Pouco marcado
+eqS_BY	Transmissão
+KE_bKw	Número de lemes
+QPvrVo	Referências de vento, corrente e lugar
+FTpl5X	Referências propostas pela NOROHE, sem fonte, a validar por um instrutor. Podes modificá-las.
+aquOGJ	Limites das classes de vento (nós)
+RRR193	Limites das classes de corrente (nós)
+UhePmP	Limite {1}
+JJ-J7J	Espaço mínimo (comprimentos)
+Nt-Dud	Repor as referências originais
+lsBdqR	Lugar: {1} comprimentos
+GSfGBh	Largura: {1} comprimentos
+Ja_AzW	Profundidade: {1} m
+jg9RUI	tripulação insuficiente ({1} no mínimo)
+kf6P70	válido quando se é o barco de fora
+EovBdQ	há um baixio na trajetória
+gYQTi6	força do vento fora dos limites
+kXwqht	força da corrente inadequada
+YO3Fu_	exige corrente de outra direção
+6usWji	exige vento de outra direção
+MQJhoV	exige um lugar de pelo menos {1} comprimentos, indicado
+COMwXE	exige uma largura de pelo menos {1} comprimentos, indicada
+SEpGFt	exige um cunho a meia-nau
+5GDTvy	exige uma hélice de proa
+Z0xNjA	exige uma marcha à ré bem dominada
+C2TH5h	exige um efeito do hélice favorável a esse bordo
+UahJdL	exige um efeito do hélice marcado e conhecido
+YZDvx8	válido quando há um barco de braço dado convosco
+uJpQCq	não corresponde a esta situação
+ciwX17	Modificar a situação
+LL1GBG	Faltam-me informações. Nada é presumido por ti.
+9_GKhj	O tipo de lugar
+GcVPKF	O que queres fazer
+X9Y2Xx	A força do vento
+a_iZPf	A direção do vento
+RxyUBE	O número de pessoas a bordo
+xVhSig	A tua situação
+XQlYSi	O calado ultrapassa a profundidade indicada.
+XBJAYd	Há um baixio na trajetória.
+pxfA07	Sem proposta: a tripulação é insuficiente para as manobras que conviriam. Pede ajuda em terra.
+pdhdRB	Sem proposta: nenhuma manobra da biblioteca cumpre as suas condições nesta situação.
+I9Y1Jg	Sem proposta
+Ow6ikn	Manobras que se fazem sozinho
+DRKzLX	Só para consulta: não são propostas para a tua situação.
+qXUuTp	{1} propostas, ordenadas
+tLE_jA	1 proposta
+K61nH6	Solução {1} de {2}
+1Jz5cd	Nenhuma manobra da biblioteca cobre este caso.
+bmoDGN	Manobras excluídas e porquê ({1})
+3Q_DEk	Os baixios são comparados com trajetórias desenhadas à mão: mantém uma margem larga.
+bfZfTQ	Validada pelo autor no seu barco
+hSVRYt	Revista por um skipper
+xROQO6	Dificuldade {1} / 3
+v9FvQ1	Tripulação: mín. {1}
+H4yrVy	Descrição: sólida
+ZcILpt	Descrição: média
+W24q04	Descrição: a verificar
+OCD9a9	Esquema animado: {1}
+npgiMX	Trajetória desenhada à mão, sem simulação física. Mostra o princípio, não o que o teu barco vai fazer.
+EQ7jNB	Animações reduzidas: avança passo a passo.
+ZsA0qy	“Para o cais” ou “para fora”: o lado para onde a proa iria em marcha avante. Com cana do leme, o gesto é inverso.
+Mytu3a	Outra solução
+pH6yK8	E se correr mal?
+1i568w	O que é preciso
+4zQhGj	Cabos
+VevNJd	Porquê
+GXP9tT	Pontos de atenção
+WK9bfY	Erros frequentes
+Y8mpqW	Voltar às propostas
+tmAweG	Fora das propostas: esta manobra não convém à situação descrita. Apenas para consulta.
+pqaXJd	Ainda não revista: esta manobra não foi validada por ninguém.
+_VI3Xg	Descrição a verificar: as fontes são frágeis quanto a esta manobra.
+f3sDvP	Não há outra proposta para esta situação.
+ko8rqT	A biblioteca cita {1}, que aqui não convém: {2}.
+sFyOMF	{1} manobras animadas, das quais {2} validadas. Consulta livre: não são propostas para a tua situação.
+yVPLsV	Cunho
+NkYaPu	Duque d’alba
+j-fpgC	Boia
+QU3O3p	Cabo-guia
+sc9uWx	Baixio
+xZN5y0	Barco vizinho
+OgdiJ0	Parede da eclusa
+WckGEw	Toca num objeto para o escolher, arrasta-o para o deslocar. As setas indicam para onde vão o vento e a corrente; a proa mostra como vais ficar amarrado.
+cP91C1	Rodar à esquerda
+yqeaeb	Rodar à direita
+SMR9r6	Adiciona a seta do vento à cena e roda-a. Sem seta, a direção fica desconhecida.
+Sznw_W	Lugares guardados ({1})
+w5g8v2	Só o cenário é reutilizado: o vento, a corrente e a tripulação são pedidos de novo todas as vezes.
+4dabYJ	Nome do lugar
+Mgz1eS	Guardar este lugar
+2abwAS	Apagar este lugar guardado?
+umjt0P	Um barco de braço dado convosco
+g4cpa9	Porque:
+9F37U2	Atenção:
+Rl2HNU	Convém sobretudo
+2K-p2J	vento que empurra
+zeHVdS	vento que afasta
+w4trou	vento de través
+he_vwB	vento pela proa
+LSLbt4	vento pela popa
+W6Tf2b	sem vento
+6PtpgT	vento {1}
+_GKjRk	corrente {1}
+oM-xjW	sem corrente
+-YsZA8	sem corrente
+Qg_47b	corrente que empurra
+ck5TlA	corrente que afasta
+UpscgT	corrente pela proa
+yMM6qj	corrente pela popa
+LJ5agk	amarração em cabo-guia
+ffLrgj	amarração sobre âncora
+Sjts0z	cunho a meia-nau
+T5qNzO	hélice de proa
+0cU8N9	efeito do hélice favorável a este bordo
+6WnYn-	efeito do hélice marcado
+qbbLhx	dois lemes
+FbgXkI	marcha à ré dominada
+M-Er6p	remoinhos fortes
+OZXxf7	com: {1}
+rXvXyD	com vento fraco
+x-mKOq	com vento fraco a moderado
+D2oxN5	com vento moderado
+Cl-mmE	com vento moderado a fresco
+bJ358M	com vento fresco
+ejCox8	sem vento forte
+rsliiH	com corrente fraca
+68cxu1	com corrente
+2_3YPx	Solução de recurso: se não puderes usar o cunho a meia-nau
+lwoeV7	Lugar curto: vê também as manobras para entrar entre dois barcos
+aWtgBJ	Roda de leme
+jyCP5N	Cana do leme
+jGngrB	Roda
+0l7dkV	Instruções dadas para a tua roda de leme: roda-a para o lado indicado. Em marcha avante, a proa vai para esse lado.
+xPJ8zb	Instruções dadas para a tua cana do leme: empurra-a para o lado indicado. Em marcha avante, a proa vai para o lado oposto.
+h60e3s	(sentido a confirmar)
+wyn6VZ	para o finger
+wAs7dv	para o lado oposto ao vento
+hVBTdH	para o lado oposto ao livre
+h7UfP9	a fundo, contrário à rotação
+j_LGgO	contrário à rotação
+FFbfMD	Inversor
+tKHJLT	Acel.
+PNU6uh	RÉ
+ONU0br	AV
+r8HQYZ	toque curto
+fBdKVa	aos toques
+Vt2Ukv	um e depois o outro
+3Aptkq	Para o passo 1
+l3Y436	Comando do motor
+WuntM4	Uma alavanca
+lXx2Ba	Duas alavancas
+4i0Hry	Comando não preenchido: esquema com uma alavanca. Podes indicá-lo em “O meu barco”.
+pA5rz-	Defensas
+Hq28w4	Defensa cilíndrica
+MnkDpg	Defensa esférica
+TUdZD-	Defensa de proa
+cZwHO5	Defensa plana
+zECEtj	Defensa volante, segura à mão
+oVVOPc	grande
+X1slnQ	os dois bordos
+2cG5TX	da proa à popa
+KSPRDQ	a meia-nau
+EH4rLh	para a proa
+sx15y1	na alheta
+FCRAob	regulada à beira do cais
+EU9kvk	baixa, para um pontão ou finger
+0f01i9	regulada ao casco vizinho
+hE3D1D	contra a parede
+wk9u7A	contra a estaca
+meKuxM	contra os duques d’alba
+c4n7CP	à altura do que se toca
+qJ_Q1Y	cerca de {1}
+9zzLb0	cerca de {1} por bordo
+08GpXS	dobradas
+dhP7YQ	Da biblioteca
+4Tgcot	Proposta NOROHE
+59BdeO	Colocação das defensas: ainda não revista
+XhP6Kf	Colocação das defensas: validada pelo autor no seu barco
+SjXtJE	Sem colocação: a biblioteca não a menciona e a NOROHE não a propõe para esta manobra.
+8Rsz1n	A tracejado: recolhidas para passar entre as estacas.
+4hZyhX	É o lado que toca: as defensas agrupam-se junto da meia-nau, onde o casco é mais largo.
+bF5CBG	A popa aproxima-se do cais ou fica perto dele: a alheta pode tocar primeiro.
+7wdxBi	O barco roda sobre a regeira de popa: a alheta apoia-se no cais.
+0IwNPJ	O barco roda sobre a regeira de proa ou chega com a proa em diagonal: a proa pode tocar.
+6sQCP8	A proa aproxima-se do pontão.
+um36p-	Ficam no lugar enquanto o casco ainda puder tocar.
+1e49fd	Vizinhos, paredes ou pontões de cada lado.
+_Gwx6S	Um barco pode vir ou já está deste lado.
+HC5zos	O vento pode empurrar o barco para este lado durante a manobra.
+IB-iU-	Recolhidas para passar entre as estacas e repostas quando o barco estiver no lugar.
+EqlUXS	Coloca-se à mão onde o casco vai tocar, numa passagem estreita.
+n1_SKv	O barco roda apoiando-se na estaca.
+1YIfoL	A popa está muito perto do cais ou do pontão.
+ZQVJRj	A tábua apoia nos postes; as defensas ficam por trás dela.
+cDyXIp	esta manobra beneficia de mais defensas cilíndricas do que as que declaraste.
+Bkvjl6	esta manobra beneficia de uma defensa esférica.
+Q69C1k	esta manobra beneficia de uma defensa de proa.
+THk3Qe	esta manobra beneficia de uma tábua de defensas.
+K5KaIu	exige uma defensa à proa: declaraste não ter defensa de proa nem esférica
+EZqyqq	exige uma tábua de defensas: declaraste não ter
+9N7U8P	As minhas defensas
+cFwYED	Cilíndricas a bordo (número)
+fwmspY	O lugar
+dPa6ga	Vento e corrente
+H3K0wr	Tripulação e vizinhos
+5nExdc	Passos da descrição
+H8n_Gq	Ver as propostas
+f5E95N	O meu barco: nada preenchido
+CqHbQd	{1}: não
+F8rXEX	Descreve o teu barco uma vez: algumas manobras dependem disso.
+5x5j33	Descrever o meu barco
+2Ikg2x	Usar o último lugar
+QpCOPs	Forma de descrever a situação
+_qdjDp	Outros objetos
+KWYHTn	Diminuir
+rNDp74	Aumentar
+SjoPKH	As propostas aparecem aqui.
+w6xCk5	Casco e hélice
+o6kR6F	Leme e comando do motor
+p3PX-m	C08
+m3PFFg	C04
+mnPDg-	C07
+8f98jr	Menu “Mais” › Manobras (aspeto clássico: no topo das Definições): descreve a situação com algumas perguntas ou desenhando a cena e depois escolhe uma manobra. Cada uma é animada, com os seus passos, pontos de atenção e “E se correr mal?”.
+vwe7BI	São ajudas à decisão, não instruções: cada barco reage à sua maneira. Os esquemas são desenhados à mão e cada manobra mostra o seu estado de revisão. Tudo fica no aparelho e na cópia de segurança.
