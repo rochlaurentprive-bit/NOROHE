@@ -2452,6 +2452,12 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 @media(min-width:1000px){html.lk-relief nav [data-v=live]{order:1!important}html.lk-relief nav [data-v=boards]{order:2!important}html.lk-relief nav [data-v=map]{order:3!important}html.lk-relief nav [data-v=route]{order:4!important}html.lk-relief nav [data-v=radar]{order:5!important}html.lk-relief nav [data-v=pilot]{order:6!important}html.lk-relief nav [data-v=wx]{order:7!important}html.lk-relief nav [data-v=energy]{order:8!important}html.lk-relief nav [data-v=climat]{order:9!important}html.lk-relief nav [data-v=trips]{order:10!important}html.lk-relief nav [data-v=notes]{order:11!important}html.lk-relief nav [data-v=stats]{order:12!important}html.lk-relief nav [data-v=mnv]{order:13!important}html.lk-relief nav [data-v=memo]{order:14!important}html.lk-relief nav [data-v=docs]{order:15!important}html.lk-relief nav [data-v=sugg]{order:16!important}html.lk-relief nav #navLogo{order:99}}
 .depWxR:not(.hide){margin:12px 0!important}
 #rwSum #rwPk{display:inline-flex!important;align-items:center;width:auto!important;height:40px;min-height:40px!important;margin:4px 0 4px 8px!important;padding:0 16px!important;vertical-align:middle}
+/* illustrations de détresse en relief */
+.pbs .pbr3-blink{animation:pbr3b 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pbr3b{50%{opacity:.7;transform:scale(.88)}}
+.pbs .pbr3-flick{animation:pbr3f .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}@keyframes pbr3f{to{transform:scale(.95,1.07) skewX(2deg)}}
+.pbs .pbr3-wv{animation:pbr3w 1.5s ease-in-out infinite}@keyframes pbr3w{50%{opacity:.25}}
+[data-theme=red] .pbs .pbr3{filter:url(#redMap)}
+@media(prefers-reduced-motion:reduce){.pbs .pbr3-blink,.pbs .pbr3-flick,.pbs .pbr3-wv{animation:none}}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
@@ -23646,6 +23652,73 @@ PB.dis=[
  p:[['Un produit qui colore la mer autour de toi, pour être repéré du ciel. L’annexe ne fixe pas la couleur.','Een middel dat de zee om je heen kleurt, om vanuit de lucht gezien te worden. De bijlage schrijft geen kleur voor.','A dye that colours the sea around you, to be spotted from the air. The annex does not set a colour.','Ein Mittel, das das Wasser um dich färbt, zur Ortung aus der Luft. Die Anlage schreibt keine Farbe vor.','Un producto que tiñe el mar a tu alrededor para ser visto desde el aire. El anexo no fija el color.']],
  src:pbA4('§ 3')}
 ];
+/* Illustrations de détresse en relief (lueurs, fumée, volumes) : remplacent les symboles plats, textes inchangés. */
+(function(){
+const rg=(id,s,cx='.5',cy='.5')=>`<radialGradient id="pbr3-${id}" cx="${cx}" cy="${cy}" r=".5">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const lg=(id,s,x2=0,y2=1)=>`<linearGradient id="pbr3-${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${s.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>`
+ +rg('red',[[0,'#fff6e8'],[.12,'#ffb199'],[.3,'#ff3b30',.9],[.62,'#e0121c',.35],[1,'#e0121c',0]])
+ +rg('yel',[[0,'#fffdf0'],[.2,'#ffe27a'],[.45,'#ffab1f',.7],[1,'#ff7a00',0]])
+ +rg('white',[[0,'#ffffff'],[.25,'#dff6ff',.8],[1,'#9fd8ff',0]])
+ +rg('smoke',[[0,'#ffb15c'],[.6,'#ee7a14',.92],[1,'#d65f00',0]],'.4','.35')
+ +rg('haze',[[0,'#cfd8e2',.55],[1,'#cfd8e2',0]])
+ +rg('dye',[[0,'#d8ff5a',.95],[.55,'#7ee03a',.7],[1,'#2fbf4a',0]])
+ +lg('fire',[[0,'#ffe98a'],[.45,'#ff9a1f'],[1,'#d9261c']],0,1)+lg('core',[[0,'#fffbe0'],[1,'#ffc21f']])
+ +lg('case',[[0,'#ffffff'],[.45,'#dfe6ee'],[1,'#98a7b8']],1,1)+lg('dark',[[0,'#46566b'],[.5,'#1c2736'],[1,'#0b111b']],1,1)
+ +lg('redb',[[0,'#ff8f85'],[.4,'#e0262c'],[1,'#8d0f17']])+lg('yelb',[[0,'#fff0a0'],[.35,'#f7c600'],[1,'#a87c00']],1,0)
+ +lg('metal',[[0,'#f4f7fa'],[.5,'#9eacbb'],[1,'#5c6a7a']],1,0)+lg('solar',[[0,'#6fb6ff'],[.5,'#1c57a8'],[1,'#0c2c5e']],1,1)
+ +lg('orange',[[0,'#ffab4a'],[.5,'#f07c12'],[1,'#b85300']],1,1)+lg('screen',[[0,'#12404d'],[1,'#051a22']])
+ +lg('fold',[[0,'#000',.0],[.3,'#000',.22],[.55,'#fff',.22],[.8,'#000',.18],[1,'#000',0]],1,0)
+ +`</defs></svg>`);
+const U=id=>`url(#pbr3-${id})`,G=s=>`<g class="pbr3">${s}</g>`;
+const circ=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${U(f)}" opacity="${o}"/>`;
+const star=(x,y,r,f='#fff')=>`<path fill="${f}" d="M${x} ${y-r}Q${x+r*.14} ${y-r*.14} ${x+r} ${y}Q${x+r*.14} ${y+r*.14} ${x} ${y+r}Q${x-r*.14} ${y+r*.14} ${x-r} ${y}Q${x-r*.14} ${y-r*.14} ${x} ${y-r}Z"/>`;
+const flare=(x,y,r=20,c='red')=>`<g>${circ(x,y,r*2.4,c)}<g class="pbr3-blink">${circ(x,y,r*1.1,c)}${star(x,y,r*.95,'#fff3d6')}</g>${circ(x,y,r*.34,'white')}`
+ +[[-.9,.7],[-.45,1.15],[.2,1.3],[.75,.95],[1.05,.45],[-1.15,.15]].map(([a,b],i)=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${1.1+i%3*.5}" fill="#ffd9a0" opacity="${.9-i*.1}"/>`).join('')+`</g>`;
+const trail=(d,w=7)=>`<path d="${d}" fill="none" stroke="#cfd8e2" stroke-width="${w}" stroke-linecap="round" opacity=".22"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w*.35}" stroke-linecap="round" opacity=".5"/>`;
+const puffs=(l)=>l.map(([x,y,r,o=1])=>circ(x,y,r,'smoke',o)).join('');
+const smoke=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${puffs([[2,-6,11],[-3,-18,14],[8,-30,18],[-2,-44,19],[18,-52,23],[40,-62,26,.92],[66,-64,27,.75],[92,-72,26,.55],[30,-40,17,.8]])}</g>`;
+const fire=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${circ(0,-30,54,'yel',.55)}<g class="pbr3-flick"><path fill="${U('fire')}" d="M0 0C-28 -4 -30 -30 -13 -43C-12 -32 -7 -29 -3 -30C-13 -50 0 -66 14 -78C10 -58 24 -52 27 -38C30 -37 33 -41 33 -47C45 -26 30 -4 0 0Z"/><path fill="${U('core')}" d="M1 -2C-13 -4 -15 -19 -3 -31C-3 -21 2 -20 4 -23C3 -32 8 -38 13 -43C12 -29 25 -22 18 -10C15 -4 9 -2 1 -2Z"/></g></g>`;
+const flag=(x,y,w,h,cells)=>{const wave=(yy,amp=4)=>`Q${x+w*.25} ${yy-amp} ${x+w*.5} ${yy}T${x+w} ${yy}`,id='pbr3f'+x+'_'+y;
+ const sh=`M${x} ${y}${wave(y)}L${x+w} ${y+h}Q${x+w*.75} ${y+h+4} ${x+w*.5} ${y+h}T${x} ${y+h}Z`;
+ return`<clipPath id="${id}"><path d="${sh}"/></clipPath><path d="${sh}" fill="#000" opacity=".28" transform="translate(3 4)"/><g clip-path="url(#${id})">${cells}<rect x="${x}" y="${y-6}" width="${w}" height="${h+12}" fill="${U('fold')}"/></g><path d="${sh}" fill="none" stroke="#0b111b" stroke-width="1"/>`};
+const pole=(x,y1,y2)=>`<rect x="${x-2}" y="${y1}" width="4" height="${y2-y1}" rx="2" fill="${U('metal')}"/><circle cx="${x}" cy="${y1}" r="3.4" fill="${U('case')}"/>`;
+const flagN=(x,y,w,h)=>flag(x,y,w,h,[0,1,2,3].flatMap(i=>[-1,0,1,2,3,4].map(j=>`<rect x="${x+i*w/4}" y="${y+j*h/4}" width="${w/4+.5}" height="${h/4+.5}" fill="${(i+j)%2===0?'#1d63c9':'#f6f8fa'}"/>`)).join(''));
+const flagC=(x,y,w,h)=>flag(x,y,w,h,['#1d63c9','#1d63c9','#f6f8fa','#d8232a','#f6f8fa','#1d63c9','#1d63c9'].map((c,i)=>`<rect x="${x}" y="${y+(i-1)*h/5}" width="${w}" height="${h/5+.5}" fill="${c}"/>`).join(''));
+const arcs=(x,y,n=3,d=1,c='#bfe9ff')=>[...Array(n)].map((_,i)=>`<path class="pbr3-wv" style="animation-delay:${i*.25}s" fill="none" stroke="${c}" stroke-width="${4-i*.7}" stroke-linecap="round" d="M${x+d*i*11} ${y-9-i*6}q${d*(8+i*3)} ${9+i*6} 0 ${18+i*12}"/>`).join('');
+const box=(x,y,w,h,r,f='case')=>`<rect x="${x+3}" y="${y+5}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".35"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${U(f)}" stroke="#0b111b" stroke-width="1"/><rect x="${x+3}" y="${y+2}" width="${w-6}" height="3" rx="1.5" fill="#fff" opacity=".55"/>`;
+const knob=(x,y,r)=>`<circle cx="${x+1.5}" cy="${y+2.5}" r="${r}" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${U('dark')}"/><path d="M${x} ${y-r+2}v${r*.6}" stroke="#eaf2fa" stroke-width="2" stroke-linecap="round"/>`;
+const radio=(x,y,lbl,extra)=>`<g transform="translate(${x} ${y})"><path d="M74 2V-28" stroke="${U('metal')}" stroke-width="5" stroke-linecap="round"/><rect x="71.5" y="-30" width="5" height="32" rx="2" fill="${U('dark')}"/>${box(0,0,92,108,13)}<rect x="9" y="11" width="74" height="34" rx="5" fill="${U('screen')}" stroke="#0b111b"/><text x="46" y="35" text-anchor="middle" style="font:800 ${lbl.length>3?15:20}px var(--f-txt,system-ui);fill:#8ff0c0">${lbl}</text><path d="M12 14h30l-30 16z" fill="#fff" opacity=".12"/>${extra}</g>`;
+const badge=(x,y,t,w)=>`${box(x-w/2,y-11,w,22,11)}<text x="${x}" y="${y+4.5}" text-anchor="middle" style="font:800 12px var(--f-txt,system-ui);fill:#0a1d2e">${t}</text>`;
+const sc=(x,y,s,hy,body,extra,o)=>pbScene(pbScB(x,y,s,hy,o),(extra?`<g transform="translate(${x} ${y})">${G(extra)}</g>`:'')+G(body));
+const D=(b,e,o)=>sc(96,148,1,92,b,e,o),DUSK={cr:1,cl:.3},NIGHT={n:1,nm:1};
+const torso=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".3"/>
+<path d="M-9 -2L-6 -30H6L9 -2H3L0 -20L-3 -2Z" fill="${U('dark')}"/><path d="M-10 -60Q0 -66 10 -60L8 -28H-8Z" fill="${U('orange')}" stroke="#7c3800" stroke-width=".8"/><path d="M-7 -59L0 -44L7 -59" fill="none" stroke="#f7d21a" stroke-width="4"/>
+<g stroke="${U('orange')}" stroke-width="7" stroke-linecap="round" fill="none"><g opacity=".32"><path d="M-9 -56L-30 -76M9 -56L30 -76"/></g><path d="M-9 -55L-32 -40M9 -55L32 -40"/></g>
+<circle cx="-33" cy="-39" r="4" fill="#f0c39c"/><circle cx="33" cy="-39" r="4" fill="#f0c39c"/><circle cx="0" cy="-72" r="9" fill="#f0c39c"/><path d="M-9 -73Q-8 -84 0 -83Q9 -84 9 -73Q0 -78 -9 -73Z" fill="${U('dark')}"/></g>`;
+const art={
+'dis':()=>D(flare(180,34,15)+flare(208,58,9)+pole(232,14,136)+flagN(234,18,36,28)+flagC(234,48,36,28)+smoke(258,142,.48),'',DUSK),
+'dis:voir':()=>sc(62,152,.8,92,trail('M76 90Q170 80 262 36',5)+flare(268,34,16)+[['1',118,126],['2',168,126],['3',218,126],['4',268,126]].map(([n,x,y])=>badge(x,y,n,30)).join(''),'',NIGHT),
+'dis:fusee':()=>D(trail('M150 150Q196 118 232 74',9)+`<path d="M208 30Q236 -2 264 30Q250 22 236 28Q222 22 208 30Z" fill="${U('redb')}" stroke="#5d0a10"/><path d="M208 30L236 62L264 30M236 28V62" fill="none" stroke="#e8eef4" stroke-width="1.2"/>`+flare(236,66,17),`<path d="M26 -2L38 -28" stroke="${U('redb')}" stroke-width="7" stroke-linecap="round"/>${flare(42,-40,13)}`,NIGHT),
+'dis:etoiles':()=>D([[186,70],[232,44],[278,24]].map(([x,y],i)=>trail(`M140 122Q${x-30} ${y+8} ${x} ${y}`,4)+flare(x,y,11+i)+badge(x,y+34,i+1,24)).join(''),'',NIGHT),
+'dis:fumee':()=>D(smoke(230,120,1)+box(218,116,28,30,6,'orange')+`<rect x="218" y="126" width="28" height="7" fill="#fff" opacity=".8"/><ellipse cx="232" cy="117" rx="11" ry="3.5" fill="#2a1500"/>`),
+'dis:bras':()=>sc(130,152,1,92,`<g transform="translate(236 140) scale(1.25)">${torso(0,0)}</g>`+[184,288].map(x=>`<path d="M${x} 56V112M${x-8} 66L${x} 56l8 10M${x-8} 102L${x} 112l8 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),''),
+'dis:nc':()=>D(pole(202,10,142)+flagN(204,18,62,42)+flagC(204,68,62,42)+badge(292,39,'N',28)+badge(292,89,'C',28)),
+'dis:carre':()=>D(pole(208,10,142)+flag(210,24,48,44,`<rect x="210" y="16" width="48" height="60" fill="${U('dark')}"/>`)+`<circle cx="236" cy="99" r="22" fill="#000" opacity=".3"/><circle cx="233" cy="95" r="22" fill="${U('dark')}"/><ellipse cx="226" cy="87" rx="7" ry="5" fill="#fff" opacity=".28" transform="rotate(-35 226 87)"/>`),
+'dis:son':()=>D(`<path d="M172 92h14l34 -26v66l-34 -26h-14z" fill="#000" opacity=".3" transform="translate(3 5)"/><path d="M186 92l34 -26v66l-34 -26z" fill="${U('redb')}" stroke="#5d0a10"/><ellipse cx="220" cy="99" rx="7" ry="33" fill="${U('dark')}"/>`+box(160,90,28,18,5,'metal')+arcs(234,99,4)+`<path d="M164 36H304" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".92"/><path d="M164 36H304" stroke="#4fb3e8" stroke-width="5" stroke-linecap="round"/>`),
+'dis:canon':()=>D(circ(218,84,78,'yel',.75)+[[206,92,20],[234,96,18],[222,70,17]].map(([x,y,r])=>circ(x,y,r,'haze')).join('')+flare(218,84,22,'yel')+arcs(266,84,3)+box(182,14,38,38,19)+`<path d="M201 33V20M201 33l10 6" stroke="#0a1d2e" stroke-width="3" stroke-linecap="round" fill="none"/>`+badge(266,33,'≈ 1 min',60),'',DUSK),
+'dis:sos':()=>D([0,1,2].map(i=>circ(154+i*17,40,13,'white')+`<circle cx="${154+i*17}" cy="40" r="5.5" fill="#fff"/>`+circ(274+i*17,40,13,'white')+`<circle cx="${274+i*17}" cy="40" r="5.5" fill="#fff"/><rect x="${201+i*22}" y="35" width="18" height="10" rx="5" fill="#fff"/>`).join('')+`<path d="M228 100L310 62V142Z" fill="${U('yel')}" opacity=".55"/>`+box(180,88,34,24,6,'dark')+box(212,82,16,36,5,'metal')+circ(229,100,24,'white'),'',NIGHT),
+'dis:mayday':()=>D(radio(206,38,'16',knob(28,76,13)+knob(64,76,13))+arcs(196,70,3,-1)+badge(148,30,'MAYDAY × 3',96)),
+'dis:asn':()=>D(radio(206,38,'DSC 70',`<rect x="19" y="54" width="54" height="44" rx="9" fill="${U('dark')}"/><rect x="24" y="58" width="44" height="36" rx="8" fill="${U('redb')}"/><text x="46" y="80" text-anchor="middle" style="font:800 11px var(--f-txt,system-ui);fill:#fff">DISTRESS</text>`)+circ(252,114,46,'red',.45)+arcs(190,70,3,-1)),
+'dis:epirb':()=>D(arcs(254,66,3)+arcs(218,66,3,-1)+`<rect x="233" y="56" width="6" height="42" rx="3" fill="${U('dark')}"/>`+box(220,96,32,58,12,'yelb')+`<rect x="220" y="122" width="32" height="9" fill="#111a26"/><rect x="226" y="90" width="20" height="12" rx="5" fill="#dff6ff" stroke="#0b111b"/>`+flare(236,94,9,'white')+`<ellipse cx="236" cy="155" rx="30" ry="6" fill="none" stroke="#dff6ff" stroke-width="2" opacity=".6"/>`,'',DUSK),
+'dis:satellite':()=>D(`<path stroke="#bfe9ff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" d="M112 108L232 46"/><g transform="translate(252 38) rotate(-25)">${box(-46,-9,30,18,2,'solar')}${box(16,-9,30,18,2,'solar')}<path d="M-36 -9v18M-26 -9v18M26 -9v18M36 -9v18M-46 0h30M16 0h30" stroke="#9fd0ff" stroke-width=".7"/><path d="M-16 0H16" stroke="#cfd8e2" stroke-width="3"/>${box(-11,-12,22,24,4,'yelb')}<path d="M-8 14Q0 26 8 14Z" fill="${U('case')}" stroke="#0b111b"/></g>`,`<path d="M21 -10v-14h6v14Z" fill="${U('metal')}"/><ellipse cx="24" cy="-29" rx="11" ry="9" fill="${U('case')}" stroke="#0b111b"/>`,NIGHT),
+'dis:sart':()=>D(`<circle cx="247" cy="80" r="58" fill="#000" opacity=".35"/><circle cx="244" cy="76" r="58" fill="${U('metal')}"/><circle cx="244" cy="76" r="52" fill="#04180f"/><path d="M244 24v104M192 76h104" stroke="#2f7a5a" fill="none"/><circle cx="244" cy="76" r="34" stroke="#2f7a5a" fill="none"/><circle cx="244" cy="76" r="17" stroke="#2f7a5a" fill="none"/><path d="M244 76L282 40A52 52 0 0 1 294 62Z" fill="#4dff9a" opacity=".2"/>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${256+i*5}" cy="${66-i*4.6}" r="6" fill="#9dffb0" opacity=".25"/><circle cx="${256+i*5}" cy="${66-i*4.6}" r="2.6" fill="#c9ffd4" class="pb-echo"/>`).join('')}`,`${box(19,-34,11,26,4,'orange')}<circle cx="24.5" cy="-38" r="4" fill="${U('case')}"/>`),
+'dis:flammes':()=>sc(140,150,1.05,92,smoke(216,88,.7).replace(/pbr3-smoke/g,'pbr3-haze')+box(196,112,36,30,5,'dark')+`<path d="M196 120h36M196 133h36" stroke="#8695a8" stroke-width="2"/>`+fire(214,116,1),'',DUSK),
+'dis:toile':()=>sc(236,160,1,84,`<path d="M22 100L140 92L150 160L30 170Z" fill="#000" opacity=".3" transform="translate(4 5)"/><path d="M22 100Q80 88 140 94Q150 128 148 160Q92 172 28 168Q18 132 22 100Z" fill="${U('orange')}" stroke="#7c3800"/><path d="M45 113l34 -3 3 34 -34 3z" fill="#111418"/><ellipse cx="115" cy="126" rx="18" ry="18" fill="#111418"/><path d="M22 100Q80 88 140 94Q150 128 148 160Q92 172 28 168Q18 132 22 100Z" fill="${U('fold')}"/><g transform="translate(0 2)"><path d="M160 40Q176 30 224 34L246 8h16l-10 28 28 1 10 -13h8l-6 17 6 17h-8l-10 -13 -28 1 10 28h-16l-22 -26Q176 50 160 40Z" fill="${U('metal')}" stroke="#2a3646"/><path d="M168 38h18" stroke="#1c2736" stroke-width="5" stroke-linecap="round"/></g>`,''),
+'dis:colorant':()=>sc(170,108,.8,48,[[60,152,62,24],[132,142,80,28],[214,154,84,26],[270,146,52,20],[110,166,70,18]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${U('dye')}" class="pb-dye"/>`).join(''),'')
+};
+PB.dis.forEach(e=>{if(art[e.id])e.svg=art[e.id]});
+})();
 /* --- lot 2 : balisage (AISM / IALA R1001, éd. 2.0) --- */
 /* rythmes : période en secondes, allumages [début, fin]. Q = 60/min, VQ = 120/min, éclat long = 2 s (R1001).
    ill:1 = période ou durée non fixée par R1001, choisie pour l’animation (la carte fait foi). */
