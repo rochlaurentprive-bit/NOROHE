@@ -1,0 +1,27 @@
+/* Rails : la route ne remonte jamais une voie à contresens et ne coupe le dispositif qu'à peu près à angle droit (dispositif fictif). */
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8');
+const a = src.indexOf('/*ROUTER-START*/'), b = src.indexOf('/*ROUTER-END*/'); assert(a > 0 && b > a);
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+const hav = (p, q) => { const s = Math.sin((q.lat - p.lat) * D2R / 2) ** 2 + Math.cos(p.lat * D2R) * Math.cos(q.lat * D2R) * Math.sin((q.lon - p.lon) * D2R / 2) ** 2; return 3440.065 * 2 * Math.asin(Math.sqrt(s)); };
+const bearing = (p, q) => (Math.atan2(Math.sin((q.lon - p.lon) * D2R) * Math.cos(q.lat * D2R), Math.cos(p.lat * D2R) * Math.sin(q.lat * D2R) - Math.sin(p.lat * D2R) * Math.cos(q.lat * D2R) * Math.cos((q.lon - p.lon) * D2R)) * R2D + 360) % 360;
+const boat = (V, h) => ({ stw: V, tws: 12, twa: 90, motor: false });
+const api = new Function('D2R', 'R2D', 'hav', 'bearing', 'boat', src.slice(a, b) + ';return{rtTssBuild,rtTssBlocker,rtTssTouches,routeLeg,rtDiff,rtTssAt}')(D2R, R2D, hav, bearing, boat);
+let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
+// dispositif ouest-est autour de 51° N : voie vers l'est au sud (51.00), zone au milieu (51.02-51.04), voie vers l'ouest au nord (51.06)
+const L = (lat, x0, x1) => [{ lat, lon: x0 }, { lat, lon: x1 }];
+const T = api.rtTssBuild([{ type: 'lane', pts: L(51.00, 1, 3) }, { type: 'lane', pts: L(51.06, 3, 1) },
+  { type: 'zone', closed: true, pts: [{ lat: 51.02, lon: 1 }, { lat: 51.02, lon: 3 }, { lat: 51.04, lon: 3 }, { lat: 51.04, lon: 1 }, { lat: 51.02, lon: 1 }] }]);
+assert.strictEqual(api.rtTssAt(T, { lat: 51.00, lon: 2 }, 90), ''); assert.strictEqual(api.rtTssAt(T, { lat: 51.00, lon: 2 }, 270), 'sens'); assert.strictEqual(api.rtTssAt(T, { lat: 51.00, lon: 2 }, 45), 'sens');
+assert.strictEqual(api.rtTssAt(T, { lat: 51.00, lon: 2 }, 0), ''); assert.strictEqual(api.rtTssAt(T, { lat: 51.03, lon: 2 }, 90), 'zone'); assert.strictEqual(api.rtTssAt(T, { lat: 51.03, lon: 2 }, 5), ''); ok('voie, contresens, biais, traversée et zone reconnus');
+const smp = () => ({ tws: 12, wdir: 200 });
+const check = (A, B, name) => {
+  const free = api.routeLeg(A, B, 0, 6, smp, {}), p = api.routeLeg(A, B, 0, 6, smp, { tss: api.rtTssBlocker(T, [A, B]) });
+  assert(p, name + ' : pas de route');
+  for (let i = 1; i < p.length; i++) { const s = p[i - 1], e = p[i], h = e.hdg;
+    for (let k = 1; k <= 10; k++) { const q = { lat: s.lat + (e.lat - s.lat) * k / 10, lon: s.lon + (e.lon - s.lon) * k / 10 }; if (hav(q, A) < 0.5 || hav(q, B) < 0.5) continue; assert.strictEqual(api.rtTssAt(T, q, h), '', name + ' cap ' + h.toFixed(0) + ' à ' + q.lat.toFixed(3) + ',' + q.lon.toFixed(3)); } }
+  ok(name + ' : ' + ((p[p.length - 1].t) / 3600000).toFixed(2) + ' h contre ' + (free[free.length - 1].t / 3600000).toFixed(2) + ' h sans la règle');
+};
+check({ lat: 50.90, lon: 1.4 }, { lat: 51.16, lon: 2.6 }, 'traversée en biais du sud au nord');
+check({ lat: 50.93, lon: 2.7 }, { lat: 50.93, lon: 1.3 }, 'retour vers l\'ouest au sud du dispositif');
+console.log('OK route-tss : ' + n + ' vérifications');
