@@ -11924,7 +11924,7 @@ async function drawMapSel(fit){
   if(id==='live'){pts=cur?cur.points.slice():[];if(fresh('lat'))pts.push({lat:D.lat,lon:D.lon,sog:D.sog});ov=pl}
   else if(id==='plan'){pts=pl||[];alt=(plan?.routes||[]).filter((r,i)=>r.route&&i!==(plan.sel||0)).map(r=>({color:r.color,pts:r.route.map(p=>({lat:p.la,lon:p.lo}))}))}
   else{const t=(await db.all('trips')).find(x=>x.id===id);pts=t?t.points:[]}
-  MD={pts,ov,alt};if(fit!==false&&fit!=='keep')MV.auto=true;
+  MD={pts,ov,alt};if(fit!==false&&fit!=='keep'&&!(typeof RW!=='undefined'&&RW.open))MV.auto=true;
   scheduleDraw();
 }
 function fitView(W,H){
@@ -12794,7 +12794,17 @@ function rwDraw(g,P){
     g.shadowColor='#000';g.shadowBlur=4;g.fillStyle='#fff';g.fillText(new Date(tk).getHours()+'h',x,y-8);g.shadowBlur=0}
   const s=S[RW.cur],[cx,cy]=P(s),v=rwV(s,L);
   g.fillStyle=v==null?'#9aa':fxColor(L,v,1);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(cx,cy,9,0,7);g.fill();g.stroke();
-  const lb=rwHM(s.t)+' · '+rwFmt(s,L);g.font='bold 12px '+FTXT;const tw=g.measureText(lb).width+12,bx=Math.max(4,Math.min(VT.W-tw-4,cx-tw/2)),by=cy>40?cy-34:cy+14;
+  // flèche du sens du vent, des vagues, de la houle ou du courant au point choisi de la route
+  const d=rwD(s,L);let up=false;
+  if(d!=null&&v!=null){
+    const to=(RWL[L].to?d:d+180)*Math.PI/180,ux=Math.sin(to),uy=-Math.cos(to),r0=RWL[L].to?14:62,r1=r0+48;
+    up=(RWL[L].to?uy:-uy)<-0.5;
+    const k=RWL[L].to?1:-1,ax=cx+k*ux*r0,ay=cy+k*uy*r0,bx0=cx+k*ux*r1,by0=cy+k*uy*r1,
+      tx=RWL[L].to?bx0:ax,ty=RWL[L].to?by0:ay,sx=RWL[L].to?ax:bx0,sy=RWL[L].to?ay:by0,
+      path=()=>{g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-ux*18-uy*12,ty-uy*18+ux*12);g.lineTo(tx-ux*15-uy*4,ty-uy*15+ux*4);g.lineTo(sx-uy*4,sy+ux*4);g.lineTo(sx+uy*4,sy-ux*4);g.lineTo(tx-ux*15+uy*4,ty-uy*15-ux*4);g.lineTo(tx-ux*18+uy*12,ty-uy*18-ux*12);g.closePath()};
+    path();g.lineWidth=6;g.strokeStyle='rgba(10,22,38,.85)';g.stroke();g.fillStyle=fxColor(L,v,1);g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();
+  }
+  const lb=rwHM(s.t)+' · '+rwFmt(s,L);g.font='bold 12px '+FTXT;const tw=g.measureText(lb).width+12,bx=Math.max(4,Math.min(VT.W-tw-4,cx-tw/2)),by=up||cy<=40?cy+14:cy-34;
   g.fillStyle='rgba(10,22,38,.85)';g.fillRect(bx,by,tw,20);g.fillStyle='#fff';g.textAlign='left';g.fillText(lb,bx+6,by+14);
   g.restore();
 }
