@@ -47,6 +47,9 @@ html:not(.lk-relief) nav [data-v=memo],.lk-relief nav [data-v=memo]{display:none
 /* @@PANNEAUX-COMPACT : sur téléphone, le dessin se réduit quand on fait défiler les réglages */
 @media(max-width:699px){.lk-relief #enBox .pnx-ecran.pnx-petit:not(.pnx-inst) #pnxStage svg,.lk-relief #enBox .pnx-ecran.pnx-petit:not(.pnx-inst) #pnxCv{height:210px;min-height:0;max-height:210px}}
 @media(max-width:699px){.lk-relief #enBox .pnx-ecran.pnx-petit:not(.pnx-inst) #pnxStage svg[data-v=arr]{height:210px;max-height:210px}}
+
+/* écran d'ordinateur peu haut : le menu de gauche tient sans défiler (souris seulement, les cibles tactiles gardent 44 px) */
+@media (min-width:900px) and (max-height:760px) and (pointer:fine){body nav>button{min-height:40px!important;height:40px!important;padding-top:0!important;padding-bottom:0!important}}
 </style>
 <script>/* Polices pour les textes dessinés dans les canvas (une chaîne « font » de canvas n’accepte pas var()) : mêmes piles que --f-txt, --num et --f-tit. Chargement lancé tout de suite, pour que les polices soient prêtes avant le premier dessin. */
 var FTXT="'Manrope','Manrope Repli',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FNUM="'Manrope Chiffres','Manrope','Manrope Repli',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FTIT="'Unbounded','Manrope','Manrope Repli',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
@@ -6743,6 +6746,8 @@ Glisse un panneau pour régler sa hauteur ou sa position.|Sleep een paneel om de
 Glisse sur le dessin pour tourner, pince ou molette pour zoomer.|Sleep over de tekening om te draaien, knijp of scrol om te zoomen.|Drag on the drawing to rotate, pinch or scroll to zoom.|Über die Zeichnung ziehen zum Drehen, zum Zoomen kneifen oder scrollen.|Arrastra sobre el dibujo para girar, pellizca o usa la rueda para ampliar.
 Tu modifies l’installation|Je wijzigt de installatie|You are editing the installation|Du änderst die Installation|Estás modificando la instalación
 vers l’intérieur|naar binnen|inboard|nach innen|hacia dentro
+vers l’extérieur|naar buiten|outboard|nach außen|hacia fuera
+Dernière position connue|Laatst bekende positie|Last known position|Letzte bekannte Position|Última posición conocida
 panneau {1} à plat|paneel {1} plat|panel {1} flat|Panel {1} flach|panel {1} plano
 panneau {1} pendant|paneel {1} hangend|panel {1} hanging|Panel {1} hängend|panel {1} colgando
 panneau {1} à {2}°, face vers l’extérieur|paneel {1} op {2}°, naar buiten gericht|panel {1} at {2}°, facing outboard|Panel {1} auf {2}°, nach außen|panel {1} a {2}°, hacia fuera
@@ -12477,7 +12482,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.0',APP_BUILD='40.3-z';
+const APP_VERSION='4.1',APP_BUILD='41.0';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -15544,6 +15549,7 @@ const PNX=(()=>{
     const dpr=op?op.k:Math.min(2.5,Math.max(1.6,window.devicePixelRatio||1)),cw=cv.clientWidth||340,ch=cv.clientHeight||340,W=op?cv.width:Math.round(cw*dpr),H=op?cv.height:Math.round(ch*dpr);
     if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
     const g=cv.getContext('2d'),B=boat(),G=geometry(B),list=op?[]:data().panels,th=theme(),t=timeUse(),sp=op?{el:45,az:0}:sunPos(P.lat,P.lon,t),hd=hdgUse(),sv=op?op.sv:sunVec(sp,hd),day=sp.el>0;
+    // tant que l'utilisateur n'a pas tourné la vue : on regarde vers le soleil de midi, sa course se lit comme un arc au-dessus du bateau
     const R=B.loa*0.68,psi=UI.psi*RAD,e=UI.el*RAD,F=Math.min(W,H*1.12)*1.66;
     /* cadrage : tout le bateau avec la course du soleil, ou de près sur les panneaux */
     const near=UI.near&&list.length,cen=UI.glisse3&&memo.cen?memo.cen:near?list.reduce((a,p)=>{const m=quad(p).pt(.5,.5);return[a[0]+m[0]/list.length,a[1]+m[1]/list.length,a[2]+m[2]/list.length]},[0,0,0]):[0,B.fb+1.5,0],
@@ -16183,12 +16189,14 @@ const PNX=(()=>{
     box.addEventListener('wheel',e=>{e.preventDefault();UI.zoom=clamp(UI.zoom*(e.deltaY<0?1.1:0.9),0.6,2.4);soon()},{passive:false});
   }
   let raf=0;const soon=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const c=$('#pnxCv');if(c)draw3(c)})};
-  const VIEWS=[[-32,15,false],[-52,28,true],[52,28,true],[0,55,false],[-90,12,false],[150,30,false]];let vi=0;
+  const VIEWS=[[-32,15,false],[-52,28,true],[52,28,true],[0,55,false],[-90,12,false],[150,30,false]];let vi=-1;
+  // vue « course du soleil » : on regarde vers le soleil de midi, sa course se lit comme un arc au-dessus du bateau (bouton « vue » et « Voir la journée »)
+  function vueSoleil(){const P=position(),v=(P&&P.lat<0?0:180)-hdgUse()-15;UI.psi=((v%360)+540)%360-180;UI.el=15;UI.near=false;UI.zoom=0.88}
   function stopPlay(){clearInterval(UI.play);UI.play=0}
   function play(){
     if(UI.play){stopPlay();$('#pnxCtl').innerHTML=ctl();return}
     const P=position();if(!P)return;const d=enMid(NOW());let a=null,b=null;for(let h=0;h<24;h+=0.25)if(sunPos(P.lat,P.lon,d+h*3600e3).el>0){if(a==null)a=h;b=h}
-    if(a==null)return;UI.hour=a;
+    if(a==null)return;UI.hour=a;vueSoleil();
     UI.play=setInterval(()=>{if(!visible()){stopPlay();return}UI.hour+=0.25;if(UI.hour>=b){UI.hour=b;stopPlay();$('#pnxCtl').innerHTML=ctl();upd();return}const s=$('#pnxHour'),l=$('#pnxHL');if(s)s.value=UI.hour;if(l)l.textContent=hm(UI.hour);upd('view')},120);
     $('#pnxCtl').innerHTML=ctl();
   }
@@ -16218,7 +16226,7 @@ const PNX=(()=>{
     else if(a==='cap'){UI.hdg=null;$('#pnxCtl').innerHTML=ctl();upd()}
     else if(a==='midi'){UI.hour=12;stopPlay();$('#pnxCtl').innerHTML=ctl();upd()}
     else if(a==='play')play();
-    else if(a==='vue'){vi=(vi+1)%VIEWS.length;[UI.psi,UI.el,UI.near]=VIEWS[vi];UI.zoom=1;soon()}
+    else if(a==='vue'){vi=(vi+1)%(VIEWS.length+1);if(vi)[UI.psi,UI.el,UI.near]=VIEWS[vi-1],UI.zoom=1;else vueSoleil();soon()}
     else if(a==='opt'){UI.hour=null;UI.hdg=null;UI.opt=true;upd();refreshHist();const c=$('#pnxOpt');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
     else if(a==='optx'){UI.opt=false;upd()}
     else if(a==='optok'){const ad=advice(effUse().v);if(ad&&ad.best){data().panels.forEach(p=>{if(ad.best[p.id]!=null)setAngle(p,ad.best[p.id])});save();UI.opt=false;upd();refreshHist()}}
@@ -20362,7 +20370,7 @@ function wxSrcLine(d){
 function wxPlace(){
   if(WXV.mode==='else'&&WXV.place)return WXV.place;
   if(fresh('lat')&&fresh('lon'))return{name:'Ma position',lat:D.lat,lon:D.lon};
-  const lt=JSON.parse(localStorage.getItem('lastPos')||'null');if(lt)return{name:'Dernière position connue',lat:lt.lat,lon:lt.lon};
+  const lt=JSON.parse(localStorage.getItem('lastPos')||'null');if(lt)return{name:tr('Dernière position connue'),lat:lt.lat,lon:lt.lon};
   return null;
 }
 function wxDemo(p){
@@ -20443,7 +20451,7 @@ function wxChart(d,series,o){
   const y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;touch-action:pan-y" data-wxc>`;
   const step=(hi-lo)/3;for(let k=0;k<=3;k++){const v=lo+step*k;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${L-3}" y="${y(v)+3}" text-anchor="end" font-size="8" fill="var(--mut)">${Math.abs(v)>=100?Math.round(v):v.toFixed(o.dec??0)}</text>`}
   // jours
-  let last='';d.ts.forEach((t,i)=>{const dd=new Date(t),k=dd.toDateString();if(k!==last){last=k;if(i>0)s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-width=".5" stroke-dasharray="2 2"/>`;s+=`<text x="${x(i)+2}" y="${H-5}" font-size="8" fill="var(--mut)">${dd.toLocaleDateString(LOC(),{weekday:'short',day:'numeric'})}</text>`}});
+  let last='';d.ts.forEach((t,i)=>{const dd=new Date(t),k=dd.toDateString();if(k!==last){last=k;const tight=i===0&&d.ts.some((u,j)=>j>0&&x(j)-x(0)<34&&new Date(u).toDateString()!==k);if(i>0)s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-width=".5" stroke-dasharray="2 2"/>`;if(!tight)s+=`<text x="${x(i)+2}" y="${H-5}" font-size="8" fill="var(--mut)">${dd.toLocaleDateString(LOC(),{weekday:'short',day:'numeric'})}</text>`}});
   if(o.lim!=null&&o.lim>lo&&o.lim<hi)s+=`<line x1="${L}" x2="${W-R}" y1="${y(o.lim)}" y2="${y(o.lim)}" stroke="#e0452b" stroke-width=".9" stroke-dasharray="4 3"/>`;
   for(const se of series){
     if(se.bar){const bw=(W-L-R)/n*.8;se.v.forEach((v,i)=>{if(v>0)s+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(0,y(lo)-y(v))}" fill="${se.c}" opacity=".7"/>`})}
@@ -20459,7 +20467,7 @@ function wxSummary(d){
   const S=d.S,k0=wxIdx(d),st=wxStep(d),tEnd=d.ts[k0]+48*3600e3;let mx=-1,mi=0,gx=-1,gi=0,hx=-1,hi=0,rain=0;
   for(let i=k0;i<d.ts.length&&d.ts[i]<tEnd;i++){if(S.wind[i]!=null&&S.wind[i]>mx){mx=S.wind[i];mi=i}if(S.gust[i]!=null&&S.gust[i]>gx){gx=S.gust[i];gi=i}if(S.wh[i]!=null&&S.wh[i]>hx){hx=S.wh[i];hi=i}rain+=S.rain[i]!=null?S.rain[i]/3*st:0}   // pluie du pas = cumul sur 3 h glissantes : mm/h = valeur ÷ 3, × durée du pas
   const fm=t=>new Date(t).toLocaleString(LOC(),{weekday:'short',hour:'2-digit',minute:'2-digit'});
-  const L=[];if(mx>=0)L.push(`Vent max <b>${Math.round(mx)} nd</b> (force ${bft(mx)}) ${fm(d.ts[mi])}`+(gx>=0?`, rafales jusqu’à <b>${Math.round(gx)} nd</b> ${fm(d.ts[gi])}`:''));
+  const L=[];if(mx>=0)L.push(`Vent max <b>${Math.round(mx)} ${tr('nd')}</b> (force ${bft(mx)}) ${fm(d.ts[mi])}`+(gx>=0?`, rafales jusqu’à <b>${Math.round(gx)} ${tr('nd')}</b> ${fm(d.ts[gi])}`:''));
   if(hx>=0)L.push(`Vagues max <b>${hx.toFixed(1)} m</b> ${fm(d.ts[hi])} (mer ${dgl(hx)})`);
   if(S.rain.some(v=>v!=null))L.push(rain>0.3?`Pluie cumulée 48 h : <b>${rain.toFixed(1)} mm</b>`:'Pas de pluie notable dans les 48 h');
   const k3=d.ts.findIndex((t,i)=>i>=k0&&t>=d.ts[k0]+3*3600e3-60e3),p0=S.pres[k0],p3=k3<0?null:S.pres[k3];if(p0!=null&&p3!=null){const dp=p3-p0;L.push(`Pression ${Math.round(p0)} hPa, ${Math.abs(dp)<0.6?'stable':dp>0?'en hausse':'en baisse'} (${dp>0?'+':''}${dp.toFixed(1)} hPa/3 h)${dp<-3?' ⚠️ baisse rapide':''}`)}
@@ -20489,7 +20497,7 @@ function renderWx(){
     const k=wxIdx(d),S=d.S,t=d.ts[k],g=a=>S[a][k];const w=g('wind'),gu=g('gust'),dr=g('dir'),wh=g('wh'),sun=sunPos(d.place.lat,d.place.lon,t);
     const dial=(dr==null)?'':`<svg viewBox="0 0 100 100" style="width:104px;height:104px"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="50" cy="50" r="44" fill="none" stroke="${wxCol(w||0)}" stroke-width="5" stroke-dasharray="${Math.min(1,(w||0)/40)*276} 276" transform="rotate(-90 50 50)" stroke-linecap="round"/><g transform="rotate(${Math.round(dr+180)} 50 50)"><path d="M50 14 L60 40 L50 34 L40 40Z" fill="${wxCol(w||0)}"/></g><text x="50" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="var(--tx)">${w==null?'--':Math.round(w)}</text><text x="50" y="66" text-anchor="middle" font-size="9" fill="var(--mut)">nœuds</text></svg>`;
     h+=`<div class="card"><div class="mut" style="margin-bottom:6px">${d.meta&&d.meta.stale?'<b style="color:var(--bad)">⚠️ '+esc(tr('Prévisions périmées'))+' · '+esc(tr('téléchargé'))+' '+esc(tr(WXSRC.ago(Date.now()-d.meta.at)))+'</b> · ':''}${WXV.when==='now'?'Prévision pour maintenant':'Prévision pour le '+fm(t)}${sun.el>0?' · ☀️ jour':' · 🌙 nuit'}</div>
-    <div class="row" style="align-items:center;gap:12px">${dial}<div style="flex:1"><div style="font-size:20px;font-weight:700">Force ${w==null?'--':bft(w)} <span style="font-size:14px;font-weight:500;color:var(--mut)">${dr==null?'':tr('de')+' '+tr(cardR(dr))+' ('+aT(dr)+')'}</span></div><div>Rafales <b>${gu==null?'--':Math.round(gu)} nd</b></div>
+    <div class="row" style="align-items:center;gap:12px">${dial}<div style="flex:1"><div style="font-size:20px;font-weight:700">Force ${w==null?'--':bft(w)} <span style="font-size:14px;font-weight:500;color:var(--mut)">${dr==null?'':tr('de')+' '+tr(cardR(dr))+' ('+aT(dr)+')'}</span></div><div>Rafales <b>${gu==null?'--':Math.round(gu)} ${esc(tr('nd'))}</b></div>
     <div class="mut" style="margin-top:2px">${d.wave&&wh!=null?'Vagues <b style="color:var(--tx)">'+wh.toFixed(1)+' m</b> / '+(g('wp')==null?'--':Math.round(g('wp')))+' s '+(g('wd')==null?'':tr('de')+' '+tr(cardR(g('wd'))))+' — '+tr('mer '+dgl(wh)):'Vagues : pas de donnée ici'}</div></div></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">${[
       ['🌡️','Température',g('temp')==null?'--':g('temp').toFixed(0)+' °C'],['🧭','Pression',g('pres')==null?'--':Math.round(g('pres'))+' hPa'],['🌧','Pluie (3 h)',g('rain')==null?'--':g('rain').toFixed(1)+' mm'],
