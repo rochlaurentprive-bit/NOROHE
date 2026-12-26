@@ -2,7 +2,7 @@
 Remplit les canaux néerlandais restés sans fond avec les relevés à 1 m de Rijkswaterstaat (CC0, réf. NAP).
 Profondeur = niveau le plus bas du canal - fond. Seuls les canaux dont le niveau est vérifié (au-dessus
 du NAP) sont traités. Prudence : bords écartés, et dans chaque maille la valeur dépassée par 80 % des sondes."""
-import json, sqlite3, subprocess, sys, zlib
+import json, os, sqlite3, subprocess, sys, zlib
 import numpy as np, shapely, tifffile
 from shapely.geometry import shape, box
 
@@ -32,9 +32,14 @@ def fond(o, s, e, n, dx, dy):
     """Fond (m NAP) sur la sous-maille demandée ; NaN hors des relevés."""
     res = None
     for url in SOURCES:
+        local = os.path.basename(url)
+        if not os.path.exists(local):   # fichier entier : la lecture à distance coupe parfois
+            subprocess.run(["curl", "-sSfL", "--retry", "5", "--retry-all-errors", "--retry-delay", "20",
+                            "-o", local + ".part", url], check=True, timeout=3600)
+            os.rename(local + ".part", local)
         subprocess.run(["gdalwarp", "-q", "-overwrite", "-t_srs", "EPSG:4326", "-te", str(o), str(s), str(e), str(n),
                         "-tr", str(dx), str(dy), "-r", "near", "-ot", "Float32", "-dstnodata", "-9999",
-                        "/vsicurl/" + url, "f.tif"], check=True, timeout=1800)
+                        local, "f.tif"], check=True, timeout=1800)
         a = tifffile.imread("f.tif").astype("float32")
         a[(a < -100) | (a > 100)] = np.nan
         res = a if res is None else np.where(np.isfinite(res), res, a)
