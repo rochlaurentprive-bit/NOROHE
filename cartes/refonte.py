@@ -69,6 +69,9 @@ def zone3(zone, bbox, depot, nom):
     import glob, fin, fis
     fin.incruste(parts[0], glob.glob("mb/*.nc")[0], "Vlaamse Hydrografie (CC BY 4.0) via EMODnet")
     fis.main(parts[1], bbox)
+    sh("sudo", "apt-get", "install", "-y", "-q", "gdal-bin")
+    import rws1m
+    rws1m.main(parts[0], osm(bbox))
     paquets_outil.paquet(parts, nom)
     for release in ("cartes-monde", "cartes-marines-v2"):
         sh("gh", "release", "upload", release, nom, "-R", depot, "--clobber")
