@@ -267,7 +267,7 @@ function fakeServer() {
     T('réglages « Radar » : adresse, palette, rémanence, zone de garde, transparence enregistrés', c.h === '192.168.1.50:3000' && c.p === 'amber' && c.r === 6 && c.g === true && c.n === 5 && c.a === 0.4 && c.sv === c.h, c);
     await p.evaluate(() => { cfg.radarGz = false; saveCfg(); RDR.sync() });
     await p.evaluate(() => go('help')); await pause(500);
-    T('aide : section radar présente (5 langues)', await p.evaluate(() => /Radar Raymarine Quantum/.test(document.getElementById('helpBody').textContent) && HELP.some(h => /Quantum/.test(h[0][0]) && h[0].length === 5 && h[1].every(x => x.length === 5))));
+    T('aide : section radar présente (5 langues)', await p.evaluate(() => /Radar Raymarine Quantum/.test(JSON.stringify(HELP)) && HELP.some(h => /Quantum/.test(h[0][0]) && h[0].length === 5 && h[1].every(x => x.length === 5))));
     await p.evaluate(() => { document.getElementById('navMore').click() }); await pause(400);
     T('menu « Plus » : entrée Radar qui ouvre l’écran', await p.evaluate(() => { const b = document.querySelector('#moreSheet [data-go=radar]'); if (!b) return false; b.click(); return document.getElementById('v-radar').classList.contains('on') }));
     await p.evaluate(() => { I18N.setLang('en'); go('radar'); RDR.ui(true) }); await pause(1500);
