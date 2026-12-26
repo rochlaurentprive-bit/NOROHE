@@ -11434,9 +11434,9 @@ async function mbtOpen(source){
   /* cartes NOROHE « vecteur » : fonds recalculés à chaque zoom, objets dessinés directement sur la carte */
   const vec=meta.norohe_vecteur==='1',fonds=vec&&typeof DecompressionStream==='function'?NMAP.fonds(db_,meta):null;
   return{name:plain(meta.name),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,
-    vector:vec&&!!objects&&!fonds,list:null,
+    vector:vec&&!!objects&&!fonds,list:null,maille:fonds?JSON.parse(meta.grille).py:0,
     /* x, y au découpage habituel du web (y vers le sud) ; MBTiles compte les lignes depuis le sud (TMS) */
-    async tile(z,x,y){if(fonds&&z>=10)return fonds.rendu(z,x,y);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return null;const type=kind(d);return type?new Blob([d],{type}):null}}
+    async tile(z,x,y){if(fonds&&z>=10)return fonds.rendu(z,x,y);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
 }
 
 /* ----- cartes NOROHE « vecteur » : fonds et objets dessinés à l'écran, nets à tous les zooms ----- */
@@ -11849,6 +11849,10 @@ const MBT=(()=>{
     for(const passe of['eau','inconnu','fond','terre'])for(const e of shown){
       const o=open.get(e.key),zz=level(e,z);if(!o||!o.map||o.map.vector)continue;
       const im=t=>passe==='fond'?t.img:t.img[passe];
+      /* une carte du large, à grosses mailles, ne peint rien sur l'emprise d'une carte détaillée affichée */
+      const fines=!o.map.maille?[]:shown.filter(f=>{const m=(open.get(f.key)||{}).map;return m&&m.maille&&!m.overlay&&f.bounds&&m.maille<o.map.maille/3});
+      g.save();
+      for(const f of fines){const[w,s,est,n]=f.bounds;g.beginPath();g.rect(0,0,W,H);g.rect(wx(w,z)-ox,wy(n,z)-oy,wx(est,z)-wx(w,z),wy(s,z)-wy(n,z));g.clip('evenodd')}
       const s2=2**(z-zz),nn=2**zz,x0=Math.floor(ox/s2/256),x1=Math.floor((ox+W)/s2/256),y0=Math.max(0,Math.floor(oy/s2/256)),y1=Math.min(nn-1,Math.floor((oy+H)/s2/256));
       for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++){
         if(!meets(e,unx(tx*256,zz),uny((ty+1)*256,zz),unx((tx+1)*256,zz),uny(ty*256,zz)))continue;
@@ -11859,6 +11863,7 @@ const MBT=(()=>{
           if(p&&p.ok){const c=im(p),sz=p.img.width/m;if(c)g.drawImage(c,((((tx%nn)+nn)%nn)%m)*sz,(ty%m)*sz,sz,sz,dx,dy,d+.5,d+.5);break}}
         for(let i=0;i<4;i++){const c=tiles.get(e.key+'/'+(zz+1)+'/'+(2*(((tx%nn)+nn)%nn)+i%2)+'/'+(2*ty+(i>>1)));if(c&&c.ok&&im(c))g.drawImage(im(c),dx+(i%2)*d/2,dy+(i>>1)*d/2,d/2+.5,d/2+.5)}
       }
+      g.restore();
     }
     for(const e of shown){const m=(open.get(e.key)||{}).map;if(!m||!m.vector||level(e,z)==null)continue;
       if(m.list)NMAP.objets(g,m.list,z,ox,oy,W,H,pris,o2=>shownObj(o2,off));else m.objects().then(l=>{m.list=l;scheduleDraw()}).catch(()=>{})}
