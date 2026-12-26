@@ -11934,6 +11934,13 @@ const MAPSRC={
   depth:{u:(z,x,y)=>`https://tiles.emodnet-bathymetry.eu/2020/baselayer/web_mercator/${z}/${x}/${y}.png`,max:12,alpha:.55},
   iso:{u:(z,x,y)=>{const W=40075016.6856,t=W/Math.pow(2,z),x0=-W/2+x*t,y1=W/2-y*t;return`https://ows.emodnet-bathymetry.eu/wms?service=WMS&version=1.3.0&request=GetMap&layers=emodnet:contours&styles=&format=image/png&transparent=true&crs=EPSG:3857&width=256&height=256&bbox=${x0},${y1-t},${x0+t},${y1}`},max:16,alpha:.9},
   sea:{u:(z,x,y)=>`https://tiles.openseamap.org/seamark/${z}/${x}/${y}.png`,max:18}};
+// relief en ombrage : le contraste est appliqué une fois par tuile, pas à chaque image (le filtre est lent sur Android)
+const OMBRES=new WeakMap();
+function ombreImg(im){
+  let o=OMBRES.get(im);
+  if(!o){o=document.createElement('canvas');o.width=im.naturalWidth||im.width;o.height=im.naturalHeight||im.height;const x=o.getContext('2d');x.filter='contrast(1.6) saturate(1.25)';x.drawImage(im,0,0);OMBRES.set(im,o)}
+  return o;
+}
 function tileImg(layer,z,x,y){
   const k=layer+'/'+z+'/'+x+'/'+y,c=tileCache[k];
   if(c)return c.ok?c.img:null;
@@ -11952,6 +11959,19 @@ const uny=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/(256*2**z))))*R2D;
 let MV={lat:47,lon:-3,z:12,auto:true}, MD={pts:[],ov:null,alt:[]};
 const RW={open:false,mode:'route',layer:'wind',samples:null,cur:0,busy:false,err:'',msg:'',horizon:Infinity,at:0,slow:false,t:0};
 const scheduleDraw=()=>{if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;renderMap()})};
+const GLISSE={on:false,img:null,vue:null,at:0,q:0};
+function glisseFin(){if(!GLISSE.on)return;GLISSE.on=false;GLISSE.vue=null;if(GLISSE.q){cancelAnimationFrame(GLISSE.q);GLISSE.q=0}scheduleDraw()}
+function glisseImage(){   // une image pendant le glissement ; rend false quand il faut tout redessiner
+  const c=$('#map'),v=GLISSE.vue,W=c.clientWidth,H=c.clientHeight;
+  if(!v||v.z!==MV.z||v.W!==W||v.H!==H)return false;
+  const dx=v.ox-(wx(MV.lon,v.z)-W/2),dy=v.oy-(wy(MV.lat,v.z)-H/2),loin=Math.max(Math.abs(dx)/W,Math.abs(dy)/H);
+  if(loin>.35||(loin>.08&&NOW()-GLISSE.at>350))return false;
+  const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=v.fond;g.fillRect(0,0,c.width,c.height);const k=c.width/W;g.drawImage(GLISSE.img,Math.round(dx*k),Math.round(dy*k));g.restore();
+  g.save();g.setTransform(c.width/W,0,0,c.height/H,0,0);mapEchelle(g,H,v.z,v.crH);g.restore();
+  VT={ox:v.ox-dx,oy:v.oy-dy,z:v.z,W,H};
+  return true;
+}
+function glisseDraw(){if(!GLISSE.q)GLISSE.q=requestAnimationFrame(()=>{GLISSE.q=0;if(GLISSE.on&&!glisseImage())renderMap()})}
 function mapNameUp(){const o=$('#mapSel').selectedOptions[0],n=$('#mapName');n.textContent=o?o.textContent:'';n.classList.toggle('hide',!$('#selCard').classList.contains('hide'))}
 $('#mSel').onclick=()=>{rwClose();$('#fxCard').classList.add('hide');$('#selCard').classList.toggle('hide');fxMiniUp();mapNameUp()};
 $('#mapSel').addEventListener('change',()=>{$('#selCard').classList.add('hide');mapNameUp()});
@@ -12001,9 +12021,35 @@ function gridDraw(g,z,ox,oy,W,H){
   for(const[v,y]of ys)if(y>62)texte(lab(v,'N','S'),4,y-3);
   g.restore();
 }
+// échelle : comme sur une carte marine (bord gradué en minutes de latitude, barre à cases alternées) ; fixe à l'écran
+function mapEchelle(g,H,z,crH){
+  const W=$('#map').clientWidth,oy=wy(MV.lat,z)-H/2,cs=getComputedStyle(document.documentElement),grille=$('#mapGrid').checked;
+  const mPx=156543.03*Math.cos(MV.lat*D2R)/2**z, nmPx=1852/mPx, nice=[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100,200,500];
+  const rg=document.documentElement.dataset.theme==='red';   // le filtre rouge de la carte attend des couleurs claires et foncées franches
+  const enc=rg?'#000':cs.getPropertyValue('--tx').trim()||'#000',pap=rg?'#fff':cs.getPropertyValue('--card').trim()||'#fff',txt=v=>String(+v.toFixed(2));
+  g.save();g.textBaseline='alphabetic';g.textAlign='left';
+  {const pas=nice.find(v=>v*nmPx>=44)||500,Y=m=>wy(m/60,z)-oy,m1=Math.floor(uny(oy,z)*60/pas);   // 1′ de latitude = 1 NM : se mesure sur ce bord, à hauteur de l'endroit visé
+    for(let k=Math.floor(uny(oy+H,z)*60/pas);k<=m1;k++){const a=Y((k+1)*pas),b=Y(k*pas);
+      g.fillStyle=k&1?enc:pap;g.fillRect(0,a,7,b-a);
+      for(let t=1;t<5;t++){g.fillStyle=enc;g.fillRect(7,Y((k+t/5)*pas),3,1)}
+      g.fillStyle=enc;g.fillRect(0,b-.75,13,1.5);
+      if(!grille){const m=Math.abs(k*pas),d=Math.floor(m/60+1e-9),s_=d+'°'+txt(m-d*60).padStart(2,'0')+'′';g.font='600 10px '+FTXT;g.strokeStyle=pap;g.lineWidth=3;g.strokeText(s_,15,b+3.5);g.fillStyle=enc;g.fillText(s_,15,b+3.5)}}
+    g.strokeStyle=enc;g.lineWidth=1;g.strokeRect(.5,-1,6.5,H+2)}
+  let nm=nice[0];for(const v of nice)if(v*nmPx<=Math.min(180,W*.5))nm=v;
+  const L=nm*nmPx,x0=20,sy=H-Math.max(24,crH+10),by=sy-30,m=Math.round(nm*1852),dist=m<1000?m+' m':txt(m/1000)+' km';
+  g.font='600 11px '+FTXT;const fin=txt(nm)+' NM',bw=L+20+g.measureText(fin).width/2+6;
+  g.fillStyle=pap;g.strokeStyle=cs.getPropertyValue('--line').trim()||'#888';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(x0-9,by-8,bw,49,8):g.rect(x0-9,by-8,bw,49);g.fill();g.stroke();
+  const n=4,y=by+9;
+  for(let k=0;k<n;k++){g.fillStyle=k&1?pap:enc;g.fillRect(x0+k*L/n,y,L/n,7)}
+  g.strokeStyle=enc;g.lineWidth=1;g.strokeRect(x0,y,L,7);
+  g.fillStyle=enc;g.textAlign='center';
+  for(const[k,t]of[[0,'0'],[.5,txt(nm/2)],[1,fin]]){g.fillRect(x0+k*L-.5,y-3,1,10);g.fillText(t,x0+k*L,y-5)}
+  g.textAlign='left';g.font='500 10px '+FTXT;g.fillText('= '+dist,x0,y+18);
+  g.restore()
+}
 function renderMap(){
   const c=$('#map'),dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
-  c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
+  const g=c.getContext('2d'),pw=Math.floor(W*dpr),ph=Math.floor(H*dpr);if(c.width!==pw||c.height!==ph||!g.reset){c.width=pw;c.height=ph}else g.reset();g.scale(dpr,dpr);
   if(window.ANCMAP&&ANCMAP.pre(W,H)){}   // mouillage : cadrage automatique de la carte (voir ANCMAP)
   else if(M3D&&window.RPV){MV.lat=RPV.lat;MV.lon=RPV.lon}   // relecture en 3D : la vue suit le bateau rejoué, pas la position réelle
   else if(M3D&&fresh('lat')){MV.lat=D.lat;MV.lon=D.lon}else if(MV.auto)fitView(W,H);
@@ -12035,7 +12081,7 @@ function renderMap(){
       if(layer==='osm'&&MBT.covers(zz,((tx%nn)+nn)%nn,ty))continue;
       const ombre=layer==='depth'&&MBT.hides(zz,((tx%nn)+nn)%nn,ty);   // sur une carte fournie : relief en ombrage (multiplié), traits et chiffres restent nets
       const im=tileImg(layer,zz,((tx%nn)+nn)%nn,ty);
-      if(im){if(MAPSRC[layer].alpha)g.globalAlpha=MAPSRC[layer].alpha;if(ombre){g.globalCompositeOperation='multiply';g.globalAlpha=.8;g.filter='contrast(1.6) saturate(1.25)'}g.drawImage(im,tx*256*s2-ox,ty*256*s2-oy,256*s2,256*s2);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none'}
+      if(im){if(MAPSRC[layer].alpha)g.globalAlpha=MAPSRC[layer].alpha;if(ombre){g.globalCompositeOperation='multiply';g.globalAlpha=.8}g.drawImage(ombre?ombreImg(im):im,tx*256*s2-ox,ty*256*s2-oy,256*s2,256*s2);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none'}
       else if(window.ANCMAP)ANCMAP.fb(g,layer,zz,tx,ty,s2,ox,oy);
     }
     if(layer==='osm')MBT.draw(g,mine,z,ox,oy,W,H);
@@ -12072,30 +12118,11 @@ function renderMap(){
     g.shadowBlur=0;g.shadowOffsetY=0;g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=1.6;g.beginPath();g.moveTo(0,-8);g.lineTo(0,8);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(0,-10);g.quadraticCurveTo(3.8,-2,2.6,6);g.lineTo(0,6);g.closePath();g.fill();
     g.restore()}}
   if(!ancOn&&MES.on)mesDraw(g,P,H,crH);
-  // échelle : comme sur une carte marine (bord gradué en minutes de latitude, barre à cases alternées)
-  if(!ancOn){
-  const mPx=156543.03*Math.cos(MV.lat*D2R)/2**z, nmPx=1852/mPx, nice=[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100,200,500];
-  const rg=document.documentElement.dataset.theme==='red';   // le filtre rouge de la carte attend des couleurs claires et foncées franches
-  const enc=rg?'#000':cs.getPropertyValue('--tx').trim()||'#000',pap=rg?'#fff':cs.getPropertyValue('--card').trim()||'#fff',txt=v=>String(+v.toFixed(2));
-  g.save();g.textBaseline='alphabetic';g.textAlign='left';
-  {const pas=nice.find(v=>v*nmPx>=44)||500,Y=m=>wy(m/60,z)-oy,m1=Math.floor(uny(oy,z)*60/pas);   // 1′ de latitude = 1 NM : se mesure sur ce bord, à hauteur de l'endroit visé
-    for(let k=Math.floor(uny(oy+H,z)*60/pas);k<=m1;k++){const a=Y((k+1)*pas),b=Y(k*pas);
-      g.fillStyle=k&1?enc:pap;g.fillRect(0,a,7,b-a);
-      for(let t=1;t<5;t++){g.fillStyle=enc;g.fillRect(7,Y((k+t/5)*pas),3,1)}
-      g.fillStyle=enc;g.fillRect(0,b-.75,13,1.5);
-      if(!grille){const m=Math.abs(k*pas),d=Math.floor(m/60+1e-9),s_=d+'°'+txt(m-d*60).padStart(2,'0')+'′';g.font='600 10px '+FTXT;g.strokeStyle=pap;g.lineWidth=3;g.strokeText(s_,15,b+3.5);g.fillStyle=enc;g.fillText(s_,15,b+3.5)}}
-    g.strokeStyle=enc;g.lineWidth=1;g.strokeRect(.5,-1,6.5,H+2)}
-  let nm=nice[0];for(const v of nice)if(v*nmPx<=Math.min(180,W*.5))nm=v;
-  const L=nm*nmPx,x0=20,sy=H-Math.max(24,crH+10),by=sy-30,m=Math.round(nm*1852),dist=m<1000?m+' m':txt(m/1000)+' km';
-  g.font='600 11px '+FTXT;const fin=txt(nm)+' NM',bw=L+20+g.measureText(fin).width/2+6;
-  g.fillStyle=pap;g.strokeStyle=cs.getPropertyValue('--line').trim()||'#888';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(x0-9,by-8,bw,49,8):g.rect(x0-9,by-8,bw,49);g.fill();g.stroke();
-  const n=4,y=by+9;
-  for(let k=0;k<n;k++){g.fillStyle=k&1?pap:enc;g.fillRect(x0+k*L/n,y,L/n,7)}
-  g.strokeStyle=enc;g.lineWidth=1;g.strokeRect(x0,y,L,7);
-  g.fillStyle=enc;g.textAlign='center';
-  for(const[k,t]of[[0,'0'],[.5,txt(nm/2)],[1,fin]]){g.fillRect(x0+k*L-.5,y-3,1,10);g.fillText(t,x0+k*L,y-5)}
-  g.textAlign='left';g.font='500 10px '+FTXT;g.fillText('= '+dist,x0,y+18);
-  g.restore()}
+  if(GLISSE.on){   // image du monde sans l'échelle (fixe à l'écran), réutilisée tant que le doigt glisse
+    const im=GLISSE.img||(GLISSE.img=document.createElement('canvas'));if(im.width!==c.width||im.height!==c.height){im.width=c.width;im.height=c.height}
+    const x=im.getContext('2d');x.clearRect(0,0,im.width,im.height);x.drawImage(c,0,0);
+    GLISSE.vue={ox,oy,z,W,H,crH,fond:cs.getPropertyValue('--map')};GLISSE.at=NOW()}
+  if(!ancOn)mapEchelle(g,H,z,crH);
   if(window.ANCMAP&&ANCMAP.post)ANCMAP.post(g,W,H);   // vue 3D du mouillage : repeint tout le canevas en perspective
   const msg=[];
   if(!MD.pts.length&&!(MD.ov&&MD.ov.length))msg.push(tr('Pas de trace à afficher'));else msg.push(`${MD.pts.length} point${MD.pts.length>1?'s':''} · `+tr('vert = départ, rouge = arrivée')+(MD.ov?' · '+tr('pointillés bleus = routage prévu'):''));
@@ -12150,11 +12177,13 @@ function mesDraw(g,P,H,crH){
       WP[d.i]=toGeo(x,y);scheduleDraw();return;
     }
     const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(ptrs.size===1){MV.auto=false;const z=MV.z;MV.lon=unx(wx(MV.lon,z)-dx,z);MV.lat=uny(wy(MV.lat,z)-dy,z);scheduleDraw()}
-    else if(ptrs.size===2){const[a,b]=[...ptrs.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);
+    if(ptrs.size===1){MV.auto=false;const z=MV.z;MV.lon=unx(wx(MV.lon,z)-dx,z);MV.lat=uny(wy(MV.lat,z)-dy,z);
+      if(M3D||window.ANCMAP&&ANCMAP.on())scheduleDraw();else{GLISSE.on=true;glisseDraw()}}
+    else if(ptrs.size===2){glisseFin();const[a,b]=[...ptrs.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);
       if(last){if(dd/last>1.5){zoomBy(1);last=dd}else if(dd/last<0.67){zoomBy(-1);last=dd}}else last=dd}
   };
   c.onpointerup=c.onpointercancel=e=>{
+    glisseFin();
     const[x,y]=rel(e),ok=e.type==='pointerup',d=WPE.drag;
     if(d&&d.id===e.pointerId){WPE.drag=null;if(d.moved){WPE.sel=-1;wpChanged()}else if(ok)wpTap(x,y);ptrs.delete(e.pointerId);tap=null;last=0;return}
     if(MES.drag&&MES.drag.id===e.pointerId){MES.drag=null;ptrs.delete(e.pointerId);tap=null;last=0;return}
