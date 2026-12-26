@@ -2448,6 +2448,10 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 /* la carte suit le thème : assombrie de nuit, toute en rouge sombre en vision de nuit */
 [data-theme=night] #mapStage canvas{filter:brightness(.62) saturate(.85)}
 [data-theme=red] #mapStage canvas,[data-theme=red] #mapStage>img,[data-theme=red] #mapAttr{filter:url(#redMap)}
+/* menu de gauche (tablette, Mac, PC) rangé par sujet : naviguer, météo, bord, journal, aide et papiers */
+@media(min-width:1000px){html.lk-relief nav [data-v=live]{order:1!important}html.lk-relief nav [data-v=boards]{order:2!important}html.lk-relief nav [data-v=map]{order:3!important}html.lk-relief nav [data-v=route]{order:4!important}html.lk-relief nav [data-v=radar]{order:5!important}html.lk-relief nav [data-v=pilot]{order:6!important}html.lk-relief nav [data-v=wx]{order:7!important}html.lk-relief nav [data-v=energy]{order:8!important}html.lk-relief nav [data-v=climat]{order:9!important}html.lk-relief nav [data-v=trips]{order:10!important}html.lk-relief nav [data-v=notes]{order:11!important}html.lk-relief nav [data-v=stats]{order:12!important}html.lk-relief nav [data-v=mnv]{order:13!important}html.lk-relief nav [data-v=memo]{order:14!important}html.lk-relief nav [data-v=docs]{order:15!important}html.lk-relief nav [data-v=sugg]{order:16!important}html.lk-relief nav #navLogo{order:99}}
+.depWxR:not(.hide){margin:12px 0!important}
+#rwSum #rwPk{display:inline-flex!important;align-items:center;width:auto!important;height:40px;min-height:40px!important;margin:4px 0 4px 8px!important;padding:0 16px!important;vertical-align:middle}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
