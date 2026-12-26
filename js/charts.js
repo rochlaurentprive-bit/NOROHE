@@ -9,7 +9,7 @@ var gr=S('g',{'class':'ch-grat'},svg),i;for(i=0;i<=C.w;i+=200)S('path',{d:'M'+i+
 S('path',{d:C.land,'class':'ch-side',transform:'translate(0 5)'},svg);[['ch-iso3',0],['ch-iso2',0],['ch-iso1',0],['ch-land',0]].forEach(function(c){S('path',{d:C.land,'class':c[0]},svg)});
 C.soon.forEach(function(r){S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:5,'class':'ch-soon'},svg)});
 var zg=S('g',{},svg),Z={};
-C.z.slice().sort(function(a,b){return b.r[2]*b.r[3]-a.r[2]*a.r[3]}).forEach(function(z,n){var g=S('g',{'class':'ch-zone',tabindex:0,role:'button','aria-label':z[l]},zg),r=z.r;
+C.z.slice().sort(function(a,b){return b.r[2]*b.r[3]-a.r[2]*a.r[3]}).forEach(function(z,n){var g=S('g',{'class':z.o?'ch-zone ch-large':'ch-zone',tabindex:0,role:'button','aria-label':z[l]},zg),r=z.r;
  g.style.animationDelay=Math.min(n*.02,.8)+'s';var lb=null;S('rect',{x:r[0]+5,y:r[1]+8,width:r[2],height:r[3],rx:6,'class':'sh'},g);var up=S('g',{'class':'up'},g);S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:6},up);var tx=S('text',{x:r[0]+r[2]/2,y:r[1]+r[3]/2},up);tx.textContent=z[l].split(/,| et | and /)[0];Z[z.id]=g;
  g.onclick=function(){pick(z)};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(z)}};
  g.onpointermove=function(e){if(e.pointerType==='touch')return;var b=svg.parentNode.getBoundingClientRect();tip.hidden=false;tip.textContent=z[l];tip.style.left=(e.clientX-b.left+14)+'px';tip.style.top=(e.clientY-b.top+10)+'px'};
@@ -29,9 +29,9 @@ function pick(z,quiet){cur=z;for(var k in Z)Z[k].classList.toggle('on',k===z.id)
  var fg=el('figure','','ch-prev',panel),im=el('img','','',fg);im.width=578;im.height=433;im.loading='lazy';im.alt=(l==='fr'?'Aperçu de la carte : ':'Chart preview: ')+z[l];im.onerror=function(){fg.remove()};im.src='/img/cartes/'+z.id+'.jpg';
  el('figcaption',l==='fr'?'Aperçu d’un endroit de la zone, tel que l’application le dessine. © OpenStreetMap · EMODnet · GEBCO · Rijkswaterstaat':'One spot of the area, as drawn by the app. © OpenStreetMap · EMODnet · GEBCO · Rijkswaterstaat','',fg);
  var near=C.z.filter(function(o){var a=o.r,b=z.r;if(o===z)return false;var w=Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]),h=Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]);return w>8&&h>8});
- if(near.length){el('h3',u.also,'',panel);var nb=el('div','','ch-near',panel);near.forEach(function(o){var x=el('button',o[l],'',nb);x.type='button';x.onclick=function(){pick(o)}})}
+ if(near.length&&!z.o){el('h3',u.also,'',panel);var nb=el('div','','ch-near',panel);near.forEach(function(o){var x=el('button',o[l],'',nb);x.type='button';x.onclick=function(){pick(o)}})}
  if(!quiet){view(frame(z));if(matchMedia('(max-width:900px)').matches)setTimeout(function(){panel.scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})},120)}}
 document.querySelectorAll('.ch-views button').forEach(function(b){b.onclick=function(){view(views[b.dataset.v])}});
-el('h2',u.pick,'',panel);el('p',u.pickp,'',panel);
+el('h2',u.pick,'',panel);el('p',u.pickp,'',panel);el('h3',l==='fr'?'Aperçus du large':'Offshore overviews','',panel);var lg=el('div','','ch-near',panel);C.z.forEach(function(z){if(!z.o)return;var x=el('button',z[l],'',lg);x.type='button';x.onclick=function(){pick(z)}});
 svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.setAttribute('viewBox',vb.join(' '));view(views.north);
 })();
