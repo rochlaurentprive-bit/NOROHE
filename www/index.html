@@ -2975,7 +2975,7 @@ h2,h3,h4{font-weight:800!important}
     <div class="f"><label for="rMotor">Moteur si vent inférieur à (nœuds, 0 = jamais)</label><input id="rMotor" type="number" step="1" value="5" class="num"></div>
     <div class="f"><label for="rMaxW">Routage « Confort » : vent max (nœuds) / vagues max (m)</label>
     <div class="row nw pair"><input id="rMaxW" type="number" step="1" value="22" class="num"><span class="u">nd</span><input id="rMaxH" type="number" step="0.5" value="2" class="num"><span class="u">m</span></div></div>
-    <label class="tg"><span>Courants (modèle CMEMS, si inclus dans ta clé)</span><input type="checkbox" id="rCur"></label>
+    <label class="tg"><span>Courants (inclus avec Open-Meteo ; avec Windy, si ta clé les comprend)</span><input type="checkbox" id="rCur" checked></label>
     <label class="tg"><span>Éviter la terre et les hauts-fonds</span><input type="checkbox" id="rtAvoid" checked></label>
     <label class="tg"><span>Respecter les rails de navigation</span><input type="checkbox" id="rtTss" checked></label>
     <label class="tg"><span>Respecter le balisage (cardinales, chenaux)</span><input type="checkbox" id="rtMarks" checked></label>
@@ -5491,6 +5491,7 @@ Modèle de vagues / houle|Golf-/deiningsmodel|Wave / swell model|Wellen-/Dünung
 Prévision de houle : décalage en heures|Deiningsvoorspelling: verschuiving in uren|Swell forecast: offset in hours|Dünungsvorhersage: Versatz in Stunden|Previsión de oleaje: desfase en horas
 Courants|Stromingen|Currents|Strömungen|Corrientes
 Courants (modèle CMEMS, si inclus dans ta clé)|Stromingen (CMEMS-model, indien in je sleutel)|Currents (CMEMS model, if included in your key)|Strömungen (CMEMS-Modell, falls in deinem Schlüssel enthalten)|Corrientes (modelo CMEMS, si está incluido en tu clave)
+Courants (inclus avec Open-Meteo ; avec Windy, si ta clé les comprend)|Stromingen (inbegrepen bij Open-Meteo; bij Windy als je sleutel ze bevat)|Currents (included with Open-Meteo; with Windy, if your key covers them)|Strömungen (bei Open-Meteo enthalten; bei Windy, falls dein Schlüssel sie umfasst)|Corrientes (incluidas con Open-Meteo; con Windy, si tu clave las cubre)
 Courants (nœuds)|Stromingen (knopen)|Currents (knots)|Strömungen (Knoten)|Corrientes (nudos)
 Aucun|Geen|None|Keine|Ninguno
 GFS (mondial)|GFS (wereldwijd)|GFS (global)|GFS (global)|GFS (mundial)
@@ -12399,7 +12400,7 @@ function updFxLbl(){
   if(!LAST){e.textContent=FX.zone?'Chargement de la météo de la zone…':"Calcule d'abord un routage (onglet Routage), ou active « Météo de la zone affichée ».";if(sr)sr.textContent='';return}
   let m='';
   if((FX.layer==='waves'||FX.layer==='swell')&&!LAST.wave)m=' · pas de données de vagues/houle : choisis un modèle de vagues dans Routage';
-  if(FX.layer==='cur'&&!LAST.cur)m=' · pas de données de courant : coche « Courants » dans Routage';
+  if(FX.layer==='cur'&&!LAST.cur)m=' · pas de données de courant : coche « Courants » dans Routage et relance le calcul';
   if(FX.layer==='pres'&&!(LAST.meta&&LAST.meta.prov==='openmeteo'))m=' · pression disponible seulement avec la source Open-Meteo';
   e.textContent=(FX.layer==='none'?'Choisis une couche. ':'')+fmtDT(LAST.t0+FX.t*3600000)+' ('+tr('départ +'+FX.t+' h')+')'+m;
   if(sr){const mt=LAST.meta,ag=fxAge();sr.innerHTML=mt&&mt.prov==='openmeteo'?esc(tr('Source : Open-Meteo'))+' · '+esc(tr('modèle'))+' '+esc(tr(mt.lbl))+' · '+esc(tr('données'))+' '+esc(tr(ag))+(LAST.offline?' · <b>'+esc(tr('hors ligne'))+'</b>':'')+' · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)':mt?esc(tr('Source'))+' : '+esc(wxsrcName(mt)):''}
@@ -18055,7 +18056,7 @@ function fillRoute(){
   const f=plan?.form||{};
   $('#rA').value=f.A||'';$('#rB').value=f.B||'';$('#rV').value=f.V||'';
   wxsrcRouteOpts(f);
-  $('#rCur').checked=!!f.cur;$('#rMotor').value=f.motor??5;$('#rMaxW').value=f.maxW??22;$('#rMaxH').value=f.maxH??2;
+  if(f.cur)$('#rCur').checked=true;$('#rMotor').value=f.motor??5;$('#rMaxW').value=f.maxW??22;$('#rMaxH').value=f.maxH??2;
   $('#rT').value=toLocalInput(Math.max(NOW()+3600000,f.t0||0)>NOW()&&f.t0>NOW()?f.t0:NOW()+3600000);
   $('#rCruise').value=cfg.cruise;
   if(localStorage.getItem('wp')){try{WP=JSON.parse(localStorage.getItem('wp'))||[];wpToFields()}catch(e){WP=[]}}else wpFromFields();
