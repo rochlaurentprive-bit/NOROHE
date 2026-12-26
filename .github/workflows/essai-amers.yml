@@ -1,0 +1,22 @@
+name: Essai des amers (zone 3)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/essai-amers.yml']
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely requests pillow numpy pyshp
+      - run: |
+          cd cartes
+          curl -sSfLo /tmp/z3.pkg https://github.com/${{ github.repository }}/releases/download/cartes-monde/3-belgique-zelande_standard.norohe.mbtiles
+          mkdir /tmp/travail && cp *.py /tmp/travail/ && cd /tmp/travail
+          python3 amers.py /tmp/z3.pkg /tmp/3-belgique-zelande-amers_standard.norohe.mbtiles
+          gh release upload cartes-monde /tmp/3-belgique-zelande-amers_standard.norohe.mbtiles --clobber -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
