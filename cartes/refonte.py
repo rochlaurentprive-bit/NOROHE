@@ -18,7 +18,17 @@ def sh(*a):
 
 def extraits(bbox):
     """Extraits Geofabrik les plus petits qui touchent l'emprise."""
-    index = requests.get("https://download.geofabrik.de/index-v1.json", headers=UA, timeout=300).json()
+    for essai in range(8):
+        try:
+            r = requests.get("https://download.geofabrik.de/index-v1.json", headers=UA, timeout=300)
+            r.raise_for_status()
+            index = r.json()
+            break
+        except (requests.RequestException, ValueError) as e:
+            if essai == 7:
+                raise
+            print("index Geofabrik :", e, flush=True)
+            time.sleep(60 * (essai + 1))
     tous = [f for f in index["features"] if f["properties"]["id"] not in AGREGATS and f.get("geometry")]
     parents = {f["properties"].get("parent") for f in tous}
     zone = box(*bbox)
@@ -39,6 +49,29 @@ def osm(bbox):
         sh("sh", "-c", "osmium export u.pbf -f geojsonseq -o - >> zone.geojsonseq")
         time.sleep(5)
     return "zone.geojsonseq"
+
+def zone3(zone, bbox, depot, nom):
+    """Zone 3 : repart des calques d'origine (l'incrustation du relevé fin ne se rejoue pas sur
+    une carte déjà incrustée), puis relevés belges et tirants d'eau autorisés."""
+    parts = [f"{zone}_{c}_standard.mbtiles" for c in ("profondeurs", "zones", "dangers", "balises")]
+    for n in parts:
+        sh("curl", "-sSfL", "--retry", "4", "-o", n,
+           f"https://github.com/{depot}/releases/download/cartes-marines-v2/{n}")
+
+    def fonds(b):
+        return lacs.rijkswaterstaat(b)
+    fonds.paresseux = True
+    habille.habille(parts[0], osm(bbox), bbox, fonds, grille=True)
+    sh(sys.executable, "-m", "pip", "install", "-q", "netCDF4")
+    sh("curl", "-sSfL", "--retry", "4", "-o", "mb.zip",
+       "https://downloads.emodnet-bathymetry.eu/high_resolution/2243_BELGIUM_MULTIBEAM_COASTAL_DTM010218.emo.zip")
+    sh("unzip", "-o", "-q", "-j", "mb.zip", "*.nc", "-d", "mb")
+    import glob, fin, fis
+    fin.incruste(parts[0], glob.glob("mb/*.nc")[0], "Vlaamse Hydrografie (CC BY 4.0) via EMODnet")
+    fis.main(parts[1], bbox)
+    paquets_outil.paquet(parts, nom)
+    for release in ("cartes-monde", "cartes-marines-v2"):
+        sh("gh", "release", "upload", release, nom, "-R", depot, "--clobber")
 
 def main(zone):
     cfg = {}
@@ -62,6 +95,9 @@ def main(zone):
         paquets.paquet(presentes, nom)
         for release in ("cartes-monde", "cartes-marines-v2"):
             sh("gh", "release", "upload", release, nom, "-R", depot, "--clobber")
+        return
+    if zone == "3-belgique-zelande":
+        zone3(zone, bbox, depot, nom)
         return
     sh("curl", "-sSfL", "--retry", "4", "-o", "avant.pkg",
        f"https://github.com/{depot}/releases/download/cartes-monde/{nom}")
