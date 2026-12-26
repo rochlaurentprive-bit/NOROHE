@@ -112,7 +112,10 @@ def lire(chemin, bbox):
                 i1, j1 = tuile(min(x1, bbox[2]), max(y0, bbox[1]), z)
                 for i in range(i0, i1 + 1):
                     for j in range(j0, j1 + 1):
-                        m = shapely.clip_by_rect(h, *cadre(i, j, z))
+                        try:
+                            m = shapely.clip_by_rect(h, *cadre(i, j, z))
+                        except shapely.errors.GEOSException:  # anneau dégénéré au découpage rapide
+                            m = shapely.intersection(shapely.make_valid(h), shapely.box(*cadre(i, j, z)))
                         if m.is_empty:
                             continue
                         if aire:
