@@ -1461,7 +1461,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:14px}.rt td{padding:7px 4
 @media (max-height:499px) and (min-width:600px){.lk-relief #mapOv>#fxCard{align-self:flex-start;width:340px;max-width:100%}}
 /* météo sur la carte : sur téléphone (portrait ou paysage), panneau compact en bas ; le reste derrière « ⋯ » */
 #fxMore,#fxFold,#fxBar{display:none!important}
-@media (max-width:599px),(max-height:499px){
+@media all{   /* tablette et PC aussi : le panneau reste compact et se replie */
  #fxCard:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:6px;row-gap:4px;align-items:center;align-content:start;padding:8px!important}
  #fxCard>*{margin:0!important;grid-column:1/-1;min-width:0}
  #fxCard>#fxT,#fxCard>#fxLbl{grid-column:1}
@@ -2433,6 +2433,16 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 #rtBack>.b{flex:1 1 auto;width:auto;min-width:max-content;height:44px;min-height:44px;margin:0;padding:0 8px;font-size:13px;line-height:1.1;white-space:nowrap}
 #rtBack>[data-rtbk]{flex:0 0 auto}
 #rtBack [aria-pressed=true]{outline:3px solid var(--tx);outline-offset:-3px;font-weight:800}
+#rtBusy{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:70;width:min(320px,calc(100% - 32px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px;border-radius:22px;background:var(--card);border:2px solid var(--acc);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center;color:var(--tx)}
+#rtBusy i,.rtrun::before{content:"";display:inline-block;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:rtspin .9s linear infinite}
+#rtBusy i{width:52px;height:52px;border-width:6px;color:var(--acc)}
+#rtBusy b{font-size:17px}#rtBusy span{font-size:13px;color:var(--mut);min-height:1.3em}
+.rtrun::before{width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+@keyframes rtspin{to{transform:rotate(360deg)}}
+#sideFold{width:100%;min-height:44px;margin:0 0 6px}
+#v-map.sidefold #mapSide>:not(#sideFold){display:none!important}
+#v-map.sidefold #mapSide>#sideFold{width:auto;margin:6px 0 0;align-self:center}
+@media(min-width:1000px){.lk-relief #v-map.sidefold #mapSide{width:52px!important;min-width:0!important}.lk-relief #v-map.sidefold #mapSide>#sideFold{width:48px;padding:12px 4px;writing-mode:vertical-rl}}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
@@ -2925,6 +2935,7 @@ h2,h3,h4{font-weight:800!important}
     <div id="fxMini" class="hide" style="padding:3px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11px;pointer-events:none"></div>
   </div>
   <div id="mapSide">
+  <button type="button" class="b sec hide" id="sideFold"></button>
   <div class="card hide" id="wpPanel" style="margin-top:8px">
     <div class="row" style="justify-content:space-between"><b>Ma route</b><span class="mut" id="wpTot"></span></div>
     <div class="mut" id="wpHint" style="margin:4px 0 6px"></div>
@@ -3676,6 +3687,11 @@ vitesse surface surtout, vitesse fond en secours|vooral snelheid door het water,
 échantillons retenus|metingen bewaard|samples kept|Messwerte übernommen|muestras conservadas
 échantillons|metingen|samples|Messwerte|muestras
 Routage|Routering|Routing|Routing|Rutas
+Afficher le panneau|Paneel tonen|Show panel|Panel anzeigen|Mostrar panel
+Réduire le panneau|Paneel inklappen|Collapse panel|Panel einklappen|Reducir panel
+Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.|Kustlijn slechts grof gecontroleerd: de route kan een kaap of eilandje snijden, controleer op de officiële kaart.|Coastline only checked coarsely: the track may cut a headland or islet, check it on the official chart.|Küste nur grob geprüft: die Route kann eine Landspitze oder ein Inselchen schneiden, auf der amtlichen Karte prüfen.|Costa comprobada solo a grandes rasgos: la derrota puede cortar una punta o un islote, compruébala en la carta oficial.
+Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).|Geen route respecteert de gedetailleerde kustlijn: deze kan land snijden, volg hem niet zonder correctie (voeg via-punten toe).|No track respects the detailed coastline: this one may cross land, do not follow it without correcting it (add via points).|Keine Route respektiert die genaue Küstenlinie: diese kann Land schneiden, nicht ohne Korrektur folgen (Wegpunkte hinzufügen).|Ninguna derrota respeta el detalle de la costa: esta puede cortarla, no la sigas sin corregirla (añade puntos intermedios).
+Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
 Retour au routage|Terug naar routering|Back to routing|Zurück zum Routing|Volver a Rutas
 Relire|Herbekijken|Replay|Wiedergabe|Reproducir
 Relecture — pas la position actuelle|Herhaling — niet de huidige positie|Replay — not the current position|Wiedergabe — nicht die aktuelle Position|Reproducción — no es la posición actual
@@ -17187,6 +17203,17 @@ function rtMaskBlocker(M,free,grace){
     return false;
   };
 }
+/* Côte fine : raster terre/mer F={bb:{w,s,e,n},W,H,px (NM),land:Uint8Array} ; la grille des profondeurs (≈ 1 NM) laisse passer les pointes et les îlots. */
+function rtFineAt(F,la,lo){
+  const x=Math.floor((lo-F.bb.w)/(F.bb.e-F.bb.w)*F.W),y=Math.floor((F.bb.n-la)/(F.bb.n-F.bb.s)*F.H);
+  return x>=0&&y>=0&&x<F.W&&y<F.H&&F.land[y*F.W+x]===1;
+}
+function rtFineSeg(F,a,b,free){   // vrai si le segment coupe la terre ; tolérance de 0,3 NM autour des points de free (port, mouillage)
+  const n=Math.max(1,Math.ceil(hav(a,b)/(F.px*0.8)));
+  for(let k=0;k<=n;k++){const t=k/n,la=a.lat+(b.lat-a.lat)*t,lo=a.lon+(b.lon-a.lon)*t;
+    if(rtFineAt(F,la,lo)&&!(free||[]).some(p=>hav(p,{lat:la,lon:lo})<0.3))return true}
+  return false;
+}
 // Vérifie une route finale (nœuds {lat,lon,t}) contre la grille : tronçons où la profondeur connue < minDepth (ou terre).
 function rtCheckRoute(G,path,minDepth){
   const out=[];let cur=null;
@@ -17197,6 +17224,7 @@ function rtCheckRoute(G,path,minDepth){
       if(ii<0||jj<0||ii>=G.rows||jj>=G.cols)continue;const d=G.v[ii*G.cols+jj],ld=!!G.land&&G.land[ii*G.cols+jj]===1;if(d!==d&&!ld)continue;
       if(d>0||ld)land=true;else mn=Math.min(mn,-d);
     }
+    if(!land&&G.fine&&rtFineSeg(G.fine,a,b,[path[0],path[path.length-1]]))land=true;
     const bad=land||mn<minDepth;
     if(bad){if(!cur){cur={t0:a.t,pts:[[a.lat,a.lon]],minD:Infinity,land:false};out.push(cur)}
       cur.pts.push([b.lat,b.lon]);cur.t1=b.t;cur.land=cur.land||land;if(mn<cur.minD)cur.minD=mn}
@@ -18089,8 +18117,16 @@ async function landApply(G){
     const d=await landImg(G.cols*k,G.rows*k,bb);
     if(d){const r=rtLandFromRGBA(d,G.cols*k,G.rows*k,G,k);if(r.ok){G.land=r.land;G.landSt='wms'}else G.landWhy=r.why}
   }
-  if(G.landSt==='wms'){if(cfg.landHeurAll){const h=rtLandDiffuse(G,8);if(h)for(let q=0;q<h.length;q++)if(h[q]===1)G.land[q]=1}return G}
+  if(G.landSt==='wms'){G.fine=await landFine(G);if(cfg.landHeurAll){const h=rtLandDiffuse(G,8);if(h)for(let q=0;q<h.length;q++)if(h[q]===1)G.land[q]=1}return G}
   return landFallback(G);
+}
+/* image fine de la côte (pas ≥ 0,03 NM, 2048 px au plus) ; null si indisponible */
+async function landFine(G){
+  const bb={w:G.bb.w-G.dLo/2,e:G.bb.w+(G.cols-0.5)*G.dLo,s:G.bb.s-G.dLa/2,n:G.bb.s+(G.rows-0.5)*G.dLa};
+  const hNM=(bb.n-bb.s)*60,wNM=(bb.e-bb.w)*60*Math.cos((bb.s+bb.n)/2*D2R),px=Math.max(0.03,Math.max(hNM,wNM)/2048),W=Math.max(2,Math.round(wNM/px)),H=Math.max(2,Math.round(hNM/px));
+  const d=await landImg(W,H,bb);if(!d)return null;
+  const land=new Uint8Array(W*H);for(let k=0;k<W*H;k++)land[k]=d[k*4+3]<32?1:0;
+  return{bb,W,H,px,land};
 }
 function landFallback(G){   // masque indisponible : comportement d'avant + repli prudent (diffusion) si activé
   const h=cfg.landHeur!==false?rtLandDiffuse(G,8):null;
@@ -18107,8 +18143,8 @@ function depthAt(G,lat,lon){
   if(i<0||j<0||i>=G.rows||j>=G.cols)return NaN;return G.v[i*G.cols+j];
 }
 function makeBlocker(G,pts,avoidLand,minDepth){
-  const f=rtMaskBlocker(rtMaskBuild(G,{avoidLand,minDepth}),pts);
-  f.depthAt=(la,lo)=>depthAt(G,la,lo);return f;
+  const c=rtMaskBlocker(rtMaskBuild(G,{avoidLand,minDepth}),pts),F=avoidLand&&G.fine,f=F?(a,b)=>c(a,b)||rtFineSeg(F,a,b,pts):c;
+  c.depthAt=f.depthAt=(la,lo)=>depthAt(G,la,lo);if(F)f.coarse=c;return f;
 }
 /* Masque pour l'interface : seuil = tirant d'eau + marge (cfg.draft, cfg.rtMargin) ; l'ancien « profondeur minimale » reste un plancher. */
 const rtThr=()=>Math.max(+cfg.minDepth||0,(cfg.draft!=null&&+cfg.draft>0?+cfg.draft:1.8)+(cfg.rtMargin!=null&&+cfg.rtMargin>=0?+cfg.rtMargin:1));
@@ -18145,7 +18181,7 @@ async function rtGetTss(pts,prog){
     Z:offM?null:rtMarkZones(F.filter(f=>f.y==='m').map(f=>({type:f.m,lat:f.p[0][0],lon:f.p[0][1]})))};
 }
 async function computePlan(force){
-  const st={set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v}};
+  const st={set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v;const e=$('#rtBusyTx');if(e)e.textContent=tr(v)}};
   const A=parseLL($('#rA').value),B=parseLL($('#rB').value);
   if(!A||!B){st.textContent='Renseigne départ et arrivée en degrés décimaux (ex : 47.52, -3.05).';return}
   const vias=$('#rV').value.split('\n').map(s=>s.trim()).filter(Boolean).map(parseLL);
@@ -18158,6 +18194,7 @@ async function computePlan(force){
   const pts=[A,...vias,B];
   let smp,horizon=Infinity,srcNote='';const common=[];
   $('#rGo').disabled=$('#rUpd').disabled=$('#wpGo').disabled=true;
+  rtBusy(true);
   try{
     if(wxM==='demo'){smp=demoSampler;setRouteMeteo({smp,bb:null,wave:true,cur:true,t0,horizon:Infinity});common.push('Météo de démonstration (données fictives) : ne pas utiliser pour naviguer.')}
     else{
@@ -18179,12 +18216,14 @@ async function computePlan(force){
     if(RS.offM)common.push('Respect du balisage désactivé : vérifie de quel côté passer chaque marque.');
     else if(!RS.Z)common.push('Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.');
     else if(mk)common.push('Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.');
-    const both=mk?Object.assign((a,b)=>(!!blk0&&blk0(a,b))||mk(a,b),{depthAt:blk0&&blk0.depthAt}):blk0;
+    const avec=c=>mk?Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt}):c,both=avec(blk0),gros=blk0&&blk0.coarse;
+    if(MK.G&&cfg.avoidLand!==false&&!gros)common.push(tr('Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.'));
     const defs=[{...STRATS[0],o:{motorBelow:motor,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}];
     const routes=[];
     for(const d of defs){
       st.textContent=`Calcul du routage « ${d.name} »…`;await new Promise(r=>setTimeout(r,30));
       let res=routeAll(pts,t0,V,smp,d.o),w=[];
+      if(res.error&&gros){res=routeAll(pts,t0,V,smp,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
       if(res.error&&d.id==='sail'){res=routeAll(pts,t0,V,smp,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
       if(res.error&&mk){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
       if(res.error&&tss){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
@@ -18206,7 +18245,14 @@ async function computePlan(force){
     localStorage.setItem('plan',JSON.stringify(plan));
     st.textContent='3 routages calculés.';try{rtAfterPlan()}catch(e){}renderPlan();drawPlanOnWindy();FX.key='';updFxLbl();if(RW.open){if(RW.mode!=='here')RW.mode='route';rwBuild()}
   }catch(e){st.textContent='Erreur météo : '+e.message}
-  finally{$('#rGo').disabled=$('#rUpd').disabled=false;$('#wpGo').disabled=WP.length<2}
+  finally{$('#rGo').disabled=$('#rUpd').disabled=false;$('#wpGo').disabled=WP.length<2;rtBusy(false)}
+}
+/* calcul en cours : grand témoin animé au-dessus de l'écran, et boutons de calcul qui tournent */
+function rtBusy(on){
+  let e=$('#rtBusy');['#rGo','#rUpd','#wpGo'].forEach(q=>{const b=$(q);if(b){b.classList.toggle('rtrun',on);b.setAttribute('aria-busy',on)}});
+  if(!on){if(e)e.remove();return}
+  if(!e){e=document.createElement('div');e.id='rtBusy';e.setAttribute('role','status');document.body.appendChild(e)}
+  e.innerHTML=`<i aria-hidden="true"></i><b>${esc(tr('Calcul du routage en cours'))}</b><span id="rtBusyTx" data-notr></span>`;
 }
 function renderPlan(){
   $('#rSee').classList.toggle('hide',!planRoute());
@@ -18572,6 +18618,13 @@ $('#wpGo').onclick=async()=>{
 $('#rRoutePick').onclick=()=>{go('map');wpOn(true)};
 ['#rA','#rB','#rV'].forEach(s=>$(s).addEventListener('input',wpFromFields));
 $('#wpRw').onclick=()=>rwOpen();
+/* colonne « Ma route » / météo du parcours : repliable pour rendre toute la place à la carte (choix mémorisé) */
+(()=>{const b=$('#sideFold'),v=$('#v-map');
+  const maj=()=>{const open=['#wpPanel','#rwCard'].some(q=>!$(q).classList.contains('hide')),plie=localStorage.getItem('sideMin')==='1';
+    b.classList.toggle('hide',!open);v.classList.toggle('sidefold',plie&&open);const t=tr(plie?'Afficher le panneau':'Réduire le panneau');if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-expanded',!plie)};
+  b.onclick=()=>{try{localStorage.setItem('sideMin',localStorage.getItem('sideMin')==='1'?'0':'1')}catch(e){}maj();setTimeout(scheduleDraw,60)};
+  ['#wpPanel','#rwCard'].forEach(q=>new MutationObserver(maj).observe($(q),{attributes:true,attributeFilter:['class']}));maj();
+})();
 
 
 /* ---------- Mode démo : une navigation de voilier réaliste (données fictives) ---------- */
@@ -35261,6 +35314,7 @@ window.ESCALES=ESCALES;
 /* mode « Naviguer sans GPS » de la carte */
 #ncPan{position:absolute;left:0;right:0;bottom:0;z-index:7;margin:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:64%;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35);pointer-events:auto}
 #ncPan.fold .ncmb{display:none}
+@media(min-width:1000px){#ncPan.fold{width:270px}}
 .ncmh{display:flex;gap:8px;align-items:center}.ncmh b{flex:1;font-size:16px;min-width:0}.ncmh .b{flex:none;width:44px;min-height:44px;margin:0;padding:0}
 .ncmn{font-size:12.5px;margin:6px 0}.ncmt{display:flex;gap:6px;margin:6px 0}.ncmt .hc{flex:1;min-height:44px}.ncmt .hc[aria-selected=true]{font-weight:700;box-shadow:inset 0 -3px 0 var(--acc);border-color:var(--acc)}
 .ncml{margin:6px 0;padding:0;list-style:none;counter-reset:l}.ncml li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}

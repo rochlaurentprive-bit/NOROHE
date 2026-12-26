@@ -42,13 +42,11 @@ let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
     assert.strictEqual(await p.evaluate(() => localStorage.getItem('rpMin')), '1'); await p.click('#rpFold'); await pause(900); const e = await H(); assert(e.cv && e.map === x.map, JSON.stringify([x, e])); ok(w + ' : relecture redépliée comme avant');
     assert.deepStrictEqual(errs, []); await c.close();
   }
-  // tablette et bureau : rien ne change, même avec un repli mémorisé sur le même appareil
+  // tablette et bureau : le panneau météo se replie aussi (demande du 26/12/2026) et le choix est mémorisé
   for (const [w, h] of [[768, 1024], [1280, 800]]) {
-    const shot = async ls => { const { c, p, errs } = await open(w, h, 'fr', ls); await scene(p); const s = await state(p);
-      await p.evaluate(() => $('#mWx').click()); await pause(300); await p.evaluate(() => $('#rpOpen').click()); await pause(1000);
-      s.rp = await p.evaluate(() => [$('#map').clientHeight, $('#rpBar').offsetHeight, $('#rpFold').offsetHeight]); assert.deepStrictEqual(errs, []); await c.close(); return s; };
-    const a = await shot({}), z = await shot({ fxMin: '1', rpMin: '1' });
-    assert(!a.fold && !z.fold && !z.bar && z.sel && z.slider && z.name && /vert = départ/.test(z.info), JSON.stringify(z)); assert.deepStrictEqual([z.card, z.open, z.rp], [a.card, a.open, a.rp]); assert.strictEqual(z.rp[2], 0); ok(w + ' : ni chevron ni repli, mêmes dimensions');
+    const shot = async ls => { const { c, p, errs } = await open(w, h, 'fr', ls); await scene(p); const s = await state(p); assert.deepStrictEqual(errs, []); await c.close(); return s; };
+    const a = await shot({}), z = await shot({ fxMin: '1' });
+    assert(a.fold && a.sel && a.slider && !a.bar, JSON.stringify(a)); assert(z.fold && z.bar && !z.sel && !z.slider && z.card[1] <= 64 && z.card[1] < a.card[1], JSON.stringify([a.card, z])); ok(w + ' : panneau météo repliable');
   }
   const L = { nl: ['Weerpaneel inklappen', 'MB'], en: ['Collapse the weather panel', 'MB'], de: ['Wetterfeld einklappen', 'MB'], es: ['Plegar el panel del tiempo', 'MB'] };
   for (const [lang, [label, unit]] of Object.entries(L)) {
