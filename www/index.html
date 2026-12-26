@@ -3139,22 +3139,32 @@ h2,h3,h4{font-weight:800!important}
 </section>
 
 <section id="v-set">
-  <details class="sg" data-g="lang"><summary>Langue et apparence</summary><div class="sgb"><label for="sLangBtn">Langue</label><select id="sLang" style="display:none" aria-hidden="true" tabindex="-1"></select><button type="button" class="b sec" id="sLangBtn" aria-haspopup="dialog" data-notr><span></span><i aria-hidden="true">›</i></button><div class="mut" id="sLangNote" data-notr hidden></div><label for="sLook">Apparence</label><select id="sLook"><option value="relief">Relief</option><option value="classic">Classique</option></select><label for="sFluid">Fluidité de l'affichage</label><select id="sFluid"><option value="eco">Économe · cadrans 1 fois par seconde</option><option value="normal">Normale · cadrans 5 fois par seconde</option><option value="fluid">Fluide · cadrans 10 fois par seconde</option></select><div class="mut" style="font-size:12px">Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.</div><button class="b sec" id="setHelp">Ouvrir l'aide et le mémento marin</button></div></details>
-  <details class="sg" data-g="boat"><summary>Bateau et connexion</summary><div class="sgb ms">
+  <details class="sg" data-g="lang"><summary>Langue et apparence</summary><div class="sgb"><label for="sLangBtn">Langue</label><select id="sLang" style="display:none" aria-hidden="true" tabindex="-1"></select><button type="button" class="b sec" id="sLangBtn" aria-haspopup="dialog" data-notr><span></span><i aria-hidden="true">›</i></button><div class="mut" id="sLangNote" data-notr hidden></div><label for="sLook">Apparence</label><select id="sLook"><option value="relief">Relief</option><option value="classic">Classique</option></select><label for="sFluid">Fluidité de l'affichage</label><select id="sFluid"><option value="eco">Économe · cadrans 1 fois par seconde</option><option value="normal">Normale · cadrans 5 fois par seconde</option><option value="fluid">Fluide · cadrans 10 fois par seconde</option></select><div class="mut" style="font-size:12px">Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.</div><button class="b sec" id="setHelp">Ouvrir l'aide et le mémento marin</button>      <label class="tg"><span>Vues 3D : voiles animées (réglées selon le vent, rangées au moteur ou à l'arrêt)</span><input type="checkbox" id="b3Sail"></label>
+      <label class="tg"><span>Vues 3D : remous de l'hélice quand le moteur tourne</span><input type="checkbox" id="b3Wake"></label>
+      <label class="tg"><span>Garder l'écran allumé (Android)</span><input type="checkbox" id="sAwake"></label>
+    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+</div></details>
+  <details class="sg" data-g="boat"><summary>Mon bateau</summary><div class="sgb ms">
+    <div class="fs"><b class="fst">Bateau</b>
+      <label for="sBoat">Nom du bateau</label><input id="sBoat" maxlength="40" autocomplete="off">
+      <label for="sCruise">Vitesse de croisière du bateau (nœuds)</label><input id="sCruise" type="number" step="0.1" class="num">
+      <label for="sHeel">Seuil d'alerte de gîte (°)</label><input id="sHeel" type="number" min="10" max="45" step="1" class="num">
+    </div>
     <div class="fs" id="safeFs"><b class="fst">Profondeur de sécurité</b>
       <label for="rtDraft">Tirant d'eau du bateau (mètres)</label><input id="rtDraft" type="number" step="0.1" min="0" class="num">
       <label for="rtMargin">Marge de sécurité sous la quille (mètres)</label><input id="rtMargin" type="number" step="0.1" min="0" class="num">
       <div id="safeSum" data-notr></div>
       <div class="mut">Valeur unique : rouge sur les cartes, routage, mouillage, marées, quart et cadrans.</div>
     </div>
-    <div class="fs"><b class="fst">Bateau</b>
-      <label for="sBoat">Nom du bateau</label><input id="sBoat" maxlength="40" autocomplete="off">
-      <label for="sCruise">Vitesse de croisière du bateau (nœuds)</label><input id="sCruise" type="number" step="0.1" class="num">
-      <label for="sHeel">Seuil d'alerte de gîte (°)</label><input id="sHeel" type="number" min="10" max="45" step="1" class="num">
-      <label class="tg"><span>Vues 3D : voiles animées (réglées selon le vent, rangées au moteur ou à l'arrêt)</span><input type="checkbox" id="b3Sail"></label>
-      <label class="tg"><span>Vues 3D : remous de l'hélice quand le moteur tourne</span><input type="checkbox" id="b3Wake"></label>
-      <label class="tg"><span>Garder l'écran allumé (Android)</span><input type="checkbox" id="sAwake"></label>
+    <div class="fs" id="fuSetBox"><b class="fst">Moteur et carburant</b>
+      <div class="r2"><div><label for="fuCap">Réservoir gasoil, capacité affichée (L)</label><input id="fuCap" type="number" inputmode="decimal" min="0" placeholder="140" class="num"></div><div><label for="fuCapR">Capacité réelle (L)</label><input id="fuCapR" type="number" inputmode="decimal" min="0" placeholder="= affichée" class="num"></div></div>
+      <div class="r2"><div><label for="fuRpm">Moteur en marche au-dessus de (tr/min)</label><input id="fuRpm" type="number" inputmode="numeric" min="0" placeholder="300" class="num"></div><div><label for="fuCur">Unité de coût</label><input id="fuCur" maxlength="4" placeholder="€" class="num"></div></div>
+      <div class="muted">Si tu déclares volontairement moins que la capacité réelle pour garder une marge, indique ici la vraie capacité : la consommation sera calculée dessus, l’autonomie restera calculée sur la valeur prudente. Une capacité réglée par réservoir (Réglages › Batteries et réservoirs) prime sur ces deux champs.</div>
+      <div class="muted" id="fuNet" style="color:var(--warn)"></div>
     </div>
+    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+  </div></details>
+  <details class="sg" data-g="conn"><summary>Connexions et instruments</summary><div class="sgb ms">
     <div class="fs"><b class="fst">Source de données</b>
       <label for="sSrc">Source de données</label>
       <select id="sSrc"><option value="demo">Mode démo (voilier fictif)</option><option value="signalk">Signal K (WebSocket)</option><option value="ydwg">YDWG-02 direct (appli Android)</option></select>
@@ -3166,6 +3176,35 @@ h2,h3,h4{font-weight:800!important}
       <label for="sWind">Référence du vent vrai</label>
       <select id="sWind"><option value="auto">Automatique (surface, sinon fond)</option><option value="water">Surface (vitesse surface)</option><option value="ground">Fond (vitesse fond)</option></select>
     </div>
+    <div class="fs"><b class="fst">YDWG-02 (Yacht Devices)</b>
+      <div class="r2 p"><div><label for="sYdHost">Adresse (Wi-Fi du boîtier)</label><input id="sYdHost" placeholder="192.168.4.1" autocapitalize="off" autocorrect="off"></div><div><label for="sYdPort">Port TCP</label><input id="sYdPort" type="number" placeholder="1456" class="num"></div></div>
+      <div class="btns"><button class="b" id="tYd" type="button">Tester le YDWG</button><button class="b" id="tYdWeb" type="button">Page du boîtier</button></div>
+      <div class="btns"><button class="b" id="tYdCon" type="button">🔍 Console de diagnostic YDWG</button></div>
+      <div class="muted" id="tYdMsg" style="white-space:pre-line"></div>
+    </div>
+    <div class="fs"><b class="fst">Cerbo GX de Victron Energy (facultatif)</b>
+      <label for="sCerbo">Batteries, solaire, Ruuvi · adresse IP ou IP:port (9001)</label><input id="sCerbo" placeholder="192.168.4.20" autocapitalize="off" autocorrect="off">
+      <div class="muted">Sur le Cerbo : Réglages › Services › MQTT sur LAN (activé).</div>
+      <div class="btns"><button class="b" id="tCer" type="button">Tester le Cerbo</button></div>
+      <div class="muted" id="tCerMsg" style="white-space:pre-line"></div>
+    </div>
+    <div id="syncBox" class="fs" style="display:none"><b class="fst">Synchronisation avec le Raspberry Pi</b>
+      <div class="mut" style="margin:4px 0">Copie le journal, les notes, les photos et les routes entre le téléphone et le Pi, dans les deux sens, quand le Pi est joignable. Sans le Pi, l'appli fonctionne seule.</div>
+      <label for="syncHost">Adresse du Pi</label><input id="syncHost" placeholder="openplotter.local:3000" autocapitalize="off" autocorrect="off">
+      <label class="tg"><span>Synchroniser automatiquement quand le Pi est joignable</span><input type="checkbox" id="syncAuto"></label>
+      <button class="b sec" id="syncGo">Synchroniser maintenant</button>
+      <div class="mut" id="syncSt" style="margin:6px 0"></div>
+    </div>
+    <div id="histBox" class="fs" style="display:none"><b class="fst">Historique InfluxDB</b>
+      <div class="mut">Raspberry Pi, lecture seule</div>
+      <div class="mut" id="histSt" style="margin:4px 0"></div>
+      <div class="r2 eq"><div><label for="histFrom">Du</label><input id="histFrom" type="date"></div><div><label for="histTo">Au</label><input id="histTo" type="date"></div></div>
+      <button class="b sec" id="histGo" style="margin-top:6px">Reconstruire les trajets depuis InfluxDB</button>
+      <div class="mut" id="histRes" style="margin:6px 0"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+  </div></details>
+  <details class="sg" data-g="navref"><summary>Cap et heure d'arrivée</summary><div class="sgb ms">
     <div class="fs" id="hdgBox"><b class="fst">Cap et déclinaison</b>
       <div class="mut">Le compas du bateau envoie un cap vrai ou magnétique. L'appli calcule tout en vrai (vent, courant, laylines, relèvements) et affiche dans la référence de ton choix, avec °V (vrai) ou °M (magnétique) à côté de chaque cap.</div>
       <label for="sHdgType">Type de cap reçu du bateau</label>
@@ -3187,28 +3226,14 @@ h2,h3,h4{font-weight:800!important}
       <select id="sEtaWin"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div>
       <div class="mut" id="etaHelp"></div>
     </div>
-    <div class="fs"><b class="fst">YDWG-02 (Yacht Devices)</b>
-      <div class="r2 p"><div><label for="sYdHost">Adresse (Wi-Fi du boîtier)</label><input id="sYdHost" placeholder="192.168.4.1" autocapitalize="off" autocorrect="off"></div><div><label for="sYdPort">Port TCP</label><input id="sYdPort" type="number" placeholder="1456" class="num"></div></div>
-      <div class="btns"><button class="b" id="tYd" type="button">Tester le YDWG</button><button class="b" id="tYdWeb" type="button">Page du boîtier</button></div>
-      <div class="btns"><button class="b" id="tYdCon" type="button">🔍 Console de diagnostic YDWG</button></div>
-      <div class="muted" id="tYdMsg" style="white-space:pre-line"></div>
-    </div>
-    <div class="fs"><b class="fst">Cerbo GX de Victron Energy (facultatif)</b>
-      <label for="sCerbo">Batteries, solaire, Ruuvi · adresse IP ou IP:port (9001)</label><input id="sCerbo" placeholder="192.168.4.20" autocapitalize="off" autocorrect="off">
-      <div class="muted">Sur le Cerbo : Réglages › Services › MQTT sur LAN (activé).</div>
-      <div class="btns"><button class="b" id="tCer" type="button">Tester le Cerbo</button></div>
-      <div class="muted" id="tCerMsg" style="white-space:pre-line"></div>
-    </div>
+    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+  </div></details>
+  <details class="sg" data-g="layout"><summary>Plan du bateau</summary><div class="sgb" id="blBox"></div></details>
+  <details class="sg" data-g="equip"><summary>Énergie, batteries et réservoirs</summary><div class="sgb ms">
     <div class="fs"><b class="fst">Énergie du bord</b>
       <div class="r2"><div><label for="enAh">Batteries (Ah)</label><input id="enAh" type="number" inputmode="numeric" placeholder="200" class="num"></div><div><label for="enRes">Réserve mini (%)</label><input id="enRes" type="number" inputmode="numeric" placeholder="30" class="num"></div></div>
       <div class="r2"><div><label for="enWc">Panneaux (Wc)</label><input id="enWc" type="number" inputmode="numeric" placeholder="400" class="num"></div></div>
       <div class="muted">Sert aux cadrans, à l'autonomie et au planificateur de passage de l'onglet Énergie.</div>
-    </div>
-    <div class="fs" id="fuSetBox"><b class="fst">Moteur et carburant</b>
-      <div class="r2"><div><label for="fuCap">Réservoir gasoil, capacité affichée (L)</label><input id="fuCap" type="number" inputmode="decimal" min="0" placeholder="140" class="num"></div><div><label for="fuCapR">Capacité réelle (L)</label><input id="fuCapR" type="number" inputmode="decimal" min="0" placeholder="= affichée" class="num"></div></div>
-      <div class="r2"><div><label for="fuRpm">Moteur en marche au-dessus de (tr/min)</label><input id="fuRpm" type="number" inputmode="numeric" min="0" placeholder="300" class="num"></div><div><label for="fuCur">Unité de coût</label><input id="fuCur" maxlength="4" placeholder="€" class="num"></div></div>
-      <div class="muted">Si tu déclares volontairement moins que la capacité réelle pour garder une marge, indique ici la vraie capacité : la consommation sera calculée dessus, l’autonomie restera calculée sur la valeur prudente. Une capacité réglée par réservoir (Réglages › Batteries et réservoirs) prime sur ces deux champs.</div>
-      <div class="muted" id="fuNet" style="color:var(--warn)"></div>
     </div>
     <div class="fs"><b class="fst">Alarmes installation</b>
       <label class="tg"><span>Alarmes installation (bandeau + vibration + bip)</span><input type="checkbox" id="alOn"></label>
@@ -3216,30 +3241,8 @@ h2,h3,h4{font-weight:800!important}
       <div class="r2"><div><label for="alWater">Eau douce sous (%)</label><input id="alWater" type="number" inputmode="numeric" placeholder="10" class="num"></div><div><label for="alTemp">Frigo au-dessus de (°C)</label><input id="alTemp" type="number" inputmode="decimal" placeholder="aucune" class="num"></div></div>
       <div class="muted">Frigo : laisse vide pour ne pas être alarmé.</div>
     </div>
-    <div class="fs"><b class="fst">Saison de navigation (statistiques)</b>
-      <div class="r2 d"><div><label for="seaD1">Début : jour</label><input id="seaD1" type="number" min="1" max="31" inputmode="numeric" placeholder="1" class="num"></div><div><label for="seaM1">mois</label><select id="seaM1"><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12">décembre</option></select></div></div>
-      <div class="r2 d"><div><label for="seaD2">Fin : jour</label><input id="seaD2" type="number" min="1" max="31" inputmode="numeric" placeholder="31" class="num"></div><div><label for="seaM2">mois</label><select id="seaM2"><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12">décembre</option></select></div></div>
-      <label class="tg"><span>Passage automatique à la saison suivante</span><input type="checkbox" id="seaAuto"></label>
-      <div class="muted">Par défaut : du 1er avril au 31 octobre. Décoché, les statistiques restent sur la saison choisie jusqu'à ce que tu passes à la suivante toi-même.</div>
-    </div>
-    <div id="histBox" class="fs" style="display:none"><b class="fst">Historique InfluxDB</b>
-      <div class="mut">Raspberry Pi, lecture seule</div>
-      <div class="mut" id="histSt" style="margin:4px 0"></div>
-      <div class="r2 eq"><div><label for="histFrom">Du</label><input id="histFrom" type="date"></div><div><label for="histTo">Au</label><input id="histTo" type="date"></div></div>
-      <button class="b sec" id="histGo" style="margin-top:6px">Reconstruire les trajets depuis InfluxDB</button>
-      <div class="mut" id="histRes" style="margin:6px 0"></div>
-    </div>
-    <div id="syncBox" class="fs" style="display:none"><b class="fst">Synchronisation avec le Raspberry Pi</b>
-      <div class="mut" style="margin:4px 0">Copie le journal, les notes, les photos et les routes entre le téléphone et le Pi, dans les deux sens, quand le Pi est joignable. Sans le Pi, l'appli fonctionne seule.</div>
-      <label for="syncHost">Adresse du Pi</label><input id="syncHost" placeholder="openplotter.local:3000" autocapitalize="off" autocorrect="off">
-      <label class="tg"><span>Synchroniser automatiquement quand le Pi est joignable</span><input type="checkbox" id="syncAuto"></label>
-      <button class="b sec" id="syncGo">Synchroniser maintenant</button>
-      <div class="mut" id="syncSt" style="margin:6px 0"></div>
-    </div>
-    <div class="savebar"><button class="b saveb">Enregistrer</button></div>
-  </div></details>
-  <details class="sg" data-g="layout"><summary>Plan du bateau</summary><div class="sgb" id="blBox"></div></details>
-  <details class="sg" data-g="equip"><summary>Batteries et réservoirs</summary><div class="sgb"><div id="eqCfg" style="margin:4px 0"></div></div></details>
+<div id="eqCfg" style="margin:4px 0"></div>    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+</div></details>
   <details class="sg" data-g="victron"><summary>Appareils Victron Energy en Bluetooth</summary><div class="sgb" id="vbSet"></div></details>
   <details class="sg" data-g="climat"><summary>Climat à bord</summary><div class="sgb" id="clSet"></div></details>
   <details class="sg" data-g="hap"><summary>Retour haptique (vibration)</summary><div class="sgb">
@@ -3272,26 +3275,7 @@ h2,h3,h4{font-weight:800!important}
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="mapIso" style="width:auto"> Lignes isobathes calculées (courbes de profondeur de 2 m à 2000 m, d'après les données EMODnet : indicatives, hauteur de marée non corrigée)</label>
     <label>Niveaux des isobathes (mètres, séparés par des virgules)</label><input id="isoLv" placeholder="2,5,10,20,30,50,100,200,500,1000,2000">
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="aisOn" style="width:auto"> Cibles AIS (bateaux reçus par l'AIS raccordé au réseau NMEA 2000) · touche une cible pour le détail</label>
-<details class="sg aisd"><summary>Alarmes et affichage AIS</summary><div class="sgb nested">
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisAlarm" data-t="b" style="width:auto"> Alarme collision (bannière + son). Coupée : la cible reste rouge mais sans alarme</label>
-    <label>Distance de sécurité (CPA) : alarme si la cible passe plus près que</label><select data-ak="aisCpa" data-t="n"><option value="0.1">0,1 NM</option><option value="0.2">0,2 NM</option><option value="0.5">0,5 NM (défaut)</option><option value="1">1 NM</option><option value="2">2 NM</option></select>
-    <label>Temps avant ce passage (TCPA) : alarme si moins de</label><select data-ak="aisTcpa" data-t="n"><option value="3">3 min</option><option value="6">6 min</option><option value="12">12 min (défaut)</option><option value="20">20 min</option></select>
-    <label>Ignorer les cibles plus lentes que (bateaux au port ou au mouillage)</label><select data-ak="aisSlow" data-t="n"><option value="0">Ne pas ignorer</option><option value="0.5">0,5 nœud</option><option value="1">1 nœud (défaut)</option><option value="2">2 nœuds</option></select>
-    <label>Ignorer l'alarme quand mon bateau va moins vite que</label><select data-ak="aisOwn" data-t="n"><option value="0">Ne pas ignorer</option><option value="0.8">0,8 nœud (défaut)</option><option value="2">2 nœuds</option></select>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisProx" data-t="b" style="width:auto"> Alarme de proximité (distance simple, sans calcul de trajectoire)</label>
-    <label>Distance de proximité</label><select data-ak="aisProxD" data-t="n"><option value="0.1">0,1 NM</option><option value="0.25">0,25 NM (défaut)</option><option value="0.5">0,5 NM</option><option value="1">1 NM</option></select>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisLost" data-t="b" style="width:auto"> Alarme cible perdue (une cible proche cesse d’émettre)</label>
-    <label>Cible perdue : portée surveillée</label><select data-ak="aisLostR" data-t="n"><option value="1">1 NM</option><option value="2">2 NM (défaut)</option><option value="5">5 NM</option></select>
-    <label>Cible perdue : silence radio au bout de</label><select data-ak="aisLostMin" data-t="n"><option value="2">2 min</option><option value="3">3 min (défaut)</option><option value="5">5 min</option></select>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisSos" data-t="b" style="width:auto"> Toujours alerter pour une balise de détresse AIS (homme à la mer, EPIRB, SART)</label>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisSnd" data-t="b" style="width:auto"> Son et vibration à chaque alarme AIS</label>
-    <label>Durée du silence après « Silence »</label><select data-ak="aisSnz" data-t="n"><option value="5">5 min</option><option value="10">10 min (défaut)</option><option value="15">15 min</option></select>
-    <label>Mon MMSI (9 chiffres) : évite une alarme avec moi-même</label><input data-ak="aisMe" data-t="s" inputmode="numeric" maxlength="9" placeholder="ex. 227123456">
-    <label>Masquer les cibles muettes depuis (minutes)</label><input id="aisMin" type="number" min="1" step="1">
-    <label>Longueur du vecteur de route des cibles</label><select data-ak="aisVec" data-t="n"><option value="0">Aucun</option><option value="0.5">0,5 min</option><option value="1">1 min</option><option value="3">3 min</option><option value="6">6 min (défaut)</option></select>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisRing" data-t="b" style="width:auto"> Afficher le cercle de sécurité autour de mon bateau</label>
-    <div class="muted" style="font-size:12px">Les favoris (☆) sont toujours alertés, même s'ils sont lents. Aide à la veille uniquement : elle ne remplace pas la vigie.</div>
-  </div></details>
+
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="map3dCb" style="width:auto"> Vue 3D inclinée (suit le bateau, cap en haut, bateau 3D)</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="lnHdg" style="width:auto"> Ligne de cap (là où pointe le bateau)</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="lnCog" style="width:auto"> Ligne de fond (route réelle, tient compte de la dérive)</label>
@@ -3307,6 +3291,26 @@ h2,h3,h4{font-weight:800!important}
       <label class="layck"><input type="checkbox" id="layOwn" style="width:auto"> Bords possibles depuis le bateau (les deux amures, en pointillés)</label>
     </div>
     <label>Longueur des lignes (minutes de navigation)</label><input id="lnMin" type="number" min="5" step="5">
+  </div></details>
+  <details class="sg aisd" data-g="ais"><summary>Alarmes et affichage AIS</summary><div class="sgb">
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisAlarm" data-t="b" style="width:auto"> Alarme collision (bannière + son). Coupée : la cible reste rouge mais sans alarme</label>
+    <label>Distance de sécurité (CPA) : alarme si la cible passe plus près que</label><select data-ak="aisCpa" data-t="n"><option value="0.1">0,1 NM</option><option value="0.2">0,2 NM</option><option value="0.5">0,5 NM (défaut)</option><option value="1">1 NM</option><option value="2">2 NM</option></select>
+    <label>Temps avant ce passage (TCPA) : alarme si moins de</label><select data-ak="aisTcpa" data-t="n"><option value="3">3 min</option><option value="6">6 min</option><option value="12">12 min (défaut)</option><option value="20">20 min</option></select>
+    <label>Ignorer les cibles plus lentes que (bateaux au port ou au mouillage)</label><select data-ak="aisSlow" data-t="n"><option value="0">Ne pas ignorer</option><option value="0.5">0,5 nœud</option><option value="1">1 nœud (défaut)</option><option value="2">2 nœuds</option></select>
+    <label>Ignorer l'alarme quand mon bateau va moins vite que</label><select data-ak="aisOwn" data-t="n"><option value="0">Ne pas ignorer</option><option value="0.8">0,8 nœud (défaut)</option><option value="2">2 nœuds</option></select>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisProx" data-t="b" style="width:auto"> Alarme de proximité (distance simple, sans calcul de trajectoire)</label>
+    <label>Distance de proximité</label><select data-ak="aisProxD" data-t="n"><option value="0.1">0,1 NM</option><option value="0.25">0,25 NM (défaut)</option><option value="0.5">0,5 NM</option><option value="1">1 NM</option></select>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisLost" data-t="b" style="width:auto"> Alarme cible perdue (une cible proche cesse d’émettre)</label>
+    <label>Cible perdue : portée surveillée</label><select data-ak="aisLostR" data-t="n"><option value="1">1 NM</option><option value="2">2 NM (défaut)</option><option value="5">5 NM</option></select>
+    <label>Cible perdue : silence radio au bout de</label><select data-ak="aisLostMin" data-t="n"><option value="2">2 min</option><option value="3">3 min (défaut)</option><option value="5">5 min</option></select>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisSos" data-t="b" style="width:auto"> Toujours alerter pour une balise de détresse AIS (homme à la mer, EPIRB, SART)</label>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisSnd" data-t="b" style="width:auto"> Son et vibration à chaque alarme AIS</label>
+    <label>Durée du silence après « Silence »</label><select data-ak="aisSnz" data-t="n"><option value="5">5 min</option><option value="10">10 min (défaut)</option><option value="15">15 min</option></select>
+    <button type="button" class="b sec" data-goident data-notr></button><input type="hidden" data-ak="aisMe" data-t="s" inputmode="numeric" maxlength="9" placeholder="ex. 227123456">
+    <label>Masquer les cibles muettes depuis (minutes)</label><input id="aisMin" type="number" min="1" step="1">
+    <label>Longueur du vecteur de route des cibles</label><select data-ak="aisVec" data-t="n"><option value="0">Aucun</option><option value="0.5">0,5 min</option><option value="1">1 min</option><option value="3">3 min</option><option value="6">6 min (défaut)</option></select>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-ak="aisRing" data-t="b" style="width:auto"> Afficher le cercle de sécurité autour de mon bateau</label>
+    <div class="muted" style="font-size:12px">Les favoris (☆) sont toujours alertés, même s'ils sont lents. Aide à la veille uniquement : elle ne remplace pas la vigie.</div>
   </div></details>
   <details class="sg" data-g="anchor"><summary>Veille au mouillage</summary><div class="sgb">
     <label>Rayon d’évitage par défaut (mètres, pas de 5)</label><input id="ancR" type="number" min="10" max="500" step="5" inputmode="numeric">
@@ -3425,10 +3429,17 @@ h2,h3,h4{font-weight:800!important}
     <label>Informations affichées dans chaque entrée</label><div class="chips" id="logFields"></div>
     <label>Sections de la fiche trajet</label><div class="chips" id="logSec"></div>
     <div class="mut" style="margin-top:8px">Chaque entrée enregistre toutes les données reçues du réseau NMEA 2000 ; ces choix ne changent que l'affichage.</div>
-  </div></details>
+      <label>Ligne automatique du journal de bord (quart) toutes les</label><select id="sWlMin"><option value="30">30 min</option><option value="60">60 min</option><option value="120">120 min</option></select>
+    <div class="fs"><b class="fst">Saison de navigation (statistiques)</b>
+      <div class="r2 d"><div><label for="seaD1">Début : jour</label><input id="seaD1" type="number" min="1" max="31" inputmode="numeric" placeholder="1" class="num"></div><div><label for="seaM1">mois</label><select id="seaM1"><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12">décembre</option></select></div></div>
+      <div class="r2 d"><div><label for="seaD2">Fin : jour</label><input id="seaD2" type="number" min="1" max="31" inputmode="numeric" placeholder="31" class="num"></div><div><label for="seaM2">mois</label><select id="seaM2"><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12">décembre</option></select></div></div>
+      <label class="tg"><span>Passage automatique à la saison suivante</span><input type="checkbox" id="seaAuto"></label>
+      <div class="muted">Par défaut : du 1er avril au 31 octobre. Décoché, les statistiques restent sur la saison choisie jusqu'à ce que tu passes à la suivante toi-même.</div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
+</div></details>
   <details class="sg" data-g="watch"><summary>Journal de bord et quart</summary><div class="sgb">
     <div class="mut" style="margin:4px 0 8px">Journal de bord : une ligne est ajoutée pendant le trajet à intervalle régulier et à chaque événement détecté (virement, empannage, moteur, baromètre, force du vent). Aide à la décision : ne remplace ni la veille visuelle ni le journal papier réglementaire.</div>
-    <label>Une ligne de journal automatique toutes les</label><select id="sWlMin"><option value="30">30 min</option><option value="60">60 min</option><option value="120">120 min</option></select>
     <label class="row" style="flex-wrap:nowrap;margin-top:14px"><input type="checkbox" id="sWOn" style="width:auto"><span>Assistant de quart activé</span></label>
     <label>Minuteur de veille (tour d'horizon)</label><select id="sWTimer"><option value="0">Désactivé</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select>
     <label>Cap à tenir (°, vide = pas de consigne)</label><input id="sWHdg" type="number" min="0" max="360" step="1" inputmode="numeric">
@@ -3699,6 +3710,12 @@ Afficher le panneau|Paneel tonen|Show panel|Panel anzeigen|Mostrar panel
 Réduire le panneau|Paneel inklappen|Collapse panel|Panel einklappen|Reducir panel
 Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.|Kustlijn slechts grof gecontroleerd: de route kan een kaap of eilandje snijden, controleer op de officiële kaart.|Coastline only checked coarsely: the track may cut a headland or islet, check it on the official chart.|Küste nur grob geprüft: die Route kann eine Landspitze oder ein Inselchen schneiden, auf der amtlichen Karte prüfen.|Costa comprobada solo a grandes rasgos: la derrota puede cortar una punta o un islote, compruébala en la carta oficial.
 Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).|Geen route respecteert de gedetailleerde kustlijn: deze kan land snijden, volg hem niet zonder correctie (voeg via-punten toe).|No track respects the detailed coastline: this one may cross land, do not follow it without correcting it (add via points).|Keine Route respektiert die genaue Küstenlinie: diese kann Land schneiden, nicht ohne Korrektur folgen (Wegpunkte hinzufügen).|Ninguna derrota respeta el detalle de la costa: esta puede cortarla, no la sigas sin corregirla (añade puntos intermedios).
+Mon bateau|Mijn boot|My boat|Mein Boot|Mi barco
+Connexions et instruments|Verbindingen en instrumenten|Connections and instruments|Verbindungen und Instrumente|Conexiones e instrumentos
+Cap et heure d'arrivée|Koers en aankomsttijd|Heading and arrival time|Kurs und Ankunftszeit|Rumbo y hora de llegada
+Énergie, batteries et réservoirs|Energie, accu's en tanks|Energy, batteries and tanks|Energie, Batterien und Tanks|Energía, baterías y depósitos
+Ligne automatique du journal de bord (quart) toutes les|Automatische logregel (wacht) om de|Automatic log line (watch) every|Automatische Logbuchzeile (Wache) alle|Línea automática del diario (guardia) cada
+Mon MMSI : dans l’identité du bateau|Mijn MMSI: in de bootidentiteit|My MMSI: in the boat identity|Meine MMSI: in der Bootsidentität|Mi MMSI: en la identidad del barco
 Profondeur de sécurité|Veilige diepte|Safety depth|Sicherheitstiefe|Profundidad de seguridad
 modifier|wijzigen|change|ändern|modificar
 Valeur unique : rouge sur les cartes, routage, mouillage, marées, quart et cadrans.|Eén waarde: rood op de kaarten, routering, ankeren, getijden, wacht en meters.|One value: red on charts, routing, anchoring, tides, watch and dials.|Ein Wert: Rot auf den Karten, Routing, Ankern, Gezeiten, Wache und Anzeigen.|Un solo valor: rojo en las cartas, rutas, fondeo, mareas, guardia e indicadores.
@@ -8899,7 +8916,7 @@ setInterval(()=>{try{const d=decl(),k=(d.v==null?'n':d.v.toFixed(2))+'|'+d.src+'
     const wz=$('#hdgWiz');if(wz)wz.onclick=wizard;
     upd();
   }
-  setInterval(()=>{const d=document.querySelector('details[data-g="boat"]');if(d&&d.open)upd()},1000);
+  setInterval(()=>{if(document.querySelector('details[data-g="conn"][open],details[data-g="navref"][open]'))upd()},1000);
   window.addEventListener('decchange',()=>{try{upd()}catch(e){}});
   /* assistant : cap brut reçu, cap vrai et magnétique déduits, COG, déclinaison ; compare avec ce qu'affiche le traceur */
   function wizard(){
@@ -17113,6 +17130,9 @@ $('#lnMin').onchange=e=>{cfg.lnMin=Math.max(5,+e.target.value||30);saveCfg();sch
 {let so={};try{so=JSON.parse(localStorage.getItem('setOpen')||'{}')}catch(e){}
   $$('#v-set details.sg').forEach(d=>{if(so[d.dataset.g])d.open=true;d.addEventListener('toggle',()=>{so[d.dataset.g]=d.open;try{localStorage.setItem('setOpen',JSON.stringify(so))}catch(e){}})});
   $$('#v-set .saveb').forEach(b=>b.onclick=()=>$('#sSave').click())}
+/* MMSI : renseigné une seule fois, dans l'identité du bateau */
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-goident]'))return;go('set');const d=document.querySelector('details[data-g="ident"]');if(d){d.open=true;setTimeout(()=>d.scrollIntoView(),80)}});
+addEventListener('load',()=>document.querySelectorAll('[data-goident]').forEach(b=>b.textContent=tr('Mon MMSI : dans l’identité du bateau')));
 $('#hapTest').onclick=()=>{const w=cfg.haptic,l=cfg.hapLvl;cfg.haptic=true;if(!cfg.hapLvl)cfg.hapLvl=2;hap('strong');cfg.haptic=w;cfg.hapLvl=l;setTimeout(()=>{alert(tr('Vibration : ')+HAP.msg)},400)};
 $('#sHapLvl').onchange=e=>{cfg.hapLvl=+e.target.value;cfg.haptic=cfg.hapLvl>0;saveCfg();if(cfg.hapLvl>0)hap('strong')};
 $('#sBoat').oninput=()=>{const v=$('#sBoat').value.trim();cfg.boat=v||DEF.boat;cfg.boatTyped=!!v;$('#boat').textContent=v||tr(DEF.boat);saveCfg()};   // le nom change tout de suite en haut à gauche, sans attendre « Enregistrer »
@@ -29660,7 +29680,7 @@ nav.innerHTML='<input type="search" id="setQ" autocomplete="off" aria-label="" p
 set.insertBefore(nav,set.firstChild);
 /* menu groupé : table « sujet → groupe, pictogramme » ; un sujet absent de la table va dans « Autres » avec un pictogramme générique */
 const SGG=[['g','Général'],['b','Bateau et équipements'],['n','Navigation'],['w','Météo et routage'],['j','Journal'],['d','Données et système'],['o','Autres']];
-const SGM={lang:['g','globe'],dials:['g','gauge'],hap:['g','vib'],boat:['b','boat'],equip:['b','batt'],layout:['b','boat'],victron:['b','batt'],ident:['b','boat'],docs:['j','book'],climat:['b','therm'],pol:['b','polar'],map:['n','map'],radar:['n','radar'],pilot:['n','wheel'],anchor:['n','anchor'],route:['w','wind'],tide:['w','waves'],grib:['w','grid'],logbook:['j','book'],watch:['j','clock'],auto:['j','rec'],demo:['d','play'],audit:['d','checks'],save:['d','save'],storage:['d','db'],diag:['d','pulse']};
+const SGM={lang:['g','globe'],dials:['g','gauge'],hap:['g','vib'],boat:['b','boat'],conn:['b','pulse'],navref:['n','gauge'],ais:['n','radar'],equip:['b','batt'],layout:['b','boat'],victron:['b','batt'],ident:['b','boat'],docs:['j','book'],climat:['b','therm'],pol:['b','polar'],map:['n','map'],radar:['n','radar'],pilot:['n','wheel'],anchor:['n','anchor'],route:['w','wind'],tide:['w','waves'],grib:['w','grid'],logbook:['j','book'],watch:['j','clock'],auto:['j','rec'],demo:['d','play'],audit:['d','checks'],save:['d','save'],storage:['d','db'],diag:['d','pulse']};
 const SGI={gen:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
  gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/>',
