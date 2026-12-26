@@ -37008,6 +37008,9 @@ html.lk-relief nav [data-v=mnv],html:not(.lk-relief) nav [data-v=mnv]{display:no
  #v-mnv .mnvStick{position:static}
  #v-mnv .mnv2 svg.mnvSvg{max-height:max(200px,calc(100vh - var(--l2top,var(--hh,60px)) - 390px))}
  #v-mnv.fix .mnv2 svg.mnvSvg{max-height:max(180px,calc(100vh - var(--hh,60px) - var(--mnvB,90px) - 320px))}
+ /* barre et moteur sur une seule ligne : boutons de lecture, safran et levier visibles sans défiler */
+ #v-mnv .mnv2 .mnvCmd{flex-wrap:nowrap;margin-top:4px;padding:4px 10px}#v-mnv .mnv2 .mnvHelm{width:auto;flex:none}#v-mnv .mnv2 .mnvHelm svg{height:84px}
+ #v-mnv .mnv2 .mnvCtl{margin-top:6px}#v-mnv .mnv2 .mnvLeg{margin-top:4px}
  #v-mnv .mnvMH{flex-direction:row;gap:14px}#v-mnv .mnvMH .mnvTags{display:inline-flex;margin:4px 10px 0 0}#v-mnv .mnvMH .mnvTags+div{display:inline-block}
 }
 /* libellés longs (allemand, néerlandais) : la commande passe sous son libellé au lieu de couper les mots */
@@ -38784,8 +38787,9 @@ const MNV=(()=>{
     if(m.rel==='n')h+=`<div class="mnvBan mnvNonRelue">${E('banN')}</div>`;
     if(m.conf===2)h+=`<div class="mnvBan">${E('averif')}</div>`;
     const gauche=`<div class="mnvStick">
-      <div class="card" style="padding:8px"><div class="mnvStage">${sc.svg}</div>${legendePb(m,cp)}${panneau()}
+      <div class="card" style="padding:8px"><div class="mnvStage">${sc.svg}</div>
       <div class="mnvCtl"><button type="button" class="b sec" data-a="prev" data-v="" aria-label="${E('prec')}" title="${E('prec')}">${ICO.prev}</button>${reduced()?'':`<button type="button" class="b" data-a="play" data-v=""></button>`}<button type="button" class="b sec" data-a="next" data-v="" aria-label="${E('suiv')}" title="${E('suiv')}">${ICO.next}</button><div class="mnvBar"><i></i></div><output aria-live="polite"></output></div>
+      ${legendePb(m,cp)}${panneau()}
       <p class="mnvNote" style="margin-top:6px">${E('dessin')}${reduced()?' '+E('reduit'):''}</p></div></div>`,texte=`
       <div class="card mnvRate"${V.rate?'':' hidden'}><h3>${E('rate')}</h3><p>${esc(G(m.rate))}</p></div>
       <div class="card"><h3>${E('etapes')}</h3><ol class="mnvSteps">${m.st.map((e,i)=>`<li><button type="button" data-a="step" data-v="${i+1}">${i+1}</button><div>${esc(G(e[7]))}<div class="mnvTags">${vignette(m,i)}<span class="mnvMot">${esc(cmdTxt(m,i))}</span><span class="mnvBarre">${esc(geste(m,i))}</span><span>${esc(S(e[6]))}</span></div></div></li>`).join('')}</ol><p class="mnvNote mnvBarreN">${E(boat().helm==='franche'?'barreF':boat().helm==='roue'?'barreR':'barreN')}</p></div>
