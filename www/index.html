@@ -182,6 +182,7 @@ body.navc{padding-bottom:84px!important}
 /* --- v3 : marges, cadrans, config, route, logbook --- */
 :root{--sat:0px;--sab:0px}
 body.native{--sat:max(env(safe-area-inset-top),26px)}
+body.native.andro{--sat:env(safe-area-inset-top,0px)} /* Android : la marge sous la barre d'état est déjà posée par l'application, sans cela elle compte deux fois */
 header{padding:calc(var(--sat) + 12px) max(env(safe-area-inset-right),20px) 10px max(env(safe-area-inset-left),20px)!important;flex-wrap:wrap;gap:8px 12px!important}
 .hpills{flex-basis:100%;display:flex;gap:8px;order:5}
 .icon{width:46px!important;height:46px!important}
@@ -1673,7 +1674,7 @@ label.tg{display:flex;align-items:center;justify-content:space-between;gap:14px}
  .lk-relief #v-route .fgrid{margin-top:10px;gap:8px 14px}
  .lk-relief #v-route #rV{min-height:44px;height:44px}
  /* Réglages : liste à gauche, groupe choisi à droite */
- .lk-relief #v-set.on{grid-template-columns:clamp(220px,22vw,280px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:16px;row-gap:6px}
+ .lk-relief #v-set.on{grid-template-columns:clamp(220px,22vw,280px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;column-gap:16px;row-gap:4px}
  .lk-relief #setNav{display:flex;flex-direction:column;gap:8px;grid-area:1/1;min-height:0}
  .lk-relief #setQ{flex:none}
  .lk-relief #setList{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0;padding:2px 4px 6px 2px;scrollbar-width:thin}
@@ -1682,8 +1683,13 @@ label.tg{display:flex;align-items:center;justify-content:space-between;gap:14px}
  .lk-relief #setList button.on{background:linear-gradient(180deg,var(--rl-hi),var(--rl-lo));border-color:var(--rl-bd);box-shadow:0 5px 12px rgba(0,0,0,.22),var(--rl-in);color:var(--acc)}
  .lk-relief #setList button[hidden]{display:none}
  .lk-relief #setNone{padding:6px 10px}
- .lk-relief #v-set #appVer{grid-area:2/1;margin:0;text-align:left;padding:4px 6px}
- .lk-relief #v-set>details.sg{grid-area:1/2/3/3;display:none;margin:0}
+ .lk-relief #v-set #appVer{grid-area:2/1;margin:0;text-align:center;padding:2px 6px;font-size:12px;line-height:1.3}
+ .lk-relief #v-set #appVer .nrhLogo{width:110px;height:auto}
+ .lk-relief #v-set #appVer a{display:block;margin:4px 0;font-size:12.5px}
+ .lk-relief #v-set>#aboutLinks{grid-area:4/1;margin:0!important;padding:0;font-size:12.5px;line-height:1.3;text-align:center}
+ .lk-relief #v-set>#aboutLinks :is(a,button){display:block;width:100%;margin:2px 0!important;min-height:30px;font-size:12.5px}
+ .lk-relief #v-set>#micPriv{grid-area:3/1;margin:0!important;font-size:12px;max-height:40vh;overflow:auto}
+ .lk-relief #v-set>details.sg{grid-area:1/2/5/3;display:none;margin:0}
  .lk-relief #v-set>details.sg[open]{display:flex;flex-direction:column;min-height:0}
  .lk-relief #v-set>details.sg>summary{pointer-events:none;cursor:default;min-height:52px;flex:none}
  .lk-relief #v-set>details.sg>summary::after{display:none}
@@ -2423,6 +2429,10 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 .dial.cmp .dCornS,.dial.cmp .dCornW,.dial.cmp .dCurG,.dial.cmp .dSideA,.dial.cmp .dSideT,.dial.cmp .wLab,.dial.cmp .wUn,.dial.nolab .wLab,.dial.nolab .wUn{display:none}
 .dial.tiny .cpn,.dial.tiny .cpL,.dial.tiny .cpR{display:none}
 .dial.cmp.tiny text{display:none}.dial.cmp.tiny .wVal,.dial.cmp.tiny .dStrip text{display:inline}
+#rtBack{flex:0 0 auto;display:flex;gap:5px;justify-content:center;align-items:stretch;margin:6px 0 0}
+#rtBack>.b{flex:1 1 auto;width:auto;min-width:max-content;height:44px;min-height:44px;margin:0;padding:0 8px;font-size:13px;line-height:1.1;white-space:nowrap}
+#rtBack>[data-rtbk]{flex:0 0 auto}
+#rtBack [aria-pressed=true]{outline:3px solid var(--tx);outline-offset:-3px;font-weight:800}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
@@ -2816,6 +2826,10 @@ h2,h3,h4{font-weight:800!important}
 [data-theme=red] :is(.nrhLogo,.nrhNomSvg){color:var(--tx)}[data-theme=red] :is(.nrhLogo,.nrhNomSvg) .nrhN{fill:currentColor}
 .nrhLogo{width:168px;margin:14px auto 12px}
 .nrhNomSvg{width:74px;margin:4px 0 2px}
+/* logo NOROHE : en haut à gauche (téléphone), au bas du menu latéral (grand écran, s'il reste la place) */
+@media(max-width:999px){.lk-relief header h1{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:3px}.lk-relief header h1 small{display:block;line-height:0}.lk-relief header .nrhNomSvg{width:104px;margin:0}}
+#navLogo{display:none}
+@media(min-width:1000px){.lk-relief.navlogo #navLogo{display:block;order:99;margin:auto 0 0;padding:2px 0 0;pointer-events:none;line-height:0}.lk-relief.navlogo #navLogo .nrhLogo{width:126px;margin:0 auto}.lk-relief.navlogo header h1 small{display:none}}
 .lk-relief #v-set #appVer .nrhLogo{margin-left:auto;margin-right:auto}
 /* ===== @@/POLICES ===== */
 </style>
@@ -2950,7 +2964,7 @@ h2,h3,h4{font-weight:800!important}
     <label class="tg"><span>Respecter le balisage (cardinales, chenaux)</span><input type="checkbox" id="rtMarks" checked></label>
     </div>
     <div class="mut" id="rtMaskSt"></div>
-    <div class="row" style="margin-top:12px"><button class="b" id="rGo">Calculer 3 routages</button><button class="b sec" id="rUpd">Mettre à jour (ma position, maintenant)</button></div>
+    <div class="row" style="margin-top:12px"><button class="b" id="rGo">Calculer 3 routages</button><button class="b sec" id="rUpd">Mettre à jour (ma position, maintenant)</button><button class="b hide" id="rSee">Voir sur la carte</button></div>
     <div class="mut" id="rStat" style="margin-top:8px"></div>
     <div id="rAdv" class="hide" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
       <b>Planificateur de départ</b>
@@ -3034,8 +3048,8 @@ h2,h3,h4{font-weight:800!important}
     <label class="sgw"><input type="checkbox" id="sgWith" checked><span>Joindre la version de l'appli, la plateforme et la largeur d'écran</span></label>
     <div class="mut sgc" id="sgCtx" data-notr></div>
     <a class="b" id="sgSend" target="_blank" rel="noopener" href="https://norohe.com/feedback">Envoyer</a>
-    <p class="mut">La dernière étape se fait sur le site norohe.com, qui s'ouvre dans le navigateur : il faut une connexion internet.</p>
     <p id="sgMsg" role="status" aria-live="polite"></p>
+    <p class="mut">La dernière étape se fait sur le site norohe.com, qui s'ouvre dans le navigateur : il faut une connexion internet.</p>
     <div class="sga"><button type="button" class="b sec" id="sgCopy">Copier le texte</button><button type="button" class="b sec" id="sgClear">Effacer le brouillon</button></div>
     </div>
   </div>
@@ -3662,6 +3676,7 @@ vitesse surface surtout, vitesse fond en secours|vooral snelheid door het water,
 échantillons retenus|metingen bewaard|samples kept|Messwerte übernommen|muestras conservadas
 échantillons|metingen|samples|Messwerte|muestras
 Routage|Routering|Routing|Routing|Rutas
+Retour au routage|Terug naar routering|Back to routing|Zurück zum Routing|Volver a Rutas
 Relire|Herbekijken|Replay|Wiedergabe|Reproducir
 Relecture — pas la position actuelle|Herhaling — niet de huidige positie|Replay — not the current position|Wiedergabe — nicht die aktuelle Position|Reproducción — no es la posición actual
 Lecture|Afspelen|Play|Abspielen|Reproducir
@@ -8684,6 +8699,7 @@ let cfg={...DEF,...JSON.parse(localStorage.getItem('cfg')||'{}')};
 if(cfg.src==='sim')cfg.src='demo';
 if(window.SITE_DEMO)cfg.src='demo';
 if(NATIVE)document.body.classList.add('native');
+if(NATIVE&&/Android/.test(navigator.userAgent))document.body.classList.add('andro');
 
 /* ---------- Stockage IndexedDB ---------- */
 let SYNCING=false;   // vrai pendant une synchro avec le Pi : on garde alors l'horodatage d'origine
@@ -11533,7 +11549,6 @@ const NMAP=(()=>{
       if(!entier&&fin-a<360){g.setLineDash([5,4]);for(const v of[a,b])seg(g,x,y,x+R*1.25*Math.cos(ang(v)),y+R*1.25*Math.sin(ang(v)),'rgba(20,20,30,.7)',.9);g.setLineDash([])}
       g.beginPath();g.arc(x,y,R,ang(a),ang(fin));g.strokeStyle='rgba(20,20,30,.45)';g.lineWidth=4.2;g.stroke();g.beginPath();g.arc(x,y,R,ang(a),ang(fin));g.strokeStyle=coul;g.lineWidth=2.8;g.stroke()}}
   const ZONE=[['cable','#963caa'],['pipeline','#5a3caa'],['restricted','#d21e5a'],['separation','#c814a0'],['fairway','#505a64'],['recommended','#3c3c3c'],['navigation','#3c3c3c'],['production','#787800'],['anchorage','#c814a0']];
-  const visible=(t,z)=>z>=12||(z>=11?!t.startsWith('buoy_special')&&t!=='mooring':t.startsWith('light')||/cardinal|safe_water/.test(t)||t==='harbour'||t==='wreck');
   /* dispositifs de séparation du trafic, à la manière des cartes marines : zones et lignes de séparation
      en mauve plein, limites en tirets, flèches dans le sens du trafic (sens du tracé OpenStreetMap) */
   const TSS='rgba(170,80,230,',SEP=/^separation_(zone|line|boundary|lane|roundabout|crossing)$/;
@@ -11560,6 +11575,13 @@ const NMAP=(()=>{
           [[-L,-L*.22],[L*.15,-L*.22],[L*.15,-L*.55],[L,0],[L*.15,L*.55],[L*.15,L*.22],[-L,L*.22]].forEach(([u,v],q)=>q?g.lineTo(u,v):g.moveTo(u,v));
           g.closePath();g.fill();g.stroke();g.restore()}}}
     else{g.strokeStyle=TSS+'.85)';g.lineWidth=1.5;g.setLineDash([7,5]);for(const p of lignes){g.beginPath();trace(p);g.stroke()}g.setLineDash([])}}
+  /* détail selon l'échelle. 13 et plus : tout. 12 : sans les objets de port. 11 : balisage, feux, dangers, ports. 10 : cardinales, dangers, grands feux, ports. Au-delà : grands repères seulement.
+     Les dangers disparaissent en dessous du zoom 10 : à cette échelle on prépare, on ne passe pas. */
+  const GRAND=/^(light_major|light_vessel|landmark|buoy_safe_water|beacon_safe_water)$/,QUAI=/^(mooring|berth|notice|distance_mark|waterway_gauge|pontoon|crane|building|shoreline_construction)$/;
+  const visible=(t,z)=>z>=13||(z===12?!QUAI.test(t):z===11?!QUAI.test(t)&&(/^(buoy_|beacon_|light)/.test(t)&&!t.includes('special')||DANGERS.includes(t)||/^(harbour|bridge|landmark|gate|lock_basin)$/.test(t)):
+    z===10?GRAND.test(t)||/cardinal|isolated_danger/.test(t)||DANGERS.includes(t)||t==='harbour':GRAND.test(t));
+  const RANG=t=>DANGERS.includes(t)?0:/isolated_danger/.test(t)?1:/cardinal/.test(t)?2:GRAND.test(t)?3:/lateral/.test(t)?4:/^light/.test(t)?5:t==='harbour'?6:7;
+  const lignes=(c,z)=>/separation/.test(c)||(z>=10&&!/cable|pipeline/.test(c))||z>=12;
   /* dessine les objets d'un calque ; `pris` évite que les noms se chevauchent */
   function objets(g,l,z,ox,oy,W,H,pris,keep){
     const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[];
@@ -11574,9 +11596,13 @@ const NMAP=(()=>{
       if(o.l&&SEP.test(t)){   // deux cartes qui se recouvrent ne doivent pas foncer deux fois la même zone
         const cle=t+o.l[0][0]+'/'+o.l[0].length,faits=pris.rails||(pris.rails=new Set());if(!faits.has(cle)){faits.add(cle);rails(g,o,t,z,ox,oy,W,H)}continue}
       const zone=o.l&&!t.startsWith('buoy_')&&!t.startsWith('beacon_')&&!t.startsWith('light')&&!DANGERS.includes(t)&&ZONE.find(x=>t.includes(x[0]));
-      if(zone||(o.l&&/^(dredged_area|sea_area|seabed_area|military_area|marine_farm)$/.test(t))){const c=zone?zone[1]:'#6e786e';g.setLineDash(/cable|restricted|recommended/.test(t)?[7,4]:[]);g.strokeStyle=c;g.lineWidth=1.4;
+      if(zone||(o.l&&/^(dredged_area|sea_area|seabed_area|military_area|marine_farm)$/.test(t))){
+        if(!lignes(t,zz)||(o.bb&&wx(o.bb[2],z)-wx(o.bb[0],z)<6&&wy(o.bb[1],z)-wy(o.bb[3],z)<6))continue;const c=zone?zone[1]:'#6e786e';g.setLineDash(/cable|restricted|recommended/.test(t)?[7,4]:[]);g.strokeStyle=c;g.lineWidth=1.4;
         for(const p of o.l){g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(wx(u,z)-ox,wy(v,z)-oy):g.moveTo(wx(u,z)-ox,wy(v,z)-oy));g.stroke()}g.setLineDash([]);continue}
       if(visible(t,zz))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
+    /* encombrement : sous le zoom 13, un seul symbole par case de l'écran, le plus important d'abord */
+    if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();vus.sort((a,b)=>RANG(a[2])-RANG(b[2]));let n=0;
+      for(const v of vus){const k=Math.round(v[0]/pas)+','+Math.round(v[1]/pas),d=RANG(v[2])<=1;if(!d&&pris_.has(k))continue;pris_.add(k);vus[n++]=v}vus.length=n;vus.reverse()}
     if(z>=12)for(const[x,y,,tags]of vus)secteurs(g,x,y,z,tags);
     g.font='700 10px '+FTXT;g.textBaseline='middle';g.textAlign='left';
     const etiquette=(s,x,y,c)=>{const w=g.measureText(s).width,b=[x,y-6,x+w,y+6];if(pris.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return;pris.push(b);g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=3;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
@@ -18178,6 +18204,7 @@ async function computePlan(force){
   finally{$('#rGo').disabled=$('#rUpd').disabled=false;$('#wpGo').disabled=WP.length<2}
 }
 function renderPlan(){
+  $('#rSee').classList.toggle('hide',!planRoute());
   if(!plan?.routes){$('#rRes').innerHTML='';return}
   const R=plan.routes,sel=plan.sel||0,cr=R[sel];
   const f=(r,fn)=>r.route?fn(r):'<td>-</td>';
@@ -18199,6 +18226,7 @@ function renderPlan(){
   <div class="card"><b>Routages prévus</b> <span class="mut">· ${TF('calculés à {1}',fmtT(plan.at))} · ${esc(((m=>m?m.lbl.replace(/ \(.*$/,''):plan.form.wx)(WXSRC.MODELS.find(m=>m.id===plan.form.wx))))}${plan.form.wave!=='none'?' + '+esc(plan.form.wave==='om'?'Open-Meteo Marine':plan.form.wave):''}</span>
    <div class="mut" style="margin:6px 0">${esc(TF('Rapide : le plus court en temps. Confort : évite vent > {1} nds et vagues > {2} m. Voilier : moteur au minimum.',plan.form.maxW??22,plan.form.maxH??2))}</div>
    ${cmp}
+   <button class="b noprint" id="rMapTop" style="width:100%;min-height:48px;margin:6px 0">Voir sur la carte</button>
    ${warns.map(w=>`<div class="mut" style="margin-top:4px">⚠️ ${esc(tr(w))}</div>`).join('')}
    ${rtShoalHtml(cr)}
    <div class="mut" style="margin-top:10px"><b style="color:${cr.color}">${cr.name}</b> : ${tr('détail étape par étape')}</div>
@@ -18207,8 +18235,20 @@ function renderPlan(){
   $$('[data-sel]').forEach(b=>b.onclick=()=>{plan.sel=+b.dataset.sel;localStorage.setItem('plan',JSON.stringify(plan));renderPlan();drawPlanOnWindy()});
   $('#rGpx').onclick=()=>download('routage-'+cr.id+'.gpx',toGPX({name:'Routage '+cr.name,points:rt.map(n=>({lat:n.la,lon:n.lo,t:n.t}))}),'application/gpx+xml');
   $('#rRw').onclick=()=>rwOpen('route');
-  $('#rMap').onclick=()=>{go('map');fillMapSel().then(()=>{$('#mapSel').value='plan';drawMapSel(true)})};
+  $('#rMap').onclick=$('#rMapTop').onclick=rtShowMap;
 }
+/* routage → carte, avec retour : les routes restent choisissables depuis la carte */
+let rtFrom=false;
+function rtShowMap(){if(!planRoute())return;go('map');rtFrom=true;rtBackUi();fillMapSel().then(()=>{$('#mapSel').value='plan';drawMapSel(true)})}
+function rtBackUi(){
+  let e=$('#rtBack');
+  if(!rtFrom||!plan?.routes){if(e)e.remove();return}
+  if(!e){e=document.createElement('div');e.id='rtBack';$('#mapStage').after(e)}
+  e.innerHTML=`<button type="button" class="b" data-rtbk aria-label="${esc(tr('Retour au routage'))}">← ${esc(tr('Routage'))}</button>`+plan.routes.map((r,i)=>r.route?`<button type="button" class="b sec" data-rts="${i}" aria-pressed="${i===(plan.sel||0)}" style="border-bottom:4px solid ${r.color}">${esc(tr(r.name))}</button>`:'').join('');
+  e.querySelector('[data-rtbk]').onclick=()=>go('route');
+  e.querySelectorAll('[data-rts]').forEach(b=>b.onclick=()=>{plan.sel=+b.dataset.rts;localStorage.setItem('plan',JSON.stringify(plan));rtBackUi();drawPlanOnWindy();$('#mapSel').value='plan';drawMapSel('keep')});
+}
+$('#rSee').onclick=rtShowMap;
 /* Carte Windy (Map Forecast API) */
 let wm=null, wLayer=null;
 const loadScript=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('chargement impossible : '+src));document.head.appendChild(s)});
@@ -20360,6 +20400,7 @@ function go(v){
   if(v==='energy')renderEnergy();
   if(v==='wx'){renderWx();wxLoad()}
   GOX.forEach(f=>{try{f(v)}catch(e){}});
+  if(v!=='map'&&rtFrom){rtFrom=false;rtBackUi()}
   window.scrollTo(0,0);
 }
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -21209,12 +21250,12 @@ function richFit(id,w,compact){const svg=w.querySelector('svg.dial');if(!svg)ret
   const layout=()=>{const W=w.clientWidth-8,Hh=w.clientHeight-8;if(W<20||Hh<20)return;const k=W+'x'+Hh;if(k===sz)return;sz=k;
     const full=id==='wind'?Math.min(W/380,Hh/316):1;
     if(id==='wind'&&full>=.96){svg.classList.remove('cmp','tiny');svg.classList.toggle('nolab',full<1.1);svg.dataset.boost='1';svg.setAttribute('viewBox','-40 -8 380 316');svg.style.height='';svg.style.marginBottom='';if(tx)tx.style.display='none';return}
-    const card=!!w.closest('.bdcard'),strip=id==='wind'&&!card?46:0,dh=id==='wind'?302:304,dw=id==='wind'?296:300,sc=Math.min(W/dw,(Hh-strip)/dh),extra=Hh-(dh*sc+strip);let th=0;
+    const card=!!w.closest('.bdcard'),strip=id==='wind'&&!card?46:0,dh=id==='wind'?302:322,dw=id==='wind'?296:316,sc=Math.min(W/dw,(Hh-strip)/dh),extra=Hh-(dh*sc+strip);let th=0;
     if(id==='compass'){svg.classList.toggle('tiny',sc<.8);svg.querySelectorAll('.dRing text').forEach(t=>{if(/^\d+$/.test(t.textContent))t.classList.add('cpn')})}
     if(id==='wind'){svg.classList.add('cmp');svg.classList.toggle('tiny',sc<.92);svg.dataset.boost=Math.min(1.35,Math.max(1,11.2/(sc*18))).toFixed(2);if(st){st.dataset.nos=W<215?'1':'';st.dataset.k=''}}
     if(tx&&extra>=96){th=Math.min(Math.round(extra-12),170);tx.style.display='block';tx.style.setProperty('--xh',th+'px')}else if(tx)tx.style.display='none';
-    const bt=th?th+8:0,ex2=Math.max(0,Hh-bt-(dh*sc+strip)),y0=(id==='wind'?-2:-4)-ex2/2/sc;
-    svg.setAttribute('viewBox',`${id==='wind'?2:0} ${y0.toFixed(1)} ${dw} ${((Hh-bt)/sc).toFixed(1)}`);svg.style.height=(Hh-bt)+'px';svg.style.flex='none';svg.style.marginBottom=bt+'px';
+    const bt=th?th+8:0,ex2=Math.max(0,Hh-bt-(dh*sc+strip)),y0=(id==='wind'?-2:-7)-ex2/2/sc;
+    svg.setAttribute('viewBox',`${id==='wind'?2:-8} ${y0.toFixed(1)} ${dw} ${((Hh-bt)/sc).toFixed(1)}`);svg.style.height=(Hh-bt)+'px';svg.style.flex='none';svg.style.marginBottom=bt+'px';
     if(id==='wind'){const yb=300+8/sc,fl=12/sc,fv=17/sc;st.querySelectorAll('.sLab').forEach(t=>{t.setAttribute('y',(yb+13/sc).toFixed(1));t.style.fontSize=fl.toFixed(1)+'px'});st.querySelectorAll('.sVal').forEach(t=>{t.setAttribute('y',(yb+35/sc).toFixed(1));t.style.fontSize=fv.toFixed(1)+'px'});
       [['La',75],['Va',75],['Lt',225],['Vt',225]].forEach(([c,x])=>st.querySelector('.'+c).setAttribute('x',x))}};
   if(window.ResizeObserver)new ResizeObserver(layout).observe(w);layout();
@@ -29834,7 +29875,10 @@ nav [data-v=radar]{display:none}
 /* plan */
 #v-climat .p-glow,.blp .p-glow{stroke:var(--cl-glow);opacity:.55}
 #v-climat .p-cush{fill:url(#clCush)}
-.blp svg{display:block;width:100%;max-height:74vh;touch-action:none;margin:8px auto;user-select:none;-webkit-user-select:none}
+.blp svg{display:block;width:100%;height:min(54vh,520px);touch-action:none;margin:8px auto;user-select:none;-webkit-user-select:none}
+.bl-wrap{display:flex;flex-direction:column}.bl-side{display:contents}.bl-wrap .blp{order:1}.bl-act,.bl-add{order:2}
+@media(min-width:700px){.bl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}.bl-side{display:block}.bl-wrap .blp{order:0}
+  .blp svg{height:calc(100vh - var(--l2top,60px) - 215px);min-height:300px;max-height:none;margin:0 auto}}
 .bl-r{cursor:move}
 .bl-nm{font:700 8px var(--fnt,system-ui);fill:var(--tx);stroke:var(--card);stroke-width:2.6px;paint-order:stroke}
 .bl-sel{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-dasharray:6 3}
@@ -30198,13 +30242,14 @@ const blFit=r=>{r.w=Math.max(20,Math.min(164,Math.round(r.w/4)*4));r.h=Math.max(
 function blRender(){const box=$('#blBox');if(!box)return;const T=x=>esc(tr(x)),rooms=blRooms(),sel=rooms[BLED.sel];
   const names=rooms.map((r,i)=>`<text class="bl-nm" x="${r.x+r.w/2}" y="${r.y+r.h/2+3}" text-anchor="middle">${T((BLT[r.t]||BLT.lock)[0])}</text>`).join('');
   const hl=sel?`<rect class="bl-sel" x="${sel.x}" y="${sel.y}" width="${sel.w}" height="${sel.h}" rx="6"/><g class="bl-grip" transform="translate(${sel.x+sel.w} ${sel.y+sel.h})"><circle r="24" fill="transparent"/><circle class="bl-gk" r="10"/><path class="bl-ga" d="M-4 -4L4 4M0 4H4V0M-4 0V-4H0"/></g>`:'';
-  box.innerHTML=`<div class="mut">${T('Touche une pièce pour la choisir, fais-la glisser pour la déplacer, tire sur la poignée orange pour la redimensionner. Étrave en haut, bâbord à gauche.')}</div>
+  box.innerHTML=`<div class="bl-wrap"><div class="bl-side"><div class="mut">${T('Touche une pièce pour la choisir, fais-la glisser pour la déplacer, tire sur la poignée orange pour la redimensionner. Étrave en haut, bâbord à gauche.')}</div>
   <div class="bl-tpl"><span>${T('Partir d’un modèle')}</span>${Object.entries(BL_TPL).map(([k,v])=>`<button type="button" class="b sec" data-tpl="${k}">${T(v[0])}</button>`).join('')}</div>
   <div class="blp"><svg viewBox="-12 -6 194 502" role="application" aria-label="${T('Plan du bateau')}">${'<defs>'+blDefs('bl')+'</defs>'}${blDeck('bl',rooms)}<g style="pointer-events:none">${names}</g>${hl}</svg></div>
   <div class="bl-act">${sel?`<b>${T((BLT[sel.t]||BLT.lock)[0])}</b>
     <button type="button" class="b sec" data-do="mir">⇆ ${T('Autre bord')}</button><button type="button" class="b sec" data-do="bigger">＋</button><button type="button" class="b sec" data-do="smaller">−</button><button type="button" class="b sec" data-do="del">${T('Retirer')}</button>`:''}
     <button type="button" class="b sec" data-do="undo"${BLED.undo.length?'':' disabled'}>↶ ${T('Annuler')}</button></div>
-  <div class="bl-add"><span>${T('Ajouter une pièce')}</span>${BL_ORDER.map(t=>`<button type="button" class="b sec" data-add="${t}">＋ ${T(BLT[t][0])}</button>`).join('')}</div>`;
+  <div class="bl-add"><span>${T('Ajouter une pièce')}</span>${BL_ORDER.map(t=>`<button type="button" class="b sec" data-add="${t}">＋ ${T(BLT[t][0])}</button>`).join('')}</div></div></div>`;
+  {const w_=box.querySelector('.bl-wrap');w_.insertBefore(box.querySelector('.blp'),w_.firstChild)}
   const sv=box.querySelector('svg'),pt=e=>{const q_=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return[q_.x,q_.y]};
   sv.onpointerdown=e=>{const g=e.target.closest('.bl-grip'),rg=e.target.closest('.bl-r'),i=g?BLED.sel:rg?+rg.dataset.i:-1;
     if(i<0){if(BLED.sel>=0){BLED.sel=-1;blRender()}return}
@@ -34617,6 +34662,8 @@ HELP.push([["Radar Raymarine Quantum (Doppler)","Raymarine Quantum-radar (Dopple
 #v-sugg .sga{display:flex;flex-wrap:wrap;gap:8px}#v-sugg .sga .b{flex:1 1 180px;min-height:44px}
 #v-sugg .sgf{text-align:center;margin:14px 0 0}#v-sugg #supLink,#v-sugg #privLink{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mut);text-decoration:underline}
 #v-sugg .sgf .mut{font-size:12px}
+#v-sugg #sgMsg:empty{display:none}#v-sugg #sgMsg{margin:0;padding:10px 14px;border-radius:12px;border:2px solid var(--warn);color:var(--tx);font-weight:700}
+#v-sugg textarea.sgbad{outline:3px solid var(--warn)}
 #v-sugg .sgl,#v-sugg .sgr{display:flex;flex-direction:column;gap:10px;min-width:0}
 @media(min-width:1000px){
  #v-sugg .sgx{max-width:1040px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 24px;align-items:start}
@@ -34631,6 +34678,14 @@ html:not(.lk-relief) nav [data-v=sugg],.lk-relief nav [data-v=sugg]{display:none
 <script>
 /* ====== Écran « Suggestions » : brouillon local, envoi par le formulaire du site ====== */
 (()=>{
+  const n=document.querySelector('nav');if(!n)return;
+  const d=document.createElement('div');d.id='navLogo';d.setAttribute('data-notr','');d.innerHTML=NRH_LOGO;n.appendChild(d);
+  /* affiché seulement si le menu entier tient avec le logo : sinon le nom reste dans le bandeau */
+  const fit=()=>{const h=document.documentElement,b=[...n.querySelectorAll('button')].filter(x=>x.offsetParent);if(innerWidth<1000||!b.length){h.classList.remove('navlogo');return}
+    h.classList.toggle('navlogo',n.getBoundingClientRect().bottom-b.reduce((a,x)=>Math.max(a,x.getBoundingClientRect().bottom),0)>=26)};
+  addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(n);setTimeout(fit,600);
+})();
+(()=>{
   const KEY='suggDraft',q=id=>document.getElementById(id);
   const text=q('sgText'),send=q('sgSend'),msg=q('sgMsg'),withCtx=q('sgWith');
   const kinds=[...document.querySelectorAll('input[name=sgKind]')],kind=()=>(kinds.find(k=>k.checked)||kinds[0]).value;
@@ -34644,13 +34699,13 @@ html:not(.lk-relief) nav [data-v=sugg],.lk-relief nav [data-v=sugg]{display:none
     send.href=feedbackUrl(kind(),text.value.trim(),withCtx.checked);
     q('sgVer').textContent='NOROHE · v'+APP_VERSION+' ('+APP_BUILD+')';say(said)};
   const save=()=>{try{if(text.value||kind()!=='bug'||!withCtx.checked)localStorage.setItem(KEY,JSON.stringify({kind:kind(),text:text.value,ctx:withCtx.checked}));else localStorage.removeItem(KEY)}catch(e){}};
-  const changed=()=>{save();said='';paint()};
+  const changed=()=>{text.classList.remove('sgbad');save();said='';paint()};
   text.addEventListener('input',changed);withCtx.addEventListener('change',changed);kinds.forEach(k=>k.addEventListener('change',changed));
   const copy=(done)=>{const bad=()=>say('Copie impossible : sélectionne le texte et copie-le.');
     try{navigator.clipboard.writeText(text.value).then(()=>say(done),bad)}catch(e){bad()}};
   send.addEventListener('click',e=>{paint();
     const t=text.value.trim();
-    if(t.length<10){e.preventDefault();say('Écris au moins 10 caractères.');text.focus();return}
+    if(t.length<10){e.preventDefault();say('Écris au moins 10 caractères.');text.classList.add('sgbad');text.focus();text.scrollIntoView({block:'center'});return}
     if(navigator.onLine===false){e.preventDefault();say('Pas de connexion : ton brouillon est gardé, envoie-le plus tard.');return}
     // Windows n'ouvre pas d'adresse de plus de 2081 caractères : le texte passe alors par le presse-papiers
     if(isWindowsApp()&&send.href.length>2000){send.href=feedbackUrl(kind(),'',withCtx.checked);copy('Message long : le texte est copié, colle-le dans le formulaire.');return}
