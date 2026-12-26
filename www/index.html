@@ -3147,7 +3147,7 @@ h2,h3,h4{font-weight:800!important}
 </section>
 
 <section id="v-set">
-  <details class="sg" data-g="lang"><summary>Langue et apparence</summary><div class="sgb"><label for="sLangBtn">Langue</label><select id="sLang" style="display:none" aria-hidden="true" tabindex="-1"></select><button type="button" class="b sec" id="sLangBtn" aria-haspopup="dialog" data-notr><span></span><i aria-hidden="true">›</i></button><div class="mut" id="sLangNote" data-notr hidden></div><label for="sLook">Apparence</label><select id="sLook"><option value="relief">Relief</option><option value="classic">Classique</option></select><label for="sFluid">Fluidité de l'affichage</label><select id="sFluid"><option value="eco">Économe · cadrans 1 fois par seconde</option><option value="normal">Normale · cadrans 5 fois par seconde</option><option value="fluid">Fluide · cadrans 10 fois par seconde</option></select><div class="mut" style="font-size:12px">Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.</div><button class="b sec" id="setHelp">Ouvrir l'aide et le mémento marin</button>      <label class="tg"><span>Vues 3D : voiles animées (réglées selon le vent, rangées au moteur ou à l'arrêt)</span><input type="checkbox" id="b3Sail"></label>
+  <details class="sg" data-g="lang"><summary>Langue et apparence</summary><div class="sgb"><label for="sLangBtn">Langue</label><select id="sLang" style="display:none" aria-hidden="true" tabindex="-1"></select><button type="button" class="b sec" id="sLangBtn" aria-haspopup="dialog" data-notr><span></span><i aria-hidden="true">›</i></button><div class="mut" id="sLangNote" data-notr hidden></div><label for="sLook">Apparence</label><select id="sLook"><option value="relief">Relief</option><option value="classic">Classique</option></select><label for="sFluid">Fluidité de l'affichage</label><select id="sFluid"><option value="eco">Économe · cadrans 1 fois par seconde</option><option value="normal">Normale · cadrans 5 fois par seconde</option><option value="fluid">Fluide · cadrans 10 fois par seconde</option></select><div class="mut" style="font-size:12px">Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.</div><label class="tg"><span>Aiguilles fluides : elles glissent d'une mesure à la suivante (retard d'une mesure au maximum, aucune valeur inventée)</span><input type="checkbox" id="sSmooth"></label><button class="b sec" id="setHelp">Ouvrir l'aide et le mémento marin</button>      <label class="tg"><span>Vues 3D : voiles animées (réglées selon le vent, rangées au moteur ou à l'arrêt)</span><input type="checkbox" id="b3Sail"></label>
       <label class="tg"><span>Vues 3D : remous de l'hélice quand le moteur tourne</span><input type="checkbox" id="b3Wake"></label>
       <label class="tg"><span>Garder l'écran allumé (Android)</span><input type="checkbox" id="sAwake"></label>
     <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
@@ -3640,6 +3640,7 @@ Fluidité de l'affichage|Vloeiendheid van de weergave|Display smoothness|Flüssi
 Économe · cadrans 1 fois par seconde|Zuinig · wijzers 1 keer per seconde|Economy · dials once per second|Sparsam · Anzeigen 1-mal pro Sekunde|Económico · diales 1 vez por segundo
 Normale · cadrans 5 fois par seconde|Normaal · wijzers 5 keer per seconde|Normal · dials 5 times per second|Normal · Anzeigen 5-mal pro Sekunde|Normal · diales 5 veces por segundo
 Fluide · cadrans 10 fois par seconde|Vloeiend · wijzers 10 keer per seconde|Smooth · dials 10 times per second|Flüssig · Anzeigen 10-mal pro Sekunde|Fluido · diales 10 veces por segundo
+Aiguilles fluides : elles glissent d'une mesure à la suivante (retard d'une mesure au maximum, aucune valeur inventée)|Vloeiende wijzers: ze glijden van de ene meting naar de volgende (hoogstens één meting achter, geen verzonnen waarden)|Smooth needles: they glide from one reading to the next (at most one reading behind, no invented values)|Weiche Zeiger: Sie gleiten von einer Messung zur nächsten (höchstens eine Messung im Rückstand, keine erfundenen Werte)|Agujas fluidas: se deslizan de una medida a la siguiente (como máximo una medida de retraso, sin valores inventados)
 Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.|Vloeiender = levendigere wijzers, maar iets meer accuverbruik. Alarmen worden elke 4, 2 of 1 seconde gecontroleerd.|Smoother = livelier needles, but slightly more battery use. Alarms are checked every 4, 2 or 1 seconds.|Flüssiger = lebhaftere Zeiger, aber etwas mehr Akkuverbrauch. Alarme werden alle 4, 2 oder 1 Sekunden geprüft.|Más fluido = agujas más vivas, pero algo más de consumo de batería. Las alarmas se comprueban cada 4, 2 o 1 segundos.
 Plus|Meer|More|Mehr|Más
 Langue et apparence|Taal en uiterlijk|Language and appearance|Sprache und Darstellung|Idioma y apariencia
@@ -9890,7 +9891,7 @@ function mkWind(root){
     q('svg').classList.toggle('stale',!fresh('aws')&&!fresh('tws'));
     q('.dSogV').textContent=fresh('sog')?num(D.sog):'--';
     const WLt=({fr:['V','A'],en:['T','A'],nl:['W','S'],de:['W','S'],es:['R','A']})[I18N.lang]||(I18N.ext?I18N.cv('wl')||['T','A']:['V','A']);
-    const nd=(s,ok,ang,L,lt)=>{const e=q(s);e.setAttribute('opacity',ok?1:0);if(ok){e.style.transform=`rotate(${ang}deg)`;e.querySelectorAll('.lt').forEach(t=>{t.textContent=lt;t.setAttribute('transform',`rotate(${(-ang).toFixed(1)} 150 ${t.dataset.cy||L})`)})}};
+    const nd=(s,ok,ang,L,lt)=>{const e=q(s);e.setAttribute('opacity',ok?1:0);if(ok){ndlTurn(e,ang);e.querySelectorAll('.lt').forEach(t=>{t.textContent=lt;t.setAttribute('transform',`rotate(${(-ang).toFixed(1)} 150 ${t.dataset.cy||L})`)})}};
     nd('.dAw',fresh('awa'),D.awa,48,WLt[1]);nd('.dTw',fresh('twa'),D.twa,46,WLt[0]);
     {const mk=[fresh('awa')?D.awa:null,fresh('twa')?D.twa:null].filter(x=>x!=null);root.querySelectorAll('text[data-a]').forEach(t=>{const a=+t.dataset.a,hit=mk.some(m=>Math.abs(((m-a+540)%360)-180)<14);if(t.__h!==hit){t.__h=hit;t.classList.toggle('dodge',hit)}})}
     const side=(ok,ang,v,sd)=>{const ev=q(v),es=q(sd);if(!ok){ev.textContent='--';ev.style.fill='var(--mut)';es.textContent='';return}
@@ -9953,8 +9954,8 @@ function mkCompass(root){
     q('svg').classList.toggle('stale',h==null);
     q('.hd').textContent=h!=null?aT(h,{hdg:useH}):'---';
     q('.hl').textContent=useH?'cap compas':'route fond';
-    if(h!=null){dh=unwrap(dh,-rh.n);q('.dRing').style.transform=`rotate(${dh}deg)`}
-    const g=q('.cg'),show=useH&&fresh('cog');g.setAttribute('opacity',show?1:0);if(show)g.style.transform=`rotate(${aRef(D.cog).n}deg)`;
+    if(h!=null){dh=unwrap(dh,-rh.n);ndlTurn(q('.dRing'),dh)}
+    const g=q('.cg'),show=useH&&fresh('cog');g.setAttribute('opacity',show?1:0);if(show)ndlTurn(g,aRef(D.cog).n);
     q('.cpG').setAttribute('opacity',show?1:0);q('.cd').textContent=show?aT(D.cog):'';
     {const tp=aTip();if(root.__tp!==tp){root.__tp=tp;root.setAttribute('title',tp)}}
     /* libellés traduits plus longs : on réduit la police pour qu'ils tiennent dans leur zone (jamais de chevauchement) */
@@ -10804,6 +10805,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* Fluidité : rythme des cadrans, de la carte en suivi et des alarmes (Réglages › Langue et apparence) */
 const FLUID={eco:{dial:1000,map:5000,al:4000},normal:{dial:200,map:1000,al:2000},fluid:{dial:100,map:1000,al:1000}};
 const fluid=()=>FLUID[cfg.fluid]||FLUID.normal;
+/* Aiguilles fluides (option) : l'aiguille glisse vers la dernière mesure reçue pendant la durée constatée entre deux mesures. Rien n'est prédit ni inventé. */
+function ndlTurn(el,ang){
+  const t=performance.now();
+  if(el._na!==ang){if(el._nt)el._niv=Math.min(2.5,Math.max(.2,(t-el._nt)/1000));el._na=ang;el._nt=t}
+  const tr_=cfg.smooth&&el._niv?`transform ${(el._niv*1.05).toFixed(2)}s linear`:'';
+  if(el._ntr!==tr_){el._ntr=tr_;el.style.transition=tr_}
+  el.style.transform=`rotate(${ang}deg)`;
+}
 function fluidApply(){document.documentElement.classList.toggle('fl-fast',fluid().dial<1000)}
 (function alLoop(){setTimeout(alLoop,fluid().al);try{alCheck()}catch(e){}})();
 function updNoBoat(){
@@ -20551,6 +20560,7 @@ function moreMark(v){const b=$('#navMore');if(b)b.classList.toggle('on',LOOK_MOR
   $$('#moreSheet button').forEach(b=>b.onclick=()=>{moreClose();if(b.dataset.go==='help')openHelp('help');else if(b.dataset.go==='memo')openHelp('ref');else go(b.dataset.go)});
   GOX.push(v=>{moreClose();moreMark(v)});
   {const sf=$('#sFluid');sf.value=FLUID[cfg.fluid]?cfg.fluid:'normal';sf.onchange=()=>{cfg.fluid=sf.value;saveCfg();fluidApply()}}
+  {const sm=$('#sSmooth');sm.checked=!!cfg.smooth;sm.onchange=()=>{cfg.smooth=sm.checked;saveCfg()}}
   const sl=$('#sLook');sl.value=cfg.look||'relief';
   sl.onchange=()=>{cfg.look=sl.value;saveCfg();applyLook()};
   GOX.push(v=>{if(v==='set')sl.value=cfg.look||'relief'});
@@ -21047,7 +21057,7 @@ function mkDial(host,W,kind){const S=Src(W),id=gid('d'),half=kind==='half',a0=ha
     const t=v==null?'--':S.txt(v),un=S.unit(),vc=S.col(v)||'',k=t+'|'+un+'|'+vc+'|'+S.lo()+'|'+S.hi();
     if(k!==lt){lt=k;setTxt(l,S.txt(S.lo()));setTxt(r,S.txt(S.hi()));setTxt(b,t);setTxt(u,un);b.style.setProperty('--vc',vc);
       setTxt(gv,t);setTxt(gu,v==null?'':un);gv.style.fontSize=(half?(t.length>4?7.6:10):(t.length>4?9:11.4))+'px';gu.style.fontSize=(half?4.6:5.2)+'px';gv.style.fill=vc}
-    const f=v==null?0:S.frac(v);n.style.transform=`rotate(${(a0+(a1-a0)*f).toFixed(1)}deg)`}}}
+    const f=v==null?0:S.frac(v);ndlTurn(n,+(a0+(a1-a0)*f).toFixed(1))}}}
 F('needle','num','Aiguille ronde',[3,3],[3,3],'sog',{mk:(h,W)=>mkDial(h,W,'needle')});
 F('half','num','Demi-cercle',[3,2],[3,2],'heel',{mk:(h,W)=>mkDial(h,W,'half')});
 /* arc de progression */
