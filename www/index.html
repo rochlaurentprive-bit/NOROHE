@@ -2443,6 +2443,8 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 #v-map.sidefold #mapSide>:not(#sideFold){display:none!important}
 #v-map.sidefold #mapSide>#sideFold{width:auto;margin:6px 0 0;align-self:center}
 @media(min-width:1000px){.lk-relief #v-map.sidefold #mapSide{width:52px!important;min-width:0!important}.lk-relief #v-map.sidefold #mapSide>#sideFold{width:48px;padding:12px 4px;writing-mode:vertical-rl}}
+[data-theme=red] input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.lk-relief[data-theme=red] input[type=checkbox]:not(.sw input):not(.chip input):not(.ckit input)::after,[data-theme=red] .lk-relief input[type=checkbox]:not(.sw input):not(.chip input):not(.ckit input)::after{background:linear-gradient(180deg,#c0382b,#6e1610);box-shadow:0 3px 6px rgba(0,0,0,.5)}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
@@ -3139,6 +3141,12 @@ h2,h3,h4{font-weight:800!important}
 <section id="v-set">
   <details class="sg" data-g="lang"><summary>Langue et apparence</summary><div class="sgb"><label for="sLangBtn">Langue</label><select id="sLang" style="display:none" aria-hidden="true" tabindex="-1"></select><button type="button" class="b sec" id="sLangBtn" aria-haspopup="dialog" data-notr><span></span><i aria-hidden="true">›</i></button><div class="mut" id="sLangNote" data-notr hidden></div><label for="sLook">Apparence</label><select id="sLook"><option value="relief">Relief</option><option value="classic">Classique</option></select><label for="sFluid">Fluidité de l'affichage</label><select id="sFluid"><option value="eco">Économe · cadrans 1 fois par seconde</option><option value="normal">Normale · cadrans 5 fois par seconde</option><option value="fluid">Fluide · cadrans 10 fois par seconde</option></select><div class="mut" style="font-size:12px">Plus fluide = aiguilles plus vives, mais batterie un peu plus sollicitée. Les alarmes sont vérifiées toutes les 4, 2 ou 1 secondes.</div><button class="b sec" id="setHelp">Ouvrir l'aide et le mémento marin</button></div></details>
   <details class="sg" data-g="boat"><summary>Bateau et connexion</summary><div class="sgb ms">
+    <div class="fs" id="safeFs"><b class="fst">Profondeur de sécurité</b>
+      <label for="rtDraft">Tirant d'eau du bateau (mètres)</label><input id="rtDraft" type="number" step="0.1" min="0" class="num">
+      <label for="rtMargin">Marge de sécurité sous la quille (mètres)</label><input id="rtMargin" type="number" step="0.1" min="0" class="num">
+      <div id="safeSum" data-notr></div>
+      <div class="mut">Valeur unique : rouge sur les cartes, routage, mouillage, marées, quart et cadrans.</div>
+    </div>
     <div class="fs"><b class="fst">Bateau</b>
       <label for="sBoat">Nom du bateau</label><input id="sBoat" maxlength="40" autocomplete="off">
       <label for="sCruise">Vitesse de croisière du bateau (nœuds)</label><input id="sCruise" type="number" step="0.1" class="num">
@@ -3307,7 +3315,8 @@ h2,h3,h4{font-weight:800!important}
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="ancWindOn" style="width:auto"> Alarme : bascule du vent depuis la pose</label>
     <label>Écart de vent maximal (degrés)</label><input id="ancWind" type="number" min="5" max="180" step="5" inputmode="numeric">
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="ancDepthOn" style="width:auto"> Alarme : profondeur trop faible</label>
-    <label>Seuil de profondeur (m)</label><input id="ancDepth" type="number" min="0" step="0.1" inputmode="decimal">
+    <button type="button" class="b sec safeGo" data-notr></button>
+    <label>Autre seuil de profondeur (m, vide = profondeur de sécurité)</label><input id="ancDepth" type="number" min="0" step="0.1" inputmode="decimal">
     <div class="mut" style="margin-top:6px">Mode rayon simple : alarme de sortie du cercle (3 positions consécutives) et de perte du GPS (plus de 60 s) toujours actives pendant la veille. Aide à la décision, à compléter par une vigie.</div>
     <div class="asSet" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
     <b>Assistant de mouillage</b>
@@ -3323,7 +3332,7 @@ h2,h3,h4{font-weight:800!important}
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="asPre" style="width:auto"> Pré-alerte à 90 % de la limite</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="asTrend" style="width:auto"> Alarme de dérapage lent (la distance augmente régulièrement)</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="asUkcOn" style="width:auto"> Alarme : profondeur sous la quille trop faible</label>
-    <label>Seuil sous la quille (m)</label><input id="asUkc" type="number" min="0" max="10" step="0.1" inputmode="decimal">
+    <label>Autre seuil sous la quille (m, vide = marge de sécurité)</label><input id="asUkc" type="number" min="0" max="10" step="0.1" inputmode="decimal">
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="asWsOn" style="width:auto"> Alarme : vent au-dessus d’un seuil</label>
     <label>Seuil de vent (nœuds)</label><input id="asWs" type="number" min="5" max="80" step="1" inputmode="numeric">
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="asAisOn" style="width:auto"> Alarme : cible AIS dans la zone de la poupe</label>
@@ -3338,8 +3347,8 @@ h2,h3,h4{font-weight:800!important}
   </div></details>
   <details class="sg" data-g="route"><summary>Routage et météo</summary><div class="sgb">
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="sAvoid" style="width:auto"> Éviter les terres</label>
-    <label>Profondeur minimale à respecter (mètres, 0 = ignorer)</label><input id="sMinDepth" type="number" step="0.1" min="0">
-    <div class="mut">Tirant d'eau + marge de sécurité. Données EMODnet (mers d'Europe, résolution selon la taille de la zone), hauteur par rapport au zéro des cartes : à vérifier sur une carte marine officielle.</div>
+    <input id="sMinDepth" type="hidden"><button type="button" class="b sec safeGo" data-notr></button>
+    <div class="mut">Données EMODnet (mers d'Europe, résolution selon la taille de la zone), hauteur par rapport au zéro des cartes : à vérifier sur une carte marine officielle.</div>
     <label for="sWxProv">Source des prévisions</label><select id="sWxProv"><option value="openmeteo">Open-Meteo (gratuit, sans clé, pas horaire)</option><option value="windy">Windy (option : clé payante)</option></select>
     <div class="mut" id="sWxProvNote"></div>
     <label for="sWxModel">Modèle météo</label><select id="sWxModel"></select>
@@ -3353,19 +3362,17 @@ h2,h3,h4{font-weight:800!important}
     <label>Windy : clé Point Forecast (routage)</label><input id="sKPoint" type="password" autocomplete="off">
     <label>Windy : clé Map Forecast (carte)</label><input id="sKMap" type="password" autocomplete="off">
     <div class="mut">Les clés restent sur cet appareil (stockage local du navigateur). Windy n’est pas nécessaire : Open-Meteo suffit.</div></details>
-    <label>Tirant d'eau du bateau (mètres)</label><input id="rtDraft" type="number" step="0.1" min="0">
-    <label>Marge de sécurité sous la quille (mètres)</label><input id="rtMargin" type="number" step="0.1" min="0">
-    <div class="mut">Le routage évite la terre et les fonds inférieurs à tirant d'eau + marge. Le champ « Profondeur minimale » ci-dessus reste un plancher si tu y mets une valeur plus grande.</div>
+    <div class="mut">Le routage évite la terre et les fonds inférieurs à la profondeur de sécurité.</div>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx);min-height:44px"><input type="checkbox" id="rtRecalc" style="width:auto"> Proposer de recalculer la route si le vent ou ma position s'écarte de la prévision</label>
     <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
   </div></details>
   <details class="sg" data-g="tide"><summary>Marées et courants</summary><div class="sgb">
     <div class="mut" style="margin:6px 0 10px">Hauteur d'eau et courants prévus par un modèle océanique (Open-Meteo), affichés dans l'onglet Météo. Indicatif : ne remplace pas l'annuaire des marées.</div>
-    <label>Tirant d'eau du bateau (mètres)</label><input id="sTdDraft" type="number" step="0.1" min="0">
+    <input id="sTdDraft" type="hidden"><button type="button" class="b sec safeGo" data-notr></button>
     <label>Décalage de sonde (mètres)</label><input id="sTdOff" type="number" step="0.1">
     <div class="mut">Valeur ajoutée à la profondeur lue pour obtenir la profondeur depuis la surface. 0 si la sonde indique déjà la profondeur depuis la surface ; positif si elle indique la profondeur sous le capteur (ex. 0,5 pour un capteur à 0,5 m sous la surface).</div>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin-top:10px"><input type="checkbox" id="sTdAl" style="width:auto"> Alarme « eau sous la quille à la prochaine basse mer »</label>
-    <label>Seuil de l'alarme (mètres sous la quille)</label><input id="sTdMin" type="number" step="0.1" min="0">
+    <label>Autre seuil sous la quille (mètres, vide = marge de sécurité)</label><input id="sTdMin" type="number" step="0.1" min="0">
   </div></details>
 
   <details class="sg" data-g="grib"><summary>Météo GRIB (fichiers importés)</summary><div class="sgb">
@@ -3426,7 +3433,8 @@ h2,h3,h4{font-weight:800!important}
     <label>Minuteur de veille (tour d'horizon)</label><select id="sWTimer"><option value="0">Désactivé</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select>
     <label>Cap à tenir (°, vide = pas de consigne)</label><input id="sWHdg" type="number" min="0" max="360" step="1" inputmode="numeric">
     <label>Tolérance sur le cap (± degrés)</label><input id="sWTol" type="number" min="3" max="90" step="1" inputmode="numeric">
-    <label>Profondeur minimale (m, vide = pas de consigne)</label><input id="sWDepth" type="number" min="0" step="0.1" inputmode="decimal">
+    <label class="ckrow" style="margin-top:8px"><input type="checkbox" id="sWDepthSafe" style="width:auto"> Alerte de quart sous la profondeur de sécurité</label>
+    <label>Autre seuil de quart (m, vide = aucun)</label><input id="sWDepth" type="number" min="0" step="0.1" inputmode="decimal">
     <label>Vent maximal, moyenne sur 2 min (nds, vide = pas de consigne)</label><input id="sWWind" type="number" min="0" step="1" inputmode="numeric">
     <label>Alarme baromètre : chute d'au moins (hPa en 3 h, 0 = désactivée)</label><input id="sWBaro" type="number" min="0" step="0.5" inputmode="decimal">
     <div class="mut" style="margin:14px 0 4px"><b style="color:var(--tx)">Fiche de départ</b></div>
@@ -3691,6 +3699,16 @@ Afficher le panneau|Paneel tonen|Show panel|Panel anzeigen|Mostrar panel
 Réduire le panneau|Paneel inklappen|Collapse panel|Panel einklappen|Reducir panel
 Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.|Kustlijn slechts grof gecontroleerd: de route kan een kaap of eilandje snijden, controleer op de officiële kaart.|Coastline only checked coarsely: the track may cut a headland or islet, check it on the official chart.|Küste nur grob geprüft: die Route kann eine Landspitze oder ein Inselchen schneiden, auf der amtlichen Karte prüfen.|Costa comprobada solo a grandes rasgos: la derrota puede cortar una punta o un islote, compruébala en la carta oficial.
 Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).|Geen route respecteert de gedetailleerde kustlijn: deze kan land snijden, volg hem niet zonder correctie (voeg via-punten toe).|No track respects the detailed coastline: this one may cross land, do not follow it without correcting it (add via points).|Keine Route respektiert die genaue Küstenlinie: diese kann Land schneiden, nicht ohne Korrektur folgen (Wegpunkte hinzufügen).|Ninguna derrota respeta el detalle de la costa: esta puede cortarla, no la sigas sin corregirla (añade puntos intermedios).
+Profondeur de sécurité|Veilige diepte|Safety depth|Sicherheitstiefe|Profundidad de seguridad
+modifier|wijzigen|change|ändern|modificar
+Valeur unique : rouge sur les cartes, routage, mouillage, marées, quart et cadrans.|Eén waarde: rood op de kaarten, routering, ankeren, getijden, wacht en meters.|One value: red on charts, routing, anchoring, tides, watch and dials.|Ein Wert: Rot auf den Karten, Routing, Ankern, Gezeiten, Wache und Anzeigen.|Un solo valor: rojo en las cartas, rutas, fondeo, mareas, guardia e indicadores.
+Données EMODnet (mers d'Europe, résolution selon la taille de la zone), hauteur par rapport au zéro des cartes : à vérifier sur une carte marine officielle.|EMODnet-gegevens (Europese zeeën, resolutie volgens gebiedsgrootte), diepte t.o.v. kaartnulpunt: controleer op een officiële zeekaart.|EMODnet data (European seas, resolution depends on area size), height above chart datum: check on an official nautical chart.|EMODnet-Daten (europäische Meere, Auflösung je nach Gebietsgröße), bezogen auf Kartennull: auf amtlicher Seekarte prüfen.|Datos EMODnet (mares de Europa, resolución según el tamaño de la zona), referidos al cero hidrográfico: compruébalo en una carta oficial.
+Le routage évite la terre et les fonds inférieurs à la profondeur de sécurité.|De routering vermijdt land en water ondieper dan de veilige diepte.|Routing avoids land and water shallower than the safety depth.|Das Routing meidet Land und Tiefen unter der Sicherheitstiefe.|La ruta evita tierra y fondos inferiores a la profundidad de seguridad.
+Autre seuil sous la quille (mètres, vide = marge de sécurité)|Andere drempel onder de kiel (meter, leeg = veiligheidsmarge)|Other threshold under keel (metres, empty = safety margin)|Anderer Grenzwert unter dem Kiel (Meter, leer = Sicherheitsreserve)|Otro umbral bajo la quilla (metros, vacío = margen de seguridad)
+Autre seuil de profondeur (m, vide = profondeur de sécurité)|Andere dieptedrempel (m, leeg = veilige diepte)|Other depth threshold (m, empty = safety depth)|Anderer Tiefengrenzwert (m, leer = Sicherheitstiefe)|Otro umbral de profundidad (m, vacío = profundidad de seguridad)
+Autre seuil sous la quille (m, vide = marge de sécurité)|Andere drempel onder de kiel (m, leeg = veiligheidsmarge)|Other threshold under keel (m, empty = safety margin)|Anderer Grenzwert unter dem Kiel (m, leer = Sicherheitsreserve)|Otro umbral bajo la quilla (m, vacío = margen de seguridad)
+Alerte de quart sous la profondeur de sécurité|Wachtalarm onder de veilige diepte|Watch alert below the safety depth|Wachalarm unterhalb der Sicherheitstiefe|Alerta de guardia por debajo de la profundidad de seguridad
+Autre seuil de quart (m, vide = aucun)|Andere wachtdrempel (m, leeg = geen)|Other watch threshold (m, empty = none)|Anderer Wach-Grenzwert (m, leer = keiner)|Otro umbral de guardia (m, vacío = ninguno)
 Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
 Retour au routage|Terug naar routering|Back to routing|Zurück zum Routing|Volver a Rutas
 Relire|Herbekijken|Replay|Wiedergabe|Reproducir
@@ -12842,7 +12860,7 @@ function ukc(){   // eau sous la quille à la prochaine basse mer
 async function ensure(){const p=plc()||(cfg.src==='demo'?{name:'Démo',lat:48,lon:-4}:null);if(!p)return{err:'lieu'};try{await load(p)}catch(e){}const nx=next();return{nx,place:p,err:nx&&(nx.pm||nx.bm)?'':(TD.err||'vide'),cached:!!(TD.data&&TD.data.cached)}}
 window.TIDE={at,next,ensure};
 AL.extra.push((chk,now)=>{
-  if(cfg.tideAl!==true)return;const u=ukc();if(!u)return;const s=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):0.5;
+  if(cfg.tideAl!==true)return;const u=ukc();if(!u)return;const s=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):rtMrg();
   chk('tide-uk',`À la basse mer de ${hhmm(u.t)} il restera ${u.uk.toFixed(1)} m sous la quille (seuil ${s} m, estimation)`,u.uk<s,u.uk>s+0.1);
 });
 async function load(p,force){
@@ -12905,7 +12923,7 @@ function html(){
     if(wh.length){let m1='';const pr=ex.filter(e=>e.t>n).slice(0,2);if(pr.length===2)m1=Math.abs(pr[1].h-pr[0].h).toFixed(1)+' m';
       h+=`<div class="mut" style="margin-top:8px">${esc(tr('Marnage'))} : ${m1?'<b style="color:var(--tx)">'+m1+'</b> ('+esc(tr('prochain cycle'))+') · ':''}${esc(tr('sur 48 h'))} <b style="color:var(--tx)">${(Math.max(...wh)-Math.min(...wh)).toFixed(1)} m</b></div>`}
     const u=ukc();
-    if(u){const s=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):0.5,col=u.uk<0?'var(--bad)':u.uk<s?'var(--warn)':'var(--ok)';
+    if(u){const s=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):rtMrg(),col=u.uk<0?'var(--bad)':u.uk<s?'var(--warn)':'var(--ok)';
       h+=`<div style="border:1px solid ${col};border-radius:12px;padding:8px 10px;margin-top:10px"><div><b>⚓ ${esc(tr('Eau sous la quille à la prochaine basse mer'))}</b> (${hhmm(u.t)})</div><div style="font-size:24px;font-weight:700;color:${col}">${u.uk.toFixed(1)} m</div>`+
         `<div class="mut" style="font-size:12px">${esc(tr('Profondeur'))} ${u.dep.toFixed(1)} m − ${esc(tr('baisse de'))} ${(u.hNow-u.hLow).toFixed(1)} m − ${esc(tr('tirant d\'eau'))} ${u.dr.toFixed(1)} m. ${esc(tr('Hypothèse : la sonde mesure depuis la surface (réglable : décalage de sonde dans Réglages → Marées et courants). Estimation indicative.'))}${u.uk<0?' <b style="color:var(--bad)">'+esc(tr('Le calcul donne un fond atteint : vérifie sur place.'))+'</b>':''}</div></div>`}
     h+=warn;
@@ -12936,13 +12954,13 @@ function tideWx(B){
 }
 window.tideWx=tideWx;
 function setInit(){const g=i=>document.getElementById(i);if(!g('sTdDraft'))return;
-  g('sTdDraft').value=draftV();g('sTdOff').value=parseFloat(cfg.tideOff)||0;g('sTdAl').checked=cfg.tideAl===true;g('sTdMin').value=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):0.5}
+  g('sTdDraft').value=draftV();g('sTdOff').value=parseFloat(cfg.tideOff)||0;g('sTdAl').checked=cfg.tideAl===true;g('sTdMin').value=isFinite(parseFloat(cfg.tideMin))?parseFloat(cfg.tideMin):'';g('sTdMin').placeholder=rtMrg().toFixed(1)}
 (()=>{const g=i=>document.getElementById(i);if(!g('sTdDraft'))return;
   const upd=()=>{saveCfg();draw()};
   g('sTdDraft').onchange=()=>{const v=parseFloat(g('sTdDraft').value);cfg.draft=isFinite(v)&&v>=0?v:1.8;g('sTdDraft').value=cfg.draft;const o=document.getElementById('rtDraft');if(o)o.value=cfg.draft;upd()};
   g('sTdOff').onchange=()=>{const v=parseFloat(g('sTdOff').value);cfg.tideOff=isFinite(v)?v:0;g('sTdOff').value=cfg.tideOff;upd()};
   g('sTdAl').onchange=()=>{cfg.tideAl=g('sTdAl').checked;upd()};
-  g('sTdMin').onchange=()=>{const v=parseFloat(g('sTdMin').value);cfg.tideMin=isFinite(v)&&v>=0?v:0.5;g('sTdMin').value=cfg.tideMin;upd()};
+  g('sTdMin').onchange=()=>{const v=parseFloat(g('sTdMin').value);cfg.tideMin=isFinite(v)&&v>=0?v:'';g('sTdMin').value=cfg.tideMin;upd()};
   setInit();GOX.push(v=>{if(v==='set')setInit()})})();
 if(cfg.src!=='demo'){try{const c=rdC(),ks=Object.keys(c).sort((a,b)=>c[b].at-c[a].at);if(ks.length)TD.data=Object.assign({},c[ks[0]],{demo:false,cached:true}),TD.key=ks[0]}catch(e){}}   // dernière réponse en cache, utilisable hors ligne
 })();
@@ -18147,7 +18165,9 @@ function makeBlocker(G,pts,avoidLand,minDepth){
   c.depthAt=f.depthAt=(la,lo)=>depthAt(G,la,lo);if(F)f.coarse=c;return f;
 }
 /* Masque pour l'interface : seuil = tirant d'eau + marge (cfg.draft, cfg.rtMargin) ; l'ancien « profondeur minimale » reste un plancher. */
-const rtThr=()=>Math.max(+cfg.minDepth||0,(cfg.draft!=null&&+cfg.draft>0?+cfg.draft:1.8)+(cfg.rtMargin!=null&&+cfg.rtMargin>=0?+cfg.rtMargin:1));
+function rtMrg(){return cfg.rtMargin!=null&&cfg.rtMargin!==''&&+cfg.rtMargin>=0?+cfg.rtMargin:1}
+function wDep(){return cfg.wDepth!=null&&cfg.wDepth!==''?cfg.wDepth:cfg.wDepthSafe?rtThr():''}
+function rtThr(){return Math.max(+cfg.minDepth||0,(cfg.draft!=null&&+cfg.draft>0?+cfg.draft:1.8)+(cfg.rtMargin!=null&&+cfg.rtMargin>=0?+cfg.rtMargin:1))}
 const RTM={state:'idle',cell:0,thr:0,land:'wms'};   // état affiché sous la case « Éviter… »
 function rtMaskUi(){
   const e=$('#rtMaskSt');if(!e)return;
@@ -18501,10 +18521,18 @@ setInterval(()=>{try{rtWatch()}catch(e){}},10000);
 $('#rtMarks').onchange=e=>{cfg.rtMarks=e.target.checked;saveCfg()};
 $('#rtTss').onchange=e=>{cfg.rtTss=e.target.checked;saveCfg()};
 $('#rtAvoid').onchange=e=>{cfg.rtAvoid=e.target.checked;saveCfg();RTM.state='idle';rtMaskUi();if(!cfg.rtAvoid){RTM.state='off';rtMaskUi()}};
-$('#rtDraft').onchange=e=>{cfg.draft=Math.max(0,+e.target.value||0)||1.8;saveCfg();e.target.value=cfg.draft;const o=document.getElementById('sTdDraft');if(o)o.value=cfg.draft};
-$('#rtMargin').onchange=e=>{cfg.rtMargin=Math.max(0,+e.target.value||0);saveCfg()};
+/* Profondeur de sécurité, réglage unique : tirant d'eau + marge sous la quille. L'ancienne « profondeur minimale » est reprise dans la marge. */
+if(+cfg.minDepth>0){const d=+cfg.draft>0?+cfg.draft:1.8;if(+cfg.minDepth>d+rtMrg())cfg.rtMargin=+(+cfg.minDepth-d).toFixed(2);cfg.minDepth=0;saveCfg()}
+function safeSum(){
+  const t=rtThr().toFixed(1)+' m';$('#safeSum').textContent=tr('Profondeur de sécurité')+' : '+t;
+  document.querySelectorAll('.safeGo').forEach(b=>b.textContent=tr('Profondeur de sécurité')+' : '+t+' · '+tr('modifier'));
+  try{scheduleDraw()}catch(e){}
+}
+$('#rtDraft').onchange=e=>{cfg.draft=Math.max(0,+e.target.value||0)||1.8;cfg.draftUser=1;saveCfg();e.target.value=cfg.draft;const o=document.getElementById('sTdDraft');if(o)o.value=cfg.draft;safeSum()};
+$('#rtMargin').onchange=e=>{cfg.rtMargin=Math.max(0,+e.target.value||0);saveCfg();safeSum()};
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.safeGo'))return;go('set');const d=document.querySelector('details[data-g="boat"]');d.open=true;setTimeout(()=>{$('#safeFs').scrollIntoView({block:'center'});$('#rtDraft').focus({preventScroll:true})},80)});
 $('#rtRecalc').onchange=e=>{cfg.rtRecalc=e.target.checked;saveCfg();if(!cfg.rtRecalc)rtBanHide()};
-function rtFill(){$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
+function rtFill(){setTimeout(safeSum,0);$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
 GOX.push(v=>{if(v==='route'||v==='set')rtFill()});rtFill();
 
 /* ---------- Route tracée sur la carte : départ, arrivée, étapes déplaçables au doigt ---------- */
@@ -19280,7 +19308,7 @@ const POLAR_LEARN=window.POLAR_LEARN=(()=>{
     const N=c('ancWind',40),sh=wShift();
     if(cb('ancWindOn',true)&&sh!=null)chk('anc:wind',tr('Mouillage : le vent a tourné de {1}° depuis la pose (seuil {2}°)').replace('{1}',Math.round(sh)).replace('{2}',Math.round(N)),sh>N,sh<N-5);
     if(as){
-      const dn=depNow(),dr=parseFloat(cfg.draft)>=0&&cfg.draft!==''&&cfg.draft!=null?parseFloat(cfg.draft):1.8,ul=c('ancUkc',1);
+      const dn=depNow(),dr=parseFloat(cfg.draft)>=0&&cfg.draft!==''&&cfg.draft!=null?parseFloat(cfg.draft):1.8,ul=c('ancUkc',rtMrg());
       if(cb('ancUkcOn',true)&&dn!=null){const uk=dn-dr;chk('anc:ukc',tr('Mouillage : {1} m sous la quille (seuil {2} m)').replace('{1}',uk.toFixed(1)).replace('{2}',ul),uk<ul,uk>ul+.3)}
       const wl=c('ancWs',25);
       if(cb('ancWsOn',true)&&S.tws!=null)chk('anc:ws',tr('Mouillage : vent {1} nds (seuil {2} nds)').replace('{1}',R(S.tws)).replace('{2}',R(wl)),S.tws>wl,S.tws<wl-2);
@@ -19289,7 +19317,7 @@ const POLAR_LEARN=window.POLAR_LEARN=(()=>{
           chk('anc:ais:'+a.mmsi,tr('Mouillage : {1} est entré dans la zone de la poupe (à {2} m de l’ancre)').replace('{1}',a.name||('MMSI '+a.mmsi)).replace('{2}',R(d)),d<lim,d>lim+10)})}catch(e){}
       const fz=S.frz;chk('anc:frz',tr('Mouillage : position GPS figée depuis {1} s · la veille ne surveille plus').replace('{1}',R((now-S.sigT)/1000)),fz,!fz);
     }else{
-      const dl=c('ancDepth',2.5);
+      const dl=c('ancDepth',rtThr());
       if(cb('ancDepthOn',false)&&fresh('depth')&&D.depth!=null)chk('anc:depth',tr('Mouillage : profondeur {1} m (seuil {2} m)').replace('{1}',D.depth.toFixed(1)).replace('{2}',dl),D.depth<dl,D.depth>dl+.3)}
     const gl=c('ancGpsSec',60)*1000,lost=now-S.lastFix>gl;
     chk('anc:gps',tr('Mouillage : position GPS perdue depuis {1} s').replace('{1}',Math.round((now-S.lastFix)/1000))+(as?' · '+tr('la veille ne surveille plus'):''),lost,!lost);
@@ -19374,9 +19402,9 @@ const POLAR_LEARN=window.POLAR_LEARN=(()=>{
     if(k==='yes')stop('ask');else if(k==='no'){S.askNo=true;S.ask=false;ui()}else if(k==='resume')resume();else if(k==='close'){const m=$('#ancMsgB');if(m)m.hidden=true}});
   function fill(){
     const set=(i,v)=>{const e=$('#'+i);if(e&&document.activeElement!==e){if(e.type==='checkbox')e.checked=!!v;else e.value=v}};
-    set('ancR',rad());set('ancChain',c('ancChain',''));set('ancAhead',cb('ancAhead',false));set('ancWindOn',cb('ancWindOn',true));set('ancWind',c('ancWind',40));set('ancDepthOn',cb('ancDepthOn',false));set('ancDepth',c('ancDepth',2.5));
+    set('ancR',rad());set('ancChain',c('ancChain',''));set('ancAhead',cb('ancAhead',false));set('ancWindOn',cb('ancWindOn',true));set('ancWind',c('ancWind',40));set('ancDepthOn',cb('ancDepthOn',false));set('ancDepth',c('ancDepth',''));{const e=$('#ancDepth');if(e)e.placeholder=rtThr().toFixed(1)}{const e=$('#asUkc');if(e)e.placeholder=rtMrg().toFixed(1)}
     set('ancCAhead',cb('ancAhead',false));set('ancCChain',c('ancChain',''));
-    [['asLoa','loa',''],['asBow','bowGps',''],['asDavit','davit',1],['asChainMax','chainMax',''],['asRatio','ancRatio',5],['asMargin','ancMargin',10],['asDelay','ancDelay',20],['asGpsSec','ancGpsSec',60],['asUkc','ancUkc',1],['asWs','ancWs',25],['asVol','ancVol',3],['asRep','ancRep',4],['asAutoKn','ancAutoKn',3],['asAutoMin','ancAutoMin',2]].forEach(([i,k,d])=>set(i,c(k,d)));
+    [['asLoa','loa',''],['asBow','bowGps',''],['asDavit','davit',1],['asChainMax','chainMax',''],['asRatio','ancRatio',5],['asMargin','ancMargin',10],['asDelay','ancDelay',20],['asGpsSec','ancGpsSec',60],['asUkc','ancUkc',''],['asWs','ancWs',25],['asVol','ancVol',3],['asRep','ancRep',4],['asAutoKn','ancAutoKn',3],['asAutoMin','ancAutoMin',2]].forEach(([i,k,d])=>set(i,c(k,d)));
     [['asPre','ancPre'],['asTrend','ancTrend'],['asUkcOn','ancUkcOn'],['asWsOn','ancWsOn'],['asAisOn','ancAisOn'],['asVib','ancVib'],['asAuto','ancAutoStop']].forEach(([i,k])=>set(i,cb(k,true)));
   }
   function build(){
@@ -19406,10 +19434,10 @@ const POLAR_LEARN=window.POLAR_LEARN=(()=>{
     $('#ancR').onchange=function(){setR(+this.value||40)};
     $('#ancAhead').onchange=sv('ancAhead',e=>e.checked);$('#ancChain').onchange=sv('ancChain',e=>Math.max(0,+e.value||0));
     $('#ancWindOn').onchange=sv('ancWindOn',e=>e.checked);$('#ancWind').onchange=sv('ancWind',e=>Math.min(180,Math.max(5,+e.value||40)));
-    $('#ancDepthOn').onchange=sv('ancDepthOn',e=>e.checked);$('#ancDepth').onchange=sv('ancDepth',e=>Math.max(0,+e.value||2.5));
+    $('#ancDepthOn').onchange=sv('ancDepthOn',e=>e.checked);$('#ancDepth').onchange=sv('ancDepth',e=>e.value===''?'':Math.max(0,+e.value||0)||'');
     // réglages du mouillage assisté (bateau et alarmes)
     const nv=(id,k,lo,hi,def)=>{const e=$('#'+id);if(e)e.onchange=function(){const v=parseFloat(this.value);cfg[k]=isFinite(v)?Math.min(hi,Math.max(lo,v)):def;if(k==='loa'||k==='bowGps'||k==='chainMax'||k==='davit')cfg.ancBoatOk=!!(c('loa',0)>0&&c('chainMax',0)>0);saveCfg();fill();if(S.on&&S.m==='a')ui()}};
-    nv('asLoa','loa',0,60,'');nv('asBow','bowGps',0,40,'');nv('asDavit','davit',0,6,1);nv('asChainMax','chainMax',0,500,'');nv('asRatio','ancRatio',2,12,5);nv('asMargin','ancMargin',0,100,10);nv('asDelay','ancDelay',5,300,20);nv('asGpsSec','ancGpsSec',15,600,60);nv('asUkc','ancUkc',0,10,1);nv('asWs','ancWs',5,80,25);nv('asRep','ancRep',2,30,4);nv('asAutoKn','ancAutoKn',1.5,10,3);nv('asAutoMin','ancAutoMin',1,30,2);
+    nv('asLoa','loa',0,60,'');nv('asBow','bowGps',0,40,'');nv('asDavit','davit',0,6,1);nv('asChainMax','chainMax',0,500,'');nv('asRatio','ancRatio',2,12,5);nv('asMargin','ancMargin',0,100,10);nv('asDelay','ancDelay',5,300,20);nv('asGpsSec','ancGpsSec',15,600,60);nv('asUkc','ancUkc',0,10,'');nv('asWs','ancWs',5,80,25);nv('asRep','ancRep',2,30,4);nv('asAutoKn','ancAutoKn',1.5,10,3);nv('asAutoMin','ancAutoMin',1,30,2);
     const ck=(id,k)=>{const e=$('#'+id);if(e)e.onchange=function(){cfg[k]=this.checked;saveCfg()}};
     ck('asPre','ancPre');ck('asTrend','ancTrend');ck('asUkcOn','ancUkcOn');ck('asWsOn','ancWsOn');ck('asAisOn','ancAisOn');ck('asVib','ancVib');ck('asAuto','ancAutoStop');
     const vo=$('#asVol');if(vo)vo.onchange=function(){cfg.ancVol=+this.value;saveCfg();loud(cfg.ancVol)};
@@ -26755,7 +26783,7 @@ AL.extra.push((chk,now)=>{
   chk('wwatch',tr('Tour d’horizon non acquitté'),on&&WL.ring&&now-WL.ringAt>=120e3,!on||!WL.ring);
   const hd=wlMean(WL.dv,60e3),tol=wlTol();
   chk('whdg',tr('Écart de cap moyen')+' '+Math.round(hd||0)+'° ('+tr('consigne')+' '+aT(cfg.wHdg)+' ±'+tol+'°)',on&&wlHas(cfg.wHdg)&&hd!=null&&hd>tol,!on||!wlHas(cfg.wHdg)||hd==null||hd<tol*0.8);
-  chk('wdepth',tr('Profondeur')+' '+num(D.depth)+' m ('+tr('minimum')+' '+cfg.wDepth+' m)',on&&wlHas(cfg.wDepth)&&fresh('depth')&&D.depth<+cfg.wDepth,!on||!wlHas(cfg.wDepth)||!fresh('depth')||D.depth>+cfg.wDepth+0.3);
+  chk('wdepth',tr('Profondeur')+' '+num(D.depth)+' m ('+tr('minimum')+' '+wDep()+' m)',on&&wlHas(wDep())&&fresh('depth')&&D.depth<+wDep(),!on||!wlHas(wDep())||!fresh('depth')||D.depth>+wDep()+0.3);
   const wm=wlMean(WL.ws,60e3);
   chk('wwind',tr('Vent moyen')+' '+num(wm,0)+' '+tr('nds')+' ('+tr('maximum')+' '+cfg.wWind+' '+tr('nds')+')',on&&wlHas(cfg.wWind)&&wm!=null&&wm>+cfg.wWind,!on||!wlHas(cfg.wWind)||wm==null||wm<+cfg.wWind-1);
   const bd=wlBaroDelta(now),thr=cfg.wBaro==null||cfg.wBaro===''?3:+cfg.wBaro;
@@ -26822,7 +26850,7 @@ function wlRender(){
   if(card.open){
     const L=[],hd=wlMean(WL.dv,60e3),wm=wlMean(WL.ws,60e3),bd=wlBaroDelta(now);
     if(wlHas(cfg.wHdg))L.push([tr('Cap à tenir'),aT(cfg.wHdg)+' ±'+wlTol()+'°  ('+tr('écart moy.')+' '+(hd==null?'--':Math.round(hd)+'°')+')']);
-    if(wlHas(cfg.wDepth))L.push([tr('Profondeur min.'),cfg.wDepth+' m  ('+(fresh('depth')?num(D.depth)+' m':'--')+')']);
+    if(wlHas(wDep()))L.push([tr('Profondeur min.'),(+wDep()).toFixed(1)+' m  ('+(fresh('depth')?num(D.depth)+' m':'--')+')']);
     if(wlHas(cfg.wWind))L.push([tr('Vent max (moy. 2 min)'),cfg.wWind+' '+tr('nds')+'  ('+(wm==null?'--':num(wm,0))+')']);
     if(!(+cfg.wBaro===0))L.push([tr('Baromètre sur 3 h'),bd==null?'--':(bd>0?'+':'')+num(bd,1)+' hPa']);
     L.push([tr('Chef de quart'),esc(cfg.wChief||'--')]);
@@ -26897,7 +26925,7 @@ function wlSyncSet(){
   const sel=$('#sWlMin');if(!sel)return;
   if(![...sel.options].some(o=>+o.value===+cfg.logMin)){const o=document.createElement('option');o.value=cfg.logMin;o.textContent=cfg.logMin+' min';sel.appendChild(o)}
   sel.value=String(cfg.logMin);$('#sWOn').checked=wlOn();$('#sWTimer').value=String(wlIv());
-  $('#sWHdg').value=wlHas(cfg.wHdg)?aN(cfg.wHdg,{pad:false}):'';$('#sWHdg').placeholder=aS(0);$('#sWTol').value=wlTol();$('#sWDepth').value=wlHas(cfg.wDepth)?cfg.wDepth:'';
+  $('#sWHdg').value=wlHas(cfg.wHdg)?aN(cfg.wHdg,{pad:false}):'';$('#sWHdg').placeholder=aS(0);$('#sWTol').value=wlTol();$('#sWDepth').value=wlHas(cfg.wDepth)?cfg.wDepth:'';$('#sWDepthSafe').checked=!!cfg.wDepthSafe;$('#sWDepth').placeholder=rtThr().toFixed(1);
   $('#sWWind').value=wlHas(cfg.wWind)?cfg.wWind:'';$('#sWBaro').value=cfg.wBaro==null||cfg.wBaro===''?3:cfg.wBaro;$('#sWChief').value=cfg.wChief||'';
   const o=$('#sLogMin');if(o)o.value=cfg.logMin;
 }
@@ -26909,7 +26937,7 @@ function wlSyncSet(){
   $('#sLogMin').addEventListener('change',()=>setTimeout(wlSyncSet,0));
   $('#sWOn').onchange=e=>{cfg.wOn=e.target.checked;if(cfg.wOn)WL.t0=NOW();saveCfg();wlRender()};
   $('#sWTimer').onchange=e=>{cfg.wTimer=+e.target.value;WL.t0=NOW();WL.ring=false;saveCfg();wlRender()};
-  num_('#sWHdg','wHdg',true);num_('#sWTol','wTol',false);num_('#sWDepth','wDepth',true);num_('#sWWind','wWind',true);num_('#sWBaro','wBaro',false);
+  num_('#sWHdg','wHdg',true);num_('#sWTol','wTol',false);num_('#sWDepth','wDepth',true);$('#sWDepthSafe').onchange=e=>{cfg.wDepthSafe=e.target.checked;saveCfg()};num_('#sWWind','wWind',true);num_('#sWBaro','wBaro',false);
   $('#sWChief').onchange=e=>{cfg.wChief=e.target.value.trim();saveCfg();wlRender()};
   GOX.push(v=>{if(v==='set')wlSyncSet();wlRender()});
   wlSyncSet();wlRender();
@@ -27886,7 +27914,7 @@ function isoDraw(g,P,W,H){
   const z=MV.z,lv=Object.keys(ISO.segs).map(Number).sort((a,b)=>a-b),minL=z>=12?0:z>=11?5:z>=10?10:z>=9?30:100,done=new Set();
   g.save();g.lineJoin='round';g.lineCap='round';g.font='bold 10px '+FTXT;g.textAlign='center';g.textBaseline='middle';
   lv.forEach(L=>{if(L<minL)return;const s=ISO.segs[L];if(!s.length)return;
-    g.strokeStyle=isoCol(L);g.lineWidth=L===Math.round(cfg.minDepth||0)?2.6:1.3;g.beginPath();
+    g.strokeStyle=isoCol(L);g.lineWidth=L===Math.round(rtThr())?2.6:1.3;g.beginPath();
     let lab=0;const lb=[];
     for(let k=0;k<s.length;k+=4){const a=P({lat:s[k],lon:s[k+1]}),b=P({lat:s[k+2],lon:s[k+3]});
       if((a[0]<-20&&b[0]<-20)||(a[0]>W+20&&b[0]>W+20)||(a[1]<-20&&b[1]<-20)||(a[1]>H+20&&b[1]>H+20))continue;
