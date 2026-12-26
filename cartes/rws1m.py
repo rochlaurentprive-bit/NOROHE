@@ -73,18 +73,31 @@ def main(carte, eaux):
         X, Y = np.meshgrid(x, y)
         h[~shapely.contains_xy(interieur, X, Y)] = np.nan
         vals = []
+        axe = shapely.union_all(axes)
+        print("diag", noms[0], "emprise", np.round(eau.bounds, 3), "eau km2 %.2f" % (eau.area * 111 * 69),
+              "sous-mailles sondées", int(np.isfinite(h).sum()), "longueur axe km %.1f" % (axe.length * 90), flush=True)
+        stat = {"sondees": 0, "hors": 0, "deja": 0, "faible": 0}
         for j in range(j0, j1):
             for i in range(i0, i1):
                 m = h[(j - j0) * F:(j - j0 + 1) * F, (i - i0) * F:(i - i0 + 1) * F]
                 m = m[np.isfinite(m)]
-                if m.size < 6 or not shapely.contains_xy(larges, G["o"] + (i + .5) * px, G["n"] - (j + .5) * py):
+                if m.size < 6:
+                    continue
+                stat["sondees"] += 1
+                if not shapely.contains_xy(larges, G["o"] + (i + .5) * px, G["n"] - (j + .5) * py):
+                    stat["hors"] += 1
                     continue
                 prof = niveau - float(np.percentile(m, 80))
                 g = blocs.get((i // B, j // B))
-                if g is None or g[j % B, i % B] != VIDE or prof < 1.0:
+                if g is None or g[j % B, i % B] != VIDE:
+                    stat["deja"] += 1
+                    continue
+                if prof < 1.0:
+                    stat["faible"] += 1
                     continue
                 g[j % B, i % B] = int(np.floor(prof * 10))
                 touches.add((i // B, j // B)); vals.append(prof)
+        print("diag mailles", stat, "maille", px, py, flush=True)
         total += len(vals)
         print("%s : %d mailles" % (noms[0], len(vals)),
               "profondeurs 10/50/90 %% : %s m" % np.round(np.percentile(vals, [10, 50, 90]), 1) if vals else "", flush=True)
