@@ -2445,6 +2445,9 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 @media(min-width:1000px){.lk-relief #v-map.sidefold #mapSide{width:52px!important;min-width:0!important}.lk-relief #v-map.sidefold #mapSide>#sideFold{width:48px;padding:12px 4px;writing-mode:vertical-rl}}
 [data-theme=red] input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .lk-relief[data-theme=red] input[type=checkbox]:not(.sw input):not(.chip input):not(.ckit input)::after,[data-theme=red] .lk-relief input[type=checkbox]:not(.sw input):not(.chip input):not(.ckit input)::after{background:linear-gradient(180deg,#c0382b,#6e1610);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+/* la carte suit le thème : assombrie de nuit, toute en rouge sombre en vision de nuit */
+[data-theme=night] #mapStage canvas{filter:brightness(.62) saturate(.85)}
+[data-theme=red] #mapStage canvas,[data-theme=red] #mapStage>img,[data-theme=red] #mapAttr{filter:url(#redMap)}
 .dial .dStrip{display:none}.dial.cmp .dStrip{display:inline}.bdcard .dial .dStrip{display:none!important}
 .dial .sLab{text-anchor:middle;fill:var(--mut);font-family:var(--f-txt,system-ui);font-weight:600}.dial .sVal{text-anchor:middle;font-family:var(--num);font-weight:700}
 .lk-relief .dial .sLab{fill:var(--tx);opacity:.75}
@@ -2888,6 +2891,7 @@ h2,h3,h4{font-weight:800!important}
 </section>
 
 <section id="v-map">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="redMap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.26 0.86 0.09 0 -0.42  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
   <div id="mapStage" style="position:relative;overflow:hidden;border-radius:12px">
     <div id="mapAttr" data-notr></div>
     <div id="mapTilt" style="position:relative"><canvas id="map"></canvas>
@@ -12027,7 +12031,8 @@ function renderMap(){
   // échelle : comme sur une carte marine (bord gradué en minutes de latitude, barre à cases alternées)
   if(!ancOn){
   const mPx=156543.03*Math.cos(MV.lat*D2R)/2**z, nmPx=1852/mPx, nice=[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100,200,500];
-  const enc=cs.getPropertyValue('--tx').trim()||'#000',pap=cs.getPropertyValue('--card').trim()||'#fff',txt=v=>String(+v.toFixed(2));
+  const rg=document.documentElement.dataset.theme==='red';   // le filtre rouge de la carte attend des couleurs claires et foncées franches
+  const enc=rg?'#000':cs.getPropertyValue('--tx').trim()||'#000',pap=rg?'#fff':cs.getPropertyValue('--card').trim()||'#fff',txt=v=>String(+v.toFixed(2));
   g.save();g.textBaseline='alphabetic';g.textAlign='left';
   {const pas=nice.find(v=>v*nmPx>=44)||500,Y=m=>wy(m/60,z)-oy,m1=Math.floor(uny(oy,z)*60/pas);   // 1′ de latitude = 1 NM : se mesure sur ce bord, à hauteur de l'endroit visé
     for(let k=Math.floor(uny(oy+H,z)*60/pas);k<=m1;k++){const a=Y((k+1)*pas),b=Y(k*pas);
