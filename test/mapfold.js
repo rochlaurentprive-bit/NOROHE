@@ -27,13 +27,13 @@ let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
   for (const [w, h] of [[390, 844], [360, 740], [844, 390]]) {
     const { c, p, errs } = await open(w, h, 'fr'); await scene(p);
     const a = await state(p);
-    assert(a.fold && a.fold[0] >= 44 && a.fold[1] >= 44, JSON.stringify(a)); assert(a.sel && a.slider && !a.bar && a.ls === null && a.exp === 'true'); assert(/vert = départ/.test(a.info), a.info); ok(w + ' : panneau déplié par défaut, chevron de 44 px');
+    assert(a.fold && a.fold[0] >= 44 && a.fold[1] >= 44, JSON.stringify(a)); assert(a.sel && a.slider && !a.bar && a.ls === null && a.exp === 'true'); assert(!/vert = départ|Glisser/.test(a.info), a.info); ok(w + ' : panneau déplié par défaut, chevron de 44 px');
     await p.click('#fxFold'); await pause(700); const z = await state(p);
     assert(z.bar && !z.sel && !z.slider && z.play && z.play[1] >= 44 && z.fold[1] >= 44, JSON.stringify(z)); assert(z.card[1] <= 64 && z.card[1] < a.card[1] / 1.6, 'hauteur ' + a.card[1] + ' -> ' + z.card[1]); ok(w + ' : replié sur une ligne (' + a.card[1] + ' -> ' + z.card[1] + ' px), lecture conservée');
     assert(/Rafales/.test(z.txt) && /\d\d:\d\d/.test(z.txt), z.txt); assert(!/vert = départ|Glisser/.test(z.info), z.info); assert(!z.name && z.open[0] <= 46 && z.open[1] >= 44 && z.attr, JSON.stringify(z)); assert(z.ls === '1' && z.exp === 'false' && z.label === 'Déplier le panneau météo'); ok(w + ' : couche et heure lisibles, aide et nom du trajet masqués, « Relire » réduit, crédits présents');
     await p.evaluate(() => { const t = $('#fxT'); t.value = 6; t.dispatchEvent(new Event('input')); }); await pause(500); assert(/\+6 h/.test((await state(p)).txt)); ok(w + ' : l’heure de la barre suit le temps affiché');
     await p.reload(); await pause(1800); await scene(p); const r = await state(p); assert(r.bar && !r.sel && r.ls === '1', JSON.stringify(r)); ok(w + ' : état replié mémorisé après rechargement');
-    await p.click('#fxBar'); await pause(600); const d = await state(p); assert(d.sel && d.slider && !d.bar && d.ls === '0' && d.name && /vert = départ/.test(d.info), JSON.stringify(d)); ok(w + ' : un appui redéploie tout');
+    await p.click('#fxBar'); await pause(600); const d = await state(p); assert(d.sel && d.slider && !d.bar && d.ls === '0' && d.name && !/Glisser/.test(d.info), JSON.stringify(d)); ok(w + ' : un appui redéploie tout');
     // relecture
     await p.evaluate(() => $('#mWx').click()); await pause(300); await p.evaluate(() => $('#rpOpen').click()); await pause(1200);
     const H = () => p.evaluate(() => ({ map: $('#map').clientHeight, bar: $('#rpBar').offsetHeight, fold: $('#rpFold').offsetHeight, play: !!$('#rpPlay').getClientRects().length, sl: $('#rpSl').getBoundingClientRect().width, cv: !!$('#rpCv').getClientRects().length, ban: !!$('#rpBan').getClientRects().length, bottom: $('#rpBar').getBoundingClientRect().bottom, vh: innerHeight }));

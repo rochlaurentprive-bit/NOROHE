@@ -127,6 +127,16 @@ function make(name, kind, { tiles = coast(), pageSize = 4096, meta = {}, blob = 
     p.once('dialog', d => d.accept()); await p.click('.mbtDel'); await pause(500); assert.strictEqual(await p.evaluate(() => MBT.list.length), 0); await look(p); assert(await red(p) < .001); ok('suppression : plus de couche');
     assert.deepStrictEqual(errs, []); await c.close();
   }
+  /* ----- carte NOROHE activée : couches en double coupées, puis réglages remis ----- */
+  {
+    const nf = path.join(DIR, 'essai.norohe.mbtiles'); fs.copyFileSync(F.table, nf);
+    const { c, p, errs } = await open(390, 844, { ls: { mbtMode: 'over' } });
+    const st = () => p.evaluate(() => [$('#mapBase').value, $('#mapSea').checked, $('#mapIso').checked, localStorage.getItem('mbtMode')]);
+    await settings(p); await p.evaluate(() => { $('#mapIso').checked = true; $('#mapIso').dispatchEvent(new Event('change')); });
+    await add(p, nf); assert.deepStrictEqual(await st(), ['none', false, false, 'replace']); ok('carte NOROHE : balises, isobathes et fond coupés, « à la place » choisi');
+    await settings(p); await p.click('.mbtVis'); await pause(300); assert.deepStrictEqual(await st(), ['osm', true, true, 'over']); ok('carte NOROHE décochée : réglages d’avant remis');
+    assert.deepStrictEqual(errs, []); await c.close();
+  }
   /* ----- par-dessus OpenStreetMap ou à sa place ----- */
   for (const mode of ['over', 'replace']) {
     const net = []; const { c, p, errs } = await open(390, 844, { net, ls: { mbtMode: mode } });
@@ -137,10 +147,10 @@ function make(name, kind, { tiles = coast(), pageSize = 4096, meta = {}, blob = 
     ok(mode === 'over' ? 'par-dessus : OpenStreetMap reste demandé sous la carte fournie' : 'à la place : aucune tuile OpenStreetMap demandée dans la zone couverte');
     const dep = net.filter(u => u.includes('tiles.emodnet-bathymetry.eu')).map(u => u.match(/(\d+)\/(\d+)\/(\d+)\.png/).slice(1).map(Number));
     const depIn = dep.filter(([z, x, y]) => x >= (BE[0] + 180) / 360 * 2 ** z && x + 1 <= (BE[2] + 180) / 360 * 2 ** z && y >= ty(BE[3], z) + 1 && y <= ty(BE[1], z) - 1);
-    assert.strictEqual(depIn.length, 0, JSON.stringify(depIn));
+    assert(depIn.length, 'relief demandé aussi sur la carte fournie (dessiné en ombrage)');
     net.length = 0; await p.evaluate(() => { for (const k in tileCache) delete tileCache[k]; MBT.list[0].visible = false; scheduleDraw(); }); await pause(1500);
     assert(net.some(u => u.includes('tiles.emodnet-bathymetry.eu')), 'carte masquée : le relief devrait revenir');
-    ok('relief des fonds : jamais par-dessus la carte fournie, de retour quand elle est masquée (' + mode + ')');
+    ok('relief des fonds : en ombrage sur la carte fournie, et toujours là quand elle est masquée (' + mode + ')');
     assert.deepStrictEqual(errs, []); await c.close();
   }
   /* ----- gros fichier dans les réglages : rien n'est recopié ----- */
