@@ -9,25 +9,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - run: |
-          sudo apt-get update -q && sudo apt-get install -yq gdal-bin >/dev/null
-          W='https://geo.rijkswaterstaat.nl/services/ogc/gdr/bodemhoogte_index/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=csv&typeName='
-          for t in bodemhoogte_1mtr bodemhoogte_1mtr_lat; do
-            echo "== index $t"; curl -sS -m 120 "$W$t" -o $t.csv; head -c 600 $t.csv | cut -c1-400; echo; wc -l $t.csv
-            grep -oE 'https?://[^",]+\.(tif|zip)' $t.csv | sort -u | tee $t.urls | head -60
-          done
-          for u in $(cat bodemhoogte_1mtr.urls bodemhoogte_1mtr_lat.urls | grep -iE 'ZD|zee|delta|zeeland' | head -12) \
-                   https://downloads.rijkswaterstaatdata.nl/bodemhoogte_1mtr_historie/bodemhoogte_1mtr_202601.tif; do
-            echo "== $u"; curl -sSI -m 60 "$u" | grep -iE '^HTTP|content-length|accept-ranges'
-            timeout 200 gdalinfo "/vsicurl/$u" 2>&1 | grep -E 'Size is|Pixel Size|Overviews|LAYOUT|Block=|COMPRESSION|EPSG",' | head -12
-          done
-      - run: |
-          P=https://datahub.admiralty.co.uk/portal/sharing/rest
-          for q in bathymetry "bathymetry surfaces" DTM; do
-            echo "== recherche $q"
-            curl -sS -m 90 -G "$P/search" --data-urlencode "q=$q" -d f=json -d num=40 | python3 -c '
-          import json,sys
-          d=json.load(sys.stdin); print("total",d.get("total"))
-          for r in d.get("results",[]): print(r["type"],"|",r["title"],"|",r.get("url"),"|",r["id"],"|",(r.get("licenseInfo") or "")[:90])
-          ' || true
-          done
-          for u in https://seabed.admiralty.co.uk/ https://environment.data.gov.uk/dataset/5fa53736-11f5-417b-b160-9ac98bd012f5 https://gatt.natt.is/; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' -m 60 $u)"; done
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          cat > s.py <<'E'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch(); g = b.new_page()
+              vu = []
+              g.on("request", lambda r: vu.append(r.method + " " + r.url) if r.resource_type in ("xhr", "fetch") else None)
+              g.goto("https://seabed.admiralty.co.uk/", timeout=120000); g.wait_for_timeout(25000)
+              print("== titre", g.title()); print(g.inner_text("body")[:3000])
+              print("== requetes"); print("\n".join(dict.fromkeys(vu))[:6000])
+          E
+          python s.py || true
