@@ -6,6 +6,9 @@ const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const hav = (p, q) => { const s = Math.sin((q.lat - p.lat) * D2R / 2) ** 2 + Math.cos(p.lat * D2R) * Math.cos(q.lat * D2R) * Math.sin((q.lon - p.lon) * D2R / 2) ** 2; return 3440.065 * 2 * Math.asin(Math.sqrt(s)); };
 const bearing = (p, q) => (Math.atan2(Math.sin((q.lon - p.lon) * D2R) * Math.cos(q.lat * D2R), Math.cos(p.lat * D2R) * Math.sin(q.lat * D2R) - Math.sin(p.lat * D2R) * Math.cos(q.lat * D2R) * Math.cos((q.lon - p.lon) * D2R)) * R2D + 360) % 360;
 const boat = (V, h) => ({ stw: V, tws: 12, twa: 90, motor: false });
+// vrai modèle du bateau, pour le moteur face au vent
+const bloc = (deb, fin) => src.slice(src.indexOf(deb), src.indexOf(fin, src.indexOf(deb)));
+const real = new Function('D2R', 'R2D', 'angDiff', 'sailSpeed', bloc('function boat(V,hdg,s,o){', '/* Masque terre') + ';return boat')(D2R, R2D, (a, b) => ((a - b + 540) % 360) - 180, (V, w, twa) => Math.abs(twa) < 40 ? 0 : V * 0.8);
 const api = new Function('D2R', 'R2D', 'hav', 'bearing', 'boat', src.slice(a, b) + ';return{rtMarkZones,rtMarkHit,rtMarkBlocker,rtTssBuild,rtTssBlocker,rtTssTouches,routeLeg,rtDiff,rtTssAt}')(D2R, R2D, hav, bearing, boat);
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
 // dispositif ouest-est autour de 51° N : voie vers l'est au sud (51.00), zone au milieu (51.02-51.04), voie vers l'ouest au nord (51.06)
@@ -31,4 +34,11 @@ assert(bk({ lat: 51.498, lon: 1.98 }, { lat: 51.498, lon: 2.02 }), 'sud d\'une c
 assert(bk({ lat: 51.59, lon: 1.999 }, { lat: 51.61, lon: 1.999 }), 'hors chenal côté ouest'); assert(!bk({ lat: 51.59, lon: 2.003 }, { lat: 51.61, lon: 2.003 }), 'dans le chenal'); ok('cardinale : passage du bon côté ; chenal : pas juste à l\'extérieur');
 const A = { lat: 51.498, lon: 1.85 }, B = { lat: 51.498, lon: 2.15 }, pm = api.routeLeg(A, B, 0, 6, () => ({ tws: 12, wdir: 0 }), { blocked: api.rtMarkBlocker(Z, [A, B]) });
 assert(pm, 'route autour de la cardinale'); for (let i = 1; i < pm.length; i++) assert(!api.rtMarkBlocker(Z, [A, B])(pm[i - 1], pm[i])); ok('la route contourne la cardinale du bon côté');
+// moteur quand la voile n'avance pas
+assert.strictEqual(real(6, 0, { tws: 14, wdir: 0 }, {}).motor, false); const m = real(6, 0, { tws: 14, wdir: 0 }, { motorUp: true }); assert(m.motor && m.stw === 4.5);
+assert.strictEqual(real(6, 90, { tws: 14, wdir: 0 }, { motorUp: true }).motor, false); ok('face au vent : au moteur ; vent de travers : à la voile');
+// éoliennes : un champ au milieu de la route est contourné
+const champ = []; for (let la = 51.47; la <= 51.531; la += 0.008) for (let lo = 1.98; lo <= 2.021; lo += 0.012) champ.push({ type: 'wind', lat: la, lon: lo });
+const E = api.rtMarkZones(champ), eb = api.rtMarkBlocker(E, []), pe = api.routeLeg({ lat: 51.5, lon: 1.85 }, { lat: 51.5, lon: 2.15 }, 0, 6, () => ({ tws: 12, wdir: 0 }), { blocked: eb });
+assert(E.length === champ.length && pe, 'route autour du parc'); for (let i = 1; i < pe.length; i++) assert(!eb(pe[i - 1], pe[i])); ok('le parc éolien est contourné');
 console.log('OK route-tss : ' + n + ' vérifications');
