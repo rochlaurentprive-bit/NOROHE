@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var D = {
-    day: [[0,0],[10,2],[21,4],[26,13],[29,32],[6,49],[7,63],[7,73],[7,77],[7,76],[7,68],[7,56],[19,40],[27,23],[24,6]],
+    day: [[0,0],[10,2],[21,4],[26,13],[29,32],[6,49],[7,63],[7,73],[7,77],[7,76],[7,68],[7,56],[19,40],[28,21],[24,6]],
     tilt: [[5,58],[5,66],[6,71],[6,70],[6,65],[6,56],[7,42]],
     hdg: [[7,68],[7,78],[7,73],[49,55],[68,7],[78,7],[73,7],[55,49]]
   };
@@ -18,7 +18,7 @@
       if (done) return; done = true;
       names.forEach(function (n) {
         var i = imgs[n]; if (i) return;
-        i = imgs[n] = new Image(); i.alt = ''; i.decoding = 'async'; i.src = base + n + '.jpg?v=3d3'; box.appendChild(i);
+        i = imgs[n] = new Image(); i.alt = ''; i.decoding = 'async'; i.src = base + n + '.jpg?v=3d4'; box.appendChild(i);
       });
       if (want) show(want);
     }
@@ -65,6 +65,23 @@
     var show2 = stage($('.sol-stage', tilt), names('tilt', [90,75,60,45,30,15,0])), r2 = $('input', tilt), o2 = $('output', tilt);
     var setA = function () { var a = +r2.value; o2.textContent = a + '°'; show2('tilt' + a); watts(tilt, D.tilt[(90 - a) / 15]); };
     r2.addEventListener('input', setA); setA();
+  }
+  /* 2 bis. « Optimiser » : des panneaux pendants au meilleur angle */
+  var op = $('#sol-opt');
+  if (op) {
+    var W = [[17,6],[23,6],[29,6],[35,6],[41,7],[46,7],[51,7],[56,7],[60,7],[64,7],[67,28],[70,30],[72,33],[74,35],[75,36],[76,38],[76,39]], show5 = stage($('.sol-stage', op), names('opt', [90,85,80,75,70,65,60,55,50,45,40,35,30,25,20,15,10])), go = $('[data-opt]', op), oo = $('output', op), k = 0, t5 = 0, fr = lang === 'fr';
+    var setK = function (n) {
+      k = n; var a = 90 - n * 5; show5('opt' + a); watts(op, W[n]);
+      oo.textContent = n === 0 ? (fr ? 'pendants, 90°' : 'hanging, 90°') : n === W.length - 1 ? (fr ? 'optimisés, 10°' : 'optimised, 10°') : a + '°';
+      go.textContent = n === W.length - 1 ? (fr ? '↺ Recommencer' : '↺ Start again') : (fr ? '⚡ Optimiser' : '⚡ Optimise');
+    };
+    var run = function () { clearInterval(t5); if (still) { setK(W.length - 1); return; } t5 = setInterval(function () { if (k >= W.length - 1) { clearInterval(t5); return; } setK(k + 1); }, 220); };
+    go.addEventListener('click', function () { if (k === W.length - 1) { clearInterval(t5); setK(0); } else run(); });
+    watts(op, W[0]);
+    if (!still && 'IntersectionObserver' in window) {
+      var io5 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { setTimeout(function () { if (k === 0) run(); }, 1400); io5.disconnect(); } }, { threshold: 0.6 });
+      io5.observe($('.sol-stage', op));
+    }
   }
   /* 3. le cap */
   var head = $('#sol-hdg');
