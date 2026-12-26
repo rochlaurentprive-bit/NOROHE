@@ -36721,6 +36721,17 @@ html.lk-relief nav [data-v=mnv],html:not(.lk-relief) nav [data-v=mnv]{display:no
 #v-mnv .mnvMotifs{display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.4}#v-mnv .mnvMotifs small{font-size:13.5px}
 /* manette des gaz */
 #v-mnv .mnvCmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:14px}
+#v-mnv .mnvHelm{display:flex;gap:8px;justify-content:center;align-items:flex-end;width:100%}
+#v-mnv .mnvHelm figure{margin:0;text-align:center;min-width:0}#v-mnv .mnvHelm svg{height:118px;max-width:100%;overflow:visible}
+#v-mnv .mnvHelm figcaption{font-size:12px;color:var(--mut)}
+#v-mnv .mnvHelm .coque{fill:color-mix(in srgb,var(--tx) 7%,transparent);stroke:var(--tx);stroke-width:2;stroke-linecap:round}
+#v-mnv .mnvHelm .axe{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+#v-mnv .mnvHelm .pivot,#v-mnv .mnvHelm .roue{transition:transform .5s ease}
+#v-mnv .mnvHelm .safran{fill:var(--acc);stroke:var(--tx);stroke-width:1}#v-mnv .mnvHelm .meche,#v-mnv .mnvHelm .moyeu{fill:var(--tx);stroke:none}
+#v-mnv .mnvHelm .franche{stroke:var(--tx);stroke-width:5;stroke-linecap:round;fill:none}
+#v-mnv .mnvHelm .roue{fill:none;stroke:var(--tx);stroke-width:2.4}#v-mnv .mnvHelm .roue .repere{fill:var(--acc);stroke:none}
+#v-mnv .mnvHelm .helice circle{fill:var(--mut)}#v-mnv .mnvHelm .pas path{fill:var(--mam,var(--acc));stroke:var(--tx);stroke-width:.8}
+#v-mnv .mnvHelm.inconnu .pivot,#v-mnv .mnvHelm.inconnu .roue{opacity:.35}
 #v-mnv .mnvCmd.neuf{animation:mnvNeuf .7s ease-out}@keyframes mnvNeuf{from{box-shadow:0 0 0 3px var(--mam)}to{box-shadow:0 0 0 0 transparent}}
 #v-mnv .mnvLevs{display:flex;gap:6px;flex:none}#v-mnv .mnvLevs[hidden]{display:none}#v-mnv .mnvLv{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut)}
 #v-mnv .mnvLv .mnvLev{width:104px;height:73px}
@@ -37569,6 +37580,12 @@ const MNV=(()=>{
     bordc:["Catway de quel côté ?","Vingersteiger aan welke kant?","Finger on which side?","Fingersteg auf welcher Seite?","¿Finger a qué banda?"],
     bordv:["Voisin de quel côté ?","Buur aan welke kant?","Neighbour on which side?","Nachbar auf welcher Seite?","¿Vecino a qué banda?"],
     bordq:["Bord à quai","Boord aan de kade","Side to the quay","Seite zum Kai","Banda al muelle"],
+    roues:["Nombre de barres à roue","Aantal stuurwielen","Number of wheels","Anzahl Steuerräder","Número de ruedas"],
+    milieu:["au milieu","midscheeps","centred","mittschiffs","a la vía"],
+    cote_nr:["côté selon la situation","kant volgens de situatie","side depends on the situation","Seite je nach Lage","banda según la situación"],
+    safran1:["Safran","Roer","Rudder","Ruderblatt","Timón"],
+    safrans2:["Safrans","Roeren","Rudders","Ruderblätter","Timones"],
+    pashel:["pas d’hélice","schroefeffect","prop walk","Radeffekt","efecto de hélice"],
     babord:["Bâbord","Bakboord","Port","Backbord","Babor"],
     tribord:["Tribord","Stuurboord","Starboard","Steuerbord","Estribor"],
     vdir:["Le vent, une fois à la place","De wind, eenmaal op de plek","The wind, once in the berth","Der Wind, am Liegeplatz","El viento, ya en el sitio"],
@@ -37878,7 +37895,7 @@ const MNV=(()=>{
 
   /* ---------- données enregistrées ---------- */
   const SEUILS={v:[8,15,22],c:[0.3,1,2],cren:1.3};   // repères de la bibliothèque, sans source ; modifiables
-  const BOAT0={mid:null,thr:null,pas:null,saf:null,astern:null,helm:null,cmd:null,fcyl:null,boule:null,fetr:null,planche:null};
+  const BOAT0={mid:null,thr:null,pas:null,saf:null,astern:null,helm:null,cmd:null,fcyl:null,boule:null,fetr:null,planche:null,roues:null};
   let ST={boat:{},seuils:{},scenes:[]};
   try{const o=JSON.parse(localStorage.getItem('mnv')||'null');if(o&&typeof o==='object')ST={boat:o.boat||{},seuils:o.seuils||{},scenes:Array.isArray(o.scenes)?o.scenes:[],seen:o.seen,last:o.last}}catch(e){}
   const save=()=>{try{localStorage.setItem('mnv',JSON.stringify(ST))}catch(e){logErr('mnv '+e.message)}};
@@ -38164,7 +38181,7 @@ const MNV=(()=>{
         for(const el of g.children)el.setAttribute('d',path);
       }
     };
-    return{svg,place,n:m.st.length,am};
+    return{svg,place,n:m.st.length,am,q:cote(m,s),rot:fr.reduce((t,f,i)=>i?t+sdif(f[2],fr[i-1][2]):0,0)};
   }
 
   /* ================== lecteur d'animation ================== */
@@ -38346,7 +38363,7 @@ const MNV=(()=>{
     const sec=(k,titre,h,o)=>`<details class="card mnvSec" data-k="${k}"${o?' open':''}><summary>${esc(titre)}</summary><div>${h}</div></details>`,w=wide();
     return`<div class="mnvHd"><h2>${E('tabB')}</h2><button type="button" class="b" data-a="view" data-v="${V.mode}">${E('termine')}</button></div><p class="mnvNote">${E('boatI')}</p>
     <div class="mnvSecs"><div>${sec('b1',L('sec_coque'),num('loa',L('loa'),b.loa)+num('draft',L('draft'),b.draft)+tri('trans',L('trans'),[['saildrive',L('saildrive')],['ligne_arbre',L('arbre')]],true)+tri('pas',L('pas'),[['droit',L('pas_d')],['gauche',L('pas_g')],['peu',L('pas_p')]],true)+tri('saf',L('saf'),[['1','1'],['2','2']])+yn('astern',L('astern'))+yn('thr',L('thr'))+yn('mid',L('mid')),true)}</div><div>
-    ${sec('b2',L('sec_barre'),tri('helm',L('helm'),[['roue',L('h_roue')],['franche',L('h_franche')]],true)+tri('cmd',L('cmd'),[['mono',L('cmd_mono')],['bi',L('cmd_bi')]],true),w)}
+    ${sec('b2',L('sec_barre'),tri('helm',L('helm'),[['roue',L('h_roue')],['franche',L('h_franche')]],true)+(b.helm==='roue'?tri('roues',L('roues'),[['1','1'],['2','2']],true):'')+tri('cmd',L('cmd'),[['mono',L('cmd_mono')],['bi',L('cmd_bi')]],true),w)}
     ${sec('b3',L('pb_abord'),num('fcyl',L('fcyl'),b.fcyl,{u:''})+yn('boule',L('boule'))+yn('fetr',L('fetr'))+yn('planche',L('planche')),w)}
     ${sec('b4',L('seuils'),`<p class="mnvNote">${E('seuilsI')}</p><h4>${E('sv')}</h4>${[0,1,2].map(i=>num('sv'+i,L('limite',i+1),s.v[i],{u:L('nd')})).join('')}<h4>${E('sc')}</h4>${[0,1,2].map(i=>num('sc'+i,L('limite',i+1),s.c[i],{u:L('nd')})).join('')}${num('scren',L('scren'),s.cren,{u:'×',bloc:true})}<button type="button" class="b sec" data-a="seuilsR" data-v="" style="margin-top:12px">${E('seuilsR')}</button>`,w)}</div></div>`;
   }
@@ -38448,7 +38465,7 @@ const MNV=(()=>{
   const dureeTxt=v=>!v?'':v[2]?L(GESTE[v[2]]):v[0]?L('g_tenu'):'';
   /* texte de la commande d'une étape : moteur, durée, barre */
   const cmdTxt=(m,i)=>{const v=motDe(m,i);return`${L('moteur')} : ${S(m.st[i][4])}${v&&dureeTxt(v)?', '+dureeTxt(v):''}`};
-  const panneau=()=>`<div class="mnvCmd"><div class="mnvLevs" role="img"></div><div class="mnvCmdT" aria-live="polite"><small></small><b></b><span></span></div></div>${boat().cmd?'':`<p class="mnvNote mnvCmdNr">${E('cmd_nr')}</p>`}`;
+  const panneau=()=>`<div class="mnvCmd"><div class="mnvHelm" role="img"></div><div class="mnvLevs" role="img"></div><div class="mnvCmdT" aria-live="polite"><small></small><b></b><span></span></div></div>${boat().cmd?'':`<p class="mnvNote mnvCmdNr">${E('cmd_nr')}</p>`}`;
   function majCmd(box,m,p){
     const c=box.querySelector('.mnvCmd');if(!c)return;
     const n=m.st.length,k=Math.ceil(p-1e-6),i=Math.max(0,Math.min(n-1,k-1)),v=motDe(m,i),lv=c.querySelector('.mnvLevs');
@@ -38460,6 +38477,42 @@ const MNV=(()=>{
       c.classList.remove('neuf');if(k&&!reduced()){void c.offsetWidth;c.classList.add('neuf')}
     }
     if(v)placer(lv,v,position(v,k?Math.min(1,p-(k-1)):0));
+    barreVue(c.querySelector('.mnvHelm'),m,i,v?position(v,k?Math.min(1,p-(k-1)):0):0);
+  }
+  /* ---------- barre, safrans et pas d'hélice, vus de dessus (avant vers le haut : bâbord à gauche) ----------
+     Côté : -1 bâbord, 1 tribord, 0 au milieu, null quand la bibliothèque ne permet pas de le savoir (rien n'est deviné). */
+  function coteBarre(m,i){
+    if(DOUTE[m.id+':'+i])return null;
+    const t=DATA.s[m.st[i][5]][0],sc=PL&&PL.sc;
+    if(t==='milieu')return 0;
+    if(!sc)return null;
+    if(t==='vers le quai')return sc.q;
+    if(t==='vers le large'||t==="à l'opposé du catway")return -sc.q;
+    if((t==='à fond côté rotation'||t==='vers la rotation')&&Math.abs(sc.rot)>45)return sc.rot>0?1:-1;
+    return null;
+  }
+  function barreVue(box,m,i,gaz){
+    if(!box)return;
+    const b=boat(),d=coteBarre(m,i),safr=b.saf===2?2:1,franche=b.helm==='franche',nr=b.helm==='roue'?(b.roues===2?2:1):0,
+      marche=gaz<0&&(b.pas==='droit'||b.pas==='gauche')?(b.pas==='droit'?-1:1):0,
+      key=[b.helm,safr,nr,franche].join('|');
+    if(box.dataset.k!==key){
+      box.dataset.k=key;
+      const xs=safr===2?[42,98]:[70];
+      const saf=xs.map(x=>`<g class="pivot" style="transform-origin:${x}px 74px"><path class="safran" d="M${x-3} 72Q${x} 68 ${x+3} 72L${x+2} 100Q${x} 104 ${x-2} 100Z"/><circle cx="${x}" cy="74" r="2.6" class="meche"/>${franche&&(safr===1||x<70)?`<path class="franche" d="M${x} 74${safr===2?`L70 36`:'L70 32'}"/>`:''}</g>`).join('');
+      const roue=c=>`<g transform="translate(${c} 56)"><g class="roue"><circle r="24"/>${[0,60,120,180,240,300].map(a=>`<path d="M0 0L${n1(24*Math.sin(a*R2))} ${n1(-24*Math.cos(a*R2))}"/>`).join('')}<circle r="4" class="moyeu"/><circle cy="-24" r="4.5" class="repere"/></g></g>`;
+      box.innerHTML=(nr?`<figure><svg viewBox="0 0 ${nr*60} 112" aria-hidden="true">${nr===2?roue(30)+roue(90):roue(30)}</svg><figcaption></figcaption></figure>`:'')
+        +`<figure><svg viewBox="0 0 140 112" aria-hidden="true"><path class="coque" d="M18 4C14 36 20 66 34 84H106C120 66 126 36 122 4"/><path class="axe" d="M70 6V108"/><g class="helice"><circle cx="70" cy="${safr===1?62:74}" r="4"/></g>${saf}<g class="pas" style="display:none"><path/></g></svg><figcaption></figcaption></figure>`;
+    }
+    const ang=d==null?0:d*30;
+    box.classList.toggle('inconnu',d==null);
+    for(const g of box.querySelectorAll('.pivot'))g.style.transform=`rotate(${-ang}deg)`;
+    for(const g of box.querySelectorAll('.roue'))g.style.transform=`rotate(${ang*4}deg)`;
+    const caps=box.querySelectorAll('figcaption'),cote_=d==null?L('cote_nr'):d===0?L('milieu'):L(d<0?'babord':'tribord');
+    if(nr){caps[0].textContent=L('h_roue')+' · '+cote_;caps[1].textContent=L(safr===2?'safrans2':'safran1')+(marche?' · '+L('pashel'):'')}
+    else caps[0].textContent=(franche?L('h_franche'):L('safran1'))+' · '+cote_+(marche?' · '+L('pashel'):'');
+    const pas=box.querySelector('.pas');pas.style.display=marche?'':'none';
+    if(marche){const y=safr===1?62:74,x=70+marche*34;pas.firstChild.setAttribute('d',`M${70+marche*8} ${y+22}H${x}V${y+16}L${x+marche*14} ${y+24}L${x} ${y+32}V${y+26}H${70+marche*8}Z`)}
   }
   /* petit levier à côté de chaque étape */
   const vignette=(m,i)=>{const v=motDe(m,i);if(!v)return'';const d=position(v,1),a=d*AMP[v[1]||''];
@@ -38890,7 +38943,7 @@ const MNV=(()=>{
     if(a==='vhf'){if(window.VHF||typeof VHF!=='undefined')VHF.open();return}
     if(a==='aide'){openHelp();return}
     if(a==='mob'){openHelp('ref','mob');return}
-    if(a==='boat'){const[k,x]=v.split(':');setBoat(k,x===''?null:x==='true'?true:x==='false'?false:k==='saf'?+x:x);render(true);return}
+    if(a==='boat'){const[k,x]=v.split(':');setBoat(k,x===''?null:x==='true'?true:x==='false'?false:k==='saf'||k==='roues'?+x:x);render(true);return}
     if(a==='seuilsR'){ST.seuils={};save();render(true);return}
     if(a.startsWith('ed')){edAction(a,v);return}
     /* réponses aux questions (questions rapides et éditeur) ; sur écran large, les propositions affichées sont alors périmées */
