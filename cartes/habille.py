@@ -71,7 +71,10 @@ def lire(chemin, bbox):
     emprise = box(*bbox)
     with open(chemin, encoding="utf-8") as f:
         for ligne in f:
-            o = json.loads(ligne.lstrip("\x1e"))
+            ligne = ligne.strip("\x1e \r\n")
+            if not ligne:   # extrait sans rien dans l'emprise : enregistrement vide
+                continue
+            o = json.loads(ligne)
             t = o.get("properties") or {}
             c = classe(t, o["geometry"]["type"])
             if c is None:

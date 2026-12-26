@@ -82,3 +82,4 @@ jobs:
           fi
 # relance des zones manquantes (les zones déjà publiées sont sautées)
 # relance : Hébrides (bande de largeur nulle)
+# relance : lignes vides des extraits OpenStreetMap
