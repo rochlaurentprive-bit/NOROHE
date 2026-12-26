@@ -2947,6 +2947,7 @@ h2,h3,h4{font-weight:800!important}
     <label class="tg"><span>Courants (modèle CMEMS, si inclus dans ta clé)</span><input type="checkbox" id="rCur"></label>
     <label class="tg"><span>Éviter la terre et les hauts-fonds</span><input type="checkbox" id="rtAvoid" checked></label>
     <label class="tg"><span>Respecter les rails de navigation</span><input type="checkbox" id="rtTss" checked></label>
+    <label class="tg"><span>Respecter le balisage (cardinales, chenaux)</span><input type="checkbox" id="rtMarks" checked></label>
     </div>
     <div class="mut" id="rtMaskSt"></div>
     <div class="row" style="margin-top:12px"><button class="b" id="rGo">Calculer 3 routages</button><button class="b sec" id="rUpd">Mettre à jour (ma position, maintenant)</button></div>
@@ -4511,6 +4512,11 @@ Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage
 Le routage ignore ici la terre et les hauts-fonds : vérifie le tracé sur la carte officielle.|De routering houdt hier geen rekening met land en ondiepten: controleer de route op de officiële kaart.|Routing ignores land and shoals here: check the route on the official chart.|Das Routing ignoriert hier Land und Untiefen: Route auf der amtlichen Karte prüfen.|Aquí la ruta ignora tierra y bajos: compruébala en la carta oficial.
 Évitement désactivé : le routage ignore la terre et les hauts-fonds, vérifie le tracé sur la carte officielle.|Vermijden uitgeschakeld: de routering negeert land en ondiepten, controleer de route op de officiële kaart.|Avoidance disabled: routing ignores land and shoals, check the route on the official chart.|Meiden deaktiviert: Das Routing ignoriert Land und Untiefen, Route auf der amtlichen Karte prüfen.|Evitación desactivada: la ruta ignora tierra y bajos, compruébala en la carta oficial.
 Respecter les rails de navigation|Verkeersscheidingsstelsels respecteren|Respect traffic separation schemes|Verkehrstrennungsgebiete beachten|Respetar los dispositivos de separación de tráfico
+Respecter le balisage (cardinales, chenaux)|Betonning respecteren (kardinalen, vaargeulen)|Respect the buoyage (cardinals, channels)|Betonnung beachten (Kardinalzeichen, Fahrwasser)|Respetar el balizamiento (cardinales, canales)
+Respect du balisage désactivé : vérifie de quel côté passer chaque marque.|Betonning niet gevolgd: controleer aan welke kant je elk teken passeert.|Buoyage rules off: check which side to pass each mark.|Betonnung nicht beachtet: prüfe, an welcher Seite jedes Zeichen zu passieren ist.|Balizamiento desactivado: comprueba por qué lado pasar cada marca.
+Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.|Betonning niet gecontroleerd (offline of dienst niet beschikbaar): controleer de officiële kaart.|Buoyage not checked (offline or service unavailable): check the official chart.|Betonnung nicht geprüft (offline oder Dienst nicht erreichbar): amtliche Karte prüfen.|Balizamiento no comprobado (sin conexión o servicio no disponible): consulta la carta oficial.
+Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.|OpenStreetMap-betonning meegenomen (kardinalen, vaargeulen, losliggende gevaren): indicatief, controleer de officiële kaart.|OpenStreetMap buoyage taken into account (cardinals, channels, isolated dangers): indicative, check the official chart.|OpenStreetMap-Betonnung berücksichtigt (Kardinalzeichen, Fahrwasser, Einzelgefahren): nur Anhaltspunkt, amtliche Karte prüfen.|Balizamiento de OpenStreetMap tenido en cuenta (cardinales, canales, peligros aislados): orientativo, consulta la carta oficial.
+Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.|De betonning kan op dit traject niet worden gevolgd: route zonder deze regel berekend, controleer elk teken voordat je haar volgt.|The buoyage cannot be respected on this passage: route computed without that rule, check every mark before following it.|Die Betonnung kann hier nicht eingehalten werden: Route ohne diese Regel berechnet, vor dem Befahren jedes Zeichen prüfen.|No se puede respetar el balizamiento en este trayecto: ruta calculada sin esa regla, comprueba cada marca antes de seguirla.
 Rails de navigation…|Verkeersscheidingsstelsels…|Traffic separation schemes…|Verkehrstrennungsgebiete…|Dispositivos de separación…
 Règles des rails désactivées : vérifie toi-même les traversées.|Regels voor verkeersscheiding uitgeschakeld: controleer zelf de oversteken.|Separation scheme rules off: check the crossings yourself.|Regeln für Verkehrstrennung aus: Querungen selbst prüfen.|Reglas de separación desactivadas: comprueba tú los cruces.
 Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.|Verkeersscheiding niet gecontroleerd (offline of dienst niet beschikbaar): controleer de officiële kaart.|Separation schemes not checked (offline or service unavailable): check the official chart.|Verkehrstrennung nicht geprüft (offline oder Dienst nicht erreichbar): amtliche Karte prüfen.|Separación de tráfico no comprobada (sin conexión o servicio no disponible): consulta la carta oficial.
@@ -17182,6 +17188,38 @@ function rtTssTouches(T,path){
     if(T.lines.some(g=>rtCross(a,b,g.a,g.b)))return true}
   return false;
 }
+/* Balisage (système AISM région A ou B : on ne se fie pas à la couleur), fonctions pures.
+   marks : [{lat,lon,type:'port'|'stbd'|'north'|'south'|'east'|'west'|'danger'}].
+   Cardinale : on passe du côté qu'elle nomme. Latérales en vis-à-vis (≤ 0,5 NM) : elles bordent un chenal, on ne passe pas juste à l'extérieur. Danger isolé : on s'en écarte.
+   Cela interdit de passer du mauvais côté d'une marque ; cela ne trace pas à lui seul la route dans un chenal. */
+function rtMarkZones(marks){
+  const Z=[],M=marks||[],cell=new Map(),key=(la,lo)=>Math.floor(la*50)+','+Math.floor(lo*30);
+  M.forEach(m=>{const k=key(m.lat,m.lon);(cell.get(k)||cell.set(k,[]).get(k)).push(m)});
+  const near=m=>{const out=[],i=Math.floor(m.lat*50),j=Math.floor(m.lon*30);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)out.push(...(cell.get((i+a)+','+(j+b))||[]));return out};
+  const DIR={north:[0,-1],south:[0,1],east:[-1,0],west:[1,0]}; // vecteur (est, nord) vers le côté interdit
+  for(const m of M){
+    if(DIR[m.type])Z.push({lat:m.lat,lon:m.lon,r:0.25,u:DIR[m.type],why:'cardinale'});
+    else if(m.type==='danger')Z.push({lat:m.lat,lon:m.lon,r:0.08,u:null,why:'danger'});
+    else if(m.type==='port'||m.type==='stbd'){
+      const k=Math.cos(m.lat*D2R);let best=null,bd=0.5;
+      for(const o of near(m)){if(o.type!==(m.type==='port'?'stbd':'port'))continue;const d=hav(m,o);if(d<bd&&d>0.01){bd=d;best=o}}
+      if(best){const x=(m.lon-best.lon)*60*k,y=(m.lat-best.lat)*60,L=Math.hypot(x,y)||1;Z.push({lat:m.lat,lon:m.lon,r:0.2,u:[x/L,y/L],why:'chenal'})}
+    }
+  }
+  return Z;
+}
+const rtMarkHit=(z,p)=>{const x=(p.lon-z.lon)*60*Math.cos(z.lat*D2R),y=(p.lat-z.lat)*60,d=Math.hypot(x,y);return d<z.r&&(!z.u||x*z.u[0]+y*z.u[1]>d*0.5)};
+// f(a,b) : vrai si le segment passe du mauvais côté d'une marque. free : départ, arrivée, vias (tolérance 0,3 NM)
+function rtMarkBlocker(Z,free){
+  const near=p=>(free||[]).some(q=>hav(p,q)<0.3);
+  return(a,b)=>{
+    const la0=Math.min(a.lat,b.lat)-0.006,la1=Math.max(a.lat,b.lat)+0.006,lo0=Math.min(a.lon,b.lon)-0.01,lo1=Math.max(a.lon,b.lon)+0.01;
+    const C=Z.filter(z=>z.lat>=la0&&z.lat<=la1&&z.lon>=lo0&&z.lon<=lo1);if(!C.length)return false;
+    const n=Math.max(1,Math.ceil(hav(a,b)/0.04));
+    for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(C.some(z=>rtMarkHit(z,p))&&!near(p))return true}
+    return false;
+  };
+}
 function routeLeg(A,B,t0,V,smp,o){
   const blk=o.blocked||(o.mask?rtMaskBlocker(o.mask,[A,B]):null);
   const total=hav(A,B),est=total/Math.max(1,V*0.8),tss=o.tss?o.tss:null;
@@ -18016,17 +18054,20 @@ async function rtGetMask(pts,prog){
 }
 /* Rails : lus dans OpenStreetMap / OpenSeaMap pour la zone du trajet, gardés sur l'appareil. null = non vérifiables (hors ligne, service indisponible). */
 async function rtGetTss(pts,prog){
-  if(cfg.rtTss===false)return{off:true,T:null};
+  const offT=cfg.rtTss===false,offM=cfg.rtMarks===false;if(offT&&offM)return{off:true,offM:true,T:null,Z:null};
   const bb=bboxOf(pts),key=[bb.s,bb.w,bb.n,bb.e].map(x=>x.toFixed(2)).join(',');
-  let C={};try{C=JSON.parse(localStorage.getItem('rtTss')||'{}')}catch(e){}
+  let C={};try{C=JSON.parse(localStorage.getItem('rtTss2')||'{}')}catch(e){}
   let F=C[key]&&NOW()-C[key].at<30*864e5?C[key].F:null;
   if(!F){prog&&prog(tr('Rails de navigation…'));
-    try{const j=await ovRace(`[out:json][timeout:20];way["seamark:type"~"^separation_(lane|zone|line)$"](${key});out tags geom;`,[],{each:12000,total:20000});
-      F=(j.elements||[]).filter(e=>e.geometry&&e.geometry.length>1).map(e=>{const P=e.geometry.map(g=>[+g.lat.toFixed(5),+g.lon.toFixed(5)]),z=P[0],w=P[P.length-1];return{y:e.tags['seamark:type'].slice(11),p:P,c:z[0]===w[0]&&z[1]===w[1]?1:0}});
-      C[key]={at:NOW(),F};const K=Object.keys(C).sort((a,b)=>C[b].at-C[a].at).slice(0,6),D2={};K.forEach(k=>D2[k]=C[k]);try{localStorage.setItem('rtTss',JSON.stringify(D2))}catch(e){}
+    try{const j=await ovRace(`[out:json][timeout:20];(way["seamark:type"~"^separation_(lane|zone|line)$"](${key});node["seamark:type"~"^(buoy|beacon)_(lateral|cardinal|isolated_danger)$"](${key}););out tags geom;`,[],{each:12000,total:20000});
+      F=(j.elements||[]).map(e=>{if(e.type==='node'){const t=e.tags||{},y=t['seamark:type']||'',c=t['seamark:'+y+':category']||'';const m=/isolated/.test(y)?'danger':/cardinal/.test(y)?c:c==='port'?'port':c==='starboard'?'stbd':'';return/^(port|stbd|north|south|east|west|danger)$/.test(m)?{y:'m',m,p:[[+e.lat.toFixed(5),+e.lon.toFixed(5)]]}:null}
+        if(!e.geometry||e.geometry.length<2)return null;const P=e.geometry.map(g=>[+g.lat.toFixed(5),+g.lon.toFixed(5)]),z=P[0],w=P[P.length-1];return{y:e.tags['seamark:type'].slice(11),p:P,c:z[0]===w[0]&&z[1]===w[1]?1:0}}).filter(Boolean);
+      C[key]={at:NOW(),F};const K=Object.keys(C).sort((a,b)=>C[b].at-C[a].at).slice(0,6),D2={};K.forEach(k=>D2[k]=C[k]);try{localStorage.setItem('rtTss2',JSON.stringify(D2))}catch(e){}
     }catch(e){F=C[key]?C[key].F:null}}
-  if(!F)return{T:null};
-  return{T:rtTssBuild(F.map(f=>({type:f.y,closed:!!f.c,pts:f.p.map(q=>({lat:q[0],lon:q[1]}))})))};
+  if(!F)return{T:null,Z:null,off:offT,offM};
+  return{off:offT,offM,
+    T:offT?null:rtTssBuild(F.filter(f=>f.y!=='m').map(f=>({type:f.y,closed:!!f.c,pts:f.p.map(q=>({lat:q[0],lon:q[1]}))}))),
+    Z:offM?null:rtMarkZones(F.filter(f=>f.y==='m').map(f=>({type:f.m,lat:f.p[0][0],lon:f.p[0][1]})))};
 }
 async function computePlan(force){
   const st={set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v}};
@@ -18059,15 +18100,21 @@ async function computePlan(force){
     const RS=await rtGetTss(pts,m=>{st.textContent=m}),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
     if(RS.off)common.push('Règles des rails désactivées : vérifie toi-même les traversées.');
     else if(!RS.T)common.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
-    const defs=[{...STRATS[0],o:{motorBelow:motor,blocked,tss}},{...STRATS[1],o:{motorBelow:motor,maxTws:maxW,maxHs:maxH,blocked,tss}},{...STRATS[2],o:{motorBelow:0,blocked,tss}}];
+    const mk=RS.Z&&RS.Z.length?rtMarkBlocker(RS.Z,pts):null,blk0=blocked;
+    if(RS.offM)common.push('Respect du balisage désactivé : vérifie de quel côté passer chaque marque.');
+    else if(!RS.Z)common.push('Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.');
+    else if(mk)common.push('Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.');
+    const both=mk?Object.assign((a,b)=>(!!blk0&&blk0(a,b))||mk(a,b),{depthAt:blk0&&blk0.depthAt}):blk0;
+    const defs=[{...STRATS[0],o:{motorBelow:motor,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}];
     const routes=[];
     for(const d of defs){
       st.textContent=`Calcul du routage « ${d.name} »…`;await new Promise(r=>setTimeout(r,30));
       let res=routeAll(pts,t0,V,smp,d.o),w=[];
-      if(res.error&&d.id==='sail'){res=routeAll(pts,t0,V,smp,{motorBelow:3,blocked,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
-      if(res.error&&tss){res=routeAll(pts,t0,V,smp,{...d.o,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
+      if(res.error&&d.id==='sail'){res=routeAll(pts,t0,V,smp,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
+      if(res.error&&mk){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
+      if(res.error&&tss){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
-      if(blocked){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
+      if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
       const shoals=MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
       if(RS.T&&RS.T.n&&rtTssTouches(RS.T,res.path))w.push('La route traverse ou suit un rail : sous 20 m ou à la voile, tu ne dois pas gêner les navires du rail (règle 10). Veille AIS et VHF, vérifie la carte officielle.');
       if(res.relaxed)w.push(`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
@@ -18316,12 +18363,13 @@ function rtWatch(){
   if(reason&&!RTW.shown)rtBan('⚠️ '+esc(reason),'<button class="b" data-rtb="go" style="min-height:44px">'+esc(tr('Recalculer depuis ma position'))+'</button><button class="b sec" data-rtb="later" style="min-height:44px">'+esc(tr('Plus tard'))+'</button>');
 }
 setInterval(()=>{try{rtWatch()}catch(e){}},10000);
+$('#rtMarks').onchange=e=>{cfg.rtMarks=e.target.checked;saveCfg()};
 $('#rtTss').onchange=e=>{cfg.rtTss=e.target.checked;saveCfg()};
 $('#rtAvoid').onchange=e=>{cfg.rtAvoid=e.target.checked;saveCfg();RTM.state='idle';rtMaskUi();if(!cfg.rtAvoid){RTM.state='off';rtMaskUi()}};
 $('#rtDraft').onchange=e=>{cfg.draft=Math.max(0,+e.target.value||0)||1.8;saveCfg();e.target.value=cfg.draft;const o=document.getElementById('sTdDraft');if(o)o.value=cfg.draft};
 $('#rtMargin').onchange=e=>{cfg.rtMargin=Math.max(0,+e.target.value||0);saveCfg()};
 $('#rtRecalc').onchange=e=>{cfg.rtRecalc=e.target.checked;saveCfg();if(!cfg.rtRecalc)rtBanHide()};
-function rtFill(){$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
+function rtFill(){$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
 GOX.push(v=>{if(v==='route'||v==='set')rtFill()});rtFill();
 
 /* ---------- Route tracée sur la carte : départ, arrivée, étapes déplaçables au doigt ---------- */
