@@ -1,0 +1,39 @@
+name: Essai des relevés 1 m (canaux de la zone 3)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/essai-rws1m.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ZONE: 3-belgique-zelande
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool gdal-bin
+      - run: pip install -q numpy tifffile imagecodecs 'shapely>=2'
+      - name: Eaux des canaux (OpenStreetMap)
+        run: |
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 30 -o nl.pbf https://download.geofabrik.de/europe/netherlands/zeeland-latest.osm.pbf \
+            || curl -sSfL --retry 3 --retry-all-errors --retry-delay 20 -o nl.pbf https://download.openstreetmap.fr/extracts/europe/netherlands/zeeland-latest.osm.pbf
+          osmium tags-filter nl.pbf -o utile.pbf wr/natural=water wr/waterway=riverbank w/waterway=canal
+          osmium export utile.pbf -f geojsonseq -o eaux.geojsonseq
+      - name: Remplir les canaux et regrouper
+        run: |
+          mkdir sortie && cd sortie
+          gh release download cartes-monde -R "$GITHUB_REPOSITORY" -p ${ZONE}_standard.norohe.mbtiles
+          python - <<'EOF'
+          import os, sys
+          sys.path.insert(0, '../cartes')
+          import paquets_outil, rws1m
+          z = os.environ['ZONE']
+          parts = paquets_outil.ouvre(f'{z}_standard.norohe.mbtiles')
+          assert rws1m.main(parts[0], '../eaux.geojsonseq'), 'aucune maille remplie'
+          paquets_outil.paquet(parts, f'{z}-essai_standard.norohe.mbtiles')
+          EOF
+          gh release upload cartes-monde ${ZONE}-essai_standard.norohe.mbtiles -R "$GITHUB_REPOSITORY" --clobber
