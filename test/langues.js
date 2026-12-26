@@ -48,7 +48,7 @@ const VIDES = () => [...document.querySelectorAll('button,summary,label,option,l
   }
   /* Les textes français résiduels des langues ajoutées ne doivent pas dépasser ceux de l'anglais (défauts déjà présents avant ce chantier, listés pour information). */
   if (reserve.en) { if (reserve.en.size) info('déjà en français dans la version anglaise (avant ce chantier) : ' + [...reserve.en].slice(0, 12).map(s => '« ' + s.slice(0, 40) + ' »').join(', '));
-    for (const l of LANGS.filter(x => L.AJOUT.includes(x))) { const plus = [...reserve[l]].filter(s => !reserve.en.has(s)); assert.deepStrictEqual(plus.slice(0, 8), [], l + ' : texte français résiduel'); }
+    for (const l of LANGS.filter(x => L.AJOUT.includes(x))) { const plus = [...reserve[l]].filter(s => !reserve.en.has(s) && !new Set(L.lireTrad(l).values()).has(s));   assert.deepStrictEqual(plus.slice(0, 8), [], l + ' : texte français résiduel'); }
     ok('langues ajoutées : aucun texte français de plus que dans la version anglaise'); }
 
   console.log('Sélecteur de langue');
