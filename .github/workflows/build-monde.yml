@@ -19,7 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: z
-        run: echo "zones=$(jq -c keys_unsorted cartes/zones-monde.json)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/cartes-monde" --jq .id)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq '.[].name' > publies.txt
+          echo "zones=$(python3 -c '
+          import json
+          p = set(open("publies.txt").read().split())
+          f = json.load(open("cartes/reconstruire.json"))
+          print(json.dumps([z for z in json.load(open("cartes/zones-monde.json")) if z in f or z + "_standard.norohe.mbtiles" not in p]))')" >> "$GITHUB_OUTPUT"
       - name: Créer la release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,22 +52,14 @@ jobs:
       STYLES: standard
     steps:
       - uses: actions/checkout@v4
-      - id: deja
-        name: Déjà publiée ?
-        run: |
-          n=$(gh release view cartes-monde -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -c "^${{ matrix.zone }}_standard\.norohe\.mbtiles$" || true)
-          echo "oui=$([ "$n" = 1 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
-      - if: steps.deja.outputs.oui != '1'
-        run: |
+      - run: |
           sudo apt-get update -q && sudo apt-get install -yq fonts-dejavu-core
           pip install -q numpy pillow requests tifffile imagecodecs shapely pyshp pyproj
           mkdir -p "$RUNNER_TEMP/cote" && cd "$RUNNER_TEMP/cote"
           curl -sSfL --retry 4 -o cote.zip https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip
           unzip -q cote.zip
-      - if: steps.deja.outputs.oui != '1'
-        run: python cartes/fabrique.py ${{ matrix.zone }} sortie "$RUNNER_TEMP/cote/land-polygons-split-4326/land_polygons.shp"
+      - run: python cartes/fabrique.py ${{ matrix.zone }} sortie "$RUNNER_TEMP/cote/land-polygons-split-4326/land_polygons.shp"
       - name: Regrouper et publier
-        if: steps.deja.outputs.oui != '1'
         run: |
           python3 - <<'PY'
           import glob, os, subprocess, sys
@@ -72,5 +73,12 @@ jobs:
               paquet(parts, out)
               subprocess.run(['gh', 'release', 'upload', 'cartes-monde', out, '--clobber'], check=True)
           PY
+      - name: Ajouter le fond terrestre
+        run: |
+          if python3 -c 'import json,sys; sys.exit(0 if json.load(open("cartes/zones-monde.json"))["${{ matrix.zone }}"].get("balisage", True) else 1)'; then
+            sudo apt-get install -yq osmium-tool
+            mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
+            python "$GITHUB_WORKSPACE/cartes/refonte.py" ${{ matrix.zone }}
+          fi
 # relance des zones manquantes (les zones déjà publiées sont sautées)
 # relance : Hébrides (bande de largeur nulle)
