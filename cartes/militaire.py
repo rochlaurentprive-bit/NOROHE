@@ -73,7 +73,10 @@ def main(chemin, bbox):
         o, s, e, h = kiel.bounds
         r = overpass_q(f'way["waterway"="canal"]["name"~"^Nord-Ostsee-Kanal"]({s},{o},{h},{e});out geom;')
         lignes = [shapely.LineString([(q["lon"], q["lat"]) for q in w["geometry"]]) for w in r if len(w.get("geometry", [])) > 1]
-        axe = shapely.line_merge(shapely.union_all(lignes))
+        # entre les écluses de Brunsbüttel et de Kiel-Holtenau seulement : l'axe OpenStreetMap déborde dans l'Elbe et le fjord
+        axe = shapely.line_merge(shapely.union_all(lignes)).intersection(box(9.148, 53.898, 10.140, 55))
+        if axe.geom_type == "MultiLineString":
+            axe = shapely.line_merge(axe)
         for ouest, morceau in ((True, axe.intersection(box(9, 53, 9.87, 55))), (False, axe.intersection(box(9.87, 53, 10.3, 55)))):
             for g in getattr(morceau, "geoms", [morceau]):
                 g = g.intersection(zone)
