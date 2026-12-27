@@ -7452,3 +7452,6 @@ _ZVmGH	⚠️ Kun hjelp til beslutninger. Rutingen unngår land og dybder mindre
 fEQcQ7	“SEELONCE MAYDAY”: bare stasjonen i nød og den som koordinerer snakker. “SEELONCE FEENEE” (slutt på taushet) eller “PRUDONCE” (delvis gjenopptakelse): nødsituasjonen er over.
 piqk6t	Hver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
 uFtbQi	Rutingen er en beslutningsstøtte: den bygger på varsler som tar feil, og kjenner verken alle farer, forbudte områder, trafikkseparasjonssystemer, vindparker, militære områder eller fiskefelt. Sjekk hver rute i et offisielt kart og les navigasjonsvarslene (AVURNAV/NAVTEX).
+l49s02	{1} dag av {2} har brukt mer enn det som ble produsert (underskudd som må dekkes av motoren eller landstrøm).
+NguFkk	Forbruk
+wNgj_l	Dybder lest fra kartene dine (rutenett ≈ {1} m): dybder < {2} m unngås, merkede leder følges nær avgang, delmål og ankomst (motor hvis vinden ikke tillater det). Tidevann er ikke tatt med, sluser og broer håndteres ikke: kontroller ruten mot bøyene og det offisielle kartet.

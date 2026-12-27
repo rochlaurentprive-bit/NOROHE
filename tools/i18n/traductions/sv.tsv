@@ -7452,3 +7452,6 @@ _ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare 
 fEQcQ7	”SEELONCE MAYDAY”: bara stationen i nöd och den som leder får tala. ”SEELONCE FEENEE” (tystnaden slut) eller ”PRUDONCE” (delvis återupptagen trafik): nödläget är över.
 piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
+l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
+NguFkk	Förbr.
+wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.

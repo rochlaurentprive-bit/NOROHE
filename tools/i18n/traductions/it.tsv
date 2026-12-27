@@ -7453,3 +7453,6 @@ fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che 
 knTZVP	Energia
 piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
+l49s02	{1} giorno su {2} ha consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
+NguFkk	Cons.
+wNgj_l	Fondali letti dalle tue carte (maglia ≈ {1} m): fondali < {2} m evitati, canali segnalati seguiti vicino a partenza, tappe e arrivo (motore se il vento non lo permette). Marea non considerata, chiuse e ponti non gestiti: controlla il tracciato con le boe e la carta ufficiale.
