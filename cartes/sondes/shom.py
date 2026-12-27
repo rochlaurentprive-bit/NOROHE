@@ -1,22 +1,24 @@
-"""Recense les fonds ouverts du Shom (Licence ouverte) : catalogue public, titres, emprises, liens de téléchargement."""
-import html, json, re, sys, urllib.parse, urllib.request as u
+"""Télécharge des fonds ouverts du Shom (Licence ouverte 2.0) et range les petits lots dans la branche de travail donnees-shom."""
+import os, re, subprocess, sys, urllib.request as u
 UA = {"User-Agent": "NOROHE-cartes/1.0 (github.com/rochlaurentprive-bit/Sailing-Live-Logbook)"}
-def g(x): return u.urlopen(u.Request(x, headers=UA), timeout=90).read().decode("utf-8", "replace")
-D = sys.argv[1]; out = {}
-B = "https://services.data.shom.fr/geonetwork/srv/fre/csw?service=CSW&version=2.0.2&request=GetRecords&resultType=results&typeNames=csw:Record&elementSetName=full&outputSchema=http://www.isotc211.org/2005/gmd&constraintLanguage=CQL_TEXT&constraint_language_version=1.1.0&maxRecords=50"
-for mot in ("MNT", "Litto3D", "L3D", "topo-bathym"):
-    p = 1
-    while p < 2000:
-        try: t = g(B + "&startPosition=%d&constraint=" % p + urllib.parse.quote("AnyText like '%" + mot + "%'"))
-        except Exception as e: print(mot, p, "erreur", e, flush=True); break
-        r = re.findall(r"<gmd:MD_Metadata.*?</gmd:MD_Metadata>", t, re.S); n = re.search(r'numberOfRecordsMatched="(\d+)"', t)
-        print(mot, p, len(r), n and n[1], "" if r else t[:200], flush=True)
-        for x in r:
-            i = re.search(r"<gmd:fileIdentifier[^>]*>\s*(?:<[^>]*>)?\s*([^<\s][^<]*)<", x)
-            if not i: print("fiche sans identifiant", repr(x[:300])); continue
-            i = i[1].strip(); ti = re.search(r"<gmd:title>.*?>([^<\s][^<]*)<", x, re.S)
-            out[i] = {"t": html.unescape(ti[1]) if ti else "", "b": re.findall(r"<gco:Decimal>([^<]+)<", x)[:4], "l": "uverte" in x,
-                      "u": sorted({html.unescape(q) for q in re.findall(r"<gmd:URL>([^<]+)<", x) if re.search(r"telechargement|\.7z|\.zip", q)})}
-        if not r or not n or p + 50 > int(n[1]): break
-        p += 50
-json.dump(out, open(D + "/catalogue.json", "w"), ensure_ascii=False, indent=0); print(len(out), "fiches")
+D = sys.argv[1]; R = "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/"
+L = [("MNT_COTIER_GNB_PAPI_SM_20m_PACK_DL", "MNT_COTIER_GNB_PAPI_SM_20m_PACK_DL", "MNT_COTIER_GOLFE_NORMAND_BRETON_PAPI_PBMA"),
+     ("MNT_COTIER_PORT_SM_PAPI_SM_5m_PACK_DL", "MNT_COTIER_PORT_SM_PAPI_SM_5m_PACK_DL", "MNT_COTIER_PORT_SAINT_MALO_PAPI_PBMA"),
+     ("MNT_ATL100m_HOMONIM_PACK_DL", "MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA", "MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA"),
+     ("MNT_COTIER_DETROIT_PDC_TANDEM_20m_PACK_DL", "MNT_COTIER_DETROIT_PAS_DE_CALAIS_TANDEM_PBMA", "MNT_COTIER_DETROIT_PAS_DE_CALAIS_TANDEM_PBMA"),
+     ("MNT_COTIER_PORT_BSM_TANDEM_10m_PACK_DL", "MNT_COTIER_PORT_BOULOGNE_TANDEM_PBMA", "MNT_COTIER_PORT_BOULOGNE_TANDEM_PBMA")]
+L += [("L3D_MAR_NHDF_2016_2018_PACK_DL", p, p) for p in ["L3D_MAR_NHDF_2016_2018_PREPAQUET_0340_6970"]]
+def get(x): return u.urlopen(u.Request(x, headers=UA), timeout=180)
+for g in ("", "MNT_COTIER_DETROIT_PDC_TANDEM_20m_PACK_DL", "L3D_MAR_NHDF_2016_2018_PACK_DL"):
+    try: t = get("https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup" + ("/" + g if g else "")).read(4000000).decode("utf-8", "replace"); print("GROUPE", g, len(t), sorted(set(re.findall(r"[\w.-]*(?:NHDF|PDC|BSM|HOMONIM|_SM_|GNB|PAPI|TANDEM)[\w.-]*", t)))[:60], t[:300].replace("\n", " "), flush=True)
+    except Exception as e: print("GROUPE", g, "refus", e, flush=True)
+for g, p, f in L:
+    x = R + g + "/prepackage/" + p + "/file/" + f + ".7z"
+    try:
+        n = os.path.join(D, f + ".7z")
+        with get(x) as r, open(n, "wb") as w:
+            while b := r.read(1 << 20): w.write(b)
+        s = os.path.getsize(n); print("RECU", f, s, open(n, "rb").read(6), flush=True)
+        print("CONTENU", subprocess.run(["7z", "l", n], capture_output=True, text=True).stdout[-1500:], flush=True)
+        if s > 95e6: os.remove(n); print("trop gros pour la branche", f)
+    except Exception as e: print("REFUS", f, e, flush=True)
