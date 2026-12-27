@@ -94,14 +94,15 @@
 
 /* a text and its scene: one block, centred on the column of the menu */
 .moment .wrap{width:min(100% - 1.6rem,1320px);display:flex;flex-direction:row;justify-content:center;align-items:center;gap:clamp(1.5rem,4vw,4rem)}
-.moment .wrap>.mtxt{flex:1 1 20rem;max-width:34rem;min-width:0}
+.moment .wrap>.mtxt{flex:1 0 min(24rem,38%);max-width:34rem;min-width:0}
 .moment .wrap>figure{flex:0 1 var(--sw,700px);width:auto;max-width:var(--sw,700px);min-width:0;margin:0}
 .moment.stacked .wrap{flex-direction:column;gap:1rem}
 .moment.stacked .wrap>.mtxt{flex:none;max-width:52rem;text-align:center}
 .moment.stacked .wrap>.mtxt p{margin-inline:auto;max-width:44rem}
 .moment.stacked .wrap>figure{flex:none;width:min(100%,var(--sw,1000px));max-width:100%}
+.moment .mtxt h2{font-size:clamp(1.6rem,2.9vw,2.6rem)}
+@media (max-width:860px){.moment .wrap{flex-direction:column;align-items:stretch}.moment .mtxt h2{font-size:clamp(1.6rem,6vw,2.3rem)}.moment .wrap>.mtxt{flex:none;max-width:none;order:0}.moment .wrap>figure{flex:none;width:min(100%,var(--sw,700px));max-width:100%;margin-inline:auto}}
 @media (min-width:1600px) and (min-height:760px){.moment .mtxt h2{font-size:3.3rem}.moment .mtxt p{font-size:1.25rem;max-width:34rem}}
-@media (max-width:860px){.moment .wrap{flex-direction:column;align-items:stretch}.moment .wrap>.mtxt{flex:none;max-width:none;order:0}.moment .wrap>figure{flex:none;width:min(100%,var(--sw,700px));max-width:100%;margin-inline:auto}}
 .sc-energy{--sw:560px}
 @media (min-width:900px){
 .sc-energy{--sw:clamp(640px,calc((100vh - 6rem - 320px) * 2.2),1320px)}
