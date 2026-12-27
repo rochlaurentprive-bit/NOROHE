@@ -3030,6 +3030,9 @@ h2,h3,h4{font-weight:800!important}
     <label class="tg rx"><span>Éviter la terre et les hauts-fonds</span><input type="checkbox" id="rtAvoid" checked></label>
     <label class="tg rx"><span>Respecter les rails de navigation</span><input type="checkbox" id="rtTss" checked></label>
     <label class="tg rx"><span>Respecter le balisage (cardinales, chenaux)</span><input type="checkbox" id="rtMarks" checked></label>
+    <label class="tg rx"><span>Éviter les zones interdites ou réglementées</span><input type="checkbox" id="rtItd" checked></label>
+    <label class="tg rx"><span>Éviter les mouillages de navires</span><input type="checkbox" id="rtAnc" checked></label>
+    <label class="tg rx"><span>Éviter les zones d’exercice militaire</span><input type="checkbox" id="rtMil"></label>
     </div>
     <div class="mut" id="rtMaskSt"></div>
     <div class="row" style="margin-top:12px"><button class="b" id="rGo">Calculer 3 routages</button><button class="b sec rx" id="rUpd">Mettre à jour (ma position, maintenant)</button><button class="b hide" id="rSee">Voir sur la carte</button></div>
@@ -58416,6 +58419,13 @@ Fonds et chenaux lus dans tes cartes installées. Marée non prise en compte.|Di
 Pas de carte NOROHE sur ce trajet : fonds lus à grande maille (environ 1 NM), chenaux non suivis.|Geen NOROHE-kaart op dit traject: diepten op een grof raster (ongeveer 1 NM), geulen niet gevolgd.|No NOROHE chart on this route: depths read on a coarse grid (about 1 NM), channels not followed.|Keine NOROHE-Karte auf dieser Strecke: Tiefen aus grobem Raster (etwa 1 NM), Fahrwasser nicht verfolgt.|Sin carta NOROHE en este trayecto: fondos en malla gruesa (alrededor de 1 NM), canales no seguidos.
 🔶 Départ calculé sans respecter toutes les règles (balisage, rails) : contrôle la route avant de la suivre.|🔶 Vertrek berekend zonder alle regels te volgen (betonning, verkeersbanen): controleer de route voor je ze volgt.|🔶 Departure computed without meeting every rule (buoyage, traffic lanes): check the route before following it.|🔶 Abfahrt berechnet, ohne alle Regeln einzuhalten (Betonnung, Verkehrstrennung): Route vor dem Befolgen prüfen.|🔶 Salida calculada sin respetar todas las reglas (balizamiento, vías de tráfico): comprueba la ruta antes de seguirla.
 Certains trajets passent encore sur des fonds trop faibles, souvent près du départ ou de l’arrivée : calcule la route de ce départ pour les voir en rouge.|Sommige trajecten gaan nog over te ondiep water, vaak bij vertrek of aankomst: bereken de route van dat vertrek om ze in het rood te zien.|Some routes still cross water that is too shallow, often near the start or the arrival: compute the route for that departure to see it in red.|Manche Strecken führen noch über zu flaches Wasser, oft nahe Start oder Ziel: Berechne die Route dieser Abfahrt, um es rot zu sehen.|Algunos trayectos pasan aún por fondos insuficientes, a menudo cerca de la salida o la llegada: calcula la ruta de esa salida para verlos en rojo.
+Éviter les zones interdites ou réglementées|Verboden of beperkte gebieden vermijden|Avoid prohibited or restricted areas|Verbotene oder beschränkte Gebiete meiden|Evitar zonas prohibidas o reguladas
+Éviter les mouillages de navires|Ankergebieden voor schepen vermijden|Avoid ship anchorages|Schiffsankerplätze meiden|Evitar los fondeaderos de buques
+Éviter les zones d’exercice militaire|Militaire oefengebieden vermijden|Avoid military exercise areas|Militärische Übungsgebiete meiden|Evitar zonas de ejercicios militares
+La route traverse une zone interdite ou réglementée, faute d’autre passage ou parce que le chenal balisé y passe : vérifie les conditions d’accès.|De route kruist een verboden of beperkt gebied, bij gebrek aan een andere doorgang of omdat de betonde geul er doorheen loopt: controleer de toegangsvoorwaarden.|The route crosses a prohibited or restricted area, for lack of another way or because the buoyed channel runs through it: check the access conditions.|Die Route quert ein verbotenes oder beschränktes Gebiet, weil es keinen anderen Weg gibt oder das betonnte Fahrwasser hindurchführt: Zugangsbedingungen prüfen.|La ruta cruza una zona prohibida o regulada, por falta de otro paso o porque el canal balizado la atraviesa: comprueba las condiciones de acceso.
+La route traverse un mouillage de navires, faute d’autre passage ou parce que le chenal balisé y passe : veille accrue.|De route kruist een ankergebied voor schepen, bij gebrek aan een andere doorgang of omdat de betonde geul er doorheen loopt: extra uitkijk.|The route crosses a ship anchorage, for lack of another way or because the buoyed channel runs through it: keep a sharp lookout.|Die Route quert einen Schiffsankerplatz, weil es keinen anderen Weg gibt oder das betonnte Fahrwasser hindurchführt: verstärkt Ausguck halten.|La ruta cruza un fondeadero de buques, por falta de otro paso o porque el canal balizado lo atraviesa: extrema la vigilancia.
+La route traverse une zone d’exercice militaire, faute d’autre passage : consulte les avis aux navigateurs.|De route kruist een militair oefengebied, bij gebrek aan een andere doorgang: raadpleeg de berichten aan zeevarenden.|The route crosses a military exercise area, for lack of another way: check the notices to mariners.|Die Route quert ein militärisches Übungsgebiet, weil es keinen anderen Weg gibt: Nachrichten für Seefahrer prüfen.|La ruta cruza una zona de ejercicios militares, por falta de otro paso: consulta los avisos a los navegantes.
+Zones interdites et mouillages non vérifiés : ils sont lus dans les cartes NOROHE, et aucune ne couvre ce trajet.|Verboden gebieden en ankergebieden niet gecontroleerd: ze worden uit de NOROHE-kaarten gelezen en geen enkele dekt dit traject.|Prohibited areas and anchorages not checked: they are read from NOROHE charts, and none covers this route.|Verbotene Gebiete und Ankerplätze nicht geprüft: Sie werden aus NOROHE-Karten gelesen, und keine deckt diese Strecke ab.|Zonas prohibidas y fondeaderos no comprobados: se leen en las cartas NOROHE y ninguna cubre este trayecto.
 🔎 Comparer les départs|🔎 Vertrektijden vergelijken|🔎 Compare departures|🔎 Abfahrten vergleichen|🔎 Comparar salidas
 Calculer le routage avec ce départ|Routering berekenen met dit vertrek|Compute the route with this departure|Route mit dieser Abfahrt berechnen|Calcular la ruta con esta salida
 Départ|Vertrek|Departure|Abfahrt|Salida
@@ -64470,7 +64480,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.6-c';
+const APP_VERSION='4.1',APP_BUILD='41.7';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -69462,6 +69472,33 @@ function rtAttrait(M,T,Z,pts){
   for(const z of Z){const d=z.r/60,v=z.why==='éolienne'?8:z.why==='chenal'?2:4;autour(z.lat-d,z.lat+d,z.lon-d/k,z.lon+d/k,(q,la,lo)=>{if(pen[q]<v&&rtMarkHit(z,{lat:la,lon:lo}))pen[q]=v})}
   return{ch,pen};
 }
+/* Zones à éviter : nature d'un objet « zone » des cartes. 1 mouillage de navires, 2 entrée interdite ou réglementée, 4 exercices militaires, 0 rien.
+   Les mouillages pour petits bateaux ne sont pas évités. */
+function rtZoneType(t){
+  const y=t['seamark:type']||'',c=t['seamark:'+y+':category']||'',r=t['seamark:'+y+':restriction']||'',e=r+';'+c;
+  if(y==='anchorage'||y==='anchor_berth')return/small_craft/.test(c)?0:1;
+  const mil=y==='military_area'||y==='restricted_area'&&/military|firing|minefield/.test(c);
+  if((y==='restricted_area'||mil)&&/(^|;)(no_entry|entry_prohibited|to_be_avoided)(;|$)/.test(e))return 2;
+  if(mil)return 4;   // champ de tir à accès réglementé : on passe selon l'horaire ou après contact VHF, donc choix à part
+  if(y==='restricted_area'&&/(^|;)restricted_entry(;|$)/.test(e))return 2;
+  return 0;
+}
+/* Z = [{t, l:[[[lon,lat],…],…]}] peintes sur la grille M ; une zone qui contient un des points du trajet est laissée de côté (on part d'un mouillage, on y arrive). Rend un tableau de bits par maille, ou null. */
+function rtZonesGrille(M,Z,pts){
+  const R=M.rows,C=M.cols,out=new Uint8Array(R*C);let n=0;
+  for(const z of Z){
+    const dedans=p=>{let f=false;for(const l of z.l)for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i];if((a[1]>p.lat)!==(b[1]>p.lat)&&p.lon<(b[0]-a[0])*(p.lat-a[1])/(b[1]-a[1])+a[0])f=!f}return f};
+    const ferme=z.l.some(l=>l.length>3&&Math.abs(l[0][0]-l[l.length-1][0])<1e-6&&Math.abs(l[0][1]-l[l.length-1][1])<1e-6);if(!ferme||pts.some(dedans))continue;
+    let s=90,h=-90;for(const l of z.l)for(const q of l){if(q[1]<s)s=q[1];if(q[1]>h)h=q[1]}
+    for(let i=Math.max(0,Math.floor((s-M.bb.s)/M.dLa));i<=Math.min(R-1,Math.ceil((h-M.bb.s)/M.dLa));i++){const la=M.bb.s+i*M.dLa,x=[];
+      for(const l of z.l)for(let k=1;k<l.length;k++){const a=l[k-1],b=l[k];if((a[1]>la)!==(b[1]>la))x.push((b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])}
+      x.sort((a,b)=>a-b);
+      for(let k=0;k+1<x.length;k+=2)for(let j=Math.max(0,Math.round((x[k]-M.bb.w)/M.dLo));j<=Math.min(C-1,Math.round((x[k+1]-M.bb.w)/M.dLo));j++){out[i*C+j]|=z.t;n++}}}
+  return n?out:null;
+}
+/* natures de zones traversées par une route (bits) */
+function rtZonesVues(M,G,path){let v=0;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(hav(a,b)/M.cellNM));
+    for(let k=0;k<=n;k++){const x=Math.round((a.lat+(b.lat-a.lat)*k/n-M.bb.s)/M.dLa),y=Math.round((a.lon+(b.lon-a.lon)*k/n-M.bb.w)/M.dLo);if(x>=0&&y>=0&&x<M.rows&&y<M.cols)v|=G[x*M.cols+y]}}return v}
 /* G : grille fine, M = rtMaskBuild(G,…), E = rtEcart(M), W = rtAttrait(…) ou null. Rend la liste des mailles de A à B, ou null. */
 function rtAStar(G,M,E,thr,A,B,W){
   const R=M.rows,C=M.cols,N=R*C,h=M.cellNM;
@@ -70663,6 +70700,8 @@ function rtSimpUi(){const e=$('#rSimp');if(!e)return;const adv=rtAv();$('#v-rout
 function rtCalcUi(){const e=$('#rCalc');if(e)e.value=STRATS.some(x=>x.id===cfg.rtCalc)?cfg.rtCalc:'all';$('#rGo').textContent=tr(rtCalcQ()==='all'?'Calculer 3 routages':'Calculer le routage');rtSimpUi();plcNoms()}
 /* source des prévisions : le même réglage que dans Réglages ; proposé ici dès qu'une clé Windy permet de choisir */
 function rtSrcUi(){const f=$('#rSrcF');if(!f)return;f.classList.toggle('hide',!cfg.kPoint);$('#rSrc').value=WXSRC.prov()}
+const rtZonesVoulues=()=>(cfg.rtAnc!==false?1:0)|(cfg.rtItd!==false?2:0)|(cfg.rtMil===true?4:0);
+const rtZonesMsg=v=>[[2,'La route traverse une zone interdite ou réglementée, faute d’autre passage ou parce que le chenal balisé y passe : vérifie les conditions d’accès.'],[1,'La route traverse un mouillage de navires, faute d’autre passage ou parce que le chenal balisé y passe : veille accrue.'],[4,'La route traverse une zone d’exercice militaire, faute d’autre passage : consulte les avis aux navigateurs.']].filter(x=>v&x[0]).map(x=>x[1]);
 /* Fonds fins des cartes installées, écart aux dangers et chenaux balisés : le même terrain pour « Calculer » et « Comparer les départs ».
    Rend {FIN, MF}, {saut:true} s'il faut reprendre avec les services en ligne, ou {msg} si aucun passage n'existe. */
 async function rtTerrain(pts,MK,seul,dire){
@@ -70675,11 +70714,17 @@ async function rtTerrain(pts,MK,seul,dire){
   let W=null;try{const K=(await MBT.objectsIn(T.bb)).map(rtObjet).filter(f=>f&&f.y==='m'),pos=f=>({lat:f.p[0][0],lon:f.p[0][1],type:f.m,nom:f.n}),bal=rtSur('rtMarks');
     const L=bal?K.filter(f=>f.m==='port'||f.m==='stbd').map(pos):[];
     W=rtAttrait(M,rtChenaux(L),rtMarkZones(K.filter(f=>bal||f.m==='wind').map(pos)),pts)}catch(e){try{rlog('routage','balisage des cartes : '+e.message)}catch(x){}}
+  /* zones à éviter : coût très fort hors des chenaux balisés (le chenal reste prioritaire), donc contournées sauf s'il n'y a pas d'autre passage */
+  let ZG=null;const zv=rtZonesVoulues();
+  if(zv)try{const b=T.bb,Z=[];for(const o of await MBT.objectsIn({s:b.s-1,n:b.n+1,w:b.w-1.5,e:b.e+1.5})){if(!o.geo)continue;let t=o._zt;if(t===undefined){try{t=rtZoneType(JSON.parse(o.tags))}catch(e){t=0}o._zt=t}if(!(t&zv))continue;try{Z.push({t,l:JSON.parse(o.geo)})}catch(e){}}
+    ZG=rtZonesGrille(M,Z,pts);if(ZG){W=W||{ch:new Uint8Array(T.v.length),pen:new Uint8Array(T.v.length)};for(let q=0;q<ZG.length;q++)if(ZG[q])W.pen[q]=Math.max(W.pen[q],ZG[q]&6?40:10)}}catch(e){ZG=null;try{rlog('routage','zones à éviter : '+e.message)}catch(x){}}
   const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0),off:0.8/M.cellNM+1,D:E};
   for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i],W);
     if(!c)return{msg:'Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).'};
     guide.push(rtSections(M,E,c,pts[i-1],pts[i],W));if(MF&&MF.touche)return{saut:true};await new Promise(r=>setTimeout(r,0))}
-  const FIN={G:T,guide,M2,blocked:rtMaskBlocker(M,pts,0.2)};FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo);
+  const base=rtMaskBlocker(M,pts,0.2),FIN={G:T,guide,M2,ZG,blocked:base};
+  if(ZG){const ch=W.ch,zb=rtMaskBlocker({...M,bad:Uint8Array.from(ZG,(z,q)=>z&&!ch[q]?1:0),D:null},[],0);FIN.blocked=(a,b)=>base(a,b)||zb(a,b)}
+  FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo);
   return{FIN,MF};
 }
 async function computePlan(force){
@@ -70725,6 +70770,7 @@ async function computePlan(force){
     else if(MK.on&&!FIN)common.push("Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.");
     if(FIN)depthNote=`Fonds lus dans tes cartes (maille ≈ ${Math.round(FIN.G.cellNM*1852)} m) : fonds < ${MK.thr.toFixed(1)} m évités, chenaux balisés suivis près du départ, des étapes et de l’arrivée (moteur si le vent ne permet pas). Marée non prise en compte, écluses et ponts non gérés : contrôle le tracé avec les bouées et la carte officielle.`;
     const RS=await rtGetTss(pts,m=>{st.textContent=m},seul),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
+    if(!FIN&&rtZonesVoulues())common.push('Zones interdites et mouillages non vérifiés : ils sont lus dans les cartes NOROHE, et aucune ne couvre ce trajet.');
     if(RS.off)common.push('Règles des rails désactivées : vérifie toi-même les traversées.');
     else if(!RS.T)common.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
     const eol=RS.W&&RS.W.length?rtMarkBlocker(RS.W,pts):null;
@@ -70764,6 +70810,7 @@ async function computePlan(force){
       if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(FIN?`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (fonds de tes cartes, à vérifier).`:`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
       const shoals=FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
       if(res.force)w.push('Une partie du trajet au large n’a pas pu respecter toutes les règles (balisage, rails, éoliennes) : contrôle-la sur la carte avant de la suivre.');
+      if(FIN&&FIN.ZG)w.push(...rtZonesMsg(rtZonesVues(FIN.G,FIN.ZG,res.path)));
       if(FIN&&shoals.length)w.push('Attention : le tracé passe encore sur des fonds trop faibles (en rouge), près d’un point placé en eau peu profonde ou faute de meilleur passage. Ne le suis pas là sans vérifier.');
       if(RS.T&&RS.T.n&&rtTssTouches(RS.T,res.path))w.push('La route traverse ou suit un rail : sous 20 m ou à la voile, tu ne dois pas gêner les navires du rail (règle 10). Veille AIS et VHF, vérifie la carte officielle.');
       if(res.path.some(n=>n.rail))w.push('Chaque rail est traversé d’une traite, cap à angle droit du trafic comme le demande la règle 10. Le courant peut coucher la trace : garde le cap, ne corrige pas la dérive.');
@@ -71039,7 +71086,7 @@ function rtWatch(){
   if(reason&&!RTW.shown)rtBan('⚠️ '+esc(reason),'<button class="b" data-rtb="go" style="min-height:44px">'+esc(tr('Recalculer depuis ma position'))+'</button><button class="b sec" data-rtb="later" style="min-height:44px">'+esc(tr('Plus tard'))+'</button>');
 }
 setInterval(()=>{try{rtWatch()}catch(e){}},10000);
-$('#rtMarks').onchange=e=>{cfg.rtMarks=e.target.checked;saveCfg()};
+$('#rtMarks').onchange=e=>{cfg.rtMarks=e.target.checked;saveCfg()};for(const k of['rtItd','rtAnc','rtMil'])$('#'+k).onchange=e=>{cfg[k]=e.target.checked;saveCfg()};
 $('#rtTss').onchange=e=>{cfg.rtTss=e.target.checked;saveCfg()};
 $('#rtAvoid').onchange=e=>{cfg.rtAvoid=e.target.checked;saveCfg();RTM.state='idle';rtMaskUi();if(!cfg.rtAvoid){RTM.state='off';rtMaskUi()}};
 /* Profondeur de sécurité, réglage unique : tirant d'eau + marge sous la quille. L'ancienne « profondeur minimale » est reprise dans la marge. */
@@ -71053,7 +71100,7 @@ $('#rtDraft').onchange=e=>{cfg.draft=Math.max(0,+e.target.value||0)||1.8;cfg.dra
 $('#rtMargin').onchange=e=>{cfg.rtMargin=Math.max(0,+e.target.value||0);saveCfg();safeSum()};
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.safeGo'))return;go('set');const d=document.querySelector('details[data-g="boat"]');d.open=true;setTimeout(()=>{$('#safeFs').scrollIntoView({block:'center'});$('#rtDraft').focus({preventScroll:true})},80)});
 $('#rtRecalc').onchange=e=>{cfg.rtRecalc=e.target.checked;saveCfg();if(!cfg.rtRecalc)rtBanHide()};
-function rtFill(){setTimeout(safeSum,0);$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
+function rtFill(){setTimeout(safeSum,0);$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtItd').checked=cfg.rtItd!==false;$('#rtAnc').checked=cfg.rtAnc!==false;$('#rtMil').checked=cfg.rtMil===true;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
 GOX.push(v=>{if(v==='route'||v==='set')rtFill()});rtFill();
 
 /* ---------- Route tracée sur la carte : départ, arrivée, étapes déplaçables au doigt ---------- */
@@ -78713,11 +78760,12 @@ async function computeWindow(){
         if(res.error){rows.push({t0,err:res.error});continue}
         const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH);
         const fond=(FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):[]).length>0;
-        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond});
+        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond,zones:FIN&&FIN.ZG?rtZonesVues(FIN.G,FIN.ZG,res.path):0});
       }
       if(!reprise)break;
     }
     if(rows.some(r=>r.moins))notes.push('🔶 Départ calculé sans respecter toutes les règles (balisage, rails) : contrôle la route avant de la suivre.');
+    notes.push(...rtZonesMsg(rows.reduce((v,r)=>v|(r.zones||0),0)));
     if(rows.some(r=>r.fond))notes.push('Certains trajets passent encore sur des fonds trop faibles, souvent près du départ ou de l’arrivée : calcule la route de ce départ pour les voir en rouge.');
     const ok=rows.filter(r=>r.hours!=null);
     if(!ok.length){st.textContent=(rows.find(r=>r.err)||{}).err||'Aucun départ calculable (hors de l\'horizon des prévisions).';return}
