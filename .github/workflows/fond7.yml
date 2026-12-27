@@ -1,0 +1,20 @@
+name: Fond terrestre des eaux intérieures (essai)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['cartes/fond7.py']
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -yq osmium-tool >/dev/null && pip install -q numpy pillow requests tifffile imagecodecs 'shapely>=2' pyshp pyproj scipy
+      - run: |
+          mkdir "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
+          curl -sSfL --retry 4 -o cote.zip https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip && unzip -q cote.zip && rm cote.zip
+          python3 "$GITHUB_WORKSPACE/cartes/fond7.py" "$PWD/land-polygons-split-4326/land_polygons.shp"

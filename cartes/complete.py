@@ -1,7 +1,7 @@
 """Compléments d'une carte publiée : zones militaires, canal de Kiel, relevés fins de la mer.
 Usage : python3 complete.py <zone> [essai]   (répertoire vide ; « essai » publie sous un autre nom)"""
 import json, os, sqlite3, subprocess, sys, time
-import amers_zone, eaux_closes, fins_mer, ienc, militaire
+import amers_zone, eaux_closes, estran, fins_mer, ienc, militaire
 from paquets_outil import ouvre, paquet
 
 ici = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +21,10 @@ def main(zone, essai):
         fins += ienc.main(next(n for n in noms if "_profondeurs_" in n))
     if zone[:2] in ("4-", "7-"):
         fins += eaux_closes.main(next(n for n in noms if "_profondeurs" in n))
+    if not zone.startswith("7-"):
+        alt = estran.main(next(n for n in noms if "_profondeurs_" in n)); fins += alt
+    else:
+        alt = 0
     if not plus and not fins:
         print("rien à ajouter, carte laissée telle quelle"); return
     paquet(noms, nom)
@@ -30,7 +34,7 @@ def main(zone, essai):
     assert a.keys() == b.keys()
     for k in a:
         if "_profondeurs" in k and fins:
-            assert (b[k][2] >= a[k][2] or zone[:2] in ("4-", "7-")) and b[k][3:] == a[k][3:] and b[k][:2] == a[k][:2], (k, a[k], b[k])
+            assert (b[k][2] >= a[k][2] or alt or zone[:2] in ("4-", "7-")) and b[k][3:] == a[k][3:] and b[k][:2] == a[k][:2], (k, a[k], b[k])
         else:
             assert b[k] == (a[k][0] + (plus if "_zones_" in k else 0),) + a[k][1:], (k, a[k], b[k], plus)
     print("taille", os.path.getsize("avant.pkg") // 1000000, "->", os.path.getsize(nom) // 1000000, "Mo", flush=True)
