@@ -2,33 +2,16 @@ name: Sonde VHF
 on:
   push:
     branches: [cartes-marines]
-    paths: ['.github/workflows/sonde-vhf.yml']
+    paths: ['cartes/vhf_sonde.py']
 permissions:
-  contents: read
+  contents: write
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          cat > s.py <<'P'
-          import json,urllib.request as u
-          A="https://www.vaarweginformatie.nl/wfswms/dataservice/1.4"
-          def g(p):
-              r=u.Request(A+p,headers={"User-Agent":"NOROHE","Accept":"application/json"});return json.load(u.urlopen(r,timeout=60))
-          try: gen=g("/geogeneration")
-          except Exception as e: print("gen",e); gen={}
-          print(json.dumps(gen)[:300]); G=gen.get("GeoGeneration") or gen.get("geoGeneration") or 0
-          for t in ("vtssector","vtssubsector","radiocallinpoint","vtscenter","lock","bridge","harbour","chamber"):
-              out=[];o=0
-              try:
-                  while True:
-                      j=g(f"/{G}/{t}?offset={o}&count=100");L=j.get("Result",[]);out+=L;o+=len(L)
-                      if not L or o>=j.get("TotalCount",0):break
-              except Exception as e: print(t,"ERR",e)
-              print("==",t,len(out)); json.dump(out,open(t+".json","w"))
-              for x in out[:3]: print(json.dumps(x)[:700])
-          P
-          python3 s.py
-      - uses: actions/upload-artifact@v4
-        with: {name: vhf, path: "*.json"}
+          mkdir /tmp/d && python3 cartes/vhf_sonde.py /tmp/d
+          cd /tmp/d && git init -q && git checkout -q -b donnees-vhf && git add . && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Canaux VHF : données brutes"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-vhf
