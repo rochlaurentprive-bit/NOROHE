@@ -248,6 +248,25 @@
     fb.forEach(function (b) { b.addEventListener('click', function () { filter(b.getAttribute('data-f')); }); });
   }
 
+  /* an anchor stays on target while pictures and videos above it take their place; any gesture of the visitor stops it */
+  (function () {
+    var stop = null;
+    function follow(id) {
+      var el = id && document.getElementById(id); if (!el) return; if (stop) stop();
+      var on = true, last = null, still = 0, end = Date.now() + 6000, ev = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+      stop = function () { on = false; ev.forEach(function (e) { removeEventListener(e, stop); }); };
+      setTimeout(function () { if (on) ev.forEach(function (e) { addEventListener(e, stop, { passive: true }); }); }, 60);
+      (function look() {
+        if (!on || Date.now() > end) { stop(); return; }
+        var y = window.scrollY, pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        if (y === last) still++; else still = 0; last = y;
+        if (still > 2 && Math.abs(el.getBoundingClientRect().top - pad) > 24 && Math.ceil(y + innerHeight) < document.documentElement.scrollHeight - 2) { el.scrollIntoView({ behavior: 'auto', block: 'start' }); still = 0; }
+        setTimeout(look, 110);
+      })();
+    }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname && a.hash.length > 1) follow(decodeURIComponent(a.hash.slice(1))); });
+    if (location.hash.length > 1) follow(decodeURIComponent(location.hash.slice(1)));
+  })();
   /* videos: listed in media/videos.json once they exist. Nothing shows, and nothing loads, before that.
      Names: <slot>-<lang>.mp4 (preferred) or <slot>.mp4, with an optional poster of the same name in .webp */
   var slots = all('[data-video]');

@@ -66,20 +66,21 @@
     var setA = function () { var a = +r2.value; o2.textContent = a + '°'; show2('tilt' + a); watts(tilt, D.tilt[(90 - a) / 15]); };
     r2.addEventListener('input', setA); setA();
   }
-  /* 2 bis. « Optimiser » : des panneaux pendants au meilleur angle */
+  /* 2 bis. « Optimiser » : la vue 3D de l'appli tourne, les panneaux se relèvent ; une ligne de T toutes les 0,2 s de film : W, W, angle moyen */
   var op = $('#sol-opt');
   if (op) {
-    var W = [[17,6],[23,6],[29,6],[35,6],[41,7],[46,7],[51,7],[56,7],[60,7],[64,7],[67,28],[70,30],[72,33],[74,35],[75,36],[76,38],[76,39]], show5 = stage($('.sol-stage', op), names('opt', [90,85,80,75,70,65,60,55,50,45,40,35,30,25,20,15,10])), go = $('[data-opt]', op), oo = $('output', op), k = 0, t5 = 0, fr = lang === 'fr';
-    var setK = function (n) {
-      k = n; var a = 90 - n * 5; show5('opt' + a); watts(op, W[n]);
-      oo.textContent = n === 0 ? (fr ? 'pendants, 90°' : 'hanging, 90°') : n === W.length - 1 ? (fr ? 'optimisés, 10°' : 'optimised, 10°') : a + '°';
-      go.textContent = n === W.length - 1 ? (fr ? '↺ Recommencer' : '↺ Start again') : (fr ? '⚡ Optimiser' : '⚡ Optimise');
+    var T = [[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,90],[6,6,88],[8,7,86],[13,11,82],[19,17,78],[25,23,73],[33,29,67],[40,36,61],[47,42,54],[54,49,48],[60,54,41],[65,59,35],[68,64,29],[71,67,24],[73,69,19],[74,71,15],[75,72,12],[75,73,10]], vid = $('video', op), go = $('[data-opt]', op), oo = $('output', op), fr = lang === 'fr', raf = 0, joue = false;
+    var maj = function () {
+      var n = Math.min(T.length - 1, Math.floor(vid.currentTime / .2)), r = T[n], fin = n === T.length - 1; watts(op, [r[0], r[1]]);
+      oo.textContent = r[2] >= 90 ? (fr ? 'pendants, 90°' : 'hanging, 90°') : fin ? (fr ? 'optimisés' : 'optimised') : r[2] + '°';
+      go.textContent = vid.ended ? (fr ? '↺ Recommencer' : '↺ Start again') : (fr ? '⚡ Optimiser' : '⚡ Optimise');
     };
-    var run = function () { clearInterval(t5); if (still) { setK(W.length - 1); return; } t5 = setInterval(function () { if (k >= W.length - 1) { clearInterval(t5); return; } setK(k + 1); }, 220); };
-    go.addEventListener('click', function () { if (k === W.length - 1) { clearInterval(t5); setK(0); } else run(); });
-    watts(op, W[0]);
+    var suit = function () { maj(); if (!vid.paused && !vid.ended) raf = requestAnimationFrame(suit); };
+    var run = function () { joue = true; vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    vid.addEventListener('play', suit); vid.addEventListener('ended', maj); vid.addEventListener('seeked', maj);
+    go.addEventListener('click', run); watts(op, [T[0][0], T[0][1]]);
     if (!still && 'IntersectionObserver' in window) {
-      var io5 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { setTimeout(function () { if (k === 0) run(); }, 1400); io5.disconnect(); } }, { threshold: 0.6 });
+      var io5 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io5.disconnect(); if (!joue) run(); } }, { threshold: 0.6 });
       io5.observe($('.sol-stage', op));
     }
   }

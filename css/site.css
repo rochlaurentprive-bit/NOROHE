@@ -1048,3 +1048,6 @@ h1,h2{hyphens:manual}
 .tile.t7,.tile.t8{grid-column:span 3}.tile.t8{background:linear-gradient(160deg,#1b557f,#0d2a44)}
 @media (max-width:820px){.tile.t7,.tile.t8{grid-column:auto;min-height:390px}}
 .andmore{margin:2rem 0 1rem;text-align:center}.andmore a{display:inline-flex;gap:.7rem;align-items:center;padding:.9rem 1.5rem;border-radius:999px;background:#E8742A;color:#0A1D2E;font-weight:800;font-size:1.1rem;text-decoration:none}.andmore a:hover{background:#f2b134}.andmore i{font-style:normal}
+
+/* the film keeps its place before it loads, so that #download and the other anchors land where they should */
+.film .slot:empty{aspect-ratio:9/16;width:min(100%,380px);margin-inline:auto}
