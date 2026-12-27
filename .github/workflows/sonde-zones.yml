@@ -1,0 +1,40 @@
+name: Sonde des zones militaires et de pêche
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/sonde-zones.yml']
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in ows.emodnet-humanactivities.eu; do
+            curl -sSL --max-time 90 "https://$h/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities" -o cap.xml || true
+            python3 - <<'P'
+          import re
+          s=open('cap.xml',encoding='utf-8',errors='replace').read()
+          for m in re.findall(r'<FeatureType.*?</FeatureType>',s,re.S):
+              n=re.search(r'<Name>(.*?)</Name>',m)[1]
+              if re.search('milit|fish|aqua|anchor|shell|muni|dredg',n,re.I):print('COUCHE',n,'|',(re.search(r'<Title>(.*?)</Title>',m)or['',''])[1],'|',(re.search(r'<Abstract>(.*?)</Abstract>',m,re.S)or['',''])[1][:500].replace('\n',' '))
+          P
+            for l in militaryareas militaryareaspoint militaryareaspolygon; do
+              curl -sSL --max-time 90 "https://$h/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:$l&outputFormat=application/json" -o $l.json || true
+              python3 - $l <<'P'
+          import json,sys,collections
+          try:d=json.load(open(sys.argv[1]+'.json'))
+          except Exception as e:print('ECHEC',sys.argv[1],open(sys.argv[1]+'.json',errors='replace').read()[:200]);sys.exit()
+          F=d['features'];print('JEU',sys.argv[1],len(F),d.get('crs'));print(json.dumps(F[0]['properties'],ensure_ascii=False))
+          print(collections.Counter(f['properties'].get('country') for f in F));print(collections.Counter((f['geometry']or{}).get('type') for f in F))
+          for f in F[::max(1,len(F)//12)]:print('EX',json.dumps(f['properties'],ensure_ascii=False)[:400])
+          P
+            done
+          done
+          for b in "46,-6,52,3" "50,2,56,9" "42,2,46,14"; do
+            curl -sS --max-time 180 --data-urlencode "data=[out:json][timeout:150];(nwr[military~\"^(danger_area|range|training_area|exercise_area)$\"]($b);nwr[\"seamark:type\"~\"^(military_area|fishing_facility|fishing_ground|anchorage|marine_farm|seagrass)$\"]($b);nwr[\"seamark:restricted_area:restriction\"~\"fishing|trawling|anchoring\"]($b););out tags center;" https://overpass-api.de/api/interpreter -o o.json
+            python3 - "$b" <<'P'
+          import json,sys,collections
+          try:E=json.load(open('o.json'))['elements']
+          except Exception as e:print('OSM echec',e);sys.exit()
+          print('OSM',sys.argv[1],collections.Counter((e['type'],e['tags'].get('seamark:type'),e['tags'].get('military'),e['tags'].get('seamark:restricted_area:restriction')) for e in E).most_common(25))
+          P
+          done
