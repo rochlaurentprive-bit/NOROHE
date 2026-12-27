@@ -1,0 +1,14 @@
+/* scenes shared by /features, /new and /routing */
+.sdday .plate{aspect-ratio:712/821;background:#0b2338}.sdimgs{position:absolute;inset:0}.sdimgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.sdimgs img.on,.sdimgs img:first-child{opacity:1}
+.sdday .hud{position:absolute;left:3%;top:8%;padding:.5rem .9rem;border-radius:14px;background:linear-gradient(160deg,rgba(18,56,88,.95),rgba(5,22,38,.95));border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sdday .hud small{display:block;font-size:.95rem;font-weight:700;color:#cfdde6}.sdday .hud b{font:800 1.5rem/1.2 var(--sans);color:#ffd98a}
+.sdbar{position:absolute;left:4%;right:4%;bottom:3%;height:15%;display:flex;gap:3px;align-items:flex-end;padding:.5rem .6rem;border-radius:12px;background:rgba(5,22,38,.82)}.sdbar i{flex:1;background:rgba(242,177,52,.42);border-radius:3px 3px 0 0;transition:background .3s}.sdbar i.on{background:#f2b134;box-shadow:0 0 12px rgba(242,177,52,.8)}
+.sc-day{--sw:clamp(270px,calc((100vh - 6rem - 110px) * .867),560px)}
+.sc-iso .hud b.v-pct{min-width:4.2rem;display:block;text-align:center}
+.step>figure.scene{width:100%;margin:0}
+.featgo{display:inline-flex;gap:.6rem;margin-top:1.1rem;font-weight:800;text-decoration:none}.featgo i{font-style:normal}
+.feat .moment{border-top:1px solid var(--line)}
+.featmini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.featmini a{display:block;height:100%;padding:1.2rem 1.3rem;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#123a5c,#0b2238);color:var(--light);text-decoration:none}.featmini a:hover{border-color:var(--sky)}.featmini b{display:block;font-size:1.15rem;margin-bottom:.35rem}.featmini span{color:#c4d5e0}
+.featvid video{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 34px 60px -28px rgba(0,0,0,.85)}
+.rtfollow ul{margin:1rem 0 0;padding-left:1.2rem}.rtfollow li{margin:.55rem 0}
