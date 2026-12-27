@@ -1,0 +1,36 @@
+name: Sonde 2
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/sonde-de2.yml']
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: |
+          set +e
+          t(){ curl -sSL --connect-timeout 20 --max-time 45 -r 0-3000000 -A "Mozilla/5.0" -o x -w "HOTE %{http_code} %{size_download} %{time_total}s $1\n" "$1" 2>&1 | tail -1; }
+          t https://www.kuestendaten.de/media/zdm/portaltideelbe/Allgemeine_Informationen/Archiv/GIS/DGM-W_Unterelbe_2022_1x1m/DGM-W_Unterelbe_2022_geotiff_2x2m.zip
+          t https://via.bund.de/wsv/inspire/download/el/1191_km0_20.zip
+          t https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json
+          t https://downloads.emodnet-bathymetry.eu/high_resolution/1850_weser_a1.emo.zip
+          t https://cdn.proj.org/nl_nsgi_nllat2018.tif
+          t https://downloads.rijkswaterstaatdata.nl/bodemhoogte_20mtr.zip
+          t https://downloads.rijkswaterstaatdata.nl/bodemhoogte_20mtr/bodemhoogte_20mtr.tif
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q gdal-bin >/dev/null 2>&1; pip -q install netCDF4 numpy
+          curl -sSLO https://cdn.proj.org/nl_nsgi_nllat2018.tif; curl -sSLO https://cdn.proj.org/nl_nsgi_nlgeo2018.tif
+          for f in nl_nsgi_nllat2018.tif nl_nsgi_nlgeo2018.tif; do gdalinfo $f | grep -E "Size|Origin|Pixel|TYPE|NoData|Descr" | sed "s/^/GRILLE $f /"; for p in "3.55 51.44" "4.75 52.97" "5.2 53.2" "6.4 53.45" "4.0 51.55"; do echo "PT $f $p $(gdallocationinfo -valonly -b 1 -wgs84 $f $p)"; done; done
+          curl -sSL "https://geo.rijkswaterstaat.nl/services/ogc/gdr/bodemhoogte_20mtr/ows?service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=bodemhoogte_20mtr__bodemhoogte_20mtr" | grep -oE "<gml:(lowerCorner|upperCorner|offsetVector|low|high)[^>]*>[^<]*" | sed 's/^/WCS /'
+          for u in 1850_elbe2016_1-export-cdi-linear 1850_elbe2016_2-export-cdi-linear 1850_elbe2016_3-export-cdi-linear 1850_elbe2016_4-export-cdi-linear 1850_elbe2016_5-export-cdi-linear 1850_elbe2016_6-export-cdi-linear 1850_elbe2016_7-export-cdi-linear 1850_weser_a1 1850_weser_c3 1850_jade_v2_1 1850_jade_v2_7 1850_jade_v2_8; do
+            curl -sSfL --max-time 200 -o z.zip https://downloads.emodnet-bathymetry.eu/high_resolution/$u.emo.zip || { echo "EMO absent $u"; continue; }
+            rm -rf d; mkdir d; unzip -q -o z.zip -d d; ls -la z.zip d | sed "s/^/EMO $u /"
+            python3 - $u <<'P'
+          import netCDF4,glob,sys,numpy as np
+          for f in glob.glob('d/**/*.nc',recursive=True):
+              d=netCDF4.Dataset(f);v=[k for k,x in d.variables.items() if x.ndim==2]
+              lo,la=d['lon'][:],d['lat'][:] if 'lon' in d.variables else (None,None)
+              print('NC',sys.argv[1],f,{k:len(x) for k,x in d.dimensions.items()},float(lo.min()),float(lo.max()),float(la.min()),float(la.max()),v)
+              x=d[[k for k in v if 'elev' in k.lower() or 'mean' in k.lower() or 'depth' in k.lower()][0]];s=np.ma.compressed(x[::50,::50]);print('NC   ',x.name,np.percentile(s,[1,10,50,90,99]) if len(s) else 'vide',{a:str(d.getncattr(a))[:80] for a in d.ncattrs() if 'vert' in a.lower() or 'datum' in a.lower()},{a:str(x.getncattr(a))[:80] for a in x.ncattrs()})
+          P
+          done
