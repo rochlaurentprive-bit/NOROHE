@@ -31,7 +31,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool gdal-bin
       - run: pip install -q numpy pillow requests tifffile imagecodecs 'shapely>=2' pyshp pyproj
       - name: Habiller et republier
         run: |
@@ -40,3 +40,5 @@ jobs:
           case "${{ matrix.zone }}" in 7-*|*-traversee) exit 0;; esac
           mkdir -p "$RUNNER_TEMP/a" && cd "$RUNNER_TEMP/a"
           python "$GITHUB_WORKSPACE/cartes/amers_zone.py" ${{ matrix.zone }}
+          mkdir -p "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c"
+          python "$GITHUB_WORKSPACE/cartes/complete.py" ${{ matrix.zone }}

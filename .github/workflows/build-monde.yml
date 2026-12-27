@@ -77,11 +77,13 @@ jobs:
       - name: Ajouter le fond terrestre
         run: |
           if python3 -c 'import json,sys; sys.exit(0 if json.load(open("cartes/zones-monde.json"))["${{ matrix.zone }}"].get("balisage", True) else 1)'; then
-            sudo apt-get install -yq osmium-tool
+            sudo apt-get install -yq osmium-tool gdal-bin
             mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
             python "$GITHUB_WORKSPACE/cartes/refonte.py" ${{ matrix.zone }}
             mkdir -p "$RUNNER_TEMP/a" && cd "$RUNNER_TEMP/a"
             python "$GITHUB_WORKSPACE/cartes/amers_zone.py" ${{ matrix.zone }}
+            mkdir -p "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c"
+            python "$GITHUB_WORKSPACE/cartes/complete.py" ${{ matrix.zone }}
           fi
 # relance des zones manquantes (les zones déjà publiées sont sautées)
 # relance : Hébrides (bande de largeur nulle)
