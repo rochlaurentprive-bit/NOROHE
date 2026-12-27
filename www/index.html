@@ -2443,6 +2443,7 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 #rtBusy{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:70;width:min(320px,calc(100% - 32px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px;border-radius:22px;background:var(--card);border:2px solid var(--acc);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center;color:var(--tx)}
 #rtBusy i,.rtrun::before{content:"";display:inline-block;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:rtspin .9s linear infinite}
 #rtBusy i{width:52px;height:52px;border-width:6px;color:var(--acc)}
+#rtBusyBar{width:100%;height:8px;border-radius:4px;background:var(--line);overflow:hidden}#rtBusy #rtBusyBar i{display:block;width:0;height:100%;border:0;border-radius:0;animation:none;background:var(--acc)}#rtBusyPc{font-size:20px}
 #rtBusy b{font-size:17px}#rtBusy span{font-size:13px;color:var(--mut);min-height:1.3em}
 .rtrun::before{width:14px;height:14px;margin-right:8px;vertical-align:-2px}
 @keyframes rtspin{to{transform:rotate(360deg)}}
@@ -17418,11 +17419,17 @@ const rtCross=(a,b,c,d)=>{const s=(p,q,r)=>(q.lon-p.lon)*(r.lat-p.lat)-(q.lat-p.
 // f(a,b,hdg) : vrai si le segment enfreint la règle. free : départ, arrivée, vias (tolérance 0,5 NM)
 function rtTssBlocker(T,free){
   const near=p=>(free||[]).some(q=>hav(p,q)<0.5);
+  const cadre=(P,m)=>{let s=90,w=180,n=-90,e=-180;for(const p of P){s=Math.min(s,p.lat);n=Math.max(n,p.lat);w=Math.min(w,p.lon);e=Math.max(e,p.lon)}
+    const k=Math.max(.2,Math.cos(Math.max(Math.abs(s),Math.abs(n))*D2R));return[s-m/60,w-m/60/k,n+m/60,e+m/60/k]};
+  const BL=T.lanes.map(l=>cadre([l.a,l.b],l.w+.03*hav(l.a,l.b)+.1)),BG=T.lines.map(g=>cadre([g.a,g.b],.1)),BZ=T.zones.map(z=>cadre(z.P,.1));
   return(a,b,hdg)=>{
     const h=hdg!=null?hdg:bearing(a,b);
-    for(const g of T.lines){if(rtCross(a,b,g.a,g.b)){const d=rtDiff(h,g.brg);if((d<70||d>110)&&!near(a)&&!near(b))return true}}
+    const q=cadre([a,b],0),vu=B=>B[0]<=q[2]&&B[2]>=q[0]&&B[1]<=q[3]&&B[3]>=q[1];
+    const L={lanes:T.lanes.filter((x,i)=>vu(BL[i])),lines:T.lines.filter((x,i)=>vu(BG[i])),zones:T.zones.filter((x,i)=>vu(BZ[i]))};
+    if(!L.lanes.length&&!L.lines.length&&!L.zones.length)return false;
+    for(const g of L.lines){if(rtCross(a,b,g.a,g.b)){const d=rtDiff(h,g.brg);if((d<70||d>110)&&!near(a)&&!near(b))return true}}
     const n=Math.max(1,Math.ceil(hav(a,b)/0.2));
-    for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(rtTssAt(T,p,h)&&!near(p))return true}
+    for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(rtTssAt(L,p,h)&&!near(p))return true}
     return false;
   };
 }
@@ -17459,15 +17466,21 @@ const rtMarkHit=(z,p)=>{const x=(p.lon-z.lon)*60*Math.cos(z.lat*D2R),y=(p.lat-z.
 // f(a,b) : vrai si le segment passe du mauvais côté d'une marque. free : départ, arrivée, vias (tolérance 0,3 NM)
 function rtMarkBlocker(Z,free){
   const near=p=>(free||[]).some(q=>hav(p,q)<0.3);
+  const cases=new Map();for(const z of Z){const k=Math.floor(z.lat*20)+','+Math.floor(z.lon*12);(cases.get(k)||cases.set(k,[]).get(k)).push(z)}
   return(a,b)=>{
     const la0=Math.min(a.lat,b.lat)-0.006,la1=Math.max(a.lat,b.lat)+0.006,lo0=Math.min(a.lon,b.lon)-0.01,lo1=Math.max(a.lon,b.lon)+0.01;
-    const C=Z.filter(z=>z.lat>=la0&&z.lat<=la1&&z.lon>=lo0&&z.lon<=lo1);if(!C.length)return false;
+    const C=[];
+    for(let i=Math.floor(la0*20);i<=Math.floor(la1*20);i++)for(let j=Math.floor(lo0*12);j<=Math.floor(lo1*12);j++)for(const z of cases.get(i+','+j)||[])if(z.lat>=la0&&z.lat<=la1&&z.lon>=lo0&&z.lon<=lo1)C.push(z);
+    if(!C.length)return false;
     const n=Math.max(1,Math.ceil(hav(a,b)/0.04));
     for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(C.some(z=>rtMarkHit(z,p))&&!near(p))return true}
     return false;
   };
 }
-function routeLeg(A,B,t0,V,smp,o){
+const rtDrain=g=>{let r;while(!(r=g.next()).done);return r.value};
+function routeLeg(A,B,t0,V,smp,o){return rtDrain(routeLegG(A,B,t0,V,smp,o))}
+/* comme routeLeg, en rendant après chaque pas de temps la part du chemin déjà couverte (0 à 1) */
+function* routeLegG(A,B,t0,V,smp,o){
   const blk=o.blocked||(o.mask?rtMaskBlocker(o.mask,[A,B]):null);
   const total=hav(A,B),est=total/Math.max(1,V*0.8),tss=o.tss?o.tss:null;
   const dt=est<10?0.5:est<40?1:est<100?2:3, nHd=est<40?72:36, binW=est<10?2:1.5;
@@ -17496,25 +17509,33 @@ function routeLeg(A,B,t0,V,smp,o){
           if(sp>0.3&&dB<=sp*dt&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info,hdg:toB};continue}
         }
         const np={lat:n.lat+vy*dt/60,lon:n.lon+vx*dt/(60*Math.cos(n.lat*D2R)),t:n.t+dt*3600000,p:n,...info};
-        if(blk&&blk(n,np))continue;
-        if(tss&&tss(n,np,hdg))continue;
+        /* les essais rapides d'abord : la terre, le balisage et les rails (coûteux) ne sont vérifiés que pour un point qui serait retenu */
         if(seen.has(cle(np)))continue;
         const ang=((bearing(A,np)-brg0+540)%360)-180; if(Math.abs(ang)>100)continue;
         const key=Math.round(ang/binW),d=hav(A,np),c=bins.get(key);
-        if(!c||d>c.d){np.d=d;bins.set(key,np)}
+        if(c&&d<=c.d)continue;
+        if(blk&&blk(n,np))continue;
+        if(tss&&tss(n,np,hdg))continue;
+        np.d=d;bins.set(key,np);
       }
     }
     front=[...bins.values()];
     front.forEach(p=>seen.add(cle(p)));
+    let reste=total;for(const p of front){const d=hav(p,B);if(d<reste)reste=d}
+    yield total>0?1-reste/total:1;
   }
   if(!best)return null;
   const path=[];for(let n=best;n;n=n.p)path.push(n);
   path.reverse();path.relaxed=relaxed;return path;
 }
-function routeAll(pts,t0,V,smp,o){
-  let path=[],t=t0,relaxed=0;
+function routeAll(pts,t0,V,smp,o){return rtDrain(routeAllG(pts,t0,V,smp,o))}
+function* routeAllG(pts,t0,V,smp,o){
+  let path=[],t=t0,relaxed=0,fait=0;
+  const L=pts.slice(1).map((p,i)=>hav(pts[i],p)),tout=L.reduce((a,b)=>a+b,0)||1;
   for(let i=0;i<pts.length-1;i++){
-    const leg=routeLeg(pts[i],pts[i+1],t,V,smp,o);
+    const g=routeLegG(pts[i],pts[i+1],t,V,smp,o);let r;
+    while(!(r=g.next()).done)yield(fait+r.value*L[i])/tout;
+    const leg=r.value;fait+=L[i];
     if(!leg)return{error:`Destination non atteinte sur le tronçon ${i+1} (conditions défavorables, terre ou fonds trop faibles, ou trop loin) : ajoute des points « Via ».`};
     relaxed+=leg.relaxed||0;
     if(path.length)leg.shift();
@@ -18391,14 +18412,21 @@ async function computePlan(force){
     if(MK.G&&cfg.avoidLand!==false&&!gros)common.push(tr('Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.'));
     const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}];
     const routes=[];
-    for(const d of defs){
+    /* avancement : un tiers par stratégie ; il ne recule pas quand un calcul est repris avec une règle de moins */
+    let pct=0;
+    const calc=async(i,o)=>{const g=routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
+      while(!(r=g.next()).done){pct=Math.max(pct,Math.min(99,Math.floor((i+r.value)/defs.length*100)));
+        if(performance.now()-vu>80){rtPct(pct);await new Promise(z=>setTimeout(z,0));vu=performance.now()}}
+      return r.value};
+    for(const[i,d]of defs.entries()){
+      rtPct(pct=Math.max(pct,Math.floor(i/defs.length*100)));
       st.textContent=`Calcul du routage « ${d.name} »…`;await new Promise(r=>setTimeout(r,30));
-      let res=routeAll(pts,t0,V,smp,d.o),w=[];
-      if(res.error&&gros){res=routeAll(pts,t0,V,smp,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
-      if(res.error&&d.id==='sail'){res=routeAll(pts,t0,V,smp,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
-      if(res.error&&mk){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
-      if(res.error&&mkD){res=routeAll(pts,t0,V,smp,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
-      if(res.error&&tss){res=routeAll(pts,t0,V,smp,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
+      let res=await calc(i,d.o),w=[];
+      if(res.error&&gros){res=await calc(i,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
+      if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
+      if(res.error&&mk){res=await calc(i,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
+      if(res.error&&mkD){res=await calc(i,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
+      if(res.error&&tss){res=await calc(i,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
       if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
       const shoals=MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
@@ -18424,8 +18452,9 @@ function rtBusy(on){
   let e=$('#rtBusy');['#rGo','#rUpd','#wpGo'].forEach(q=>{const b=$(q);if(b){b.classList.toggle('rtrun',on);b.setAttribute('aria-busy',on)}});
   if(!on){if(e)e.remove();return}
   if(!e){e=document.createElement('div');e.id='rtBusy';e.setAttribute('role','status');document.body.appendChild(e)}
-  e.innerHTML=`<i aria-hidden="true"></i><b>${esc(tr('Calcul du routage en cours'))}</b><span id="rtBusyTx" data-notr></span>`;
+  e.innerHTML=`<i aria-hidden="true"></i><b>${esc(tr('Calcul du routage en cours'))}</b><span id="rtBusyTx" data-notr></span><div id="rtBusyBar" class="hide"><i></i></div><strong id="rtBusyPc" class="hide" data-notr></strong>`;
 }
+function rtPct(v){const b=$('#rtBusyBar'),p=$('#rtBusyPc');if(!b||!p)return;b.classList.remove('hide');p.classList.remove('hide');b.firstElementChild.style.width=v+'%';p.textContent=v+' %'}
 function renderPlan(){
   $('#rSee').classList.toggle('hide',!planRoute());
   if(!plan?.routes){$('#rRes').innerHTML='';return}
