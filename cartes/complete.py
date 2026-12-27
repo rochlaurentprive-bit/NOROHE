@@ -1,7 +1,7 @@
 """Compléments d'une carte publiée : zones militaires, canal de Kiel, relevés fins de la mer.
 Usage : python3 complete.py <zone> [essai]   (répertoire vide ; « essai » publie sous un autre nom)"""
 import json, os, sqlite3, subprocess, sys, time
-import amers_zone, fins_mer, militaire
+import amers_zone, fins_mer, ienc, militaire
 from paquets_outil import ouvre, paquet
 
 ici = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,8 @@ def main(zone, essai):
     z = next(n for n in noms if "_zones_" in n)
     plus = militaire.main(z, cfg[zone]["bbox"])
     fins = fins_mer.main(next(n for n in noms if "_profondeurs_" in n), zone) if zone in fins_mer.ZONES else 0
+    if ienc.concerne(cfg[zone]["bbox"]):
+        fins += ienc.main(next(n for n in noms if "_profondeurs_" in n))
     if not plus and not fins:
         print("rien à ajouter, carte laissée telle quelle"); return
     paquet(noms, nom)
