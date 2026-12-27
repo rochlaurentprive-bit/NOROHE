@@ -39,6 +39,7 @@ jobs:
           gh release upload cartes-monde cartes/LICENCE-CARTES.md --clobber
   zone:
     needs: liste
+    if: needs.liste.outputs.zones != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -79,6 +80,8 @@ jobs:
             sudo apt-get install -yq osmium-tool
             mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
             python "$GITHUB_WORKSPACE/cartes/refonte.py" ${{ matrix.zone }}
+            mkdir -p "$RUNNER_TEMP/a" && cd "$RUNNER_TEMP/a"
+            python "$GITHUB_WORKSPACE/cartes/amers_zone.py" ${{ matrix.zone }}
           fi
 # relance des zones manquantes (les zones déjà publiées sont sautées)
 # relance : Hébrides (bande de largeur nulle)

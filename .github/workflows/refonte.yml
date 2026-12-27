@@ -19,6 +19,7 @@ jobs:
         run: echo "zones=$(jq -c . cartes/refonte.json)" >> "$GITHUB_OUTPUT"
   zone:
     needs: liste
+    if: needs.liste.outputs.zones != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -36,3 +37,6 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
           python "$GITHUB_WORKSPACE/cartes/refonte.py" ${{ matrix.zone }}
+          case "${{ matrix.zone }}" in 7-*|*-traversee) exit 0;; esac
+          mkdir -p "$RUNNER_TEMP/a" && cd "$RUNNER_TEMP/a"
+          python "$GITHUB_WORKSPACE/cartes/amers_zone.py" ${{ matrix.zone }}

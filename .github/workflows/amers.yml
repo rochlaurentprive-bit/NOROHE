@@ -1,0 +1,42 @@
+name: Amers à terre (toutes les zones publiées)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/amers.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amers
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      zones: ${{ steps.z.outputs.zones }}
+    steps:
+      - id: z
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # ni les cartes du large (sans balisage), ni la zone 7 (posée sur les zones 3 et 4, sans terre propre)
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/cartes-monde" --jq .id)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq '.[].name' \
+            | sed -n 's/_standard\.norohe\.mbtiles$//p' | grep -vE -- '-(traversee|essai|amers)$|^7-' | sort > z.txt
+          echo "zones=$(jq -Rsc 'split("\n")|map(select(.!=""))' z.txt)" >> "$GITHUB_OUTPUT"
+  zone:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        zone: ${{ fromJSON(needs.liste.outputs.zones) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely requests pillow numpy pyshp tifffile imagecodecs
+      - run: |
+          mkdir "$RUNNER_TEMP/a" && cd "$RUNNER_TEMP/a"
+          python3 "$GITHUB_WORKSPACE/cartes/amers_zone.py" ${{ matrix.zone }}
