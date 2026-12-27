@@ -846,6 +846,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:14px}.rt td{padding:7px 4
 /* 40.2-r : crédits des fonds de carte, toujours visibles en bas de la carte (licences OpenStreetMap, OpenSeaMap…) */
 #mapAttr{position:absolute;right:6px;top:0;max-width:calc(100% - 12px);z-index:5;box-sizing:border-box;padding:1px 7px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--tx);font:10px/1.35 var(--f-txt,system-ui);text-align:right}
 #mapAttr:empty{display:none}
+#mapAttr.court{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;cursor:pointer}
 #mapAttr a{color:inherit;text-decoration:underline}
 .lk-relief #mapStage{border-radius:20px!important;box-shadow:var(--rl-sh);border:1px solid var(--rl-bd)}
 .lk-relief #mapStage canvas#map{border:0;box-shadow:none;border-radius:20px}
@@ -55043,6 +55044,16 @@ moulin|molen|windmill|Windmühle|molino
 cheminée|schoorsteen|chimney|Schornstein|chimenea
 phare|vuurtoren|lighthouse|Leuchtturm|faro
 éolienne|windturbine|wind turbine|Windkraftanlage|aerogenerador
+zone de tir|schietgebied|firing area|Schießgebiet|zona de tiro
+exercices aériens|luchtoefeningen|air exercises|Luftübungen|ejercicios aéreos
+exercices de surface|oppervlakteoefeningen|surface exercises|Überwasserübungen|ejercicios de superficie
+exercices sous-marins|onderzeebootoefeningen|submarine exercises|U-Boot-Übungen|ejercicios de submarinos
+chasse aux mines|mijnenbestrijding|mine hunting|Minenjagd|caza de minas
+zone de défense nationale|gebied van nationale defensie|national defence area|Gebiet der Landesverteidigung|zona de defensa nacional
+Toucher pour voir toutes les sources|Tik om alle bronnen te zien|Tap to see all sources|Tippen, um alle Quellen zu sehen|Toca para ver todas las fuentes
+Profil officiel : 11 m, fond plat de 90 m. Pas un sondage : moins d'eau près des berges. Vérifiez les avis en cours.|Officieel profiel: 11 m, vlakke bodem van 90 m. Geen loding: minder water bij de oevers. Controleer de geldende berichten.|Official profile: 11 m, flat bottom 90 m wide. Not a sounding: less water near the banks. Check current notices.|Amtliches Profil: 11 m, ebene Sohle 90 m breit. Keine Lotung: weniger Wasser an den Ufern. Aktuelle Bekanntmachungen prüfen.|Perfil oficial: 11 m, fondo plano de 90 m. No es un sondeo: menos agua cerca de las orillas. Consulta los avisos vigentes.
+Profil officiel : 11 m, fond plat de 44 m. Pas un sondage : moins d'eau près des berges. Vérifiez les avis en cours.|Officieel profiel: 11 m, vlakke bodem van 44 m. Geen loding: minder water bij de oevers. Controleer de geldende berichten.|Official profile: 11 m, flat bottom 44 m wide. Not a sounding: less water near the banks. Check current notices.|Amtliches Profil: 11 m, ebene Sohle 44 m breit. Keine Lotung: weniger Wasser an den Ufern. Aktuelle Bekanntmachungen prüfen.|Perfil oficial: 11 m, fondo plano de 44 m. No es un sondeo: menos agua cerca de las orillas. Consulta los avisos vigentes.
+Consultez les avis aux navigateurs avant de traverser.|Raadpleeg de berichten aan zeevarenden voor je oversteekt.|Check the notices to mariners before crossing.|Vor der Durchfahrt die Nachrichten für Seefahrer prüfen.|Consulta los avisos a los navegantes antes de cruzar.
 mosquée|moskee|mosque|Moschee|mezquita
 clocher|kerktoren|spire|Kirchturm|campanario
 Zone d’exercice militaire|Militair oefengebied|Military practice area|Militärisches Übungsgebiet|Zona de ejercicios militares
@@ -63764,8 +63775,10 @@ const OSM_CR='<a href="https://www.openstreetmap.org/copyright" target="_blank" 
 const MAPCR={osm:[OSM_CR],depth:['EMODnet Bathymetry'],iso:['EMODnet Bathymetry'],sea:['© OpenSeaMap',OSM_CR]};
 function mapAttr(layers,H,own){   // suit les couches actives ; renvoie la hauteur prise en bas de la carte
   const a=$('#mapAttr');if(!a)return 0;
-  const html=[...new Set(layers.flatMap(l=>MAPCR[l]||[]).concat(own||[]))].join(' · ');
-  if(a._h!==html){a._h=html;a.innerHTML=html}
+  const html=[...new Set(layers.flatMap(l=>MAPCR[l]||[]).concat((own||[]).flatMap(x=>x.split(' · '))))].join(' · ');
+  if(a._h!==html){a._h=html;a.innerHTML=html;a.classList.remove('court');clearTimeout(a._t);
+    a._t=setTimeout(()=>{a.classList.add('court');a.title=tr('Toucher pour voir toutes les sources');scheduleDraw()},6000);   // en entier quelques secondes, puis une ligne ; toucher la rouvre
+    if(!a.onclick)a.onclick=e=>{if(e.target.closest('a')&&!a.classList.contains('court'))return;e.preventDefault();clearTimeout(a._t);a.classList.toggle('court');scheduleDraw()}}
   const h=a.offsetHeight,st=$('#mapStage');
   a.style.top=Math.max(0,Math.min(st.clientHeight,H)-h-3)+'px';st.style.setProperty('--attrh',h+'px');
   return h?h+3:0;
@@ -79972,7 +79985,7 @@ const SEA_T={buoy_lateral:'Bouée latérale',buoy_cardinal:'Bouée cardinale',bu
  radar_station:'Station radar',radio_station:'Station radio',separation_zone:'Zone de séparation',separation_line:'Ligne de séparation',separation_lane:'Voie de circulation',vessel_traffic_service:'Service de trafic maritime',military_area:'Zone d’exercice militaire',seagrass:'Herbier marin',weed:'Algues',fishing_facility:'Pêcherie fixe',fishing_ground:'Zone de pêche',production_area:'Zone de production',cable_area:'Zone de câbles',pipeline_area:'Zone de conduites',dumping_ground:'Zone de dépôt'};
 const SEA_V={port:'Bâbord',starboard:'Tribord',preferred_channel_starboard:'Chenal préféré à tribord',preferred_channel_port:'Chenal préféré à bâbord',north:'Nord',east:'Est',south:'Sud',west:'Ouest',
  'non-dangerous':'Sans danger pour la navigation',dangerous:'Dangereuse',distributing_supplies:'Épave de ravitaillement',showing_mast:'Mât visible','always_dry':'Toujours émergée','always_underwater':'Toujours immergée','part-submerged':'Partiellement immergée',covers:'Couvre et découvre',awash:'À fleur d\'eau','submerged':'Immergée',
- red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',mosque:'mosquée',spire:'clocher',no_anchoring:'mouillage interdit',no_fishing:'pêche interdite',no_trawling:'chalutage interdit',no_entry:'entrée interdite',no_diving:'plongée interdite',no_dredging:'dragage interdit',restricted_anchoring:'mouillage réglementé',restricted_fishing:'pêche réglementée',restricted_entry:'entrée réglementée',restricted_speed:'vitesse limitée',oysters_mussels:'huîtres et moules',crustaceans:'crustacés',fish:'poissons',wind_farm:'parc éolien',nature_reserve:'réserve naturelle',explosives:'explosifs',
+ red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',mosque:'mosquée',spire:'clocher',no_anchoring:'mouillage interdit',firing_danger:'zone de tir',air_exercise:'exercices aériens',practice:'exercices de surface',submarine_exercise:'exercices sous-marins',mine_exercise:'chasse aux mines',defence_area:'zone de défense nationale',no_fishing:'pêche interdite',no_trawling:'chalutage interdit',no_entry:'entrée interdite',no_diving:'plongée interdite',no_dredging:'dragage interdit',restricted_anchoring:'mouillage réglementé',restricted_fishing:'pêche réglementée',restricted_entry:'entrée réglementée',restricted_speed:'vitesse limitée',oysters_mussels:'huîtres et moules',crustaceans:'crustacés',fish:'poissons',wind_farm:'parc éolien',nature_reserve:'réserve naturelle',explosives:'explosifs',
  'cone, point up':'cône pointe en haut','cone, point down':'cône pointe en bas','2 cones point to point':'2 cônes pointe à pointe','2 cones base to base':'2 cônes base à base',sphere:'sphère',cylinder:'cylindre',x_shape:'croix de Saint-André'};
 const sv=v=>String(v).split(';').map(x=>SEA_V[x]!=null?tr(SEA_V[x]):x.replace(/_/g,' ')).join(' / ');
 const LC={white:'W',red:'R',green:'G',yellow:'Y',blue:'Bu',orange:'Or',violet:'Vi'};
@@ -79998,7 +80011,7 @@ function seaDescribe(el){
   if(t['seamark:radar_reflector:']||t['seamark:radar_reflector'])L.push(tr('Réflecteur radar'));
   if(t['seamark:fog_signal:category']||t['seamark:fog_signal:group'])L.push(tr('Signal de brume')+' : '+(t['seamark:fog_signal:category']||'')+' '+(t['seamark:fog_signal:group']||''));
   const hh=get('height')||t.height;if(hh)L.push(tr('Hauteur')+' : '+hh+' m');
-  const info=t['seamark:information']||t.description||t.note;if(info)L.push(String(info).slice(0,160));
+  const info=t['seamark:information']||t.description||t.note;if(info)L.push(tr(String(info)).slice(0,220));
   const la=el.lat!=null?el.lat:el.center&&el.center.lat,lo=el.lon!=null?el.lon:el.center&&el.center.lon;
   return{lines:L,lat:la,lon:lo};
 }
