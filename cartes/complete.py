@@ -17,7 +17,7 @@ def main(zone, essai):
     z = next(n for n in noms if "_zones_" in n)
     plus = militaire.main(z, cfg[zone]["bbox"])
     fins = fins_mer.main(next(n for n in noms if "_profondeurs_" in n), zone) if zone in fins_mer.ZONES else 0
-    if ienc.concerne(cfg[zone]["bbox"]):
+    if not zone.startswith("7-") and ienc.concerne(cfg[zone]["bbox"]):
         fins += ienc.main(next(n for n in noms if "_profondeurs_" in n))
     if not plus and not fins:
         print("rien à ajouter, carte laissée telle quelle"); return

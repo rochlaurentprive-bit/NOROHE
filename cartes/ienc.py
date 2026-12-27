@@ -20,7 +20,7 @@ def main(carte):
     lots = [np.load(f) for f in sorted(glob.glob(os.path.join(ICI, "ienc", "*.npz")))]
     marque = ",".join(sorted({str(d["date"]) for d in lots}))
     if M.get("ienc") == marque: print("fonds Inland ENC déjà présents"); return 0
-    assert abs(G["px"] * N - 1) < 1e-6, "maille inattendue"
+    if abs(G["px"] * N - 1) > 1e-6: print("maille trop large pour les fonds Inland ENC"); return 0      # cartes de traversée
     J, I = round(G["o"] * N), round((90 - G["n"]) * N); assert abs(G["o"] * N - J) < 1e-3 and abs((90 - G["n"]) * N - I) < 1e-3
     ecarts, plus, pris, perdu = [], 0, 0, 0
     for l in range(-(-G["h"] // B)):
