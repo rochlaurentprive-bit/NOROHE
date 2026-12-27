@@ -3770,6 +3770,12 @@ Autre seuil sous la quille (m, vide = marge de sécurité)|Andere drempel onder 
 Alerte de quart sous la profondeur de sécurité|Wachtalarm onder de veilige diepte|Watch alert below the safety depth|Wachalarm unterhalb der Sicherheitstiefe|Alerta de guardia por debajo de la profundidad de seguridad
 Autre seuil de quart (m, vide = aucun)|Andere wachtdrempel (m, leeg = geen)|Other watch threshold (m, empty = none)|Anderer Wach-Grenzwert (m, leer = keiner)|Otro umbral de guardia (m, vacío = ninguno)
 Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
+Aucun routage trouvé|Geen route gevonden|No route found|Keine Route gefunden|No se encontró ruta
+Que faire : place le départ et l’arrivée en eau libre, hors des écluses, des ports et des passes étroites, ou ajoute des points « Via » le long du chenal.|Wat te doen: zet vertrek en aankomst in open water, buiten sluizen, havens en smalle doorgangen, of voeg «Via»-punten toe langs de vaargeul.|What to do: put the start and finish in open water, outside locks, harbours and narrow passages, or add “Via” points along the channel.|Was tun: Start und Ziel ins offene Wasser setzen, außerhalb von Schleusen, Häfen und engen Durchfahrten, oder «Via»-Punkte entlang der Fahrrinne ergänzen.|Qué hacer: coloca la salida y la llegada en aguas abiertas, fuera de esclusas, puertos y pasos estrechos, o añade puntos «Via» a lo largo del canal.
+Aucun passage : le départ est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).|Geen doorgang: het vertrekpunt is ingesloten door land of te ondiep water op het dieptenraster (ongeveer 1 NM, te grof voor smalle doorgangen).|No passage: the start is closed in by land or shallows on the depth grid (about 1 NM, too coarse for narrow passages).|Kein Durchkommen: Der Start ist im Tiefenraster (etwa 1 sm, zu grob für enge Durchfahrten) von Land oder Flachs eingeschlossen.|Sin paso: la salida está cerrada por tierra o bajos en la malla de profundidades (cerca de 1 NM, demasiado gruesa para pasos estrechos).
+Aucun passage : l’arrivée est enfermée par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).|Geen doorgang: het aankomstpunt is ingesloten door land of te ondiep water op het dieptenraster (ongeveer 1 NM, te grof voor smalle doorgangen).|No passage: the finish is closed in by land or shallows on the depth grid (about 1 NM, too coarse for narrow passages).|Kein Durchkommen: Das Ziel ist im Tiefenraster (etwa 1 sm, zu grob für enge Durchfahrten) von Land oder Flachs eingeschlossen.|Sin paso: la llegada está cerrada por tierra o bajos en la malla de profundidades (cerca de 1 NM, demasiado gruesa para pasos estrechos).
+Aucun passage : un point « Via » est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs.|Geen doorgang: een «Via»-punt is ingesloten door land of te ondiep water op het dieptenraster.|No passage: a “Via” point is closed in by land or shallows on the depth grid.|Kein Durchkommen: Ein «Via»-Punkt ist im Tiefenraster von Land oder Flachs eingeschlossen.|Sin paso: un punto «Via» está cerrado por tierra o bajos en la malla de profundidades.
+Pas de passage avec toutes les règles : nouvel essai…|Geen doorgang met alle regels: nieuwe poging…|No passage with all the rules: trying again…|Kein Durchkommen mit allen Regeln: neuer Versuch…|Sin paso con todas las reglas: nuevo intento…
 Retour au routage|Terug naar routering|Back to routing|Zurück zum Routing|Volver a Rutas
 Relire|Herbekijken|Replay|Wiedergabe|Reproducir
 Relecture — pas la position actuelle|Herhaling — niet de huidige positie|Replay — not the current position|Wiedergabe — nicht die aktuelle Position|Reproducción — no es la posición actual
@@ -17368,6 +17374,22 @@ function rtMaskBlocker(M,free,grace){
     return false;
   };
 }
+/* Existe-t-il un passage navigable entre chaque point et le suivant ? Remplissage sur la grille, au moins aussi permissif que rtMaskBlocker
+   (8 voisins, même tolérance autour des points, hors grille = libre). Rend null, ou {leg, ferme:'depart'|'arrivee'} pour le premier tronçon coupé. */
+function rtReach(M,pts,grace){
+  const gr=grace!=null?grace:Math.max(1.5,M.cellNM*1.3),R=M.rows,C=M.cols,N=R*C,libre=Uint8Array.from(M.bad,x=>x?0:1),k=Math.cos((M.bb.s+M.bb.n)/2*D2R);
+  for(const p of pts){const di=Math.ceil(gr/60/M.dLa),dj=Math.ceil(gr/60/k/M.dLo),ci=Math.round((p.lat-M.bb.s)/M.dLa),cj=Math.round((p.lon-M.bb.w)/M.dLo);
+    for(let i=Math.max(0,ci-di);i<=Math.min(R-1,ci+di);i++)for(let j=Math.max(0,cj-dj);j<=Math.min(C-1,cj+dj);j++)if(hav(p,{lat:M.bb.s+i*M.dLa,lon:M.bb.w+j*M.dLo})<gr+M.cellNM*.75)libre[i*C+j]=1}
+  const cellule=p=>{const i=Math.round((p.lat-M.bb.s)/M.dLa),j=Math.round((p.lon-M.bb.w)/M.dLo);return i<0||j<0||i>=R||j>=C?N:i*C+j};
+  const remplir=depart=>{const vu=new Uint8Array(N+1),file=[depart];vu[depart]=1;
+    for(let q=0;q<file.length;q++){const c=file[q],voisins=[];
+      if(c===N){for(let j=0;j<C;j++)voisins.push(j,(R-1)*C+j);for(let i=0;i<R;i++)voisins.push(i*C,i*C+C-1)}
+      else{const i=Math.floor(c/C),j=c%C;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const u=i+a,v=j+b;voisins.push(u<0||v<0||u>=R||v>=C?N:u*C+v)}}
+      for(const v of voisins)if(!vu[v]&&(v===N||libre[v])){vu[v]=1;file.push(v)}}
+    return{vu,n:file.length}};
+  for(let i=0;i<pts.length-1;i++){const A=remplir(cellule(pts[i]));if(A.vu[cellule(pts[i+1])])continue;return{leg:i,ferme:A.n<=remplir(cellule(pts[i+1])).n?'depart':'arrivee'}}
+  return null;
+}
 /* Côte fine : raster terre/mer F={bb:{w,s,e,n},W,H,px (NM),land:Uint8Array} ; la grille des profondeurs (≈ 1 NM) laisse passer les pointes et les îlots. */
 function rtFineAt(F,la,lo){
   const x=Math.floor((lo-F.bb.w)/(F.bb.e-F.bb.w)*F.W),y=Math.floor((F.bb.n-la)/(F.bb.n-F.bb.s)*F.H);
@@ -18384,6 +18406,9 @@ async function rtGetTss(pts,prog){
     T:offT?null:rtTssBuild(F.filter(f=>f.y!=='m').map(f=>({type:f.y,closed:!!f.c,pts:f.p.map(q=>({lat:q[0],lon:q[1]}))}))),
     Z:offM?null:rtMarkZones(F.filter(f=>f.y==='m'&&f.m!=='wind').map(f=>({type:f.m,lat:f.p[0][0],lon:f.p[0][1]})))};
 }
+function rtEchec(msg){
+  mbModal(tr('Aucun routage trouvé'),`<p>${esc(tr(msg))}</p><p>${esc(tr('Que faire : place le départ et l’arrivée en eau libre, hors des écluses, des ports et des passes étroites, ou ajoute des points « Via » le long du chenal.'))}</p>`);
+}
 async function computePlan(force){
   const st={set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v;const e=$('#rtBusyTx');if(e)e.textContent=tr(v)}};
   const A=parseLL($('#rA').value),B=parseLL($('#rB').value);
@@ -18410,6 +18435,10 @@ async function computePlan(force){
     }
     let blocked=null,depthNote='';
     const MK=await rtGetMask(pts,m=>{st.textContent=m});blocked=MK.blocked;
+    if(MK.G){const coupe=rtReach(rtMaskBuild(MK.G,{avoidLand:cfg.avoidLand!==false,minDepth:MK.thr}),pts);
+      if(coupe){const bout=coupe.ferme==='depart'?coupe.leg:coupe.leg+1;
+        const msg=bout===0?'Aucun passage : le départ est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':bout===pts.length-1?'Aucun passage : l’arrivée est enfermée par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':'Aucun passage : un point « Via » est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs.';
+        st.textContent=msg;rtEchec(msg);return}}
     if(MK.G&&MK.G.landSt!=='wms')common.push(tr(LAND_MSG)+(MK.G.landSt==='heur'?' · '+tr('Repli prudent actif : les zones négatives isolées de la mer ouverte sont traitées comme terre.'):'')+'.');
     if(MK.G)depthNote=`Terres ${cfg.avoidLand!==false?'évitées':'non évitées'} et fonds < ${MK.thr.toFixed(1)} m (tirant d'eau + marge) évités (EMODnet, maille ≈ ${MK.G.cellNM.toFixed(1)} NM${MK.G.fail?`, ${MK.G.fail} requêtes manquantes`:''}). Maille grossière, marée non prise en compte : ajoute des points « Via » près des côtes.`;
     else if(MK.on)common.push("Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.");
@@ -18429,8 +18458,8 @@ async function computePlan(force){
     const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}];
     const routes=[];
     /* avancement : un tiers par stratégie ; il ne recule pas quand un calcul est repris avec une règle de moins */
-    let pct=0;
-    const calc=async(i,o)=>{const g=routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
+    let pct=0;const essais=[0,0,0];
+    const calc=async(i,o)=>{if(++essais[i]>1)st.textContent='Pas de passage avec toutes les règles : nouvel essai…';const g=routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
       while(!(r=g.next()).done){pct=Math.max(pct,Math.min(99,Math.floor((i+r.value)/defs.length*100)));
         if(performance.now()-vu>80){rtPct(pct);await new Promise(z=>setTimeout(z,0));vu=performance.now()}}
       return r.value};
@@ -18453,14 +18482,14 @@ async function computePlan(force){
         stats:{dist:res.dist,hours:res.hours,avg:res.avg,motorH:res.motorH,maxW:res.maxW,maxHs:res.maxHs,maxSw:res.maxSw,direct:res.direct,cruise:V,end:res.path[res.path.length-1].t},
         route:res.path.map(n=>({la:+n.lat.toFixed(4),lo:+n.lon.toFixed(4),t:n.t,h:Math.round(n.hdg||0),w:n.stw||0,g:n.sog||0,ws:n.tws||0,wa:n.twa||0,hs:n.hs||0,sh:n.sh||0,cu:n.cu||0,cv:n.cv||0,m:n.motor?1:0,wd:Math.round(n.wd||0)}))});
     }
-    if(!routes.some(r=>r.route)){st.textContent=routes[0].error;return}
+    if(!routes.some(r=>r.route)){st.textContent=routes[0].error;rtEchec(routes[0].error);return}
     if(srcNote)common.unshift(srcNote);
     common.unshift(USER_POLAR&&POLAR_ON?`Polaire « ${USER_POLAR.name} » à ${Math.round(POLAR_PERF*100)} %.`:USER_POLAR?'Polaire importée désactivée (Réglages) : polaire générique utilisée.':'Polaire générique (importe celle de ton bateau pour un routage plus fiable).');
     common.push(depthNote||(MK.on?'Le routage ignore ici la terre et les hauts-fonds : vérifie le tracé sur la carte officielle.':'Évitement désactivé : le routage ignore la terre et les hauts-fonds, vérifie le tracé sur la carte officielle.'));
     plan={at:NOW(),form:{A:$('#rA').value,B:$('#rB').value,V:$('#rV').value,wx:wxM,wave,cur:cur2,motor,motorUp,maxW,maxH,t0},src:srcNote,warns:common,routes,sel:Math.max(0,routes.findIndex(r=>r.route))};
     localStorage.setItem('plan',JSON.stringify(plan));
     st.textContent='3 routages calculés.';try{rtAfterPlan()}catch(e){}renderPlan();drawPlanOnWindy();FX.key='';updFxLbl();if(RW.open){if(RW.mode!=='here')RW.mode='route';rwBuild()}
-  }catch(e){st.textContent='Erreur météo : '+e.message}
+  }catch(e){st.textContent='Erreur météo : '+e.message;rtEchec('Erreur météo : '+e.message)}
   finally{$('#rGo').disabled=$('#rUpd').disabled=false;$('#wpGo').disabled=WP.length<2;rtBusy(false)}
 }
 /* calcul en cours : grand témoin animé au-dessus de l'écran, et boutons de calcul qui tournent */
