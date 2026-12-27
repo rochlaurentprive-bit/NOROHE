@@ -1612,25 +1612,25 @@ html section#v-route#v-route.smp .rx.rx.rx.rx.rx.rx:not(.plein){display:none!imp
 #bqCfg .bqh{display:flex;align-items:center;gap:12px}#bqCfg .bqh>div{flex:1;min-width:0}#bqCfg .bqh b{display:block;font-size:16px;overflow-wrap:anywhere}#bqCfg .bqh small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
 #bqCfg .bqb{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#bqCfg .bqb>b{display:block;font-size:14px;margin-bottom:2px}
 #bqCfg .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#bqCfg .g2>div{min-width:0}#bqCfg .g2 .w2{grid-column:1/-1}
-#bqCfg input,#bqCfg select{width:100%!important;max-width:none!important;min-width:0;min-height:44px}#bqCfg .bqb .row{display:flex;gap:8px}#bqCfg .bqb .row .b{flex:1 1 0;width:auto!important;margin:0}#batList small{text-transform:none;letter-spacing:0}#bqCfg .bqw{color:var(--warn);font-size:13px;line-height:1.4;margin-top:8px}#bqCfg .bqt{font-weight:600;font-size:14px;margin-top:14px}
-#bqCfg input[type=range]{padding:0}#bqCfg .row{margin-top:10px;flex-wrap:wrap}#bqCfg .row .b{min-height:44px}
-/* ---- Batteries et réservoirs (#eqCfg) ---- */
-.lk-relief #eqCfg{margin:0!important}
-.lk-relief #eqCfg .eqr{padding:12px 0!important}
-.lk-relief #eqCfg .eqr input.eqn{width:100%;min-width:0}
-.lk-relief #eqCfg .eqr{position:relative}
-.lk-relief #eqCfg .eqr .eqh{padding-right:132px}
-.lk-relief #eqCfg .eqr .eqh+div{display:block!important;margin-top:8px!important}
-.lk-relief #eqCfg .eqr .eqh+div label{position:absolute;right:0;top:12px;margin:0!important;white-space:nowrap;gap:10px;min-height:44px}
-.lk-relief #v-set #eqCfg label:has(>input.eqf){display:inline-flex!important;flex-direction:row;align-items:center;justify-content:center;min-height:38px;margin:0 6px 6px 0!important;padding:0 14px;border-radius:999px;border:1px solid var(--rl-bd);background:linear-gradient(180deg,var(--rl-hi),var(--rl-lo));box-shadow:var(--rl-in);font-size:13px;color:var(--tx);cursor:pointer;gap:0}
-.lk-relief #v-set #eqCfg input.eqf{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;border:0!important;pointer-events:none}
-.lk-relief #v-set #eqCfg label:has(>input.eqf:checked){background:linear-gradient(180deg,var(--rl-b1),var(--rl-b2));border-color:transparent;color:#fff;font-weight:600}
-.lk-relief #v-set #eqCfg label:has(>input.eqf:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
-.lk-relief #eqCfg .eqr>div:last-child{display:flex!important;flex-wrap:wrap;gap:8px 10px!important;align-items:center!important}
-.lk-relief #eqCfg input.eql,.lk-relief #eqCfg input.eqlv,.lk-relief #eqCfg input.eqc{width:72px!important;margin:0!important;flex:none}
-.lk-relief #eqCfg input.eqc{width:96px!important}
+#bqCfg input:not([type=checkbox]),#bqCfg select{width:100%!important;max-width:none!important;min-width:0;min-height:44px}#bqCfg .bqb .row{display:flex;gap:8px}#bqCfg .bqb .row .b{flex:1 1 0;width:auto!important;margin:0}#batList small{text-transform:none;letter-spacing:0}#bqCfg .bqw{color:var(--warn);font-size:13px;line-height:1.4;margin-top:8px}#bqCfg .bqt{font-weight:600;font-size:14px;margin-top:14px}
+#bqCfg input[type=range]{padding:0}@media(min-width:1000px){#bqCfg .bqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}#bqCfg>.row .b{flex:none;width:auto!important;min-width:260px}}#bqCfg .eqaf{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;margin:6px 0 0;color:var(--tx);cursor:pointer}#bqCfg input:is(.eql,.eqlv):not([type=checkbox]){width:84px!important}#bqCfg input:is(.eqc,.eqcr):not([type=checkbox]){width:110px!important;margin:4px 0 0!important}#bqCfg .row{margin-top:10px;flex-wrap:wrap}#bqCfg .row .b{min-height:44px}
+/* ---- Batteries et réservoirs (:is(#eqCfg,.eqin)) ---- */
+.lk-relief :is(#eqCfg,.eqin){margin:0!important}
+.lk-relief :is(#eqCfg,.eqin) .eqr{padding:12px 0!important}
+.lk-relief :is(#eqCfg,.eqin) .eqr input.eqn{width:100%;min-width:0}
+.lk-relief :is(#eqCfg,.eqin) .eqr{position:relative}
+.lk-relief :is(#eqCfg,.eqin) .eqr .eqh{padding-right:132px}
+.lk-relief :is(#eqCfg,.eqin) .eqr .eqh+div{display:block!important;margin-top:8px!important}
+.lk-relief :is(#eqCfg,.eqin) .eqr .eqh+div label{position:absolute;right:0;top:12px;margin:0!important;white-space:nowrap;gap:10px;min-height:44px}
+.lk-relief #v-set :is(#eqCfg,.eqin) label:has(>input.eqf){display:inline-flex!important;flex-direction:row;align-items:center;justify-content:center;min-height:38px;margin:0 6px 6px 0!important;padding:0 14px;border-radius:999px;border:1px solid var(--rl-bd);background:linear-gradient(180deg,var(--rl-hi),var(--rl-lo));box-shadow:var(--rl-in);font-size:13px;color:var(--tx);cursor:pointer;gap:0}
+.lk-relief #v-set :is(#eqCfg,.eqin) input.eqf{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;border:0!important;pointer-events:none}
+.lk-relief #v-set :is(#eqCfg,.eqin) label:has(>input.eqf:checked){background:linear-gradient(180deg,var(--rl-b1),var(--rl-b2));border-color:transparent;color:#fff;font-weight:600}
+.lk-relief #v-set :is(#eqCfg,.eqin) label:has(>input.eqf:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.lk-relief :is(#eqCfg,.eqin) .eqr>div:last-child{display:flex!important;flex-wrap:wrap;gap:8px 10px!important;align-items:center!important}
+.lk-relief :is(#eqCfg,.eqin) input.eql,.lk-relief :is(#eqCfg,.eqin) input.eqlv,.lk-relief :is(#eqCfg,.eqin) input.eqc{width:72px!important;margin:0!important;flex:none}
+.lk-relief :is(#eqCfg,.eqin) input.eqc{width:96px!important}
 .lk-relief #polSvg svg,.lk-relief #v-set .sgb svg.polg{max-width:440px;height:auto;margin:0 auto;display:block}
-.lk-relief #eqCfg .eqr label:has(>input.eqa){margin:0!important;gap:10px;min-height:44px;flex:none}
+.lk-relief :is(#eqCfg,.eqin) .eqr label:has(>input.eqa){margin:0!important;gap:10px;min-height:44px;flex:none}
 /* boutons faits d'un libellé (importer un fichier) */
 .lk-relief #v-set label.b{display:flex!important;align-items:center;justify-content:center;margin:0!important;min-height:44px;padding:10px 16px!important;border-radius:14px!important;text-align:center;font-size:15px;font-weight:600;cursor:pointer;color:var(--tx)!important;background:linear-gradient(180deg,var(--rl-hi),var(--rl-lo));border:1px solid var(--rl-bd)!important;box-shadow:0 5px 12px rgba(0,0,0,.28),var(--rl-in)}
 .lk-relief #v-set .row>label.b{flex:1 1 150px;width:auto!important}
@@ -2965,7 +2965,7 @@ h2,h3,h4{font-weight:800!important}
     <div class="row noprint depWxR hide"><button class="b sec" type="button" data-depwx="map" id="depWxMap" disabled>Consigner dans le journal</button><span class="mut depWxMsg" role="status" aria-live="polite"></span></div>
   </div>
     <div class="card hide" id="rwCard" style="margin:8px 0 0;padding:8px">
-      <div class="row" style="justify-content:space-between;align-items:center"><b>🌦 Météo du parcours</b><button class="b sec" id="rwX" style="width:auto;padding:4px 10px">Fermer</button></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><b>🌦 Météo du parcours<span id="rwQui" data-notr></span></b><button class="b sec" id="rwX" style="width:auto;padding:4px 10px">Fermer</button></div>
       <div class="row" id="rwModes" style="margin-top:6px;gap:4px"></div>
       <div class="row" id="rwLayers" style="margin-top:6px;gap:4px"></div>
       <div class="mut" id="rwMsg" style="margin-top:4px"></div>
@@ -3295,7 +3295,7 @@ h2,h3,h4{font-weight:800!important}
       <div class="r2"><div><label for="alWater">Eau douce sous (%)</label><input id="alWater" type="number" inputmode="numeric" placeholder="10" class="num"></div><div><label for="alTemp">Frigo au-dessus de (°C)</label><input id="alTemp" type="number" inputmode="decimal" placeholder="aucune" class="num"></div></div>
       <div class="muted">Frigo : laisse vide pour ne pas être alarmé.</div>
     </div>
-<div class="fs"><b class="fst">Mes batteries et réservoirs</b><div id="bqCfg"></div></div>
+<div class="fs" style="grid-column:1/-1"><b class="fst">Mes batteries et réservoirs</b><div id="bqCfg"></div></div>
 <div id="eqCfg" style="margin:4px 0"></div>    <div class="row" style="margin-top:12px"><button class="b saveb">Enregistrer</button></div>
 </div></details>
   <details class="sg" data-g="victron"><summary>Appareils Victron Energy en Bluetooth</summary><div class="sgb" id="vbSet"></div></details>
@@ -3597,7 +3597,7 @@ h2,h3,h4{font-weight:800!important}
 <button id="navShow" class="navfab" aria-label="Déployer le menu" hidden>☰ ›</button>
 
 <!-- @@I18N-BLOCS-DEBUT : langues ajoutées, blocs inertes générés par tools/i18n/i18n.js (ne pas modifier à la main) -->
-<script type="text/plain" id="i18n-da" data-n="7168">
+<script type="text/plain" id="i18n-da" data-n="7184">
 pp5e2XInstrumentbræt
 pEiZSxJævn visning
 cnGXklSparsom · instrumenter 1 gang i sekundet
@@ -4712,6 +4712,22 @@ XLFKhyLæser fil {1} af {2}…
 JDgo0JKortsiden
 ZFNzLGTilføj filer
 _kO4fADownload NOROHE-kort
+I3OFi_Hver trafikbane krydses i ét stræk med kursen vinkelret på trafikken, som regel 10 kræver. Strømmen kan gøre sporet skråt: hold kursen, ret ikke for afdriften.
+X_RV2PDemotilstand: simuleret vejr, det samme for alle modeller. Vælg “Andetsteds” og et sted for at få den rigtige prognose.
+n0a7Lh✓ Gemt
+zK9QtwNOROHE- og MBTiles-kort
+KuWyWr{1} kort installeret
+IY37ep“Ryd alt” rører dem ikke
+-tEATkAdministrer
+QdADK8Fjernet
+mdhie9Sæt tilbage
+zDmt8FBåden sender dem stadig, men appen ignorerer dem: ingen visning, ingen alarm.
+gccrOdFjern dette element fra appen? Du kan sætte det tilbage senere.
+sn2Xa0Batteri fundet: tryk på “Rediger” for at angive type og kapacitet
+UjUtOOVis i appen
+usy7qYNMEA 2000-instans…
+ZH9Mn3Instansnummer
+C4bZkoinstans
 YWG_dt{1} linjer
 JV-KFjbinære {1}
 PQ7MArandre {1}
@@ -10821,7 +10837,7 @@ mnPDg-C07
 8f98jrMenuen “Mere” › Manøvrer (klassisk udseende: øverst i Indstillinger): beskriv situationen med nogle få spørgsmål eller ved at tegne den, og vælg derefter en manøvre. Hver er animeret, med sine trin, opmærksomhedspunkter og “Og hvis det går galt?”.
 vwe7BIDet er en hjælp til beslutningen, ikke anvisninger: hver båd reagerer på sin måde. Tegningerne er lavet i hånden, og hver manøvre viser sin gennemlæsningsstatus. Alt bliver på enheden og i sikkerhedskopien.
 </script>
-<script type="text/plain" id="i18n-sv" data-n="7203">
+<script type="text/plain" id="i18n-sv" data-n="7219">
 pp5e2XInstrumentpanel
 pEiZSxSkärmens följsamhet
 cnGXklSnål · mätare 1 gång i sekunden
@@ -11941,6 +11957,22 @@ XLFKhyLäser fil {1} av {2}…
 JDgo0JKortsidan
 ZFNzLGLägg till filer
 _kO4fALadda ner NOROHE-kort
+I3OFi_Varje trafikstråk korsas i ett svep med kursen vinkelrätt mot trafiken, som regel 10 kräver. Strömmen kan göra spåret snett: håll kursen, korrigera inte för avdriften.
+X_RV2PDemoläge: simulerat väder, samma för alla modeller. Välj ”Annan plats” och en ort för den riktiga prognosen.
+n0a7Lh✓ Sparat
+zK9QtwNOROHE- och MBTiles-sjökort
+KuWyWr{1} sjökort installerade
+IY37ep”Rensa allt” rör dem inte
+-tEATkHantera
+QdADK8Borttagna
+mdhie9Återställ
+zDmt8FBåten skickar dem fortfarande, men appen ignorerar dem: ingen visning, inget larm.
+gccrOdTa bort detta från appen? Du kan återställa det senare.
+sn2Xa0Batteri hittat: tryck på ”Redigera” för att ange typ och kapacitet
+UjUtOOVisa i appen
+usy7qYNMEA 2000-instans…
+ZH9Mn3Instansnummer
+C4bZkoinstans
 YWG_dt{1} rader
 JV-KFjbinärt {1}
 PQ7MArövrigt {1}
@@ -18080,7 +18112,7 @@ mnPDg-C07
 8f98jrMenyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BIDet är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
 </script>
-<script type="text/plain" id="i18n-nb" data-n="7254">
+<script type="text/plain" id="i18n-nb" data-n="7270">
 e_u7vMDirekte
 pp5e2XInstrumentpanel
 pEiZSxFlyt i visningen
@@ -19209,6 +19241,22 @@ XLFKhyLeser fil {1} av {2}…
 JDgo0JKartsiden
 ZFNzLGLegg til filer
 _kO4fALast ned NOROHE-kart
+I3OFi_Hver trafikkled krysses i ett strekk med kursen vinkelrett på trafikken, slik regel 10 krever. Strømmen kan gjøre sporet skrått: hold kursen, ikke korriger for avdriften.
+X_RV2PDemomodus: simulert vær, det samme for alle modeller. Velg «Et annet sted» og et sted for å få det virkelige varselet.
+n0a7Lh✓ Lagret
+zK9QtwNOROHE- og MBTiles-kart
+KuWyWr{1} kart installert
+IY37ep«Slett alt» rører dem ikke
+-tEATkAdministrer
+QdADK8Fjernet
+mdhie9Legg tilbake
+zDmt8FBåten sender dem fortsatt, men appen ignorerer dem: ingen visning, ingen alarm.
+gccrOdFjerne dette elementet fra appen? Du kan legge det tilbake senere.
+sn2Xa0Batteri funnet: trykk på «Rediger» for å oppgi type og kapasitet
+UjUtOOVis i appen
+usy7qYNMEA 2000-instans…
+ZH9Mn3Instansnummer
+C4bZkoinstans
 YWG_dt{1} linjer
 JV-KFjbinært {1}
 PQ7MArannet {1}
@@ -25391,7 +25439,7 @@ mnPDg-C07
 8f98jrMenyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
 vwe7BIDette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.
 </script>
-<script type="text/plain" id="i18n-fi" data-n="7279">
+<script type="text/plain" id="i18n-fi" data-n="7295">
 e_u7vMSuora
 pp5e2XKojelauta
 pEiZSxNäytön sujuvuus
@@ -26531,6 +26579,22 @@ XLFKhyLuetaan tiedostoa {1}/{2}…
 JDgo0JKarttasivu
 ZFNzLGLisää tiedostoja
 _kO4fALataa NOROHE-karttoja
+I3OFi_Jokainen liikennekaista ylitetään yhdellä kertaa, suunta kohtisuoraan liikennettä vastaan, kuten sääntö 10 vaatii. Virta voi vinouttaa jälkeä: pidä suunta, älä korjaa sortoa.
+X_RV2PDemotila: simuloitu sää, sama kaikille malleille. Valitse ”Muualla” ja paikka, niin saat oikean ennusteen.
+n0a7Lh✓ Tallennettu
+zK9QtwNOROHE- ja MBTiles-kartat
+KuWyWr{1} karttaa asennettu
+IY37ep”Tyhjennä kaikki” ei koske niihin
+-tEATkHallitse
+QdADK8Poistetut
+mdhie9Palauta
+zDmt8FVene lähettää niitä yhä, mutta sovellus ohittaa ne: ei näyttöä eikä hälytystä.
+gccrOdPoistetaanko tämä sovelluksesta? Voit palauttaa sen myöhemmin.
+sn2Xa0Akku löytyi: valitse ”Muokkaa” ja anna sen tyyppi ja kapasiteetti
+UjUtOONäytä sovelluksessa
+usy7qYNMEA 2000 -instanssi…
+ZH9Mn3Instanssin numero
+C4bZkoinstanssi
 YWG_dt{1} riviä
 JV-KFjbinäärinen {1}
 PQ7MArmuut {1}
@@ -32726,7 +32790,7 @@ mnPDg-C07
 8f98jr”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BINe ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
 </script>
-<script type="text/plain" id="i18n-it" data-n="7270">
+<script type="text/plain" id="i18n-it" data-n="7286">
 pp5e2XPlancia
 pEiZSxFluidità dello schermo
 cnGXklRisparmio · quadranti 1 volta al secondo
@@ -33861,6 +33925,22 @@ XLFKhyLettura del file {1} di {2}…
 JDgo0JPagina delle carte
 ZFNzLGAggiungi file
 _kO4fAScarica carte NOROHE
+I3OFi_Ogni corsia di traffico si attraversa in una volta sola, con la prora ad angolo retto rispetto al traffico, come chiede la regola 10. La corrente può rendere obliqua la traccia: mantieni la prora, non correggere la deriva.
+X_RV2PModalità demo: meteo simulato, uguale per tutti i modelli. Scegli “Altrove” e un luogo per le previsioni reali.
+n0a7Lh✓ Salvato
+zK9QtwCarte NOROHE e MBTiles
+KuWyWr{1} carta/e installata/e
+IY37ep“Svuota tutto” non le tocca
+-tEATkGestisci
+QdADK8Rimossi
+mdhie9Ripristina
+zDmt8FLa barca li invia ancora, ma l’app li ignora: nessuna visualizzazione, nessun allarme.
+gccrOdRimuovere questo elemento dall’app? Potrai ripristinarlo in seguito.
+sn2Xa0Batteria rilevata: tocca “Modifica” per indicare tipo e capacità
+UjUtOOMostra nell’app
+usy7qYIstanza NMEA 2000…
+ZH9Mn3Numero di istanza
+C4bZkoistanza
 YWG_dt{1} righe
 JV-KFjbinario {1}
 PQ7MAraltri {1}
@@ -40052,7 +40132,7 @@ mnPDg-C07
 8f98jrMenu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BISono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
 </script>
-<script type="text/plain" id="i18n-el" data-n="7260">
+<script type="text/plain" id="i18n-el" data-n="7275">
 e_u7vMΖωντανά
 pp5e2XΠίνακας ελέγχου
 pEiZSxΟμαλότητα απεικόνισης
@@ -41188,6 +41268,21 @@ XLFKhyΑνάγνωση αρχείου {1} από {2}…
 JDgo0JΣελίδα χαρτών
 ZFNzLGΠροσθήκη αρχείων
 _kO4fAΛήψη χαρτών NOROHE
+I3OFi_Κάθε λωρίδα κυκλοφορίας διασχίζεται μονομιάς, με την πλώρη σε ορθή γωνία προς την κυκλοφορία, όπως ζητά ο κανόνας 10. Το ρεύμα μπορεί να κάνει το ίχνος λοξό: κράτα την πορεία, μη διορθώνεις την έκπτωση.
+X_RV2PΛειτουργία επίδειξης: προσομοιωμένος καιρός, ίδιος για όλα τα μοντέλα. Διάλεξε «Αλλού» και ένα μέρος για την πραγματική πρόγνωση.
+n0a7Lh✓ Αποθηκεύτηκε
+zK9QtwΧάρτες NOROHE και MBTiles
+KuWyWr{1} εγκατεστημένοι χάρτες
+IY37epΗ «Διαγραφή όλων» δεν τους αγγίζει
+-tEATkΔιαχείριση
+QdADK8Αφαιρεμένα
+mdhie9Επαναφορά
+zDmt8FΤο σκάφος τα στέλνει ακόμη, αλλά η εφαρμογή τα αγνοεί: ούτε εμφάνιση ούτε συναγερμός.
+gccrOdΑφαίρεση αυτού του στοιχείου από την εφαρμογή; Μπορείς να το επαναφέρεις.
+sn2Xa0Εντοπίστηκε μπαταρία: πάτησε «Επεξεργασία» για τύπο και χωρητικότητα
+UjUtOOΕμφάνιση στην εφαρμογή
+usy7qYInstance NMEA 2000…
+ZH9Mn3Αριθμός instance
 YWG_dt{1} γραμμές
 JV-KFjδυαδικό {1}
 PQ7MArάλλα {1}
@@ -47369,7 +47464,7 @@ mnPDg-C07
 8f98jrΜενού “Άλλα” › Μανούβρες (κλασική εμφάνιση: στην αρχή των Ρυθμίσεων): περίγραψε την περίσταση με μερικές ερωτήσεις ή σχεδιάζοντας τη σκηνή, και μετά διάλεξε μια μανούβρα. Κάθε μία είναι κινούμενη, με τα βήματά της, τα σημεία προσοχής και το “Κι αν αποτύχει;”.
 vwe7BIΕίναι βοηθήματα απόφασης, όχι οδηγίες: κάθε σκάφος αντιδρά με τον τρόπο του. Τα σχήματα είναι σχεδιασμένα με το χέρι και κάθε μανούβρα δείχνει την κατάσταση ελέγχου της. Όλα μένουν στη συσκευή και στο αντίγραφο ασφαλείας.
 </script>
-<script type="text/plain" id="i18n-pt" data-n="7246">
+<script type="text/plain" id="i18n-pt" data-n="7262">
 e_u7vMDireto
 pp5e2XPainel
 pEiZSxFluidez do ecrã
@@ -48501,6 +48596,22 @@ XLFKhyA ler o ficheiro {1} de {2}…
 JDgo0JPágina das cartas
 ZFNzLGAdicionar ficheiros
 _kO4fATransferir cartas NOROHE
+I3OFi_Cada corredor de tráfego é atravessado de uma só vez, com a proa em ângulo reto com o tráfego, como pede a regra 10. A corrente pode inclinar o rasto: mantém a proa, não corrijas a deriva.
+X_RV2PModo de demonstração: meteorologia simulada, igual para todos os modelos. Escolhe “Noutro local” e um lugar para a previsão real.
+n0a7Lh✓ Guardado
+zK9QtwCartas NOROHE e MBTiles
+KuWyWr{1} carta(s) instalada(s)
+IY37ep«Apagar tudo» não lhes toca
+-tEATkGerir
+QdADK8Retirados
+mdhie9Repor
+zDmt8FO barco continua a enviá-los, mas a aplicação ignora-os: nem visualização nem alarme.
+gccrOdRetirar este elemento da aplicação? Podes repô-lo mais tarde.
+sn2Xa0Bateria detetada: toca em “Editar” para indicar o tipo e a capacidade
+UjUtOOMostrar na aplicação
+usy7qYInstância NMEA 2000…
+ZH9Mn3Número da instância
+C4bZkoinstância
 YWG_dt{1} linhas
 JV-KFjbinário {1}
 PQ7MAroutros {1}
@@ -55843,6 +55954,23 @@ Lecture du fichier {1} sur {2}…|Bestand {1} van {2} lezen…|Reading file {1} 
 Page des cartes|Kaartenpagina|Charts page|Kartenseite|Página de cartas
 Ajouter des fichiers|Bestanden toevoegen|Add files|Dateien hinzufügen|Añadir archivos
 Télécharger des cartes NOROHE|NOROHE-kaarten downloaden|Download NOROHE charts|NOROHE-Karten herunterladen|Descargar cartas NOROHE
+Chaque rail est traversé d’une traite, cap à angle droit du trafic comme le demande la règle 10. Le courant peut coucher la trace : garde le cap, ne corrige pas la dérive.|Elke verkeersbaan wordt in één keer overgestoken, met de koers haaks op het verkeer zoals regel 10 vraagt. De stroom kan de afgelegde weg schuin zetten: houd de koers aan, corrigeer de drift niet.|Each traffic lane is crossed in one go, heading at right angles to the traffic as Rule 10 requires. The tidal stream may slant the track: hold the heading, do not correct for drift.|Jeder Verkehrsweg wird in einem Zug gequert, Kurs rechtwinklig zum Verkehr, wie es Regel 10 verlangt. Der Strom kann die Spur schräg stellen: Kurs halten, Abdrift nicht ausgleichen.|Cada vía de tráfico se cruza de una vez, con el rumbo en ángulo recto al tráfico como pide la regla 10. La corriente puede inclinar la traza: mantén el rumbo, no corrijas la deriva.
+Mode démo : météo simulée, la même pour tous les modèles. Choisis « Ailleurs » et un lieu pour les vraies prévisions.|Demomodus: gesimuleerd weer, hetzelfde voor alle modellen. Kies “Elders” en een plaats voor de echte verwachting.|Demo mode: simulated weather, the same for every model. Choose “Elsewhere” and a place for the real forecast.|Demomodus: simuliertes Wetter, für alle Modelle gleich. Wähle „Anderswo“ und einen Ort für die echte Vorhersage.|Modo demo: tiempo simulado, igual para todos los modelos. Elige «Otro lugar» y un sitio para ver la previsión real.
+✓ Enregistré|✓ Opgeslagen|✓ Saved|✓ Gespeichert|✓ Guardado
+Cartes NOROHE et MBTiles|NOROHE- en MBTiles-kaarten|NOROHE and MBTiles charts|NOROHE- und MBTiles-Karten|Cartas NOROHE y MBTiles
+{1} carte(s) installée(s)|{1} kaart(en) geïnstalleerd|{1} chart(s) installed|{1} Karte(n) installiert|{1} carta(s) instalada(s)
+« Tout purger » n’y touche pas|“Alles wissen” raakt ze niet aan|“Purge everything” leaves them alone|„Alles löschen“ lässt sie unberührt|«Purgar todo» no las toca
+Gérer|Beheren|Manage|Verwalten|Gestionar
+Retirés|Verwijderd|Removed|Entfernt|Retirados
+Remettre|Terugzetten|Put back|Wieder aufnehmen|Volver a poner
+Le bateau les envoie toujours, mais l’appli les ignore : ni affichage, ni alarme.|De boot stuurt ze nog steeds, maar de app negeert ze: geen weergave, geen alarm.|The boat still sends them, but the app ignores them: no display, no alarm.|Das Boot sendet sie weiterhin, aber die App ignoriert sie: keine Anzeige, kein Alarm.|El barco los sigue enviando, pero la aplicación los ignora: ni visualización ni alarma.
+Retirer cet élément de l’appli ? Tu pourras le remettre.|Dit element uit de app halen? Je kunt het later terugzetten.|Remove this item from the app? You can put it back later.|Dieses Element aus der App entfernen? Du kannst es später wieder aufnehmen.|¿Quitar este elemento de la aplicación? Podrás volver a ponerlo.
+Batterie détectée : touche « Modifier » pour indiquer son type et sa capacité|Accu gedetecteerd: tik op “Wijzigen” om type en capaciteit op te geven|Battery detected: tap “Edit” to give its type and capacity|Batterie erkannt: Tippe auf „Ändern“, um Typ und Kapazität anzugeben|Batería detectada: toca «Modificar» para indicar su tipo y capacidad
+Afficher dans l’appli|Tonen in de app|Show in the app|In der App anzeigen|Mostrar en la aplicación
+Instance NMEA 2000…|NMEA 2000-instantie…|NMEA 2000 instance…|NMEA-2000-Instanz…|Instancia NMEA 2000…
+Numéro d’instance|Instantienummer|Instance number|Instanznummer|Número de instancia
+instance|instantie|instance|Instanz|instancia
+Réservoirs ({1})|Tanks ({1})|Tanks ({1})|Tanks ({1})|Depósitos ({1})
 {1} lignes|{1} regels|{1} lines|{1} Zeilen|{1} líneas
 binaire {1}|binair {1}|binary {1}|binär {1}|binario {1}
 autres {1}|overige {1}|other {1}|sonstige {1}|otros {1}
@@ -60625,7 +60753,8 @@ function ydReport(){
     const old=NOW()-l.t>(it.k==='b'?15000:60000),txt=it.k==='b'?(bVals(l)||'—'):tkTxt(it.id,l);
     return `<span style="${old?'color:var(--mut)':''}">${esc(txt)}${old?' (ancien)':''}</span>`};
   const chip=(c,on,t,d)=>`<label style="display:inline-flex;gap:4px;align-items:center;margin:0 10px 3px 0;white-space:nowrap;color:var(--tx);font-size:13px"><input type="checkbox" class="${c}" data-f="${d}" style="width:auto;margin:0"${on?' checked':''}> ${t}</label>`;
-  const extra=(it,o)=>{const id=it.id,ty=it.live&&it.live.type,a=eqAlarmOn(it.k,id,ty);let h='';
+  const vus=it=>!eqO(it.k,it.id).x;   // x : retiré par l'utilisateur
+  const extra=(it,o)=>{const id=it.id,ty=it.live?it.live.type:it.k==='t'?o.ty||id.split('.')[0]:undefined,a=eqAlarmOn(it.k,id,ty);let h='';
     if(it.k==='b'){const f=eqBF(id);
       h+=`<div style="margin-top:6px;font-size:12px;color:var(--mut)">Infos affichées</div><div>`+Object.keys(BFL).map(x=>chip('eqf',f.includes(x),BFL[x],x)).join('')+`</div>`;
     }else{h+=`<div style="margin-top:6px"><span style="font-size:12px;color:var(--mut)">Contenu</span> <select class="eqty" style="margin:4px 0 0">${Object.entries(TKADD).map(([k,n])=>`<option value="${k}"${k===ty?' selected':''}>${n}</option>`).join('')}</select></div>`;h+=`<div style="margin-top:6px"><span style="font-size:12px;color:var(--mut)">Capacité (L), pour afficher des litres</span> <input class="eqc" type="number" inputmode="decimal" min="0" max="5000" placeholder="${tkLeg(ty)||'—'}" value="${o.cap||''}" style="width:80px;margin:0 0 0 6px"></div>`+(ty==='fuel'?`<div style="margin-top:6px"><span style="font-size:12px;color:var(--mut)">Capacité réelle (L), pour le calcul de consommation</span> <input class="eqcr" type="number" inputmode="decimal" min="0" max="5000" placeholder="${o.cap||tkLeg(ty)||'—'}" value="${o.capR||''}" style="width:80px;margin:0 0 0 6px"><div style="font-size:12px;color:var(--mut);margin-top:2px">Si tu déclares volontairement moins que la capacité réelle pour garder une marge, indique ici la vraie capacité : la consommation sera calculée dessus, l’autonomie restera calculée sur la valeur prudente.</div></div>`:'')}
@@ -60634,35 +60763,42 @@ function ydReport(){
       <span style="font-size:13px;color:var(--mut)">${hi?'au-dessus de':'sous'}</span><input class="eql" type="number" inputmode="decimal" min="0" max="100" placeholder="${dl??''}" value="${o.l??''}" style="width:64px;margin:0"><span style="font-size:13px;color:var(--mut)">%</span>`+
       (it.k==='b'?`<span style="font-size:13px;color:var(--mut)">ou tension &lt;</span><input class="eqlv" type="number" inputmode="decimal" step="0.1" min="0" max="60" placeholder="—" value="${o.lv??''}" style="width:64px;margin:0"><span style="font-size:13px;color:var(--mut)">V</span>`:'')+`</div>`;
     return h};
-  const ico=it=>{const l=it.live;if(it.k==='b')return gfxBat(l?gfxPct(l):null,{w:84});return gfxTank(l?l.lvl:0,l&&l.type,{w:56})};
-  const row=it=>{const o=((cfg.eq||{})[it.k]||{})[it.id]||{};
-    const kind=it.k==='b'?'Batterie':(it.live?(TANKFR[it.live.type]||it.live.type):'Réservoir');
-    return `<div class="eqr" data-k="${it.k}" data-id="${esc(it.id)}" style="border-top:1px solid var(--line);padding:8px 0">
-      <div class="eqh" style="display:flex;gap:12px;align-items:center"><span class="eqi rlx" style="width:${it.k==='b'?84:56}px">${ico(it)}</span><div style="flex:1;min-width:0"><div style="color:var(--mut);font-size:12.5px">${esc(kind)} · ${esc(it.id)}</div><div class="eqv" style="font:600 15px var(--num);margin-top:1px">${val(it)}</div></div></div>
-      <div style="display:flex;gap:10px;align-items:center;margin-top:5px"><input class="eqn" maxlength="24" placeholder="${esc(it.def)}" value="${esc(o.n||'')}" style="flex:1;min-width:0;margin:0" autocapitalize="sentences"><label style="display:flex;gap:6px;align-items:center;white-space:nowrap;color:var(--tx);margin:0"><input type="checkbox" class="eqs" style="width:auto;margin:0"${o.s===false?'':' checked'}> Afficher</label></div>${extra(it,o)}</div>`};
-  const render=()=>{const L=list(),B=L.filter(x=>x.k==='b'),T=L.filter(x=>x.k==='t');
-    box.innerHTML=`<label style="color:var(--tx);font-weight:600">Batteries et réservoirs</label>
-      <div class="muted" style="font-size:12px;margin:2px 0 4px">Tout ce que le bateau envoie, avec sa valeur en direct. Choisis ce qui s'affiche dans l'appli et donne-lui un nom (cadrans, liste Énergie, alarmes).</div>`+
-      (L.length?(B.length?`<div style="font-size:13px;font-weight:600;margin-top:6px">Batteries (${B.length})</div>`+B.map(row).join(''):'')+(T.length?`<div style="font-size:13px;font-weight:600;margin-top:8px">Réservoirs (${T.length})</div>`+T.map(row).join(''):''):'<div class="muted" style="font-size:13px;padding:6px 0">Rien de détecté pour l\'instant. Connecte une source (YDWG-02, Signal K, Cerbo) ou lance la démo : les batteries et réservoirs apparaîtront ici.</div>')}
-  ;
+  const ico=it=>{const l=it.live;return it.k==='b'?gfxBat(l?gfxPct(l):null,{w:66,h:44}):gfxTank(l?l.lvl:0,l?l.type:it.id.split('.')[0],{w:44})};
+  /* ici, seulement ce que l'utilisateur a retiré ; le reste est dans les fiches des banques et des réservoirs */
+  const render=()=>{const X=list().filter(x=>!vus(x));
+    box.innerHTML=X.length?`<div style="font-size:14px;font-weight:600;margin-top:12px">${esc(tr('Retirés'))}</div><div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(tr('Le bateau les envoie toujours, mais l’appli les ignore : ni affichage, ni alarme.'))}</div>${X.map(it=>`<div class="row" style="align-items:center;gap:12px;padding:4px 0"><span style="flex:1;min-width:0">${esc(it.k==='b'?tr('Batterie'):tr(it.live?(TANKFR[it.live.type]||it.live.type):'Réservoir'))} · ${esc(it.id)}</span><button type="button" class="b sec" style="width:auto;flex:none" data-remet="${it.k}" data-id="${esc(it.id)}">${esc(tr('Remettre'))}</button></div>`).join('')}`:''};
   const tick=()=>{const v=$('#v-set');if(!v||!v.classList.contains('on'))return;
     const L=list(),sg=L.map(x=>x.k+x.id).join('|');
-    if(sg!==sig){if(box.contains(document.activeElement)&&sig!=='')return;sig=sg;render();return}
-    L.forEach(it=>{const r=box.querySelector(`.eqr[data-k="${it.k}"][data-id="${CSS.escape(it.id)}"] .eqv`);if(r)r.innerHTML=val(it);const ic=box.querySelector(`.eqr[data-k="${it.k}"][data-id="${CSS.escape(it.id)}"] .eqi`);if(ic){const h=ico(it);if(ic._h!==h){ic._h=h;ic.innerHTML=h}}})};
+    if(sg!==sig){if(box.contains(document.activeElement)&&sig!=='')return;sig=sg;render();try{const q=$('#bqCfg');if(!q.contains(document.activeElement))BQ.render()}catch(e){}return}
+    L.forEach(it=>{const r=v.querySelector(`.eqr[data-k="${it.k}"][data-id="${CSS.escape(it.id)}"] .eqv`);if(r)r.innerHTML=val(it);const ic=v.querySelector(`.eqi[data-k="${it.k}"][data-id="${CSS.escape(it.id)}"]`);if(ic){const h=ico(it);if(ic._h!==h){ic._h=h;ic.innerHTML=h}}})};
   const set=(e,f)=>{const r=e.target.closest('.eqr');if(!r)return;const eq=cfg.eq||(cfg.eq={b:{},t:{}}),k=r.dataset.k,id=r.dataset.id,o=((eq[k]=eq[k]||{})[id]=eq[k][id]||{});f(o);
-    if(!o.n&&o.s!==false&&o.a===undefined&&o.l===undefined&&o.lv===undefined&&o.f===undefined&&o.cap===undefined&&o.capR===undefined&&o.ty===undefined)delete eq[k][id];saveCfg();try{scheduleDraw()}catch(x){}};
-  box.addEventListener('input',e=>{if(e.target.classList.contains('eqn'))set(e,o=>{o.n=e.target.value.trim()})});
+    if(!o.n&&o.s!==false&&o.a===undefined&&o.l===undefined&&o.lv===undefined&&o.f===undefined&&o.cap===undefined&&o.capR===undefined&&o.ty===undefined&&o.k===undefined)delete eq[k][id];saveCfg();try{scheduleDraw()}catch(x){}};
+  const ecoute=(t,g)=>[box,$('#bqCfg')].forEach(b=>b&&b.addEventListener(t,e=>{if(e.target.closest('.eqr'))g(e)}));
+  /* retirer : un élément encore envoyé par le bateau est ignoré (et peut être remis) ; un élément disparu est oublié */
+  const retire=(k,id)=>{const eq=cfg.eq||(cfg.eq={b:{},t:{}});eq[k]=eq[k]||{};const live=(k==='b'?D.bats:D.tanks)[id];if(live)eq[k][id]={...eq[k][id],x:1,s:false,a:false};else delete eq[k][id];saveCfg();render();try{renderLive()}catch(e){}};
+  box.addEventListener('click',e=>{const m=e.target.closest('[data-remet]');if(!m)return;
+    const o=((cfg.eq||{})[m.dataset.remet]||{})[m.dataset.id];if(o){delete o.x;delete o.s;delete o.a;if(!Object.keys(o).length)delete cfg.eq[m.dataset.remet][m.dataset.id]}saveCfg();render();try{BQ.render();renderLive()}catch(x){}});
+  /* éléments détectés (ou liés à une instance NMEA 2000), montrés dans les fiches des banques et des réservoirs */
+  const un=(k,id)=>list().find(x=>x.k===k&&x.id===id);
+  window.EQR={retire,jauges:()=>list().filter(x=>x.k==='t'&&vus(x)).map(x=>x.id),
+    direct:(k,id)=>{const it=un(k,id);return it?`<div class="eqr" data-k="${k}" data-id="${esc(id)}"><div class="eqv" style="font:600 15px var(--num);margin-top:2px">${val(it)}</div></div>`:''},
+    icone:id=>{const it=un('t',id);return it?ico(it):''},
+    voir:(k,id)=>`<div class="eqin"><div class="eqr" data-k="${k}" data-id="${esc(id)}" style="padding:4px 0 0!important"><label class="eqaf"><span>Afficher dans l’appli</span><input type="checkbox" class="eqs"${eqO(k,id).s===false?'':' checked'}></label></div></div>`,
+    reglages:(k,id)=>{const it=un(k,id);if(!it)return'';const o=eqO(k,id);return `<div class="eqin"><div class="eqr" data-k="${k}" data-id="${esc(id)}">${k==='t'?`<label>Nom</label><input class="eqn" maxlength="24" placeholder="${esc(it.def)}" value="${esc(o.n||'')}" autocapitalize="sentences">`:''}${extra(it,o)}</div></div>`},
+    /* relie à une jauge ou à une instance, même pas encore vue sur le réseau */
+    lie:(k,id,p)=>{const eq=cfg.eq||(cfg.eq={b:{},t:{}});eq[k]=eq[k]||{};const z=eq[k][id]={...eq[k][id],...p,k:1};if(z.x){delete z.x;delete z.s;delete z.a}return z}};
+  ecoute('input',e=>{if(e.target.classList.contains('eqn'))set(e,o=>{o.n=e.target.value.trim()})});
   const num0=v=>{v=String(v).trim().replace(',','.');return v===''||isNaN(+v)?undefined:+v};
-  box.addEventListener('input',e=>{const c=e.target.classList;
+  ecoute('input',e=>{const c=e.target.classList;
     if(c.contains('eql'))set(e,o=>{const v=num0(e.target.value);if(v===undefined)delete o.l;else o.l=v});
     if(c.contains('eqlv'))set(e,o=>{const v=num0(e.target.value);if(v===undefined)delete o.lv;else o.lv=v});
     if(c.contains('eqc'))set(e,o=>{const v=num0(e.target.value);if(v===undefined||v<=0)delete o.cap;else o.cap=v});
     if(c.contains('eqcr'))set(e,o=>{const v=num0(e.target.value);if(v===undefined||v<=0)delete o.capR;else o.capR=v})});
-  box.addEventListener('change',e=>{const c=e.target.classList;
+  ecoute('change',e=>{const c=e.target.classList;
     if(c.contains('eqa'))set(e,o=>{o.a=e.target.checked});
     if(c.contains('eqty')){const id=e.target.closest('.eqr').dataset.id;set(e,o=>{if(e.target.value===id.split('.')[0])delete o.ty;else o.ty=e.target.value});if(D.tanks[id])D.tanks[id].type=e.target.value;render()}
     if(c.contains('eqf'))set(e,o=>{const r=e.target.closest('.eqr');o.f=[...r.querySelectorAll('.eqf')].filter(x=>x.checked).map(x=>x.dataset.f)})});
-  box.addEventListener('change',e=>{if(e.target.classList.contains('eqs'))set(e,o=>{o.s=e.target.checked?undefined:false;if(o.s===undefined)delete o.s})});
+  ecoute('change',e=>{if(e.target.classList.contains('eqs'))set(e,o=>{o.s=e.target.checked?undefined:false;if(o.s===undefined)delete o.s})});
   setInterval(tick,1500);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('nav button,#v-set'))setTimeout(tick,50)});
   setTimeout(()=>{try{render()}catch(e){}},0);   // après la fin du script : les fonctions d'équipement (eqAlarmOn, tkTxt…) sont définies plus bas
 })();
@@ -60676,46 +60812,64 @@ const bqSub=(id,q)=>{q=q||bqL().find(x=>x.el&&x.el===id);return q?`<small style=
   const volts=(L,v)=>L.map(x=>`<option value="${x}"${+v===x?' selected':''}>${x} V</option>`).join('');
   const wire=c=>c.ah==null?'':c.ser>1&&c.par>1?TF('{1} en série, {2} branches en parallèle',c.ser,c.par):c.ser>1?TF('{1} batteries en série',c.ser):c.par>1?TF('{1} batteries en parallèle',c.par):'';
   const sum=q=>{const c=bqCalc(q);return(c.ah?`<div style="font:600 15px var(--num);margin-top:10px">${Math.round(c.ah)} Ah · ${(c.wh/1000).toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1})} kWh</div>`:'')+(wire(c)?`<div class="muted" style="font-size:13px">${esc(wire(c))}</div>`:'')+(c.use?`<div class="muted" style="font-size:13px">${esc(TF('Utilisable conseillé : environ {1} %, soit {2} Ah (repère courant, la fiche de la batterie fait foi)',c.use,Math.round(c.ah*c.use/100)))}</div>`:'')+c.w.map(w=>`<div class="bqw">⚠️ ${esc(tr(w))}</div>`).join('')};
-  const els=q=>{const S=new Set([...Object.keys(D.bats),...Object.keys((cfg.eq||{}).b||{})]);if(q.el)S.add(q.el);const pris=new Set(bqL().filter(x=>x!==q&&x.el).map(x=>x.el));return[...S].filter(x=>!pris.has(x)).sort()};
+  const vues=()=>[...new Set([...Object.keys(D.bats),...Object.keys((cfg.eq||{}).b||{})])].filter(x=>!eqO('b',x).x);
+  const auto=()=>{const pris=new Set(bqL().map(x=>x.el).filter(Boolean));return vues().filter(x=>!pris.has(x)).map(el=>{const nm=eqO('b',el).n||(/[a-zà-ÿ]{3}/i.test(el)?el:'');return{id:'auto.'+el,auto:1,n:nm,use:/d[ée]mar|start|crank|moteur|engine/i.test(nm)?'start':/bow|prop|[ée]trave/i.test(nm)?'bow':/guind|windl/i.test(nm)?'wind':'svc',v:D.bats[el]&&D.bats[el].v>18?(D.bats[el].v>36?48:24):12,el,b:[]}})};
+  const els=q=>{const S=new Set(vues());if(q.el)S.add(q.el);const pris=new Set(bqL().filter(x=>x!==q&&x.el).map(x=>x.el));return[...S].filter(x=>!pris.has(x)).sort()};
   const bat=(b,i)=>`<div class="bqb" data-b="${b.id}"><b>${esc(TF('Batterie {1}',i+1))}</b><div class="g2">
      <div class="w2"><label>Type</label><select data-f="ty">${opt(BTY,b.ty)}</select></div>
      <div><label>Tension</label><select data-f="v">${volts([2,6,8,12,24,36,48],b.v)}</select></div><div><label>Capacité (Ah)</label><input data-f="ah" type="number" inputmode="decimal" min="1" max="5000" value="${b.ah||''}" placeholder="100"></div>
      <div class="w2"><label>Nom ou modèle (facultatif)</label><input data-f="n" maxlength="40" value="${esc(b.n||'')}"></div></div>
      <div class="row"><button type="button" class="b sec" data-a="dup">Dupliquer</button><button type="button" class="b sec" data-a="rmb">Supprimer</button></div></div>`;
-  const bank=q=>{const on=open.has(q.id),lv=q.el&&D.bats[q.el];return`<div class="bqc" data-q="${q.id}"><div class="bqh"><span class="rlx">${gfxBat(lv?gfxPct(lv):null,{w:66,h:44})}</span><div><b>${esc(bqTitle(q))}</b><small data-d>${esc(bqDesc(q))}</small></div><button type="button" class="b sec" data-a="tog" aria-expanded="${on}" style="flex:none;width:auto">${on?'Fermer':'Modifier'}</button></div>`+(on?`
+  const bank=q=>{const on=open.has(q.id),lv=q.el&&D.bats[q.el];return`<div class="bqc" data-q="${q.id}"><div class="bqh"><span class="rlx${q.el?' eqi':''}"${q.el?` data-k="b" data-id="${esc(q.el)}"`:''}>${gfxBat(lv?gfxPct(lv):null,{w:66,h:44})}</span><div><b>${esc(bqTitle(q))}</b>${q.el&&window.EQR?EQR.direct('b',q.el):''}<small data-d>${q.auto?esc(tr('Batterie détectée : touche « Modifier » pour indiquer son type et sa capacité')):esc(bqDesc(q))}</small></div><button type="button" class="b sec" data-a="tog" aria-expanded="${on}" style="flex:none;width:auto">${on?'Fermer':'Modifier'}</button></div>${q.el?EQR.voir('b',q.el):''}`+(on?`
      <div class="g2"><div class="w2"><label>Nom de la banque</label><input data-f="n" maxlength="24" value="${esc(q.n||'')}" placeholder="${esc(tr(BUS[q.use]||BUS.other))}"></div>
      <div><label>Usage</label><select data-f="use">${opt(BUS,q.use)}</select></div><div><label>Tension de la banque</label><select data-f="v">${volts([12,24,36,48],q.v)}</select></div>
-     <div class="w2"><label>Mesure en direct</label><select data-f="el"><option value="">Aucune mesure</option>${els(q).map(x=>`<option value="${esc(x)}"${x===q.el?' selected':''}>${esc(eqO('b',x).n||x)}</option>`).join('')}</select><div class="mut">Relie la banque à un moniteur de batterie détecté : charge, tension et courant s'affichent sous son nom.</div></div></div>
+     <div class="w2"><label>Mesure en direct</label><select data-f="el"><option value="">Aucune mesure</option>${els(q).map(x=>`<option value="${esc(x)}"${x===q.el?' selected':''}>${esc(eqO('b',x).n||x)}</option>`).join('')}<option value="#"${ni.has(q.id)?' selected':''}>Instance NMEA 2000…</option></select>${ni.has(q.id)?inst():''}<div class="mut">Relie la banque à un moniteur de batterie détecté : charge, tension et courant s'affichent sous son nom.</div></div></div>
+     ${q.el&&window.EQR?EQR.reglages('b',q.el):''}
      ${(q.b||[]).map(bat).join('')}<div data-s>${sum(q)}</div>
      <div class="row"><button type="button" class="b" data-a="addb">Ajouter une batterie</button><button type="button" class="b sec" data-a="rmq">Supprimer la banque</button></div>`:'')+`</div>`};
-  const tank=t=>{const on=open.has(t.id),d={type:t.ty,lvl:t.lvl,man:1},gz=Object.entries(D.tanks).filter(([,x])=>!x.man);return`<div class="bqc" data-t="${t.id}"><div class="bqh"><span class="rlx">${gfxTank(t.lvl||0,t.ty,{w:44})}</span><div><b>${esc((t.n||'').trim()||tr(TKADD[t.ty]))}</b><small data-d>${esc(tkmDesc(t))}</small></div><button type="button" class="b sec" data-a="tog" aria-expanded="${on}" style="flex:none;width:auto">${on?'Fermer':'Modifier'}</button></div>`+(on?`
+  const ni=new Set(),inst=()=>`<label>Numéro d’instance</label><input data-f="ni" type="number" inputmode="numeric" min="0" max="252" placeholder="0">`;
+  const source=(cle,sel)=>{const L=EQR.jauges();return`<label>Niveau</label><select data-f="g"><option value="">Saisi à la main</option>${L.map(id=>`<option value="${esc(id)}"${id===sel&&!ni.has(cle)?' selected':''}>${esc(TF('Jauge détectée : {1}',eqName('t',id,D.tanks[id]?tkDef(id,D.tanks[id]):tr(TKADD[id.split('.')[0]]||id)))+' · '+tr('instance')+' '+id.split('.').slice(1).join('.'))}</option>`).join('')}<option value="#"${ni.has(cle)?' selected':''}>Instance NMEA 2000…</option></select>${ni.has(cle)?inst():''}`};
+  const jauge=id=>{const on=open.has('g.'+id),t=D.tanks[id],[ty,...n]=id.split('.');return`<div class="bqc" data-g="${esc(id)}"><div class="bqh"><span class="rlx eqi" data-k="t" data-id="${esc(id)}">${EQR.icone(id)}</span><div><b>${esc(eqName('t',id,t?tkDef(id,t):tr(TKADD[ty]||ty)))}</b>${EQR.direct('t',id)}<small>${esc(tr(TANKFR[ty]||ty)+' · '+tr('instance')+' '+n.join('.'))}</small></div><button type="button" class="b sec" data-a="tog" aria-expanded="${on}" style="flex:none;width:auto">${on?'Fermer':'Modifier'}</button></div>${EQR.voir('t',id)}`+(on?`${EQR.reglages('t',id)}<div class="g2"><div class="w2">${source('g.'+id,id)}</div></div>
+     <div class="row"><button type="button" class="b sec" data-a="rmg">Supprimer le réservoir</button></div>`:'')+`</div>`};
+  const tank=t=>{const on=open.has(t.id);return`<div class="bqc" data-t="${t.id}"><div class="bqh"><span class="rlx">${gfxTank(t.lvl||0,t.ty,{w:44})}</span><div><b>${esc((t.n||'').trim()||tr(TKADD[t.ty]))}</b><small data-d>${esc(tkmDesc(t))}</small></div><button type="button" class="b sec" data-a="tog" aria-expanded="${on}" style="flex:none;width:auto">${on?'Fermer':'Modifier'}</button></div>${EQR.voir('t','man.'+t.id)}`+(on?`
      <div class="g2"><div class="w2"><label>Contenu</label><select data-f="ty">${opt(TKADD,t.ty)}</select></div>
      <div><label>Nom</label><input data-f="n" maxlength="24" value="${esc(t.n||'')}" placeholder="${esc(tr(TKADD[t.ty]))}"></div><div><label>${t.ty==='gas'?'Capacité (kg)':'Capacité (L)'}</label><input data-f="cap" type="number" inputmode="decimal" min="1" max="20000" value="${t.cap||''}" placeholder="—"></div>
-     <div class="w2"><label>Niveau</label><select data-f="g"><option value="">Saisi à la main</option>${gz.map(([id,x])=>`<option value="${esc(id)}">${esc(TF('Jauge détectée : {1}',eqName('t',id,tkDef(id,x))))}</option>`).join('')}</select></div>
+     <div class="w2">${source(t.id,'')}</div>
      <div class="w2"><label><span>Niveau actuel</span> <b data-l>${t.lvl==null?'—':Math.round(t.lvl)+' %'}</b></label><input data-f="lvl" type="range" min="0" max="100" step="5" value="${t.lvl==null?50:t.lvl}"></div></div>
      <div class="mut">Un niveau saisi à la main ne bouge pas tout seul : il est marqué « saisi » et ne sert pas au calcul de consommation.</div>
      <div class="row"><button type="button" class="b sec" data-a="rmt">Supprimer le réservoir</button></div>`:'')+`</div>`};
   const tkmDesc=t=>[t.n&&t.n.trim()?tr(TKADD[t.ty]):'',t.cap?t.cap+(t.ty==='gas'?' kg':' L'):'',t.lvl==null?tr('niveau non saisi'):Math.round(t.lvl)+' %'+(t.at?' · '+tr('saisi le')+' '+new Date(t.at).toLocaleDateString(LOC(),{day:'numeric',month:'short'}):'')].filter(Boolean).join(' · ');
-  const render=()=>{const B=bqL(),R=tkmL(),s=bqSvc();box.innerHTML=`<div class="mut">Décris ton installation : une banque regroupe les batteries branchées ensemble. La capacité des banques de service sert à l'autonomie et au planificateur.</div>
-     <div class="bqt">${esc(TF('Banques de batteries ({1})',B.length))}</div>${B.map(bank).join('')}<div class="row"><button type="button" class="b" data-a="addq">Ajouter une banque</button></div>${s?`<div class="muted" style="font-size:13px;margin-top:8px">${esc(TF('Capacité de service utilisée par l’appli : {1} Ah en {2} V.',s.ah,s.V))}</div>`:''}
-     <div class="bqt">${esc(TF('Réservoirs ajoutés ({1})',R.length))}</div>${R.map(tank).join('')}<div class="row"><button type="button" class="b" data-a="addt">Ajouter un réservoir</button></div>`};
+  const render=()=>{const B=bqL().concat(auto()),R=tkmL(),J=EQR.jauges(),s=bqSvc();box.innerHTML=`<div class="mut">Décris ton installation : une banque regroupe les batteries branchées ensemble. La capacité des banques de service sert à l'autonomie et au planificateur.</div>
+     <div class="bqt">${esc(TF('Banques de batteries ({1})',B.length))}</div><div class="bqg">${B.map(bank).join('')}</div><div class="row"><button type="button" class="b" data-a="addq">Ajouter une banque</button></div>${s?`<div class="muted" style="font-size:13px;margin-top:8px">${esc(TF('Capacité de service utilisée par l’appli : {1} Ah en {2} V.',s.ah,s.V))}</div>`:''}
+     <div class="bqt">${esc(TF('Réservoirs ({1})',R.length+J.length))}</div><div class="bqg">${J.map(jauge).join('')}${R.map(tank).join('')}</div><div class="row"><button type="button" class="b" data-a="addt">Ajouter un réservoir</button></div>`};
   const keep=()=>{bqApply();tkmFeed();saveCfg();try{renderLive()}catch(e){}},redo=sel=>{keep();render();if(sel){const e=box.querySelector(sel);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})}}};
-  const ctx=e=>{const c=e.target.closest('.bqc'),q=c&&c.dataset.q&&bqL().find(x=>x.id===c.dataset.q),t=c&&c.dataset.t&&tkmL().find(x=>x.id===c.dataset.t),bb=e.target.closest('.bqb');return{c,q,t,b:q&&bb?q.b.find(x=>x.id===bb.dataset.b):null}};
-  box.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(!x)return;const a=x.dataset.a,{q,t,b}=ctx(e),o=q||t;
+  const ctx=e=>{const c=e.target.closest('.bqc'),q=c&&c.dataset.q&&bqL().concat(auto()).find(x=>x.id===c.dataset.q),t=c&&c.dataset.t&&tkmL().find(x=>x.id===c.dataset.t),bb=e.target.closest('.bqb');const g=c&&c.dataset.g;return{c,q,t,g,b:q&&bb?q.b.find(x=>x.id===bb.dataset.b):null}};
+  /* t : fiche saisie à la main, g : fiche déjà liée à une jauge ; v : jauge voulue, vide = à la main */
+  const lierT=(t,g,v)=>{const p=t?{n:t.n,cap:t.cap,ty:t.ty}:{...eqO('t',g)};if(g===v||(t&&!v)){redo();return}
+    if(!v){const n={id:'t'+uid(),n:p.n||'',ty:p.ty||g.split('.')[0],cap:p.cap||'',lvl:null};(cfg.tkm=tkmL()).push(n);EQR.retire('t',g);open.add(n.id);redo();return}
+    const o={};if(p.n)o.n=p.n;if(p.cap)o.cap=p.cap;const ty=p.ty||g&&g.split('.')[0];if(ty&&ty!==v.split('.')[0])o.ty=ty;EQR.lie('t',v,o);if(D.tanks[v]&&o.ty)D.tanks[v].type=o.ty;
+    if(t)cfg.tkm=tkmL().filter(x=>x!==t);else EQR.retire('t',g);open.add('g.'+v);redo()};
+  box.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(!x)return;const a=x.dataset.a,{q,t,b,g}=ctx(e),o=g?{id:'g.'+g}:q||t;
+    if(q&&q.auto){delete q.auto;q.id='q'+uid();q.b=[{id:uid(),n:'',ty:'agm',v:q.v,ah:''}];(cfg.bq=bqL()).push(q);open.add(q.id);redo(`[data-q="${q.id}"] [data-f=n]`);return}
     if(a==='tog'){open.has(o.id)?open.delete(o.id):open.add(o.id);render()}
     else if(a==='addq'){const n={id:'q'+uid(),n:'',use:bqL().some(z=>z.use==='svc')?'start':'svc',v:12,el:'',b:[{id:uid(),n:'',ty:'agm',v:12,ah:''}]};(cfg.bq=bqL()).push(n);open.add(n.id);redo(`[data-q="${n.id}"] [data-f=n]`)}
     else if(a==='addb'){const l=q.b[q.b.length-1];q.b.push({id:uid(),n:'',ty:l?l.ty:'agm',v:l?l.v:12,ah:l?l.ah:''});redo(`[data-q="${q.id}"] .bqb:last-of-type select`)}
     else if(a==='dup'){q.b.splice(q.b.indexOf(b)+1,0,{...b,id:uid()});redo()}
     else if(a==='rmb'){q.b.splice(q.b.indexOf(b),1);redo()}
-    else if(a==='rmq'){if(confirm(tr('Supprimer cette banque et ses batteries ?'))){cfg.bq=bqL().filter(z=>z!==q);redo()}}
+    else if(a==='rmq'){if(confirm(tr('Supprimer cette banque et ses batteries ?'))){cfg.bq=bqL().filter(z=>z!==q);if(q.el&&window.EQR)EQR.retire('b',q.el);redo()}}
+    else if(a==='rmg'){if(confirm(tr('Supprimer ce réservoir ?'))){EQR.retire('t',g);redo()}}
     else if(a==='addt'){const n={id:'t'+uid(),n:'',ty:'freshWater',cap:'',lvl:null};(cfg.tkm=tkmL()).push(n);open.add(n.id);redo(`[data-t="${n.id}"] select`)}
     else if(a==='rmt'){if(confirm(tr('Supprimer ce réservoir ?'))){cfg.tkm=tkmL().filter(z=>z!==t);redo()}}});
   const n0=v=>{v=parseFloat(String(v).replace(',','.'));return v>0&&isFinite(v)?v:''};
-  box.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||e.target.tagName==='SELECT')return;const{c,q,t,b}=ctx(e),o=b||q||t;
+  box.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||e.target.tagName==='SELECT'||e.target.closest('.eqr'))return;const{c,q,t,b}=ctx(e),o=b||q||t;
     if(f==='n')o.n=e.target.value;else if(f==='lvl'){o.lvl=+e.target.value;o.at=Date.now();c.querySelector('[data-l]').textContent=o.lvl+' %'}else o[f]=n0(e.target.value);
     if(q){c.querySelector('.bqh b').textContent=bqTitle(q);c.querySelector('[data-d]').textContent=bqDesc(q);c.querySelector('[data-s]').innerHTML=sum(q)}else{c.querySelector('.bqh b').textContent=(t.n||'').trim()||tr(TKADD[t.ty]);c.querySelector('[data-d]').textContent=tkmDesc(t)}keep()});
-  box.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;if(e.target.tagName!=='SELECT'){if(f==='ah')redo();return}const{q,t,b}=ctx(e),o=b||q||t,v=e.target.value;
-    if(f==='g'){if(!v)return;const eq=cfg.eq||(cfg.eq={b:{},t:{}}),z=((eq.t=eq.t||{})[v]=eq.t[v]||{});if(t.n)z.n=t.n;if(t.cap)z.cap=t.cap;if(t.ty!==v.split('.')[0])z.ty=t.ty;if(D.tanks[v])D.tanks[v].type=t.ty;cfg.tkm=tkmL().filter(x=>x!==t);redo();return}
+  box.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||e.target.closest('.eqr'))return;if(f==='ni'){const n=parseInt(e.target.value,10);if(!(n>=0&&n<=252))return;const{q,t,g}=ctx(e);ni.delete(g?'g.'+g:(t||q).id);
+      if(q){q.el=/^(ydwg)$/.test(cfg.src)?'Batterie '+n:String(n);EQR.lie('b',q.el,{});redo()}else lierT(t,g,(t?t.ty:g.split('.')[0])+'.'+n);return}
+    if(e.target.tagName!=='SELECT'){if(f==='ah')redo();return}const{q,t,b,g}=ctx(e),o=b||q||t,v=e.target.value,cle=g?'g.'+g:(t||q).id;
+    /* source du niveau ou de la mesure : à la main, jauge détectée, ou instance NMEA 2000 tapée */
+    if(f==='g'||f==='el'){if(v==='#'){ni.add(cle);redo(`[data-${g?'g':t?'t':'q'}="${CSS.escape(g||(t||q).id)}"] [data-f=ni]`);return}ni.delete(cle)}
+    if(f==='g'){lierT(t,g,v);return}
     o[f]=f==='v'?+v:v;redo()});
   setTimeout(()=>{try{bqApply();tkmFeed();render()}catch(e){}},0);setInterval(tkmFeed,2000);
   let sg='';document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('nav button,#v-set')))return;setTimeout(()=>{const k=Object.keys(D.bats).join()+Object.keys(D.tanks).join();if(k!==sg&&!box.contains(document.activeElement)){sg=k;render()}},60)});
@@ -62690,8 +62844,8 @@ const NMAP=(()=>{
     const tg=db_.table('grille'),tc=db_.table('cote');if(!tg||!tc||!(G.px>0&&G.py>0&&G.bloc>0))return null;
     const fg=db_.finder(tg,['col','lig']),fc=db_.finder(tc,['col','lig']),cg=new Map(),cc=new Map(),B=G.bloc;
     const lu=(cache,max,k,make)=>{let p=cache.get(k);if(p){cache.delete(k);cache.set(k,p);return p}p=make();p.catch(()=>cache.delete(k));cache.set(k,p);if(cache.size>max)cache.delete(cache.keys().next().value);return p};
-    const bloc=(c,l)=>lu(cg,24,c+','+l,async()=>{const o=await fg.get([c,l]);if(!o||!o.data)return null;const u=await inflate(o.data);return new Int32Array(u.buffer,u.byteOffset,B*B)});
-    const sol=(c,l)=>lu(cc,24,c+','+l,async()=>{const o=await fc.get([c,l]);return o&&o.data?JSON.parse(new TextDecoder().decode(await inflate(o.data))):null});
+    const bloc=(c,l)=>lu(cg,36,c+','+l,async()=>{const o=await fg.get([c,l]);if(!o||!o.data)return null;const u=await inflate(o.data);return new Int32Array(u.buffer,u.byteOffset,B*B)});
+    const sol=(c,l)=>lu(cc,48,c+','+l,async()=>{const o=await fc.get([c,l]);return o&&o.data?JSON.parse(new TextDecoder().decode(await inflate(o.data))):null});
     const nc=Math.ceil(G.w/B),nl=Math.ceil(G.h/B);
     /* recopie dans la grille T du routage (v < 0 : eau, v > 0 : ce qui découvre ; land = 1 : terre) les sondes et la terre de cette carte */
     async function echantillon(T){
@@ -63110,16 +63264,19 @@ const MBT=(()=>{
       DL.cours=null;dlVue&&dlVue()}
     msg(DL.fait?TF('{1} carte(s) téléchargée(s).',DL.fait):'')}
   function catalogue(){
+    if(!$('#dlCss')){const c=document.createElement('style');c.id='dlCss';c.textContent=`.dlz{display:flex;align-items:center;gap:16px;padding:9px 4px;border-top:1px solid var(--line)}.dlz input{flex:none;margin:0}.dlz>label{flex:1;min-width:0;cursor:pointer}.dle{display:flex;align-items:center;gap:18px;color:var(--mut);text-align:right;flex:none;max-width:52%}.dle.ok{color:var(--ok);font-weight:600}.dle .b{margin:0}
+.dlpc{display:flex;flex-direction:column;gap:5px;align-items:flex-end;min-width:84px;color:var(--tx)}.dlpc b{font-variant-numeric:tabular-nums}.dlpc>i{display:block;width:100%;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.dlpc>i>i{display:block;height:100%;background:var(--acc)}
+.dlok{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer;line-height:1.35}.dlok input{flex:none;margin:0}`;document.head.appendChild(c)}
     const N=natif(),L=I18N.lang==='fr'?1:2,c={lat:MV.lat!=null?MV.lat:46,lon:MV.lon!=null?MV.lon:-2},ch=new Set(),nom=z=>z[L],mo=I18N.lang==='fr'?'Mo':'MB';
     const loin=z=>{const a=Math.max(z[6],Math.min(z[8],c.lat)),b=Math.max(z[5],Math.min(z[7],c.lon));return hav(c,{lat:a,lon:b})},ordre=CAT.slice().sort((a,b)=>a[4]-b[4]||loin(a)-loin(b));
     const M=mbModal(tr('Cartes NOROHE à télécharger'),`<p class="mut">${esc(tr(N?'Coche les zones voulues : elles se téléchargent l’une après l’autre et s’installent seules. Les plus proches de la carte affichée sont en tête.':'Ici, le navigateur ne laisse pas l’appli enregistrer elle-même ces gros fichiers. Télécharge les zones voulues, puis touche « Ajouter des fichiers » et choisis-les toutes en même temps.'))}</p>
       <input id="dlQ" autocomplete="off" placeholder="${esc(tr('Chercher une zone'))}"><div id="dlL" style="max-height:46vh;overflow:auto;margin:10px 0"></div>
-      <label class="tg"><span>${esc(tr('J’ai compris : ces cartes ne remplacent pas les cartes officielles.'))}</span><input type="checkbox" id="dlOk"></label>
-      <div class="row" style="margin-top:12px">${N?'<button type="button" class="b" id="dlGo" disabled></button>':''}<a class="b sec lnkb" target="_blank" rel="noopener" href="${page()}">${esc(tr('Page des cartes'))}</a></div>`,{wide:true,onClose:()=>{dlVue=null}});
+      <label class="dlok"><input type="checkbox" id="dlOk"><span>${esc(tr('J’ai compris : ces cartes ne remplacent pas les cartes officielles.'))}</span></label>
+      <div class="row" style="margin-top:14px;gap:12px">${N?'<button type="button" class="b" id="dlGo" disabled></button>':''}<a class="b sec lnkb" target="_blank" rel="noopener" href="${page()}">${esc(tr('Page des cartes'))}</a></div>`,{wide:true,onClose:()=>{dlVue=null}});
     const B=M.body,q=B.querySelector('#dlQ'),ok=B.querySelector('#dlOk'),go=B.querySelector('#dlGo'),l=B.querySelector('#dlL'),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const etat=z=>DL.cours===z?`<b>${DL.pct} %</b> <button type="button" class="b sec" data-stop="${z[0]}">${esc(tr('Arrêter'))}</button>`:DL.file.includes(z)?esc(tr('en attente')):DL.err[z[0]]?`<span style="color:var(--bad)">${esc(tr(DL.err[z[0]]))}</span>`:aBord(z)?'✓ '+esc(tr('installée')):'';
+    const etat=z=>DL.cours===z?`<span class="dlpc"><b>${DL.pct} %</b><i><i style="width:${DL.pct}%"></i></i></span><button type="button" class="b sec" data-stop="${z[0]}">${esc(tr('Arrêter'))}</button>`:DL.file.includes(z)?esc(tr('en attente')):DL.err[z[0]]?`<span style="color:var(--bad)">${esc(tr(DL.err[z[0]]))}</span>`:aBord(z)?'✓ '+esc(tr('installée')):'';
     const dessine=dlVue=()=>{const k=norm(q.value.trim());
-      l.innerHTML=ordre.filter(z=>!k||norm(z[1]+' '+z[2]).includes(k)).map(z=>`<div class="row" style="align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--line);flex-wrap:nowrap">${N?`<input type="checkbox" data-z="${z[0]}" aria-label="${esc(nom(z))}" style="width:24px;height:24px;flex:none"${ch.has(z[0])?' checked':''}${DL.cours===z||DL.file.includes(z)?' disabled':''}>`:''}<div style="flex:1;min-width:0"><b>${esc(nom(z))}</b><div class="mut" style="font-size:12.5px">${Math.round(z[3])} ${mo}${z[4]?' · '+esc(tr('aperçu du large, sans balises')):''}</div></div><div class="mut" style="text-align:right">${etat(z)}</div>${N?'':`<a class="b sec lnkb" ${ok.checked?`href="${DEPOT+fichier(z)}"`:'aria-disabled="true" style="opacity:.45"'} rel="noopener">${esc(tr('Télécharger'))}</a>`}</div>`).join('')||`<div class="mut">${esc(tr('Aucune zone de ce nom.'))}</div>`;
+      l.innerHTML=ordre.filter(z=>!k||norm(z[1]+' '+z[2]).includes(k)).map(z=>`<div class="dlz">${N?`<input type="checkbox" id="dlz_${z[0]}" data-z="${z[0]}" aria-label="${esc(nom(z))}"${ch.has(z[0])?' checked':''}${DL.cours===z||DL.file.includes(z)?' disabled':''}>`:''}<label${N?` for="dlz_${z[0]}"`:''}><b>${esc(nom(z))}</b><div class="mut" style="font-size:12.5px">${Math.round(z[3])} ${mo}${z[4]?' · '+esc(tr('aperçu du large, sans balises')):''}</div></label><div class="dle${aBord(z)&&DL.cours!==z?' ok':''}">${etat(z)}</div>${N?'':`<a class="b sec lnkb" ${ok.checked?`href="${DEPOT+fichier(z)}"`:'aria-disabled="true" style="opacity:.45"'} rel="noopener">${esc(tr('Télécharger'))}</a>`}</div>`).join('')||`<div class="mut">${esc(tr('Aucune zone de ce nom.'))}</div>`;
       l.querySelectorAll('[data-z]').forEach(e=>e.onchange=()=>{e.checked?ch.add(e.dataset.z):ch.delete(e.dataset.z);bouton()});l.querySelectorAll('[data-stop]').forEach(e=>e.onclick=()=>N.stop(fichier(DL.cours)));bouton()};
     const bouton=()=>{if(!go)return;const S=CAT.filter(z=>ch.has(z[0]));go.disabled=!ok.checked||!S.length;go.textContent=S.length?TF('Télécharger {1} zone(s) · {2}',S.length,Math.round(S.reduce((a,z)=>a+z[3],0))+' '+mo):tr('Télécharger')};
     q.oninput=dessine;ok.onchange=dessine;if(go)go.onclick=()=>{for(const z of ordre)if(ch.has(z[0])&&DL.cours!==z&&!DL.file.includes(z))DL.file.push(z);ch.clear();DL.fait=0;dessine();telecharge()};dessine()}
@@ -63148,12 +63305,26 @@ const MBT=(()=>{
   /* mémoire bornée : une tuile dessinée pèse environ 1 Mo par image. On garde toujours celles des deux derniers dessins, puis les plus récentes jusqu'au budget. */
   const BUDGET=((navigator.deviceMemory||4)<=4?110:220)*1048576;let tour=0;
   const poids=t=>{let n=0;for(const c of[t.img,t.img&&t.img.terre,t.img&&t.img.inconnu])if(c&&c.width)n+=c.width*c.height*4;return n};
-  const vide=t=>{if(t.img)for(const c of[t.img,t.img.terre,t.img.inconnu])if(c&&c.getContext)c.width=c.height=0};
+  const vide=t=>{if(t.img)for(const c of[t.img,t.img.terre,t.img.inconnu]){if(c&&c.getContext)c.width=c.height=0;else if(c&&c.close)c.close()}};
   function menage(vus){
     tour++;let n=0;for(const t of tiles.values())n+=t.p||0;
     if(n>BUDGET||tiles.size>600)for(const[k,t]of tiles){if(n<=BUDGET&&tiles.size<=600)break;if(t.d>=tour-2||busy.has(k))continue;n-=t.p||0;tiles.delete(k);vide(t)}
     /* fichiers ouverts : ceux de la vue, et quelques autres consultés récemment */
     const max=Math.max(12,Math.ceil(vus.size*1.4));if(open.size>max)for(const[k,o]of[...open].sort((a,b)=>a[1].u-b[1].u)){if(open.size<=max)break;if(vus.has(k)||!o.map||Date.now()-o.u<20000)continue;forget(k)}}
+  /* fonds déjà dessinés, gardés sur l'appareil (vues larges, zooms 9 à 11, les plus longues à calculer) : la fois suivante, l'image est relue au lieu d'être recalculée.
+     Base à part, bornée à 1 500 tuiles ; tout ce qui change le dessin entre dans la clé. */
+  const TC=(()=>{const MAX=1500,VER='1';let db_=null,n=0,mort=false;
+    const base=()=>db_||(db_=new Promise((ok,ko)=>{const r=indexedDB.open('norohe-tuiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('t',{keyPath:'k'}).createIndex('u','u');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}));
+    const cle=(e,z,x,y)=>[VER,e.name,e.size,NMAP.opt.seuil.toFixed(1),Math.min(2,window.devicePixelRatio||1),z,x,y].join('|'),bon=(e,o,z)=>!mort&&z>=9&&z<=11&&!!(o.map&&o.map.echantillon);
+    const lit=async k=>{const d=await base();return new Promise(ok=>{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})};
+    const enBlob=c=>c&&c.getContext?new Promise(ok=>c.toBlob(ok,'image/webp',.93)):Promise.resolve(null);
+    async function garde(k,img){try{const r={k,u:Date.now(),eau:!!img.eau,a:await enBlob(img),terre:await enBlob(img.terre),inconnu:await enBlob(img.inconnu)};if(!r.a)return;const d=await base();
+        await new Promise((ok,ko)=>{const t=d.transaction('t','readwrite');t.objectStore('t').put(r);t.oncomplete=ok;t.onerror=t.onabort=()=>ko(t.error)});
+        if(++n%60===1){const t=d.transaction('t','readwrite').objectStore('t'),c=t.count();c.onsuccess=()=>{let trop=c.result-MAX;if(trop>0)t.index('u').openCursor().onsuccess=ev=>{const q=ev.target.result;if(q&&trop-->0){q.delete();q.continue()}}}}}catch(e){mort=true}}   // plus de place : on s'en passe
+    async function tuile(e,o,z,x,y){if(!bon(e,o,z))return o.map.tile(z,x,y);const k=cle(e,z,x,y);let r=null;try{r=await lit(k)}catch(x_){mort=true}
+      if(r){try{if(r.vide)return null;const[a,b,c]=await Promise.all([r.a,r.terre,r.inconnu].map(q=>q?createImageBitmap(q):null));if(b)a.terre=b;if(c)a.inconnu=c;if(r.eau)a.eau=true;return a}catch(x_){}}
+      const im=await o.map.tile(z,x,y);if(im&&im.getContext){const f=()=>garde(k,im);window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,600)}return im}
+    return{tuile}})();
   let menT=0;const menageSoon=()=>{if(!menT)menT=setTimeout(()=>{menT=0;menage(new Set())},25000)};
   function tileOf(e,o,z,x,y,muet){
     const k=e.key+'/'+z+'/'+x+'/'+y;let t=tiles.get(k);
@@ -63161,7 +63332,7 @@ const MBT=(()=>{
     if(busy.size>=12)return null;
     t={img:null,ok:false,d:tour,vu:muet?-9:tour};tiles.set(k,t);busy.add(k);
     const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);muet?muet(t):scheduleDraw()};
-    o.map.tile(z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}const u=URL.createObjectURL(b),img=new Image();
+    TC.tuile(e,o,z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}const u=URL.createObjectURL(b),img=new Image();
       img.onload=()=>{t.img=img;t.ok=true;URL.revokeObjectURL(u);done()};img.onerror=()=>{URL.revokeObjectURL(u);done()};img.src=u})
       .catch(x_=>{tiles.delete(k);busy.delete(k);if(muet)return muet(null);o.err=x_&&x_.message||'lecture impossible';o.map=null;ui();scheduleDraw()});
     return t}
@@ -63213,7 +63384,7 @@ const MBT=(()=>{
             const s2=2**(zv-zz),nn=2**zz,x0=Math.floor(a/s2/256)-marge,x1=Math.floor((a+lw)/s2/256)+marge,y0=Math.max(0,Math.floor(b/s2/256)-marge),y1=Math.min(nn-1,Math.floor((b+lh)/s2/256)+marge);
             for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(!meets(e,unx(x*256,zz),uny((y+1)*256,zz),unx((x+1)*256,zz),uny(y*256,zz)))continue;
               const dx=(x+.5)*256*s2-cx,dy=(y+.5)*256*s2-cy;plan.push([prio+Math.hypot(dx,dy)/2000-(dx*sx+dy*sy)/4000,e,zz,((x%nn)+nn)%nn,y])}}};
-      voir(z,1,0);voir(z-1,0,.35);if(z+1<=18)voir(z+1,0,20);plan.sort((a,b)=>a[0]-b[0]);const garde=new Set(plan.map(q=>q[1].key+'/'+q[2]+'/'+q[3]+'/'+q[4]));
+      voir(z,1,0);voir(z-1,0,.35);if(z>=9)voir(z-2,0,1.1);if(z+1<=18)voir(z+1,0,20);plan.sort((a,b)=>a[0]-b[0]);const garde=new Set(plan.map(q=>q[1].key+'/'+q[2]+'/'+q[3]+'/'+q[4]));
       const suite=()=>{if(n!==auN||document.hidden)return;let m=0;for(const t of tiles.values())m+=t.p||0;
         if(m>BUDGET*.8||tiles.size>480){for(const[k,t]of tiles){if(m<=BUDGET*.75&&tiles.size<=460)break;if(t.d>=tour-1||busy.has(k)||garde.has(k))continue;m-=t.p||0;tiles.delete(k);vide(t)}   // les tuiles des zones quittées laissent la place
           if(m>BUDGET*.8||tiles.size>480)return}
@@ -63358,7 +63529,7 @@ async function drawMapSel(fit){
   let pts=[],ov=null,alt=[];
   const pr=planRoute(),pl=pr?pr.map(p=>({lat:p.la,lon:p.lo})):null;
   if(id==='live'){pts=cur?cur.points.slice():[];if(fresh('lat'))pts.push({lat:D.lat,lon:D.lon,sog:D.sog});ov=pl}
-  else if(id==='plan'){pts=pl||[];alt=(plan?.routes||[]).filter((r,i)=>r.route&&i!==(plan.sel||0)).map(r=>({color:r.color,pts:r.route.map(p=>({lat:p.la,lon:p.lo}))}))}
+  else if(id==='plan'){pts=pl||[];alt=(plan?.routes||[]).filter((r,i)=>r.route&&i!==(plan.sel||0)).map(r=>({color:r.color,name:r.name,pts:r.route.map(p=>({lat:p.la,lon:p.lo}))}))}
   else{const t=(await db.all('trips')).find(x=>x.id===id);pts=t?t.points:[]}
   MD={pts,ov,alt};if(fit!==false&&fit!=='keep'&&!(typeof RW!=='undefined'&&RW.open))MV.auto=true;
   scheduleDraw();
@@ -63467,9 +63638,13 @@ function renderMap(){
   const line=(arr,col,dash,w)=>{if(arr.length<2)return;g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||3;g.lineJoin='round';g.beginPath();arr.forEach((p,i)=>{const[x,y]=P(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([])};
   const dot=(p,col)=>{const[x,y]=P(p);g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,7,0,7);g.fill();g.stroke()};
   if(MD.ov)line(MD.ov,'#3fb6ff',[8,6]);
-  /* routage : la route choisie ressort (trait épais, liseré blanc, ombre) ; les autres restent visibles, fines et pâles */
-  const plOn=$('#mapSel').value==='plan'&&!MD.ov;(MD.alt||[]).forEach(a=>{g.save();if(plOn)g.globalAlpha=.6;line(a.pts,a.color,plOn?[9,7]:null,plOn?2.5:3);g.restore()});
+  /* routage : la route choisie ressort (trait épais, liseré blanc, ombre) ; les autres restent bien visibles : trait plein plus fin, liseré blanc, nom au milieu */
+  const plOn=$('#mapSel').value==='plan'&&!MD.ov;(MD.alt||[]).forEach(a=>{g.lineCap='round';if(plOn)line(a.pts,'#ffffff',null,8);line(a.pts,a.color,null,plOn?4.5:3);g.lineCap='butt'});
   const sc0=plan?.routes?.[plan.sel||0];if(plOn&&sc0){g.save();g.shadowColor='rgba(0,10,25,.55)';g.shadowBlur=8;line(MD.pts,'#ffffff',null,11);g.restore();line(MD.pts,sc0.color,null,7)}else line(MD.pts,MD.ov||!sc0||$('#mapSel').value!=='plan'?'#ff7a1a':sc0.color);
+  if(plOn)(MD.alt||[]).forEach((a,i)=>{if(!a.name||a.pts.length<2)return;   /* le nom se place là où la route s'écarte le plus de la route choisie, dans l'écran */
+    let best=null,bd=26;for(let q=1;q<a.pts.length;q++)for(const t of[.5,1]){const u=P(a.pts[q-1]),v=P(a.pts[q]),x=u[0]+(v[0]-u[0])*t,y=u[1]+(v[1]-u[1])*t;if(x<50||y<60||x>W-90||y>H-40)continue;
+      let d=1e9;for(let r=1;r<MD.pts.length;r++){const c=P(MD.pts[r-1]),e=P(MD.pts[r]),dx=e[0]-c[0],dy=e[1]-c[1],w=Math.max(0,Math.min(1,((x-c[0])*dx+(y-c[1])*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(c[0]+w*dx-x,c[1]+w*dy-y))}if(d>bd){bd=d;best=[x,y]}}
+    if(!best)return;g.save();g.font='700 12px '+FTXT;const T=tr(a.name),w=g.measureText(T).width+16,[x,y]=best;g.fillStyle='#fff';g.strokeStyle=a.color;g.lineWidth=2;g.beginPath();g.roundRect(x-w/2,y-11,w,22,11);g.fill();g.stroke();g.fillStyle='#10202e';g.textAlign='center';g.textBaseline='middle';g.fillText(T,x,y+1);g.restore()});
   const ancOn=!!(window.ANCMAP&&ANCMAP.on());   // pendant le mouillage : ni points départ/arrivée, ni lignes de cap/fond/laylines, ni échelle NM (le mouillage dessine la sienne)
   if(!ancOn&&MD.pts.length){dot(MD.pts[0],'#3ddc97');dot(MD.pts[MD.pts.length-1],'#ff5d6c')}
   if(!ancOn&&MD.ov&&MD.ov.length){dot(MD.ov[0],'#3fb6ff');dot(MD.ov[MD.ov.length-1],'#3fb6ff')}
@@ -63891,7 +64066,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.3';
+const APP_VERSION='4.1',APP_BUILD='41.4';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -64042,19 +64217,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.`;
 /* ---------- Météo du parcours : vent, vagues, houle et courant le long du tracé (routage, tracé modifié, depuis ma position) ---------- */
 const RWL={wind:{n:'Vent',u:'nds',lim:'maxW',def:22,to:false},waves:{n:'Vagues',u:'m',lim:'maxH',def:2,to:false},swell:{n:'Houle',u:'m',lim:'maxH',def:2,to:false},cur:{n:'Courant',u:'nds',lim:null,to:true}};
 const rwV=(s,L)=>s?(L==='wind'?s.tws:L==='waves'?s.hs:L==='swell'?s.sh:s.cm):null;
+/* angle entre l'étrave et le vent, les vagues, la houle (d'où ils viennent) ou le courant (où il porte) : « 52° tribord » */
+const rwA=(s,L)=>{const d=rwD(s,L);if(d==null||s.hdg==null||!isFinite(d-s.hdg))return'';const a=Math.round(((d-s.hdg)%360+540)%360-180),b=Math.abs(a);return b+'°'+(b<3||b>177?'':' '+tr(a>0?'tribord':'bâbord'))};
 const rwD=(s,L)=>s?(L==='wind'?s.wdir:L==='waves'?s.hd:L==='swell'?s.sd:s.cd):null;
 const rwLim=L=>{const k=RWL[L].lim;if(!k)return null;const v=k==='maxW'?(plan?.form?.maxW??(+$('#rMaxW').value||22)):(plan?.form?.maxH??(+$('#rMaxH').value||2));return v>0?v:null};
 const rwPts=()=>{const A=parseLL($('#rA').value),B=parseLL($('#rB').value),V=$('#rV').value.split('\n').map(x=>parseLL(x.trim())).filter(Boolean);return A&&B?[A,...V,B]:null};
 const rwStale=()=>!!plan&&!!plan.form&&(plan.form.A!==$('#rA').value||plan.form.B!==$('#rB').value||plan.form.V!==$('#rV').value);
 let rwTmr=0;
 function rwSoon(){if(!RW.open||RW.mode==='route')return;clearTimeout(rwTmr);rwTmr=setTimeout(rwBuild,700)}
-function rwClose(){if(!RW.open)return;RW.open=false;document.body.classList.remove('rw');$('#rwCard').classList.add('hide');$('#mRw').setAttribute('aria-pressed','false');$('#mRw').style.outline='';scheduleDraw()}
+function rwClose(){if(!RW.open)return;RW.open=false;document.body.classList.remove('rw');$('#rwCard').classList.add('hide');$('#mRw').setAttribute('aria-pressed','false');$('#mRw').style.outline='';if(rtFrom)rtBackUi();scheduleDraw()}
 function rwOpen(mode){
   go('map');
   $('#fxCard').classList.add('hide');$('#selCard').classList.add('hide');if(typeof fxMiniUp==='function')fxMiniUp();
   const has=planRoute(),pts=rwPts();
   if(mode)RW.mode=mode;else RW.mode=rwStale()&&pts?'mine':has?'route':pts?'mine':'route';
-  RW.fitKey='';RW.open=true;document.body.classList.add('rw');$('#rwCard').classList.remove('hide');$('#mRw').setAttribute('aria-pressed','true');$('#mRw').style.outline='2px solid var(--acc)';
+  RW.fitKey='';RW.open=true;document.body.classList.add('rw');$('#rwCard').classList.remove('hide');$('#mRw').setAttribute('aria-pressed','true');$('#mRw').style.outline='2px solid var(--acc)';if(rtFrom)rtBackUi();
   if(has&&RW.mode==='route'){fillMapSel().then(()=>{$('#mapSel').value='plan';drawMapSel(true)})}
   rwBuild();setTimeout(()=>{try{$('#rwCard').scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}},400);
 }
@@ -64138,6 +64315,7 @@ const rwHM=t=>new Date(t).toLocaleString(LOC(),{weekday:'short',hour:'2-digit',m
 function rwFmt(s,L){const v=rwV(s,L);if(v==null)return '--';return num(v,L==='wind'||L==='cur'?(L==='cur'?1:0):1)+' '+tr(RWL[L].u)}
 function rwUI(){
   if(!RW.open)return;
+  {const q=$('#rwQui'),r=RW.mode==='route'&&plan&&plan.routes&&plan.routes[plan.sel||0];q.innerHTML=r?` · <i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;background:${r.color}"></i>${esc(tr(r.name))}`:''}   // la route affichée par le panneau
   const m=$('#rwModes'),ly=$('#rwLayers');
   const modes=[['route','Routage'],['mine','Mon tracé'],['here','Depuis ici']];
   m.innerHTML=modes.map(([k,n])=>`<button class="b ${RW.mode===k?'':'sec'}" data-rwm="${k}" style="flex:1;padding:6px 4px;font-size:13px">${tr(n)}</button>`).join('');
@@ -64166,9 +64344,9 @@ function rwRead(){
   const s=S[RW.cur],L=RW.layer;
   const dir=(v,d)=>v==null?'':' '+cardR(d);
   let h=`<b>${esc(rwHM(s.t))}</b> · ${esc(fmtPos(s.lat,s.lon))}<br>`;
-  if(s.tws!=null)h+=`🌬 <b>${num(s.tws,0)}</b> ${tr('nds')}${s.wdir!=null?' '+cardR(s.wdir):''}${s.twa!=null?' · '+tr('angle')+' '+Math.round(s.twa)+'°':''}`;
-  if(s.hs!=null)h+=` · 🌊 <b>${num(s.hs)}</b> m${s.hd!=null?' '+cardR(s.hd):''}`;
-  if(s.sh!=null)h+=` · 〰 <b>${num(s.sh)}</b> m${s.sd!=null?' '+cardR(s.sd):''}`;
+  if(s.tws!=null)h+=`🌬 <b>${num(s.tws,0)}</b> ${tr('nds')}${s.wdir!=null?' '+cardR(s.wdir):''}${rwA(s,'wind')?' · '+tr('angle')+' '+rwA(s,'wind'):s.twa!=null?' · '+tr('angle')+' '+Math.round(s.twa)+'°':''}`;
+  if(s.hs!=null)h+=` · 🌊 <b>${num(s.hs)}</b> m${s.hd!=null?' '+cardR(s.hd):''}${rwA(s,'waves')?' ('+rwA(s,'waves')+')':''}`;
+  if(s.sh!=null)h+=` · 〰 <b>${num(s.sh)}</b> m${s.sd!=null?' '+cardR(s.sd):''}${rwA(s,'swell')?' ('+rwA(s,'swell')+')':''}`;
   if(s.cm>0.2)h+=` · ↗ ${num(s.cm)} ${tr('nds')}`;
   if(s.m)h+=` · ⚙ ${tr('moteur')}`;
   if(s.night)h+=' · 🌙';
@@ -64252,10 +64430,10 @@ function rwDraw(g,P){
       path=()=>{g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-ux*18-uy*12,ty-uy*18+ux*12);g.lineTo(tx-ux*15-uy*4,ty-uy*15+ux*4);g.lineTo(sx-uy*4,sy+ux*4);g.lineTo(sx+uy*4,sy-ux*4);g.lineTo(tx-ux*15+uy*4,ty-uy*15-ux*4);g.lineTo(tx-ux*18+uy*12,ty-uy*18-ux*12);g.closePath()};
     path();g.lineWidth=6;g.strokeStyle='rgba(10,22,38,.85)';g.stroke();g.fillStyle=fxColor(L,v,1);g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();
     /* valeur et unité au bout de la flèche, en grand */
-    const n=tr(RWL[L].n),val=rwFmt(s,L),fx=cx+k*ux*(r1+22),fy=cy+k*uy*(r1+22);g.font='800 17px '+FTXT;const wv=g.measureText(val).width;g.font='600 11px '+FTXT;const pw=Math.max(wv,g.measureText(n).width)+18,ph=38,
+    const n=tr(RWL[L].n),val=rwFmt(s,L),an=rwA(s,L),fx=cx+k*ux*(r1+22),fy=cy+k*uy*(r1+22);g.font='800 17px '+FTXT;const wv=g.measureText(val).width;g.font='600 11px '+FTXT;const wn=g.measureText(n).width;g.font='700 13px '+FTXT;const pw=Math.max(wv,wn,g.measureText(an).width)+18,ph=an?56:38,
       px=Math.max(4,Math.min(VT.W-pw-4,fx-pw/2+k*ux*(pw/2-10))),py=Math.max(4,Math.min(VT.H-ph-4,fy-ph/2+k*uy*(ph/2-8)));
     g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,9):g.rect(px,py,pw,ph);g.fillStyle='rgba(10,22,38,.9)';g.fill();g.lineWidth=2;g.strokeStyle=fxColor(L,v,1);g.stroke();
-    g.textAlign='center';g.fillStyle='#c9dceb';g.fillText(n,px+pw/2,py+13);g.font='800 17px '+FTXT;g.fillStyle='#fff';g.fillText(val,px+pw/2,py+31);
+    g.textAlign='center';g.fillStyle='#c9dceb';g.font='600 11px '+FTXT;g.fillText(n,px+pw/2,py+13);if(an){g.font='700 13px '+FTXT;g.fillStyle='#ffd58a';g.fillText(an,px+pw/2,py+49)}g.font='800 17px '+FTXT;g.fillStyle='#fff';g.fillText(val,px+pw/2,py+31);
   }
   const lb=rwHM(s.t)+(d!=null&&v!=null?'':' · '+rwFmt(s,L));g.font='bold 12px '+FTXT;const tw=g.measureText(lb).width+12,bx=Math.max(4,Math.min(VT.W-tw-4,cx-tw/2)),by=up||cy<=40?cy+14:cy-34;
   g.fillStyle='rgba(10,22,38,.85)';g.fillRect(bx,by,tw,20);g.fillStyle='#fff';g.textAlign='left';g.fillText(lb,bx+6,by+14);
@@ -64906,6 +65084,7 @@ function rvBoat(k,o){
   const wlAt=(u,s)=>{let a=-2,b=sheer(u);for(let i=0;i<24;i++){const y=(a+b)/2,q=hull(u,y,s);if((q[0]*spt+y*cpt)*ch+q[2]*sh>0)b=y;else a=y}return P(...hull(u,a,s))};
   const wl=o.wl?[wlAt(0,-1),...U.map(u=>wlAt(u,1))]:null;
   const flat=(x,z)=>{const X=x*ca+z*sa,D=z*ca-x*sa,f=60/(60-D*ce);return [+(X*f*11).toFixed(1),+(D*se*f*11).toFixed(1)]};
+  const foc=()=>sails(path('rv-jib',sail(jibP),G('j'))+path('rv-bel',belly(jibP))+[.3,.58].map(v=>path('rv-seam',seam(jibP,v))).join(''));
   const sails=(a)=>!sr?'':sr<1?`<g class="pb-sails" data-k="${sr}">${a}</g>`:a;
   return {
     wl,wake:o.wl?[[flat(-5,-1.4),flat(-10,-2.6),flat(-16,-3.4)],[flat(-5,1.4),flat(-10,3.4),flat(-16,5.4)]]:null,
@@ -64922,9 +65101,11 @@ function rvBoat(k,o){
       /* balcons et filières */
       +[1,-1].map(s=>{const top=[.02,.2,.4,.6,.8,.97].map(u=>{const h=hull(u,sheer(u),s);return [h[0],h[1]+.62,h[2]*.97]});return path('rv-wr'+(s<0?' rv-sh2':''),d(top.map(p=>P(...p)),0))+path('rv-wr'+(s<0?' rv-sh2':''),top.map(p=>d([P(...p),P(p[0],p[1]-.62,p[2]/.97)],0)).join(''))}).join(''),
     rig:line('rv-wr',[-5,1.2,0],[M,15,0])
+      /* le génois est sous le vent : vu du bord au vent, il passe derrière la grand-voile et le mât */
+      +(sz*ca>0?foc():'')
       +sails(path('rv-main',sail(mainP),G('s'))+path('rv-bel',belly(mainP))+[.28,.56].map(v=>path('rv-seam',seam(mainP,v))).join(''))
       +line('rv-mast',[M,sheer(.63),0],[M,15.1,0])+line('rv-boom',[M,2.45,0],sr?mainP(1,0):[M-4,2.45,0])
-      +sails(path('rv-jib',sail(jibP),G('j'))+path('rv-bel',belly(jibP))+[.3,.58].map(v=>path('rv-seam',seam(jibP,v))).join(''))
+      +(sz*ca>0?'':foc())
       +line('rv-wr',[5,1.5,0],[M+.1,13.9,0])+line('rv-wr',[.95,1.2,1.6],[M-.2,7.4,1],[M,13.6,0])
       +line('rv-fl',[M,15.1,0],[M-1,14.85,0],[M,14.6,0]),
     refl:path('rv-hr',d(row(at(0),1).concat(row(at(-.9),1,0).reverse())))+[mainP,jibP].map(f=>path('rv-sr',d(V.map(v=>P(...f(0,v),1)).concat(V.slice().reverse().map(v=>P(...f(1,v),1)))))).join('')
@@ -68605,6 +68786,7 @@ $('#lnMin').onchange=e=>{cfg.lnMin=Math.max(5,+e.target.value||30);saveCfg();sch
   try{GOX.push(v=>{if(v==='set'||v==='map')sync()})}catch(e){}sync()})();
 {let so={};try{so=JSON.parse(localStorage.getItem('setOpen')||'{}')}catch(e){}
   $$('#v-set details.sg').forEach(d=>{if(so[d.dataset.g])d.open=true;d.addEventListener('toggle',()=>{so[d.dataset.g]=d.open;try{localStorage.setItem('setOpen',JSON.stringify(so))}catch(e){}})});
+  {const c=document.createElement('style');c.textContent='.b.okfait{background:var(--ok)!important;color:#04210F!important}';document.head.appendChild(c)}
   $$('#v-set .saveb').forEach(b=>b.onclick=()=>$('#sSave').click())}
 /* MMSI : renseigné une seule fois, dans l'identité du bateau */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-goident]'))return;go('set');const d=document.querySelector('details[data-g="ident"]');if(d){d.open=true;setTimeout(()=>d.scrollIntoView(),80)}});
@@ -68618,7 +68800,9 @@ $('#sSave').onclick=()=>{
    cruise:+$('#sCruise').value||DEF.cruise,heelAlert:Math.max(10,Math.min(45,+$('#sHeel').value||25)),kPoint:$('#sKPoint').value.trim(),kMap:$('#sKMap').value.trim(),
    startKn:+$('#sStartKn').value||DEF.startKn,startSec:+$('#sStartSec').value||DEF.startSec,
    stopKn:+$('#sStopKn').value||DEF.stopKn,stopMin:+$('#sStopMin').value||DEF.stopMin,interval:Math.max(1,+$('#sInt').value||DEF.interval),trkVmin:Math.max(0.05,Math.min(2,+$('#sTrkV').value||0.3)),trkUnc:Math.max(3,Math.min(100,Math.round(+$('#sTrkU').value||15)))};
-  localStorage.setItem('cfg',JSON.stringify(cfg));loadSettings();try{wxsrcRouteOpts()}catch(e){}startSource();go('live');
+  localStorage.setItem('cfg',JSON.stringify(cfg));loadSettings();try{wxsrcRouteOpts()}catch(e){}startSource();
+  /* on reste dans les réglages ; le bouton touché confirme */
+  $$('#v-set .saveb,#sSave').forEach(b=>{clearTimeout(b._ok);b.textContent=tr('✓ Enregistré');b.classList.add('okfait');b._ok=setTimeout(()=>{b.textContent=tr('Enregistrer');b.classList.remove('okfait')},2200)});
 };
 $('#bExport').onclick=async()=>{
   const photos=[];for(const p of await db.all('photos'))photos.push({...p,blob:await blobToData(p.blob)});
@@ -68837,9 +69021,9 @@ function rtSuivre(P,t0,V,smp,o){
   return path;
 }
 /* retire les allers-retours inutiles (moins d'un quart du chemin parcouru est gagné) quand le raccourci est libre */
-function rtSansBoucles(P,blk){
+function rtSansBoucles(P,blk,tss){
   for(let i=0;i<P.length-2;i++){let fait=hav(P[i],P[i+1]),jj=-1,lf=0;
-    for(let j=i+2;j<Math.min(P.length,i+12);j++){fait+=hav(P[j-1],P[j]);const d=hav(P[i],P[j]);if(d<fait*0.3&&fait>0.8&&!(blk&&blk(P[i],P[j]))){jj=j;lf=fait}}
+    for(let j=i+2;j<Math.min(P.length,i+12);j++){fait+=hav(P[j-1],P[j]);const d=hav(P[i],P[j]);if(d<fait*0.3&&fait>0.8&&!(blk&&blk(P[i],P[j]))&&!(tss&&tss(P[i],P[j]))){jj=j;lf=fait}}
     if(jj<0)continue;
     const dt=(P[jj].t-P[i].t)*hav(P[i],P[jj])/lf,gain=P[jj].t-P[i].t-dt;
     P.splice(i+1,jj-i-1);for(let k=i+1;k<P.length;k++)P[k]={...P[k],t:P[k].t-gain};P[i+1].hdg=bearing(P[i],P[i+1]);
@@ -68854,9 +69038,9 @@ function* routeGuideG(pts,t0,V,smp,o,guide,M2){
     let part=null;
     if(!sec.chenal){const A=sec.pts[0],B=sec.pts[sec.pts.length-1],essais=[[A,B],[A,B]];if(sec.pts.length>2)essais.push(sec.pts);
       for(const e of essais){const morceau=[];let tt=t,ok=true;
-        for(let i=1;i<e.length&&ok;i++){const g=routeLegG(e[i-1],e[i],tt,V,smp,large(o,e[i-1],e[i],e!==essais[0]));let r;while(!(r=g.next()).done)yield(fait+r.value*(i/e.length))/total;
+        for(let i=1;i<e.length&&ok;i++){const g=routeLegG(e[i-1],e[i],tt,V,smp,large(hav(e[i-1],e[i])<0.5?{...o,motorBelow:Math.max(3,o.motorBelow||0),motorUp:true}:o,e[i-1],e[i],e!==essais[0]));let r;while(!(r=g.next()).done)yield(fait+r.value*(i/e.length))/total;
           if(!r.value)ok=false;else{relaxed+=r.value.relaxed||0;if(morceau.length)r.value.shift();morceau.push(...r.value);tt=morceau[morceau.length-1].t}}
-        if(ok){part=rtSansBoucles(morceau,o.blocked);break}}}
+        if(ok){part=rtSansBoucles(morceau,o.blocked,o.tss);break}}}
     if(!part){if(!sec.chenal)force++;part=rtSuivre(sec.pts,t,V,smp,o)}
     if(path.length)part.shift();path=path.concat(part);if(part.length)t=part[part.length-1].t;fait++;yield fait/total;
   }
@@ -68894,7 +69078,7 @@ function rtCheckRoute(G,path,minDepth){
 }
 /* Rails (dispositifs de séparation de trafic), règle 10 du RIPAM, fonctions pures.
    features : [{type:'lane'|'zone'|'line', pts:[{lat,lon}…], closed}] ; l'ordre des points d'une voie ('lane') donne le sens du trafic (convention OpenStreetMap).
-   Interdit : remonter une voie à contresens ou la couper en biais (hors ±25° du sens, ou hors 65-115°), et couper une ligne ou une zone de séparation autrement qu'à peu près à angle droit. */
+   Interdit : remonter une voie à contresens ou la couper en biais (hors ±25° du sens, ou à plus de 8° de l'angle droit). La règle porte sur le cap, pas sur la trace : le courant peut coucher un peu celle-ci. */
 const rtDiff=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
 function rtSegDist(p,a,b){ // distance (NM) du point p au segment a-b ; t = position de la projection (0..1)
   const k=Math.cos(p.lat*D2R),ax=(a.lon-p.lon)*60*k,ay=(a.lat-p.lat)*60,bx=(b.lon-p.lon)*60*k,by=(b.lat-p.lat)*60,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;
@@ -68909,46 +69093,100 @@ function rtTssBuild(F){
     else if(f.type==='lane'){if(!f.closed)lanes.push(...segs)}
     else{if(f.type==='line')lines.push(...segs);edges.push(...segs)}
   }
-  // demi-largeur d'une voie : distance à la limite la plus proche à peu près parallèle (1 NM à défaut)
-  for(const l of lanes){const m={lat:(l.a.lat+l.b.lat)/2,lon:(l.a.lon+l.b.lon)/2};let w=Infinity;
-    for(const e of edges){if(Math.min(rtDiff(e.brg,l.brg),rtDiff(e.brg,l.brg+180))>30)continue;const r=rtSegDist(m,e.a,e.b);if(r.d>0.15&&r.d<w)w=r.d}
-    l.w=w<Infinity?Math.min(2.5,Math.max(0.3,w)):1;
+  // largeur d'une voie, de chaque côté de sa flèche : jusqu'à la limite rencontrée (zone, ligne, bord), sinon la moitié de l'écart avec la voie d'en face, sinon 1 NM
+  const croise=(m,brg,e)=>{const k=Math.cos(m.lat*D2R),X=q=>(q.lon-m.lon)*60*k,Y=q=>(q.lat-m.lat)*60,ux=Math.sin(brg*D2R),uy=Math.cos(brg*D2R),ax=X(e.a),ay=Y(e.a),dx=X(e.b)-ax,dy=Y(e.b)-ay,D=dx*uy-dy*ux;
+    if(!D)return null;const v=(ay*ux-ax*uy)/D,r=(ay*dx-ax*dy)/D;return v>=0&&v<=1&&r>0?r:null};
+  for(const l of lanes){const m={lat:(l.a.lat+l.b.lat)/2,lon:(l.a.lon+l.b.lon)/2};
+    l.w=[-90,90].map(c=>{let w=Infinity;for(const e of edges){if(Math.min(rtDiff(e.brg,l.brg),rtDiff(e.brg,l.brg+180))>45)continue;const d=croise(m,l.brg+c,e);if(d!==null&&d>0.1&&d<w)w=d}
+      if(w>6)for(const o of lanes){if(o===l||rtDiff(o.brg,l.brg)<135)continue;const d=croise(m,l.brg+c,o);if(d!==null&&d/2<w)w=d/2}
+      return w<=6?Math.max(0.3,w):1});
   }
   return{lanes,lines,zones,n:lanes.length+lines.length+zones.length};
 }
+/* sens du trafic au point p : {t:'voie'|'zone',brg:[…]}, ou null hors du dispositif */
+function rtTssIci(T,p){
+  const brg=[];
+  for(const l of T.lanes){const r=rtSegDist(p,l.a,l.b);if(r.d>Math.max(l.w[0],l.w[1])||r.t<-0.02||r.t>1.02)continue;
+    const k=Math.cos(p.lat*D2R),c=(p.lon-l.a.lon)*k*Math.cos(l.brg*D2R)-(p.lat-l.a.lat)*Math.sin(l.brg*D2R);if(r.d<=l.w[c>0?1:0])brg.push(l.brg)}
+  if(brg.length)return{t:'voie',brg};
+  for(const z of T.zones){if(!rtInPoly(p,z.P))continue;let best=null,bd=Infinity;
+    for(const l of T.lanes){const r=rtSegDist(p,l.a,l.b);if(r.d<bd&&r.d<5){bd=r.d;best=l}}
+    if(!best)for(const g of z.segs){if(hav(g.a,g.b)<0.2)continue;const r=rtSegDist(p,g.a,g.b);if(r.d<bd){bd=r.d;best=g}}
+    if(best)return{t:'zone',brg:[best.brg]}}
+  return null;
+}
+const RT_CAP=8;   // écart admis avec l'angle droit dans une voie (degrés)
 // Que rencontre-t-on au point p avec le cap hdg ? '' = rien d'interdit, sinon 'sens' (voie) ou 'zone'
-function rtTssAt(T,p,hdg){
-  let inLane=false,ok=false;
-  for(const l of T.lanes){const r=rtSegDist(p,l.a,l.b);if(r.d>l.w||r.t<-0.02||r.t>1.02)continue;inLane=true;const d=rtDiff(hdg,l.brg);if(d<=25||(d>=70&&d<=110))ok=true}
-  if(inLane&&!ok)return'sens';
-  for(const z of T.zones){if(!rtInPoly(p,z.P))continue;let best=null,bd=Infinity;for(const g of z.segs){const L=hav(g.a,g.b);if(L<0.2)continue;const r=rtSegDist(p,g.a,g.b);if(r.d<bd){bd=r.d;best=g}}
-    if(best){const d=rtDiff(hdg,best.brg);if(d<70||d>110)return'zone'}}
-  return'';
+function rtTssAt(T,p,hdg,strict){   // strict : seul le sens de la voie est admis ; couper le rail passe toujours par rtTraverse, d'un seul cap
+  const i=rtTssIci(T,p);if(!i)return'';
+  if(strict)return i.t==='voie'&&i.brg.some(b=>rtDiff(hdg,b)<=25)?'':i.t==='voie'?'sens':'zone';
+  if(i.t==='voie')return i.brg.some(b=>{const d=rtDiff(hdg,b);return d<=25||Math.abs(d-90)<=RT_CAP})?'':'sens';
+  return Math.abs(rtDiff(hdg,i.brg[0])-90)<=20?'':'zone';
 }
 const rtCross=(a,b,c,d)=>{const s=(p,q,r)=>(q.lon-p.lon)*(r.lat-p.lat)-(q.lat-p.lat)*(r.lon-p.lon);return(s(a,b,c)>0)!==(s(a,b,d)>0)&&(s(c,d,a)>0)!==(s(c,d,b)>0)};
-// f(a,b,hdg) : vrai si le segment enfreint la règle. free : départ, arrivée, vias (tolérance 0,5 NM)
+/* f(a,b,hdg) : vrai si le segment enfreint la règle. free : départ, arrivée, vias (tolérance 0,5 NM)
+   f.autour(a,b) : le dispositif à proximité du segment ; f.near(p) : point toléré */
 function rtTssBlocker(T,free){
   const near=p=>(free||[]).some(q=>hav(p,q)<0.5);
   const cadre=(P,m)=>{let s=90,w=180,n=-90,e=-180;for(const p of P){s=Math.min(s,p.lat);n=Math.max(n,p.lat);w=Math.min(w,p.lon);e=Math.max(e,p.lon)}
     const k=Math.max(.2,Math.cos(Math.max(Math.abs(s),Math.abs(n))*D2R));return[s-m/60,w-m/60/k,n+m/60,e+m/60/k]};
-  const BL=T.lanes.map(l=>cadre([l.a,l.b],l.w+.03*hav(l.a,l.b)+.1)),BG=T.lines.map(g=>cadre([g.a,g.b],.1)),BZ=T.zones.map(z=>cadre(z.P,.1));
-  return(a,b,hdg)=>{
-    const h=hdg!=null?hdg:bearing(a,b);
-    const q=cadre([a,b],0),vu=B=>B[0]<=q[2]&&B[2]>=q[0]&&B[1]<=q[3]&&B[3]>=q[1];
-    if(!BL.some(vu)&&!BG.some(vu)&&!BZ.some(vu))return false;
-    const L={lanes:T.lanes.filter((x,i)=>vu(BL[i])),lines:T.lines.filter((x,i)=>vu(BG[i])),zones:T.zones.filter((x,i)=>vu(BZ[i]))};
-    if(!L.lanes.length&&!L.lines.length&&!L.zones.length)return false;
-    for(const g of L.lines){if(rtCross(a,b,g.a,g.b)){const d=rtDiff(h,g.brg);if((d<70||d>110)&&!near(a)&&!near(b))return true}}
+  const BL=T.lanes.map(l=>cadre([l.a,l.b],Math.max(...l.w)+.03*hav(l.a,l.b)+.1)),BG=T.lines.map(g=>cadre([g.a,g.b],.1)),BZ=T.zones.map(z=>cadre(z.P,.1));
+  const autour=(a,b,m)=>{const q=cadre([a,b],m||0),vu=B=>B[0]<=q[2]&&B[2]>=q[0]&&B[1]<=q[3]&&B[3]>=q[1];
+    if(!BL.some(vu)&&!BG.some(vu)&&!BZ.some(vu))return null;
+    return{lanes:T.lanes.filter((x,i)=>vu(BL[i])),lines:T.lines.filter((x,i)=>vu(BG[i])),zones:T.zones.filter((x,i)=>vu(BZ[i]))}};
+  const f=(a,b,hdg)=>{
+    const h=hdg!=null?hdg:bearing(a,b),L=autour(a,b);if(!L)return false;
+    for(const g of L.lines){if(rtCross(a,b,g.a,g.b)){const d=rtDiff(h,g.brg);if((d<65||d>115)&&!near(a)&&!near(b))return true}}
+    if(!L.lanes.length&&!L.zones.length)return false;
     const n=Math.max(1,Math.ceil(hav(a,b)/0.2));
-    for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(rtTssAt(L,p,h)&&!near(p))return true}
+    for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(rtTssAt(L,p,h,true)&&!near(p))return true}
     return false;
   };
+  return Object.assign(f,{autour,near});
+}
+/* Traversée d'un rail d'une seule traite : depuis le nœud n, cap h jusqu'au bord, puis cap à angle droit du trafic jusqu'à la sortie de tout le dispositif
+   (voie, zone de séparation, voie opposée). Rend le nœud de sortie, relié à n, ou null. np : où mènerait le pas ordinaire. */
+function rtTraverse(n,np,h,V,smp,o,blk,tss,info,deja){
+  const L=tss.autour(n,np);if(!L)return null;
+  const D=hav(n,np),T=(np.t0-n.t)/3600000,m=Math.max(1,Math.ceil(D/0.15));let e=0,ici=null;
+  for(let k=0;k<=m;k++){const q={lat:n.lat+(np.lat-n.lat)*k/m,lon:n.lon+(np.lon-n.lon)*k/m};if(tss.near(q))continue;const i=rtTssIci(L,q);if(i&&(k===0||rtTssAt(L,q,h,true))){ici=i;e=Math.max(0,k-1)/m;break}}
+  if(!ici)return null;
+  const perp=(b,c)=>{const x=(b+90)%360,y=(b+270)%360;return rtDiff(x,c)<=rtDiff(y,c)?x:y};
+  let cap=perp(ici.brg[0],h);if(rtDiff(cap,h)>75)return null;
+  let cur=n;
+  if(e*D>0.05){cur={lat:n.lat+(np.lat-n.lat)*e,lon:n.lon+(np.lon-n.lon)*e,t:n.t+T*e*3600000,p:n,...np.i};if(blk&&blk(n,cur))return null}
+  const cle=Math.round(cur.lat*60)+'/'+Math.round(cur.lon*40)+'/'+Math.round(cap/10);if(deja.has(cle))return null;deja.add(cle);
+  /* pas de 0,3 NM environ ; un nœud est gardé toutes les 30 minutes et à chaque changement de cap */
+  let p=cur,garde=cur,vide=0,parcouru=0,inf=null,dedans=false,sortie=null,Z=null;
+  for(let it=0;it<160;it++){
+    const s=smp(p.lat,p.lon,p.t);let b=boat(V,cap,s,o);
+    let vx=b.stw*Math.sin(cap*D2R)+(s.cu||0),vy=b.stw*Math.cos(cap*D2R)+(s.cv||0),av=vx*Math.sin(cap*D2R)+vy*Math.cos(cap*D2R);
+    if(b.stw<0.4*V||av<0.35*V){b={...b,stw:0.75*V,motor:true};if(o.vu)o.vu.moteur=true;   // dans un rail, on ne traîne pas : au moteur
+      vx=b.stw*Math.sin(cap*D2R)+(s.cu||0);vy=b.stw*Math.cos(cap*D2R)+(s.cv||0)}
+    const sog=Math.hypot(vx,vy);if(sog<0.5)return null;
+    const dt=Math.min(0.1,0.3/sog),q={lat:p.lat+vy*dt/60,lon:p.lon+vx*dt/(60*Math.cos(p.lat*D2R)),t:p.t+dt*3600000};
+    inf=info(cap,b,sog,s);
+    if(it%12===0)Z=tss.autour(p,{lat:p.lat+Math.cos(cap*D2R)*4/60,lon:p.lon+Math.sin(cap*D2R)*4/60/Math.cos(p.lat*D2R)},1);
+    const i=Z&&rtTssIci(Z,q);
+    if(i){dedans=true;vide=0;sortie=null;
+      if(i.t==='voie'&&!i.brg.some(b=>Math.abs(rtDiff(cap,b)-90)<=RT_CAP)){const c=perp(i.brg[0],cap);if(rtDiff(c,cap)>40)return null;
+        if(p!==garde){Object.assign(p,inf,{p:garde});if(blk&&blk(garde,p))return null;garde=p}cap=c;continue}   // la voie suivante n'a pas la même direction : on corrige le cap à son bord
+    }else{if(!sortie)sortie=q;vide+=sog*dt}
+    Object.assign(q,inf,{p:garde});parcouru+=sog*dt;
+    if(!i&&vide>1.2){q.p=garde;break}
+    if(parcouru>30)return null;
+    if(q.t-garde.t>=1800000&&!sortie){if(blk&&blk(garde,q))return null;garde=q}
+    p=q;
+  }
+  if(!dedans||!sortie)return null;
+  sortie.p=garde;if(blk&&blk(garde,sortie))return null;
+  Object.assign(sortie,{rail:true});return sortie;
 }
 // La route passe-t-elle dans un rail ? (pour le rappel affiché)
 function rtTssTouches(T,path){
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(hav(a,b)/0.2));
     for(let k=0;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};
-      if(T.lanes.some(l=>{const r=rtSegDist(p,l.a,l.b);return r.d<=l.w&&r.t>=0&&r.t<=1})||T.zones.some(z=>rtInPoly(p,z.P)))return true}
+      if(rtTssIci(T,p))return true}
     if(T.lines.some(g=>rtCross(a,b,g.a,g.b)))return true}
   return false;
 }
@@ -68994,6 +69232,7 @@ function routeLeg(A,B,t0,V,smp,o){return rtDrain(routeLegG(A,B,t0,V,smp,o))}
 /* comme routeLeg, en rendant après chaque pas de temps la part du chemin déjà couverte (0 à 1) */
 function* routeLegG(A,B,t0,V,smp,o){
   const blk=o.blocked||(o.mask?rtMaskBlocker(o.mask,[A,B]):null);
+  if(hav(A,B)<0.03){const q={lat:A.lat,lon:A.lon,t:t0,p:null};return Object.assign([q,{...q,lat:B.lat,lon:B.lon,p:q,hdg:0}],{relaxed:0})}
   const total=hav(A,B),est=total/Math.max(1,V*0.8),tss=o.tss?o.tss:null;
   const dt=est<10?0.5:est<40?1:est<100?2:3, nHd=est<40?72:36, binW=est<10?2:1.5;
   const brg0=bearing(A,B), maxIt=Math.ceil(400/dt);
@@ -69001,8 +69240,10 @@ function* routeLegG(A,B,t0,V,smp,o){
   /* positions déjà atteintes plus tôt : on n'y revient pas, sinon devant une côte ou un balisage le calcul tourne en rond et rend un tracé en zigzags */
   const cell=Math.max(0.15,Math.min(1,V*dt*0.2)),kLo=Math.cos(A.lat*D2R),seen=new Set(),cle=p=>(Math.floor(p.lat*60/cell)+1e5)*1e6+Math.floor(p.lon*60*kLo/cell)+5e5;
   seen.add(cle(A));
-  for(let it=0;it<maxIt&&front.length&&!best;it++){
-    const bins=new Map();
+  let gagne=total,vainDep=0;const vain=Math.max(24,Math.ceil(2.5*est/dt));   /* plus aucun rapprochement depuis longtemps : inutile de continuer */
+  let attente=[];const deja=new Set();   /* traversées de rails en cours : elles rejoignent le front à l'heure de leur sortie */
+  for(let it=0;it<maxIt&&(front.length||attente.length)&&!best;it++){
+    const bins=new Map(),fin=t0+(it+1)*dt*3600000;
     let items=front.map(n=>({n,s:smp(n.lat,n.lon,n.t)}));
     if(o.maxTws||o.maxHs){ // confort : on écarte les positions où vent/mer dépassent les limites (si une alternative existe)
       const ok=items.filter(x=>(!o.maxTws||(x.s.tws||0)<=o.maxTws)&&(!o.maxHs||(x.s.hs||0)<=o.maxHs));
@@ -69010,7 +69251,7 @@ function* routeLegG(A,B,t0,V,smp,o){
     }
     for(const{n,s}of items){
       if(o.vu&&((s.tws||0)>o.vu.w||(s.hs||0)>o.vu.h))o.vu.limite=true;
-      const dB=hav(n,B),toB=bearing(n,B);
+      const dB=hav(n,B),toB=bearing(n,B),pas=(fin-n.t)/3600000;
       for(let k=0;k<=nHd;k++){
         const hdg=k<nHd?k*360/nHd:toB;
         const b=boat(V,hdg,s,o);if(b.motor&&o.vu)o.vu.moteur=true;
@@ -69019,22 +69260,27 @@ function* routeLegG(A,B,t0,V,smp,o){
         const info=()=>({hdg,wd:s.wdir||0,stw:b.stw,sog,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor});
         if(k===nHd){
           const sp=vx*Math.sin(toB*D2R)+vy*Math.cos(toB*D2R);
-          if(sp>0.3&&dB<=sp*dt&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info(),hdg:toB};continue}
+          if(sp>0.3&&dB<=sp*pas&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info(),hdg:toB};continue}
         }
-        const np={lat:n.lat+vy*dt/60,lon:n.lon+vx*dt/(60*Math.cos(n.lat*D2R))};
+        const np={lat:n.lat+vy*pas/60,lon:n.lon+vx*pas/(60*Math.cos(n.lat*D2R))};
         /* les essais rapides d'abord : la terre, le balisage et les rails (coûteux) ne sont vérifiés que pour un point qui serait retenu */
         if(seen.has(cle(np)))continue;
         const ang=((bearing(A,np)-brg0+540)%360)-180; if(Math.abs(ang)>100)continue;
         const key=Math.round(ang/binW),d=hav(A,np),c=bins.get(key);
         if(c&&d<=c.d)continue;
+        if(tss&&tss(n,np,hdg)){
+          if(tss.autour){np.t0=fin;np.i=info();const x=rtTraverse(n,np,hdg,V,smp,o,blk,tss,(c,b,g,s)=>({hdg:c,wd:s.wdir||0,stw:b.stw,sog:g,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor}),deja);if(x)attente.push(x)}
+          continue}
         if(blk&&blk(n,np))continue;
-        if(tss&&tss(n,np,hdg))continue;
-        np.t=n.t+dt*3600000;np.p=n;Object.assign(np,info());np.d=d;bins.set(key,np);
+        np.t=fin;np.p=n;Object.assign(np,info());np.d=d;bins.set(key,np);
       }
     }
+    if(attente.length)attente=attente.filter(x=>{if(x.t>fin)return true;if(seen.has(cle(x)))return false;
+      const ang=((bearing(A,x)-brg0+540)%360)-180;if(Math.abs(ang)>100)return false;const key='r'+Math.round(ang/binW),d=hav(A,x),c=bins.get(key);if(!c||d>c.d){x.d=d;bins.set(key,x)}return false});
     front=[...bins.values()];
     front.forEach(p=>seen.add(cle(p)));
     let reste=total;for(const p of front){const d=hav(p,B);if(d<reste)reste=d}
+    if(reste<gagne-0.05){gagne=reste;vainDep=it}else if(it-vainDep>vain)break;
     yield total>0?1-reste/total:1;
   }
   if(!best)return null;
@@ -69882,7 +70128,7 @@ function rtObjetLu(o){
   let t={};try{t=JSON.parse(o.tags)}catch(e){}
   if(rtEolienne(t))return{y:'m',m:'wind',p:[[o.lat,o.lon]]};
   const y=t['seamark:type']||o.type||'';
-  if(/^separation_(lane|zone|line)$/.test(y)){let l=[];try{l=JSON.parse(o.geo)[0]}catch(e){}
+  if(/^separation_(lane|zone|line|boundary)$/.test(y)){let l=[];try{l=JSON.parse(o.geo)[0]}catch(e){}
     if(!l||l.length<2)return null;const P=l.map(g=>[g[1],g[0]]),z=P[0],w=P[P.length-1];return{y:y.slice(11),p:P,c:z[0]===w[0]&&z[1]===w[1]?1:0}}
   if(!/^(buoy|beacon)_(lateral|cardinal|isolated_danger)$/.test(y))return null;
   const c=t['seamark:'+y+':category']||'',m=/isolated/.test(y)?'danger':/cardinal/.test(y)?c:c==='port'?'port':c==='starboard'?'stbd':'';
@@ -69891,13 +70137,13 @@ function rtObjetLu(o){
 async function rtGetTss(pts,prog,seul){
   const offT=!rtSur('rtTss'),offM=!rtSur('rtMarks');
   const bb=bboxOf(pts),key=[bb.s,bb.w,bb.n,bb.e].map(x=>x.toFixed(2)).join(',');
-  let C={};try{C=JSON.parse(localStorage.getItem('rtTss3')||'{}')}catch(e){}
+  let C={};try{C=JSON.parse(localStorage.getItem('rtTss4')||'{}')}catch(e){}
   let F=C[key]&&NOW()-C[key].at<30*864e5?C[key].F:null;
   if(!F&&!seul){prog&&prog(tr('Rails de navigation…'));
-    try{const j=await ovRace(`[out:json][timeout:20];(way["seamark:type"~"^separation_(lane|zone|line)$"](${key});node["seamark:type"~"^(buoy|beacon)_(lateral|cardinal|isolated_danger)$"](${key});node["generator:source"="wind"](${key}););out tags geom;`,[],{each:12000,total:20000});
+    try{const j=await ovRace(`[out:json][timeout:20];(way["seamark:type"~"^separation_(lane|zone|line|boundary)$"](${key});node["seamark:type"~"^(buoy|beacon)_(lateral|cardinal|isolated_danger)$"](${key});node["generator:source"="wind"](${key}););out tags geom;`,[],{each:12000,total:20000});
       F=(j.elements||[]).map(e=>{if(e.type==='node'&&rtEolienne(e.tags))return{y:'m',m:'wind',p:[[+e.lat.toFixed(5),+e.lon.toFixed(5)]]};if(e.type==='node'){const t=e.tags||{},y=t['seamark:type']||'',c=t['seamark:'+y+':category']||'';const m=/isolated/.test(y)?'danger':/cardinal/.test(y)?c:c==='port'?'port':c==='starboard'?'stbd':'';return/^(port|stbd|north|south|east|west|danger)$/.test(m)?{y:'m',m,p:[[+e.lat.toFixed(5),+e.lon.toFixed(5)]]}:null}
         if(!e.geometry||e.geometry.length<2)return null;const P=e.geometry.map(g=>[+g.lat.toFixed(5),+g.lon.toFixed(5)]),z=P[0],w=P[P.length-1];return{y:e.tags['seamark:type'].slice(11),p:P,c:z[0]===w[0]&&z[1]===w[1]?1:0}}).filter(Boolean);
-      C[key]={at:NOW(),F};const K=Object.keys(C).sort((a,b)=>C[b].at-C[a].at).slice(0,6),D2={};K.forEach(k=>D2[k]=C[k]);try{localStorage.setItem('rtTss3',JSON.stringify(D2))}catch(e){}
+      C[key]={at:NOW(),F};const K=Object.keys(C).sort((a,b)=>C[b].at-C[a].at).slice(0,6),D2={};K.forEach(k=>D2[k]=C[k]);try{localStorage.setItem('rtTss4',JSON.stringify(D2))}catch(e){}
     }catch(e){F=C[key]?C[key].F:null}}
   // objets des cartes NOROHE installées : les éoliennes toujours ; rails et balisage quand le service n'a pas répondu
   let K=[];try{K=(await MBT.objectsIn(bb)).map(rtObjet).filter(Boolean)}catch(e){}
@@ -70019,6 +70265,7 @@ async function computePlan(force){
       if(res.force)w.push('Une partie du trajet au large n’a pas pu respecter toutes les règles (balisage, rails, éoliennes) : contrôle-la sur la carte avant de la suivre.');
       if(FIN&&shoals.length)w.push('Attention : le tracé passe encore sur des fonds trop faibles (en rouge), près d’un point placé en eau peu profonde ou faute de meilleur passage. Ne le suis pas là sans vérifier.');
       if(RS.T&&RS.T.n&&rtTssTouches(RS.T,res.path))w.push('La route traverse ou suit un rail : sous 20 m ou à la voile, tu ne dois pas gêner les navires du rail (règle 10). Veille AIS et VHF, vérifie la carte officielle.');
+      if(res.path.some(n=>n.rail))w.push('Chaque rail est traversé d’une traite, cap à angle droit du trafic comme le demande la règle 10. Le courant peut coucher la trace : garde le cap, ne corrige pas la dérive.');
       if(res.relaxed)w.push(`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
       if(res.path[res.path.length-1].t>horizon)w.push("Une partie du trajet dépasse l'horizon des prévisions : dernières valeurs prolongées.");
       routes.push({id:d.id,name:d.name,color:d.color,warns:w,shoals,thr:MK.thr,
@@ -70080,14 +70327,17 @@ function renderPlan(){
 }
 /* routage → carte, avec retour : les routes restent choisissables depuis la carte */
 let rtFrom=false;
-function rtShowMap(){if(!planRoute())return;go('map');rtFrom=true;rtBackUi();fillMapSel().then(()=>{$('#mapSel').value='plan';drawMapSel(true)})}
+/* écran large : la météo du parcours (vent, vagues, houle, courant dans le temps) s'ouvre d'office sous les boutons de route ; sur téléphone la carte garde la place, le bouton 🌦 l'ouvre */
+function rtShowMap(){if(!planRoute())return;go('map');rtFrom=true;rtBackUi();if(matchMedia('(min-width:900px)').matches){try{rwOpen('route')}catch(e){}return}fillMapSel().then(()=>{$('#mapSel').value='plan';drawMapSel(true)})}
 function rtBackUi(){
   let e=$('#rtBack');
   if(!rtFrom||!plan?.routes){if(e)e.remove();return}
-  if(!e){e=document.createElement('div');e.id='rtBack';$('#mapStage').after(e)}
+  if(!e){e=document.createElement('div');e.id='rtBack'}
+  const cote=matchMedia('(min-width:900px)').matches&&RW.open&&!$('#rwCard').classList.contains('hide');   // panneau météo ouvert à côté de la carte : les boutons de route se placent juste au-dessus, ils le commandent
+  if(cote){if(e.nextElementSibling!==$('#rwCard'))$('#rwCard').before(e)}else if(e.previousElementSibling!==$('#mapStage'))$('#mapStage').after(e);
   e.innerHTML=`<button type="button" class="b" data-rtbk aria-label="${esc(tr('Retour au routage'))}">← ${esc(tr('Routage'))}</button>`+plan.routes.map((r,i)=>r.route?`<button type="button" class="b sec" data-rts="${i}" aria-pressed="${i===(plan.sel||0)}" style="border-bottom:4px solid ${r.color}${i===(plan.sel||0)?`;background:${r.color};color:#06131f;font-weight:800`:''}">${esc(tr(r.name))}</button>`:'').join('');
   e.querySelector('[data-rtbk]').onclick=()=>go('route');
-  e.querySelectorAll('[data-rts]').forEach(b=>b.onclick=()=>{plan.sel=+b.dataset.rts;localStorage.setItem('plan',JSON.stringify(plan));rtBackUi();drawPlanOnWindy();$('#mapSel').value='plan';drawMapSel('keep')});
+  e.querySelectorAll('[data-rts]').forEach(b=>b.onclick=()=>{plan.sel=+b.dataset.rts;localStorage.setItem('plan',JSON.stringify(plan));rtBackUi();drawPlanOnWindy();$('#mapSel').value='plan';drawMapSel('keep');if(RW.open){RW.mode='route';rwBuild()}});
 }
 $('#rSee').onclick=rtShowMap;
 /* Carte Windy (Map Forecast API) */
@@ -70371,9 +70621,10 @@ function wpDraw(g,P){
   if(!WP.length||!(WPE.on||$('#mapSel').value==='plan'))return;
   const n=WP.length,pts=WP.map(P);
   if(n>1){
-    g.lineJoin='round';g.lineCap='round';g.setLineDash([10,8]);
-    g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=7;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
-    g.strokeStyle='#ffd23f';g.lineWidth=4;g.stroke();g.setLineDash([]);
+    const fin=!WPE.on&&planRoute();   /* des routes calculées sont affichées : le tracé à vol d'oiseau s'efface */
+    g.save();if(fin)g.globalAlpha=.55;g.lineJoin='round';g.lineCap='round';g.setLineDash(fin?[2,7]:[10,8]);
+    g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=fin?4:7;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+    g.strokeStyle='#ffd23f';g.lineWidth=fin?2.5:4;g.stroke();g.setLineDash([]);g.restore();
     if(WPE.on)for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<80)continue;
       const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;g.fillStyle='rgba(20,30,40,.85)';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(mx,my,12,0,7);g.fill();g.stroke();
       g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(mx-5,my);g.lineTo(mx+5,my);g.moveTo(mx,my-5);g.lineTo(mx,my+5);g.stroke()}
@@ -72064,8 +72315,10 @@ const DGL=['calme (glassy)','calme','ridée','belle','peu agitée','agitée','fo
 const dgl=h=>h==null?'':DGL[h<=0?0:h<0.1?2:h<0.5?3:h<1.25?4:h<2.5?5:h<4?6:h<6?7:h<9?8:h<14?9:10];   // codes Douglas OMM 0-9 (DGL[1] « calme » = doublon de « ridée », non utilisé)
 const wxCol=k=>k<7?'#3b9bd6':k<11?'#2fb6a0':k<17?'#8fc43a':k<22?'#e8c534':k<28?'#f08a2c':k<34?'#e0452b':'#a31f7a';
 const wxHCol=h=>h<0.5?'#2fb6a0':h<1.25?'#8fc43a':h<2.5?'#e8c534':h<4?'#f08a2c':'#e0452b';
-const wxModList=()=>WXSRC.useOM()&&!(cfg.src==='demo'&&!cfg.kPoint)?WXSRC.MODELS.map(m=>[m.id,m.lbl]):WXM;
-const wxWavList=()=>WXSRC.useOM()&&!(cfg.src==='demo'&&!cfg.kPoint)?[['om','Vagues Open-Meteo Marine'],['none','Sans vagues']]:WXW;
+/* mode démo : autour du bateau simulé, la météo est simulée aussi ; un lieu choisi (« Ailleurs ») donne toujours les vraies prévisions */
+const wxFict=()=>cfg.src==='demo'&&!cfg.kPoint&&!(WXV.mode==='else'&&WXV.place);
+const wxModList=()=>WXSRC.useOM()&&!(wxFict())?WXSRC.MODELS.map(m=>[m.id,m.lbl]):WXM;
+const wxWavList=()=>WXSRC.useOM()&&!(wxFict())?[['om','Vagues Open-Meteo Marine'],['none','Sans vagues']]:WXW;
 function wxSrcLine(d){
   const mt=d.meta,hm=t=>new Date(t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
   if(!mt||mt.prov!=='openmeteo')return'Source : '+esc(d.src)+(d.model==='démo'?' (données fictives)':'')+' · mis à jour '+hm(d.at)+'. '+esc(d.warn||'');
@@ -72107,13 +72360,13 @@ function wxParse(r,w){
 }
 async function wxLoad(force){
   const p=wxPlace();if(!p){WXV.err='Position du bateau inconnue : choisis « Ailleurs » et un lieu.';WXV.data=null;renderWx();return}
-  const om=WXSRC.useOM()&&!(cfg.src==='demo'&&!cfg.kPoint),m2=WXSRC.model2();
+  const om=WXSRC.useOM()&&!(wxFict()),m2=WXSRC.model2();
   const key=[p.lat.toFixed(2),p.lon.toFixed(2),om?'om:'+WXSRC.model().id+':'+(m2?m2.id:'')+':'+WXSRC.days():WXV.model,om?(WXV.wmodel==='none'?'none':'om'):WXV.wmodel,cfg.src==='demo'].join('|');
   if(!force&&WXV.data&&WXV.key===key&&Date.now()-WXV.data.at<(om?WXSRC.model().ttl*3600e3:20*60e3))return;
   const my=++wxSeq;WXV.busy=true;WXV.err='';renderWx();
   try{
     let d;
-    if(cfg.src==='demo'&&!cfg.kPoint){d=wxDemo(p)}
+    if(wxFict()){d=wxDemo(p)}
     else if(om){
       d=await WXSRC.loadTab(p,force);
       if(WXV.wmodel==='none'){['wh','wp','wd','sh','sp','sd'].forEach(k=>d.S[k]=d.S[k].map(()=>null));d.wave=false}
@@ -72198,7 +72451,7 @@ function renderWx(){
   if(WXV.when==='later'&&d){const k=wxIdx(d);const days=[];let last='';d.ts.forEach((t,i)=>{const s=new Date(t).toDateString();if(s!==last){last=s;days.push(i)}});
     h+=`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">${days.slice(0,6).map(i=>{const t=d.ts[i],dd=new Date(t),noon=d.ts.findIndex(x=>x>=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate(),12).getTime());return`<button class="b sec" data-day="${Math.max(noon,i)}" style="width:auto;padding:5px 10px;font-size:13px">${dd.toLocaleDateString(LOC(),{weekday:'short',day:'numeric'})}</button>`}).join('')}</div>
     <input type="range" id="wxSl" min="0" max="${d.ts.length-1}" value="${k}" style="padding:0"><div class="mut" id="wxSlL" style="margin-top:2px">${fm(d.ts[k])} (dans ${Math.round((d.ts[k]-Date.now())/3600e3)} h)</div>`}
-  h+=`<div class="row" style="margin-top:8px;gap:6px"><select id="wxMod" style="flex:1">${wxModList().map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join('')}</select><select id="wxWMod" style="flex:1">${wxWavList().map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join('')}</select><button class="b sec" id="wxRef" style="width:auto">↻</button></div></div>`;
+  h+=`<div class="row" style="margin-top:8px;gap:6px"><select id="wxMod" style="flex:1">${wxModList().map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join('')}</select><select id="wxWMod" style="flex:1">${wxWavList().map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join('')}</select><button class="b sec" id="wxRef" style="width:auto">↻</button></div>${wxFict()?`<div class="mut" style="font-size:13px;margin-top:8px;border-left:3px solid var(--warn);padding-left:9px">${esc(tr("Mode démo : météo simulée, la même pour tous les modèles. Choisis « Ailleurs » et un lieu pour les vraies prévisions."))}</div>`:""}</div>`;
   if(WXV.busy)h+='<div class="card mut">Chargement des prévisions…</div>';
   else if(WXV.err)h+=`<div class="card warn">⚠️ ${esc(tr(WXV.err))}${WXSRC.useOM()?'<div class="mut" style="margin-top:6px">Open-Meteo est gratuit et ne demande aucune clé, mais il faut une connexion Internet. Les prévisions déjà reçues s’affichent ensuite avec leur âge, même hors ligne.</div>':cfg.kPoint?'':'<div class="mut" style="margin-top:6px">Il faut une clé Windy Point Forecast (⚙️ Réglages → Routage et météo) ou des GRIB importés. Le mode démonstration affiche des données fictives.</div>'}</div>`;
   else if(d){
@@ -72235,8 +72488,8 @@ function wxWire(){
   $('#wxAnch').onclick=()=>{const p=wxPlace();plcDlg({title:'Mouillages, bouées, ports',mode:'anch',center:p?{lat:p.lat,lon:p.lon,name:p.name}:null,actions:[{k:'W',label:'☁️ Météo'},{k:'B',label:'Arrivée'},{k:'V',label:'Via'}],onPick:(q,a)=>{if(a==='W')wxGoPlace(q);else{plcSetField(q,a);go('route')}}})};
   $('#wxNow').onclick=()=>{WXV.when='now';renderWx()};
   $('#wxLater').onclick=()=>{WXV.when='later';if(d&&!WXV.t)WXV.t=d.ts[Math.min(d.ts.length-1,wxIdx(d)+6)];renderWx()};
-  const omT=WXSRC.useOM()&&!(cfg.src==='demo'&&!cfg.kPoint);
-  const sel=$('#wxMod');if(sel){sel.value=omT?WXSRC.model().id:WXV.model;sel.onchange=()=>{if(omT){cfg.wxModel=sel.value;saveCfg();try{WXSRC.ui()}catch(e){}}else{WXV.model=sel.value;wxSave()}wxLoad(true)}}
+  const omT=WXSRC.useOM()&&!(wxFict());
+  const sel=$('#wxMod');if(sel){if(wxFict()){sel.disabled=true;const w=$('#wxWMod');if(w)w.disabled=true}sel.value=omT?WXSRC.model().id:WXV.model;sel.onchange=()=>{if(omT){cfg.wxModel=sel.value;saveCfg();try{WXSRC.ui()}catch(e){}}else{WXV.model=sel.value;wxSave()}wxLoad(true)}}
   const sw=$('#wxWMod');if(sw){sw.value=omT?(WXV.wmodel==='none'?'none':'om'):WXV.wmodel;sw.onchange=()=>{WXV.wmodel=sw.value;wxSave();wxLoad(true)}}
   const rf=$('#wxRef');if(rf)rf.onclick=()=>wxLoad(true);
   if(!d)return;
@@ -79744,8 +79997,10 @@ async function stoRender(){
   const gm=gr.reduce((s,r)=>s+(r.buf?r.buf.byteLength:0),0)/1048576;let est='';
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`<div class="mut" style="margin-top:8px">${tr('Espace utilisé par l\'appli')} : ${(e.usage/1048576).toFixed(1)} ${MU()}${e.quota?' / '+Math.round(e.quota/1048576)+' '+MU():''}</div>`}}catch(e){}
   const row=(ic,l,d,id,dis)=>`<div class="ckit" style="align-items:center"><div class="ckt" style="cursor:default"><span>${ic} ${tr(l)}</span><small class="mut">${d}</small></div><button class="b sec" id="${id}" ${dis?'disabled':''}>${tr('Purger')}</button></div>`;
-  el.innerHTML=row('🗺','Cartes hors ligne',`${t.n} ${tr('tuiles')} · ≈ ${t.mb.toFixed(1)} ${MU()}`,'stoT',!t.n)+row('🌊','Profondeurs hors ligne',`${ODEP.length} ${tr('zone(s)')} · ≈ ${dm.toFixed(1)} ${MU()}`,'stoD',!ODEP.length)+row('🌬','Fichiers GRIB',`${gr.length} ${tr('fichier(s)')} · ≈ ${gm.toFixed(1)} Mo`,'stoG',!gr.length)+est
+  const MB={};try{MBT.list.forEach(e=>MB[e.pack||e.key]=e.psize||e.size||0)}catch(e){}const nb=Object.keys(MB).length,mo=Object.values(MB).reduce((a,b)=>a+b,0)/1048576;
+  el.innerHTML=`<div class="ckit" style="align-items:center"><div class="ckt" style="cursor:default"><span>🧭 ${tr('Cartes NOROHE et MBTiles')}</span><small class="mut">${TF('{1} carte(s) installée(s)',nb)} · ${Math.round(mo)} ${MU()}${nb?' · '+tr('« Tout purger » n’y touche pas'):''}</small></div><button class="b sec" id="stoM">${tr('Gérer')}</button></div>`+row('🗺','Cartes hors ligne',`${t.n} ${tr('tuiles')} · ≈ ${t.mb.toFixed(1)} ${MU()}`,'stoT',!t.n)+row('🌊','Profondeurs hors ligne',`${ODEP.length} ${tr('zone(s)')} · ≈ ${dm.toFixed(1)} ${MU()}`,'stoD',!ODEP.length)+row('🌬','Fichiers GRIB',`${gr.length} ${tr('fichier(s)')} · ≈ ${gm.toFixed(1)} Mo`,'stoG',!gr.length)+est
    +`<button class="b red" id="stoAll" style="margin-top:8px;width:100%">${tr('Tout purger (cartes, profondeurs, GRIB)')}</button>`;
+  $('#stoM').onclick=()=>{go('set');const d=document.querySelector('#v-set details[data-g="map"]');if(d){const t=document.querySelector('#v-set [data-goto="map"]');d.open=true;setTimeout(()=>{const m=$('#mbtBox')||d;m.scrollIntoView({block:'start'})},120)}};
   $('#stoT').onclick=async()=>{if(confirm(tr('Supprimer toutes les cartes hors ligne ?'))){await offPurgeTiles();stoRender()}};
   $('#stoD').onclick=async()=>{if(confirm(tr('Supprimer les profondeurs hors ligne ?'))){await odPurge();stoRender()}};
   $('#stoG').onclick=async()=>{if(confirm(tr('Supprimer tous les fichiers GRIB ?'))){await grPurge();stoRender()}};
