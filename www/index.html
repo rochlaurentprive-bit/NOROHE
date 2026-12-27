@@ -61562,7 +61562,7 @@ function ringFace(){   // graduations + points cardinaux (anneau qui tourne avec
   for(let a=30;a<360;a+=30){if(a%90===0)continue;const[x,y]=polar(94,a);
     h+=`<text class="sm" x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})" style="font-size:10px;opacity:.75">${a/10}</text>`}
   [['N',0],['E',90],['S',180],['O',270]].forEach(([l,a])=>{const[x,y]=polar(88,a);
-    h+=`<text class="cn" x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})" style="${l==='N'?'fill:var(--bad);font-size:20px':''}">${l}</text>`});
+    h+=`<text class="cn" x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})" style="${l==='N'?'fill:var(--bad);font-size:20px':''}">${card(a)}</text>`});
   return h;
 }
 const hdgNow=()=>fresh('cog')&&!(atRest()&&fresh('hdg'))?D.cog:(fresh('hdg')?D.hdg:null);   // à l'arrêt, le compas plutôt que la route fond
@@ -73976,7 +73976,7 @@ F('profile','sea','Profil de fond défilant',[4,2],[8,3],'depth',{any:false,acce
 /* ---------- compas, ruban de cap, rose des vents, radar, listes, marée, polaire, régate ---------- */
 F('rose','nav','Rose de compas',[3,3],[3,3],'hdg',{accepts:m=>m.circ==='n',mk(host,W){const S=Src(W),id=gid('r');let ang=null;
   let tk='';for(let a=0;a<360;a+=5){const M=a%30===0,p=PT(M?32:35,a),q=PT(39,a);tk+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${M?'var(--dl-tkm,var(--tx))':'var(--dl-tk,var(--mut))'}" stroke-width="${M?1.5:.6}"/>`}
-  const L=[['N',0],['E',90],['S',180],['O',270]].map(([t,a])=>{const p=PT(26,a);return`<text x="${p[0].toFixed(1)}" y="${(p[1]+3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${t==='N'?'var(--bad)':'var(--dl-num,var(--tx))'}" transform="rotate(${a} ${p[0].toFixed(1)} ${p[1].toFixed(1)})">${t}</text>`}).join('');
+  const L=[['N',0],['E',90],['S',180],['O',270]].map(([t,a])=>{const p=PT(26,a);return`<text x="${p[0].toFixed(1)}" y="${(p[1]+3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${t==='N'?'var(--bad)':'var(--dl-num,var(--tx))'}" transform="rotate(${a} ${p[0].toFixed(1)} ${p[1].toFixed(1)})">${card(a)}</text>`}).join('');
   host.innerHTML=head(S,subName(S))+`<div class="bwg ft"><svg viewBox="0 0 100 100" aria-hidden="true">${gaugeDefs(id)}${gfxDialFace(id,50,50,47)}<g class="card" style="transform-origin:50px 50px;transition:transform .5s cubic-bezier(.3,1.2,.5,1)">${tk}${L}</g><path d="M50 8.6 L46.4 15.6 L53.6 15.6 Z" fill="var(--acc)" stroke="rgba(0,0,0,.4)" stroke-width=".4"/>${gfxDisc(50,50,15.5)}<g class="rl-only"><text class="gvt" x="50" y="54.2" text-anchor="middle"><tspan class="gv">--</tspan></text></g></svg></div><div class="bwgv mid cl-only"><div class="bwv"><b>--</b><i>°</i></div></div><span class="bwa ft">${esc(tr(staleTxt))}</span>`;
   const c=host.querySelector('.card'),b=host.querySelector('.bwv b'),gv=host.querySelector('.gv'),bw=host.closest('.bw');
   return{upd(){const v=S.read();bw.classList.toggle('stale',v==null);const t=v==null?'--':String(Math.round(nrm(v))).padStart(3,'0');setTxt(b,t);b.style.setProperty('--vc','');setTxt(gv,t+(v==null?'':S.unit()));gv.style.fontSize=(v==null?12:10.6)+'px';if(v!=null){ang=ang==null?-v:ang+dA(-v,ang);c.style.transform=`rotate(${ang.toFixed(1)}deg)`}}}}});
