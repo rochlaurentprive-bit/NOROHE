@@ -1,0 +1,14 @@
+'use strict';
+/* Téléchargement des cartes NOROHE depuis les réglages : liste, choix de plusieurs zones, file d'attente, arrêt, navigateur sans accès aux fichiers. */
+const { start, ok, count, pause } = require('./_dh');
+(async () => { const T = await start(), P = T.P; await P.evaluate(() => { cfg.aisOn = false; go('set'); document.querySelector('#v-set details[data-g="map"]').open = true });
+  ok(await P.evaluate(() => /norohe\.com\/fr\/charts$/.test($('#mbtWeb').href) && $('#mbtFile').multiple), 'lien vers la page du site, choix de plusieurs fichiers');
+  await P.click('#mbtDl'); await pause(300); ok(await P.evaluate(() => document.querySelectorAll('#dlL>div').length) > 80, 'toutes les zones'); ok(!await P.evaluate(() => !!document.querySelector('#dlL a[href]')), 'rien à télécharger sans la case d’avertissement');
+  await P.click('#dlOk'); ok(await P.evaluate(() => /releases\/download\/cartes-monde\/[a-z0-9_-]+_standard\.norohe\.mbtiles$/.test(document.querySelector('#dlL a[href]').href)), 'navigateur : liens directs');
+  await P.fill('#dlQ', 'zelande'); ok(await P.evaluate(() => /Zélande/.test($('#dlL').innerText) && document.querySelectorAll('#dlL>div').length < 4), 'recherche sans accent'); await P.keyboard.press('Escape');
+  // appli de bureau simulée : téléchargement par l'appli
+  await P.evaluate(() => { window.__l = []; let cb; const R = {}; window.carnetMac = { mbt: { download: n => new Promise((ok, ko) => { __l.push(n); R[n] = { ok, ko }; }), stop: n => R[n].ko(new Error('annulé')), release: async () => { }, progress: f => { cb = f; }, stat: async () => ({ size: 10 }), read: async () => new Uint8Array(10) } }; window.__p = p => cb(p); window.__fin = n => R[n].ok({ id: 'x', name: n }); });
+  await P.click('#mbtDl'); await P.click('#dlOk'); for (const z of ['3-belgique-zelande', '4-pays-bas', '1-bretagne']) await P.click(`[data-z="${z}"]`); ok(await P.evaluate(() => /3 zone/.test($('#dlGo').textContent) && /277/.test($('#dlGo').textContent)), 'trois zones, taille totale : ' + await P.evaluate(() => $('#dlGo').textContent));
+  await P.click('#dlGo'); await pause(200); ok(await P.evaluate(() => __l.length) === 1, 'une à la fois'); await P.evaluate(() => __p({ name: __l[0], done: 40, total: 100 })); ok(await P.evaluate(() => /40 %/.test($('#dlL').innerText) && /en attente/.test($('#dlL').innerText)), 'avancement et attente');
+  await P.click('[data-stop]'); await pause(200); ok(await P.evaluate(() => __l.length) === 2, 'arrêt : la suivante démarre'); await P.evaluate(() => __fin(__l[1])); await pause(300); ok(await P.evaluate(() => __l.length) === 3, 'fichier refusé : la file continue'); ok(!T.errs.length, 'aucune erreur ' + T.errs);
+  await P.screenshot({ path: '/tmp/cartes-dl.png' }); await T.stop(); console.log(count() + ' vérifications réussies'); })().catch(e => { console.error(e); process.exit(1); });

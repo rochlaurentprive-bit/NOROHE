@@ -15,7 +15,7 @@ function windyBody(b) {
 }
 async function mk(b, cfg, o = {}) {
   const c = await b.newContext({ viewport: { width: 1100, height: 800 }, serviceWorkers: 'block' });
-  await c.addInitScript(cf => { if (!localStorage.getItem('__init')) { localStorage.setItem('__init', '1'); localStorage.setItem('cfg', JSON.stringify(cf)); localStorage.setItem('ackResp', '1'); localStorage.setItem('lastPos', JSON.stringify({ lat: 47.5, lon: -3.0 })); } }, Object.assign({ src: 'signalk', lang: 'fr' }, cfg));
+  await c.addInitScript(cf => { if (!localStorage.getItem('__init')) { localStorage.setItem('__init', '1'); localStorage.setItem('cfg', JSON.stringify(cf)); localStorage.setItem('ackResp', '1'); localStorage.setItem('lastPos', JSON.stringify({ lat: 47.5, lon: -3.0 })); } }, Object.assign({ src: 'signalk', lang: 'fr', rMode: 'adv' }, cfg));
   await c.addInitScript(a => { const wf = new Function('FIELD', 'return (' + a.w + ')'); window.__wf = (fld, lat, lon, h) => wf(fld)(lat, lon, h) }, { w: M.wind.toString() });
   await c.route('**/*', async r => {
     const u = r.request().url(); if (u.startsWith('file:')) return r.continue();

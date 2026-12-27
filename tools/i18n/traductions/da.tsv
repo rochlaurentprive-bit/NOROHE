@@ -140,7 +140,7 @@ GT-T4X	Andet
 4luKjq	Forbered
 C-EepR	Resultat
 3Gmwm0	Prognose
-PekKp8	Resultatet af routingen (3 ruter, sejlplan) vises her.
+r0xru7	Resultatet af routingen og sejlplanen vises her.
 D-yOjC	Statistik
 uOjiD1	Indstillinger
 ZnnXLD	Hjælp
@@ -909,7 +909,7 @@ ucyJJN	Fold vejrpanelet sammen
 mSie73	Fold genafspilningen sammen
 wO-6vO	Fold genafspilningen ud
 u0leMO	Mine søkort (MBTiles-filer)
-3spv7H	Appen indeholder ingen søkort: tilføj et NOROHE-kort (norohe.com) eller din egen MBTiles-“billedfil” (PNG, JPEG eller WebP). Et gammelt søkort er ikke et opdateret søkort. Billederne bruges kun som baggrund: vejrroutingen aflæser hverken land eller dybder i dem.
+42BJaZ	Appen indeholder ingen kort: tilføj et NOROHE-kort (norohe.com) eller din egen MBTiles-billedfil (PNG, JPEG eller WebP). Et gammelt kort er ikke et opdateret kort. Routingen læser dybderne i NOROHE-kortene; dine egne billeder er kun baggrund.
 _nVVBj	Tilføj en fil
 j0J1-V	Visning af mine søkort
 30oqSH	Oven på OpenStreetMap, når der er internet
@@ -1043,6 +1043,126 @@ ltIV2M	fejl
 vXFwLc	Værdier vist af appen
 EjwLVQ	Status
 nwnAio	{1} byte ({2} B/s)
+9-HvDJ	Mine batterier og tanke
+N7j2_C	Åbent blybatteri
+vpdLj9	Gel
+4O-SeD	Bly-carbon
+tkPHBK	Forbrug
+skeBxQ	Motorstart
+ese0c4	Ankerspil
+un2XnR	Benzin
+bWlZQ9	Gas (flaske)
+ME5O9B	blandede typer
+Es1YNj	intet batteri
+C8yEtV	ingen måling
+KAVcph	Forskellige typer i samme batteribank: Deres ladespændinger er ikke ens.
+-OeLgj	Forskellige spændinger i samme batteribank: Kapaciteten kan ikke beregnes.
+Hzlhhr	Med dette antal batterier kan batteribankens spænding ikke opnås.
+O7eBz4	Angiv kapaciteten for hvert batteri.
+TJC7UZ	Forskellige kapaciteter i serie: Den mindste begrænser batteribanken.
+sCCmYy	Forskellige kapaciteter parallelt: De ældes ikke ens.
+RsZ8ry	{1} i serie, {2} strenge parallelt
+oGZQWI	{1} batterier i serie
+JSXWxZ	{1} batterier parallelt
+H1thT7	Anbefalet brugbart: ca. {1} %, dvs. {2} Ah (almindelig tommelfingerregel, batteriets datablad gælder)
+pfTDQg	Batteri {1}
+zRhMe-	Kapacitet (Ah)
+APMkwj	Kapacitet (L)
+YI2Jbm	Kapacitet (kg)
+6WSqlG	Navn eller model (valgfrit)
+M7zNA1	Batteribankens navn
+dA8gSF	Anvendelse
+YI_xi7	Batteribankens spænding
+Y7-y_l	Livemåling
+jVjZab	Ingen måling
+yPsKWw	Knyt batteribanken til en fundet batterimonitor: Ladning, spænding og strøm vises under dens navn.
+reylpU	Tilføj et batteri
+o1bna_	Tilføj en batteribank
+Jdm_95	Slet batteribanken
+yiqF7W	Tilføj en tank
+mxauvn	Slet tanken
+9a0BLQ	Slette denne batteribank og dens batterier?
+zXpDSI	Slette denne tank?
+a4NPMP	Indtastet manuelt
+Di50xc	Fundet måler: {1}
+KAtQtx	Nuværende niveau
+Fchw7N	Et niveau, der er indtastet manuelt, ændrer sig ikke af sig selv: Det er mærket “indtastet” og bruges ikke til at beregne forbrug.
+xUtk-1	niveau ikke indtastet
+ocjIg9	indtastet
+NksdXH	Beskriv din installation: En batteribank samler batterier, der er forbundet. Forbrugsbankernes kapacitet bruges til autonomi og planlægning.
+0hoNmF	Forbrugskapacitet brugt af appen: {1} Ah ved {2} V.
+96gANK	Batteribanker ({1})
+5gUP5G	Tilføjede tanke ({1})
+QVUXdm	Ruter der skal beregnes
+tKdmCr	Alle tre: Hurtig, Komfort, Sejlbåd
+JVJTcO	Kun Hurtig
+HBsCQi	Kun Komfort
+S_EJDf	Kun Sejlbåd
+qxutmJ	Beregn ruten
+Pdosgd	Rute beregnet.
+6ss3pJ	Ikke oversat i meddelelsen: {1}. Kontrollér beskrivelsen af din båd (Rediger identitet).
+CC0Zeh	navn fra dine kort
+9pdNYh	kortets midte
+3P6zQ0	Gå til et sted
+QCEs0w	Alt kan indstilles under Avanceret.
+YYfPit	Vejr: {1}.
+iY2byy	Motor under {1} kn vind.
+sis6Je	Hurtigste rute, marchfart {1} kn. Land, grunde, trafiksepareringer og afmærkning tages i betragtning.
+uRBRZk	Stednavn eller lat, lon
+cFhVgp	Trafiksepareringer og afmærkning læst fra dine installerede kort: kontrollér det officielle kort.
+TI1J28	kan ikke skrive
+zxU0ox	kan ikke genoptages, start downloadet igen
+KrPNRJ	download afbrudt
+jJ0gCD	ikke nok plads på enheden
+1QbeNR	Download {1} område(r) · {2}
+OhpWmy	Intet område med det navn.
+npPzgb	Download
+uOqJwd	oversigt over åbent hav, uden afmærkning
+IeWeii	installeret
+u2fSlc	venter
+Kipyhx	Forstået: disse kort erstatter ikke de officielle kort.
+xraqT0	Søg efter et område
+-KxA7l	Her lader browseren ikke appen selv gemme disse store filer. Download de ønskede områder, tryk derefter på “Tilføj filer”, og vælg dem alle på én gang.
+2hyUlT	Markér de ønskede områder: de downloades ét ad gangen og installeres af sig selv. De nærmeste på det viste kort står øverst.
+oI1EeI	NOROHE-kort til download
+KYGQIm	{1} kort downloadet.
+zGgyDH	{1} kort tilføjet.
+XLFKhy	Læser fil {1} af {2}…
+JDgo0J	Kortsiden
+ZFNzLG	Tilføj filer
+_kO4fA	Download NOROHE-kort
+I3OFi_	Hver trafikbane krydses i ét stræk med kursen vinkelret på trafikken, som regel 10 kræver. Strømmen kan gøre sporet skråt: hold kursen, ret ikke for afdriften.
+X_RV2P	Demotilstand: simuleret vejr, det samme for alle modeller. Vælg “Andetsteds” og et sted for at få den rigtige prognose.
+n0a7Lh	✓ Gemt
+zK9Qtw	NOROHE- og MBTiles-kort
+KuWyWr	{1} kort installeret
+IY37ep	“Ryd alt” rører dem ikke
+-tEATk	Administrer
+QdADK8	Fjernet
+mdhie9	Sæt tilbage
+zDmt8F	Båden sender dem stadig, men appen ignorerer dem: ingen visning, ingen alarm.
+gccrOd	Fjern dette element fra appen? Du kan sætte det tilbage senere.
+sn2Xa0	Batteri fundet: tryk på “Rediger” for at angive type og kapacitet
+UjUtOO	Vis i appen
+usy7qY	NMEA 2000-instans…
+ZH9Mn3	Instansnummer
+C4bZko	instans
+eZj9nl	Dybde efter tidevandet (prototype)
+w2PNj4	Dybde efter tidevandet
+PjB9OS	Prototype
+1p2wSJ	havmodel
+1HFIin	tørt
+0ymA5R	under {1} m (dybgang)
+3FWPK1	under {1} m (med din margen)
+ZfR0ki	op til {1} m
+sno0Fz	dybere
+zj1xGc	tidevand
+IdBln0	intet tidevand beregnet for denne dato
+kgx2Hx	læser dybder…
+HhVO95	Zoom ind for at se dybderne.
+j1vh6y	Ingen dybder her: installer NOROHE-kortet for området, eller zoom ind.
+w4njb8	Tidevand ikke tilgængeligt offline for området: opret forbindelse, og åbn funktionen igen.
+WD6x4l	Vejledende beregning, endnu ikke prøvet på havet: uden vind og lufttryk, omtrentligt kortnul. Erstatter hverken tidevandstabeller, det officielle søkort eller ekkoloddet.
 YWG_dt	{1} linjer
 JV-KFj	binære {1}
 PQ7MAr	andre {1}
@@ -3340,7 +3460,7 @@ gq038f	Dybder indlæst for området
 CgpRbl	Dybder ikke tilgængelige: routing uden undgåelse
 ApW1AH	Undgåelse slået fra
 bkcXRR	Dybderne indlæses ved beregningen (EMODnet, eller offline, hvis de er hentet).
-_ZVmGH	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og vand, der er lavere end dybgang + margen, ud fra vejledende EMODnet-data (groft gitter, tidevand ikke medregnet); den kender ikke andre farer: tjek altid ruten på det officielle søkort, og tilføj “Via”-punkter for at gå uden om kysterne.
+Cwgdt6	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og grunde ud fra dine NOROHE-kort eller ellers EMODnet-data (tidevand ikke medregnet). Den tager hensyn til kendte sejlløb, kompasafmærkning, isolerede farer og trafiksepareringer, men dataene kan være ufuldstændige: tjek altid ruten på det officielle søkort, og tilføj “Via”-punkter efter behov.
 y_vWU7	Sikkerhedsmargin under kølen (meter)
 BoBA66	Routingen undgår land og dybder under dybgang + margin. Feltet “Mindste dybde” ovenfor er stadig en nedre grænse, hvis du angiver en større værdi.
 7qRTQK	Foreslå at genberegne ruten, hvis vinden eller min position afviger fra prognosen
@@ -4844,12 +4964,13 @@ BgQ5aD	Hver ordre er valgfri: kurs med en tolerance på ± 15°, barometeralarm 
 MsBUg7	Genafspilning af ture
 53zmOr	På en turs side afspiller “Genafspil” sejladsen igen på kortet: afspilning, tidsskyder og hastighederne ×1, ×10, ×60 eller ×300. 3D-visningen følger den genafspillede båd.
 m_yKEl	Genafspilningen ændrer aldrig de aktuelle data. På mobil bliver afspilningslinjen stående nederst på skærmen.
-HveoCG	Angiv afgang, ankomst og “Via”-punkter (tryk på kortet for at sætte dem), afgangsdato og marchfart; tilstanden “Enkel” eller “Avanceret”. Appen beregner tre varianter: “Hurtig”, “Komfort” og “Sejl”, med Open-Meteo-prognoser (gratis, uden nøgle) eller en importeret GRIB-fil og din polar. Kilden og modellen vælges i “Indstillinger › Routing og vejr”; resultatet viser kilde, model og hentningstidspunkt.
+LCN7Oj	Vælg afgang og ankomst (et stednavn, koordinater eller et punkt på kortet) og tidspunktet. I “Enkel” beregner appen én rute, den hurtigste, under hensyn til land, grunde, trafiksepareringer og afmærkning. I “Avanceret” indstiller du alt: “Via”-punkter, vejrkilde og -model, motor, vind- og bølgegrænser og op til tre ruter til sammenligning.
 KRXGfS	Routingen undgår land og dybder under dybgang plus margin (1,8 m og 1 m som standard). Under 5 knobs vind antages båden at gå for motor med 75 % af marchfarten; med søen imod falder farten 8 % pr. meter bølger. Strømmen lægges til, hvis feltet er markeret.
+bDByEE	Når der er installeret NOROHE-kort, læser routingen deres finere dybder; andre steder bruger den EMODnet-data. Den følger de afmærkede sejlløb ved afgang, ved “Via”-punkter, ved ankomst og i snævre passager, går uden om kompasafmærkning, isolerede farer og vindmølleparker og respekterer trafiksepareringssystemerne (aldrig mod retningen, krydsning i ret vinkel). Du slår reglerne til eller fra på routingskærmen.
 6EKjc4	I “Avanceret” sammenligner afgangsplanlæggeren flere afgangstidspunkter og foreslår det bedste vindue. En knap for vejret langs ruten (🌦) tegner vind, bølger, dønning og strøm time for time langs din rute. Tre visninger: “Routing”, “Min rute” og “Herfra”.
-OwGZQr	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Den kender hverken isolerede farer, sejlrender, forbudte områder eller trafiksepareringssystemer. Kontrollér altid ruten på det officielle søkort.
+QDWQ8I	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige, og den kender ikke forbudte områder. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
 DzQMgJ	Kontrol af ruten og land-/havmaske
-piqk6t	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
+yloTAM	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
 maQWnS	Land-/havmasken hentes fra EMODnet-tjenesten; er den ikke tilgængelig, behandler en forsigtig reserveløsning negative områder, der er afskåret fra det åbne hav, som land, og skærmen siger det. Hvis du under en tur fjerner dig mere end 2 NM fra ruten, eller den sande vind vedvarende afviger fra prognosen, foreslår et banner “Genberegn fra min position”.
 iQxrEs	Denne kontrol er ikke valideret mod den rigtige tjeneste: behandl den som en vejledende kontrol, aldrig som en tilladelse til at passere.
 91Vv5k	Vejr, tidevand og strøm
@@ -4911,6 +5032,7 @@ Ykj7SP	En GPS, der ligger stille, er aldrig helt stille: dens position “ryster
 1ZZ1cZ	Filteret kombinerer fire sikringer. (1) Udjævnet fart over grunden: under grænsen (0,3 knob som standard, kan indstilles i “Automatisk registrering”) ligger båden stille. (2) Reel forflytning: så længe den udjævnede position ikke fjerner sig mere end GPS-usikkerheden (15 m som standard, kan indstilles, hæves, hvis den målte støj er større) fra det punkt, hvor båden stoppede, tælles intet; derefter tælles forflytningen fra punktet og så farten over grunden ganget med tiden. (3) Afvigende punkter: et hop, hvis underforståede fart er over det dobbelte af den sandsynlige (for eksempel 2 NM på få sekunder), udelades. (4) For anker: en båd, der svajer omkring sit anker, tæller ingen distance, og under ankervagten lægges ingen distance til. Modtager GPS’en intet i over 2 minutter (tunnel, frakoblet kabel), tegnes stykket som en lige linje og markeres. Ved stilstand gemmer appen kun et punkt i minuttet (i stedet for et hvert 10. s): ikke længere en sky af punkter omkring ankeret. Ankeralarmen er uændret.
 1a1mG7	En turs detaljer viser distancen over grunden, distancen gennem vandet (log), når farten gennem vandet er registreret, sejltiden og tiden stillestående. Gennemsnitsfarten er distancen divideret med sejltiden (og ikke med den samlede varighed, som talte nætterne for anker med). Gamle ture ændres ikke automatisk: deres detaljer tilbyder “Genberegn distancen (støjfilter)”. Den gamle værdi vises fortsat, og “Gendan den gamle værdi” fører tilbage til udgangspunktet; de registrerede punkter ændres aldrig. Begrænsninger: en afdrift langsommere end fartgrænsen (0,3 knob som standard) tælles som stilstand; filteret opdager ikke en forkert, men sandsynlig fart over grunden. Det er skøn til beslutningsstøtte.
 vKojNW	Kortet: knapperne
+w7p1jP	🔎 Gå til et sted: skriv navnet på en havn, by eller ø, og kortet flytter dertil. Uden internet finder appen steder, du allerede har søgt, og navne fra dine kort.
 KqzXd9	Tegn en rute: tryk på kortet for at sætte punkterne, flyt dem med fingeren, og vælg så “Start routingen”.
 Mc76lB	Vælg den viste tur: den igangværende, en tidligere tur eller de planlagte routinger.
 _Mz2yy	Zoom ind / ud (eller knib med to fingre).
@@ -4949,7 +5071,7 @@ KKhf6W	Stiplet pil = sand vind.
 cPmroG	I midten: bådens fart, nedenunder fart gennem vandet og strøm.
 qObIs9	Røde (bagbord) og grønne (styrbord) buer: de stopper ved den mindste vinkel på bidevind (kan indstilles).
 wK6g5j	Routing: Enkel eller Avanceret
-AFUvHB	Enkel: tre varianter (hurtig, komfort, sejl) ud fra en afgang, en ankomst og “Via”-punkter.
+A7Mwhs	Enkel: én rute, den hurtigste, ud fra afgang, ankomst og tidspunkt. Avanceret: alle indstillinger og op til tre varianter til sammenligning.
 lLIcf_	Avanceret: afgangsplanlæggeren sammenligner flere afgangstidspunkter (grønne bjælker = gode, røde = dårlige); tryk på den bedste linje for at bruge den.
 IMJkEn	Du kan begrænse den maksimale vind og bølgehøjde og prioritere komfort, fart eller færrest nattetimer.
 sM_X5O	Eksportér logbogen
@@ -4972,7 +5094,7 @@ Tp4yyF	Indstillingerne er i grupper: tryk på en titel for at åbne den (kun en 
 Lv-ea8	Haptisk feedback kan indstilles (slået fra, let, middel, stærk); MOB-alarmen vibrerer altid med fuld styrke.
 bKq1YN	Denne app er en hjælp: den erstatter hverken ajourførte officielle søkort (SHOM, UKHO, national søopmåling…), navigationsinstrumenterne eller skipperens dømmekraft.
 2wY2Bg	Baggrundskortene (OpenStreetMap), OpenSeaMap-sømærkerne og EMODnet-dybderne er vejledende: groft gitter, undertiden gamle data, vanddybder ikke korrigeret for tidevand. Brug dem aldrig til at passere en grund eller anløbe en havn.
-uFtbQi	Routingen er beslutningsstøtte: den bygger på prognoser, der tager fejl, og kender ikke alle farer, forbudte områder, trafiksepareringssystemer, vindmølleparker, militære områder eller fiskeriområder. Kontrollér hver rute på et officielt søkort, og læs efterretningerne for søfarende (AVURNAV/NAVTEX).
+mQ7xdf	Routingen er beslutningsstøtte: den bygger på prognoser, der kan tage fejl, og på dybde- og afmærkningsdata, der kan være ufuldstændige. Den kender ikke alle farer og heller ikke forbudte områder, militærområder eller fiskeområder. Kontrollér hver rute på et officielt søkort, og læs efterretningerne for søfarende (NAVTEX).
 Zp-Ab2	Overhold de internationale søvejsregler (RIPAM / COLREG): konstant look-out (regel 5), safe speed (regel 6), tydelig og rettidig manøvre (regel 8). Skipperen har alene ansvaret for sin båd og besætning, uanset hvad appen viser.
 kjDjvR	Bådens data (vind, fart, dybde, position) afhænger af dine sensorer, deres kalibrering og Wi-Fi-/GPS-forbindelsen, som kan falde ud. Sammenhold med dine instrumenter og dine øjne. Hav en reservenavigation (papirsøkort, kompas, VHF), og tjek den officielle vejrudsigt, før du sejler.
 xsFB3y	Radioen tændt, fuld effekt (25 W), kanal 16.
@@ -4986,7 +5108,7 @@ miNnZ4	Alvorlig situation, men uden umiddelbar livsfare (motorstop, tilskadekomm
 fgPQ2m	SÉCURITÉ (sikkerhedsmelding)
 giNq5O	Melding om sejladssikkerhed eller vejr (farlig flydende genstand, slukket sømærke, kulingvarsel): “SÉCURITÉ SÉCURITÉ SÉCURITÉ…” og derefter skift til den kanal, der angives for meldingen.
 CL-DP9	Radiotavshed
-fEQcQ7	“SEELONCE MAYDAY”: kun den nødstedte og den koordinerende station må tale. “SEELONCE FEENEE” (tavsheden ophører) eller “PRUDONCE” (delvis genoptagelse): nødsituationen er afsluttet.
+BN5B1_	“SILENCE MAYDAY”: Kun den nødstedte og den koordinerende station taler. “SILENCE FINI”: Nødsituationen er forbi, normal trafik genoptages. I engelske tekster skrives disse franske ord, som de udtales: SEELONCE MAYDAY, SEELONCE FEENEE.
 lzPPvQ	Nød, il, sikkerhed og opkald. Konstant lytning til søs.
 XOPTsI	Kun DSC: aldrig tale. Digitale nødopkald.
 -atYjI	Skib til skib for sikkerhed og koordinering af redning.
@@ -7002,7 +7124,6 @@ yuWyN3	Hækken til kaj for anker
 8sTfBt	Middelhavet (valgfrit)
 2OXXS0	Kaj uden lazylines
 7osWmT	Nok anker og kæde
-ese0c4	Ankerspil
 yA8W1x	Tjek, hvor naboernes kæder ligger
 Nz_8-f	Læg dig i aksen, tre til fire bådlængder fra kajen.
 VJoyQX	Lad ankeret gå, og bak, mens kæden stikkes jævnt ud.
@@ -7322,3 +7443,12 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menuen “Mere” › Manøvrer (klassisk udseende: øverst i Indstillinger): beskriv situationen med nogle få spørgsmål eller ved at tegne den, og vælg derefter en manøvre. Hver er animeret, med sine trin, opmærksomhedspunkter og “Og hvis det går galt?”.
 vwe7BI	Det er en hjælp til beslutningen, ikke anvisninger: hver båd reagerer på sin måde. Tegningerne er lavet i hånden, og hver manøvre viser sin gennemlæsningsstatus. Alt bliver på enheden og i sikkerhedskopien.
+3spv7H	Appen indeholder ingen søkort: tilføj et NOROHE-kort (norohe.com) eller din egen MBTiles-“billedfil” (PNG, JPEG eller WebP). Et gammelt søkort er ikke et opdateret søkort. Billederne bruges kun som baggrund: vejrroutingen aflæser hverken land eller dybder i dem.
+AFUvHB	Enkel: tre varianter (hurtig, komfort, sejl) ud fra en afgang, en ankomst og “Via”-punkter.
+HveoCG	Angiv afgang, ankomst og “Via”-punkter (tryk på kortet for at sætte dem), afgangsdato og marchfart; tilstanden “Enkel” eller “Avanceret”. Appen beregner tre varianter: “Hurtig”, “Komfort” og “Sejl”, med Open-Meteo-prognoser (gratis, uden nøgle) eller en importeret GRIB-fil og din polar. Kilden og modellen vælges i “Indstillinger › Routing og vejr”; resultatet viser kilde, model og hentningstidspunkt.
+OwGZQr	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Den kender hverken isolerede farer, sejlrender, forbudte områder eller trafiksepareringssystemer. Kontrollér altid ruten på det officielle søkort.
+PekKp8	Resultatet af routingen (3 ruter, sejlplan) vises her.
+_ZVmGH	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og vand, der er lavere end dybgang + margen, ud fra vejledende EMODnet-data (groft gitter, tidevand ikke medregnet); den kender ikke andre farer: tjek altid ruten på det officielle søkort, og tilføj “Via”-punkter for at gå uden om kysterne.
+fEQcQ7	“SEELONCE MAYDAY”: kun den nødstedte og den koordinerende station må tale. “SEELONCE FEENEE” (tavsheden ophører) eller “PRUDONCE” (delvis genoptagelse): nødsituationen er afsluttet.
+piqk6t	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
+uFtbQi	Routingen er beslutningsstøtte: den bygger på prognoser, der tager fejl, og kender ikke alle farer, forbudte områder, trafiksepareringssystemer, vindmølleparker, militære områder eller fiskeriområder. Kontrollér hver rute på et officielt søkort, og læs efterretningerne for søfarende (AVURNAV/NAVTEX).

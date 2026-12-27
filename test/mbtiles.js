@@ -207,7 +207,7 @@ function make(name, kind, { tiles = coast(), pageSize = 4096, meta = {}, blob = 
     .concat(document.documentElement.scrollWidth > innerWidth ? ['page'] : []));
   for (const w of [360, 390]) { const { c, p, errs } = await open(w, 844); await settings(p); await add(p, F.table); await pause(300); assert.deepStrictEqual(await overflow(p), []);
     const h = await p.evaluate(() => [...document.querySelectorAll('#mbtBox button, #mbtBox .ckrow')].filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().height))); assert(h.length >= 4 && h.every(x => x >= 44), String(h)); assert.deepStrictEqual(errs, []); ok(`fr : aucun débordement à ${w} px, cibles de 44 px au moins`); await c.close(); }
-  for (const [lang, a, bb] of [['nl', 'Bestand toevoegen', 'vectorkaart'], ['en', 'Add a file', 'vector map'], ['de', 'Datei hinzufügen', 'Vektorkarte'], ['es', 'Añadir un archivo', 'mapa vectorial']]) {
+  for (const [lang, a, bb] of [['nl', 'Bestanden toevoegen', 'vectorkaart'], ['en', 'Add files', 'vector map'], ['de', 'Dateien hinzufügen', 'Vektorkarte'], ['es', 'Añadir archivos', 'mapa vectorial']]) {
     const { c, p, errs } = await open(360, 740, { lang }); await settings(p); await pause(300);
     assert.strictEqual((await p.textContent('#mbtAdd')).trim(), a); const m = await add(p, F.pbf); assert(m.includes(bb), m);
     const box = await p.textContent('#mbtBox'); assert(!/fournit pas ces cartes|Affichage de mes cartes|Aucune carte/.test(box), box);

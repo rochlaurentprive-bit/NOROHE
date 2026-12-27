@@ -27,6 +27,12 @@ const check = (A, B, name) => {
 };
 check({ lat: 50.90, lon: 1.4 }, { lat: 51.16, lon: 2.6 }, 'traversée en biais du sud au nord');
 check({ lat: 50.93, lon: 2.7 }, { lat: 50.93, lon: 1.3 }, 'retour vers l\'ouest au sud du dispositif');
+// traversée d'une traite : un seul cap entre l'entrée et la sortie, à angle droit (8° près), y compris avec du courant
+for (const cu of [0, 1.5]) { const sc = () => ({ tws: 12, wdir: 200, cu, cv: 0 }), A = { lat: 50.90, lon: 1.4 }, B = { lat: 51.16, lon: 2.6 }, p = api.routeLeg(A, B, 0, 6, sc, { tss: api.rtTssBlocker(T, [A, B]) }), caps = new Set(); assert(p, 'route avec courant');
+  for (let i = 1; i < p.length; i++) for (let k = 1; k < 20; k++) { const s = p[i - 1], e = p[i], q = { lat: s.lat + (e.lat - s.lat) * k / 20, lon: s.lon + (e.lon - s.lon) * k / 20 }; if (q.lat < 50.985 || q.lat > 51.075 || q.lon > 2.95 || q.lon < 1.05) continue; if (Math.abs(Math.min(api.rtDiff(e.hdg, 0), api.rtDiff(e.hdg, 180))) < 60) caps.add(Math.round(e.hdg)); }
+  assert(caps.size === 1 && Math.min(...[...caps].map(h => Math.min(api.rtDiff(h, 0), api.rtDiff(h, 180)))) <= 8, 'caps dans le rail : ' + [...caps]); ok('rail coupé d\'une traite au cap ' + [...caps] + '° (courant ' + cu + ' nd)'); }
+// départ et arrivée confondus, et trajet impossible : réponse immédiate
+{ const A = { lat: 51.5, lon: 2 }, z = api.routeLeg(A, { ...A }, 0, 6, smp, {}); assert(z && z.length === 2); const t = Date.now(), n = api.routeLeg(A, { lat: 52.4, lon: 2 }, 0, 6, smp, { blocked: (a, b) => (a.lat < 51.9) !== (b.lat < 51.9) }); assert(n === null && Date.now() - t < 8000, 'passage fermé : ' + (Date.now() - t) + ' ms'); ok('tronçon nul accepté, passage fermé abandonné en ' + (Date.now() - t) + ' ms'); }
 // balisage : une cardinale nord sur la route directe, un chenal d'une paire de latérales
 const Z = api.rtMarkZones([{ type: 'north', lat: 51.5, lon: 2 }, { type: 'port', lat: 51.6, lon: 2.000 }, { type: 'stbd', lat: 51.6, lon: 2.006 }]);
 assert.strictEqual(Z.length, 3); const bk = api.rtMarkBlocker(Z, []);

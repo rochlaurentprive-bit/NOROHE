@@ -9,7 +9,7 @@ const WWW = path.join(__dirname, '..', 'www');
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const U = 'http://127.0.0.1:' + srv.address().port + '/';
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
-  await c.addInitScript(() => { localStorage.setItem('cfg', JSON.stringify({ src: 'demo', demoSpeed: 1, lang: 'fr' })); localStorage.setItem('ackResp', '1'); localStorage.setItem('piInit', '1'); });
+  await c.addInitScript(() => { localStorage.setItem('cfg', JSON.stringify({ src: 'demo', demoSpeed: 1, lang: 'fr', rMode: 'adv' })); localStorage.setItem('ackResp', '1'); localStorage.setItem('piInit', '1'); });
   const P = await c.newPage(); const errs = []; P.on('pageerror', e => errs.push(e.message)); await P.goto(U); await pause(1500);
   // Grille simulée : eau 20 m, île (terre) à 47.42–47.58 / -3.2…-2.8, haut-fond 1,5 m au nord
   await P.evaluate(() => {
@@ -25,7 +25,7 @@ const WWW = path.join(__dirname, '..', 'www');
   });
   console.log('Interface routage');
   assert(await P.evaluate(() => $('#rtAvoid').checked && cfg.rtAvoid !== false)); ok('case « Éviter la terre et les hauts-fonds » cochée par défaut');
-  assert(await P.evaluate(() => $('#v-route .warn').textContent.includes('indicatives') && $('#v-route .warn').textContent.includes('marée non prise en compte') && $('#v-route .warn').textContent.includes('carte officielle'))); ok('avertissement adapté (indicatif, marée, carte officielle)');
+  assert(await P.evaluate(() => $('#v-route .warn').textContent.includes('incomplètes') && $('#v-route .warn').textContent.includes('marée non prise en compte') && $('#v-route .warn').textContent.includes('carte officielle'))); ok('avertissement adapté (indicatif, marée, carte officielle)');
   await P.evaluate(() => computePlan(true)); await pause(1500);
   let r = await P.evaluate(() => ({ st: $('#rtMaskSt').textContent, rs: plan.routes.map(x => ({ e: x.error, s: x.shoals && x.shoals.length, thr: x.thr, np: x.route && x.route.length })), wd: plan.routes[0].route && plan.routes[0].route[1].wd }));
   assert(r.st.includes('Profondeurs chargées pour la zone'), r.st); ok('état : « ' + r.st + ' »');

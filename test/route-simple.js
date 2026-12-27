@@ -1,0 +1,20 @@
+'use strict';
+/* Routage simple : une seule route, protections toujours actives ; recherche d'un lieu par son nom (champ, carte, hors ligne) ; plan du bateau. */
+const { start, ok, count, pause } = require('./_dh');
+(async () => { const T = await start(), P = T.P, vis = s => P.evaluate(s => { const e = document.querySelector(s); return !!e && e.offsetParent !== null }, s);
+  await P.route(/nominatim/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify([{ name: 'Oudeschild', display_name: 'Oudeschild, Texel, Nederland', type: 'village', category: 'place', lat: '53.0390', lon: '4.8540' }]) }));
+  await P.evaluate(() => { cfg.aisOn = false; go('route') }); await pause(400);
+  ok(await vis('#rA') && await vis('#rB') && await vis('#rT') && await vis('#rGo'), 'Simple : départ, arrivée, heure, calcul');
+  for (const s of ['#rVF', '#rCruise', '#rWx', '#rWave', '#rMotor', '#rMaxW', '#rCalc', '#rtTss', '#rtMarks', '#rtAvoid', '#rUpd', '#rAdv']) ok(!await vis(s), 'Simple : masqué ' + s);
+  await P.fill('#rB', 'Oudeschild'); await P.press('#rB', 'Tab'); await P.click('#plcRes [data-i]'); await pause(200);
+  ok(await P.evaluate(() => $('#rB').value === '53.0390, 4.8540' && /Oudeschild/.test($('#rBn').textContent)), 'nom tapé : coordonnées et nom affichés');
+  ok(await P.evaluate(() => { cfg.rtTss = cfg.rtMarks = cfg.rtAvoid = false; return rtSur('rtTss') && rtSur('rtMarks') && rtSur('rtAvoid') }), 'Simple : protections actives même coupées dans Avancé');
+  const calc = () => P.evaluate(async () => { $('#rA').value = '52.640, 4.440'; $('#rT').value = toLocalInput(NOW()); $('#rWx').value = 'demo'; $('#rWave').value = 'none'; await computePlan(true); return plan.routes.length });
+  ok(await calc() === 1, 'Simple : une route'); await P.evaluate(() => { cfg.rtTss = cfg.rtMarks = cfg.rtAvoid = true; $('#rModeA').click() });
+  ok(await vis('#rVF') && await vis('#rCalc') && await vis('#rtTss'), 'Avancé : tous les réglages'); ok(await calc() === 3, 'Avancé : trois routes');
+  await P.evaluate(() => { $('#rModeS').click(); $('#rV').value = '52.8, 4.5'; rtCalcUi() }); ok(await vis('#rVF'), 'Simple : points « Via » visibles quand il y en a');
+  await P.evaluate(() => { go('map'); $('#mFind').click() }); await P.fill('#plcQ', 'Oudeschild'); await P.click('#plcGo'); await P.click('#plcRes [data-i]'); await pause(400);
+  ok(await P.evaluate(() => Math.abs(MV.lat - 53.039) < .01 && Math.abs(MV.lon - 4.854) < .01 && MV.z === 13), 'carte placée sur le lieu');
+  await P.context().setOffline(true); ok(await P.evaluate(async () => { PLC.cache = {}; return (await geoSearch('oudes'))[0].name }) === 'Oudeschild', 'hors ligne : lieu déjà cherché retrouvé'); await P.context().setOffline(false);
+  await P.evaluate(() => go('climat')); await pause(800); ok(await P.evaluate(() => { const p = [...document.querySelectorAll('#v-climat .p-pil')].slice(0, 2).map(e => +e.getAttribute('y')); return p.every(y => y > 100 && y < 150) }), 'cabine avant : oreillers côté large');
+  ok(!T.errs.length, 'aucune erreur ' + T.errs); await T.stop(); console.log(count() + ' vérifications réussies'); })().catch(e => { console.error(e); process.exit(1); });

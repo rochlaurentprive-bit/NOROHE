@@ -13,7 +13,10 @@ contextBridge.exposeInMainWorld('carnetMac', {
     pick: () => ipcRenderer.invoke('mbt:pick'),
     stat: id => ipcRenderer.invoke('mbt:stat', id),
     read: (id, offset, length) => ipcRenderer.invoke('mbt:read', id, offset, length),
-    release: id => ipcRenderer.invoke('mbt:release', id)
+    release: id => ipcRenderer.invoke('mbt:release', id),
+    download: name => ipcRenderer.invoke('mbt:download', name),
+    stop: name => ipcRenderer.invoke('mbt:stop', name),
+    progress: cb => ipcRenderer.on('mbt:progress', (e, p) => cb(p))
   },
   on: (ev, fn) => { (subs[ev] = subs[ev] || []).push(fn); },
   off: () => { for (const k in subs) subs[k] = []; }
