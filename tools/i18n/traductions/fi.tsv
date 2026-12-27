@@ -140,7 +140,7 @@ GT-T4X	Muut
 4luKjq	Valmistele
 C-EepR	Tulos
 3Gmwm0	Ennuste
-PekKp8	Reitityksen tulos (3 reittiä, purjehdussuunnitelma) näkyy tässä.
+r0xru7	Reitityksen tulos ja reittisuunnitelma näkyvät täällä.
 D-yOjC	Tilastot
 uOjiD1	Asetukset
 ZnnXLD	Ohje
@@ -1043,6 +1043,72 @@ ltIV2M	virhe
 vXFwLc	Sovelluksen näyttämät arvot
 EjwLVQ	Tila
 nwnAio	{1} tavua ({2} B/s)
+9-HvDJ	Omat akut ja säiliöt
+N7j2_C	Avoin lyijyakku
+vpdLj9	Geeli
+4O-SeD	Lyijy-hiili
+tkPHBK	Hupi
+skeBxQ	Moottorin käynnistys
+ese0c4	Ankkurivinssi
+un2XnR	Bensiini
+bWlZQ9	Kaasu (pullo)
+ME5O9B	sekalaisia tyyppejä
+Es1YNj	ei akkuja
+C8yEtV	ei mittausta
+KAVcph	Eri tyyppejä samassa akustossa: niiden latausjännitteet eivät ole samat.
+-OeLgj	Eri jännitteitä samassa akustossa: kapasiteettia ei voi laskea.
+Hzlhhr	Tällä akkumäärällä akuston jännitettä ei voi saavuttaa.
+O7eBz4	Anna jokaisen akun kapasiteetti.
+TJC7UZ	Eri kapasiteetteja sarjassa: pienin rajoittaa akustoa.
+sCCmYy	Eri kapasiteetteja rinnan: ne eivät vanhene samaan tahtiin.
+RsZ8ry	{1} sarjassa, {2} haaraa rinnan
+oGZQWI	{1} akkua sarjassa
+JSXWxZ	{1} akkua rinnan
+H1thT7	Suositeltu käytettävissä: noin {1} %, eli {2} Ah (yleinen nyrkkisääntö, akun tekniset tiedot ratkaisevat)
+pfTDQg	Akku {1}
+zRhMe-	Kapasiteetti (Ah)
+APMkwj	Tilavuus (L)
+YI2Jbm	Kapasiteetti (kg)
+6WSqlG	Nimi tai malli (valinnainen)
+M7zNA1	Akuston nimi
+dA8gSF	Käyttö
+YI_xi7	Akuston jännite
+Y7-y_l	Suora mittaus
+jVjZab	Ei mittausta
+yPsKWw	Yhdistä akusto havaittuun akkumonitoriin: varaus, jännite ja virta näkyvät sen nimellä.
+reylpU	Lisää akku
+o1bna_	Lisää akusto
+Jdm_95	Poista akusto
+yiqF7W	Lisää säiliö
+mxauvn	Poista säiliö
+9a0BLQ	Poistetaanko tämä akusto ja sen akut?
+zXpDSI	Poistetaanko tämä säiliö?
+a4NPMP	Syötetty käsin
+Di50xc	Havaittu mittari: {1}
+KAtQtx	Nykyinen taso
+Fchw7N	Käsin syötetty taso ei muutu itsestään: se on merkitty syötetyksi, eikä sitä käytetä kulutuksen laskentaan.
+xUtk-1	tasoa ei syötetty
+ocjIg9	syötetty
+NksdXH	Kuvaa asennuksesi: akusto kokoaa yhteen kytketyt akut. Hupiakustojen kapasiteettia käytetään toiminta-aikaan ja suunnitteluun.
+0hoNmF	Sovelluksen käyttämä hupikapasiteetti: {1} Ah, {2} V.
+96gANK	Akustot ({1})
+5gUP5G	Lisätyt säiliöt ({1})
+QVUXdm	Laskettavat reitit
+tKdmCr	Kaikki kolme: Nopea, Mukava, Purjevene
+JVJTcO	Vain Nopea
+HBsCQi	Vain Mukava
+S_EJDf	Vain Purjevene
+qxutmJ	Laske reitti
+Pdosgd	Reitti laskettu.
+6ss3pJ	Ei käännetty viestissä: {1}. Tarkista veneesi kuvaus (Muokkaa tunnistetietoja).
+CC0Zeh	nimi kartoistasi
+9pdNYh	kartan keskikohta
+3P6zQ0	Siirry paikkaan
+QCEs0w	Kaikki säädetään kohdassa Edistynyt.
+YYfPit	Sää: {1}.
+iY2byy	Moottori alle {1} kn tuulessa.
+sis6Je	Nopein reitti, matkanopeus {1} kn. Maa, matalikot, reittijakojärjestelmät ja merimerkit otetaan huomioon.
+uRBRZk	Paikannimi tai lat, lon
 YWG_dt	{1} riviä
 JV-KFj	binäärinen {1}
 PQ7MAr	muut {1}
@@ -4844,7 +4910,7 @@ BgQ5aD	Jokainen tavoite on valinnainen: suunta ± 15° toleranssilla, ilmapuntar
 MsBUg7	Matkan toisto
 53zmOr	Matkan sivulla ”Toista” näyttää purjehduksen uudelleen kartalla: toisto, aikaliukusäädin ja nopeudet ×1, ×10, ×60 tai ×300. 3D-näkymä seuraa toistettavaa venettä.
 m_yKEl	Toisto ei koskaan muuta reaaliaikaisia tietoja. Puhelimessa toistopalkki pysyy näytön alareunassa.
-HveoCG	Anna lähtö, saapuminen ja ”Via”-pisteet (aseta ne napauttamalla karttaa), lähtöpäivä ja matkanopeus; tila ”Yksinkertainen” tai ”Edistynyt”. Sovellus laskee kolme vaihtoehtoa: ”Nopea”, ”Mukava” ja ”Purjehdus”, käyttäen Open-Meteo-ennusteita (ilmaisia, ei avainta) tai tuotua GRIB-tiedostoa sekä polaariasi. Lähde ja malli valitaan kohdassa ”Asetukset › Reititys ja sää”; tuloksessa kerrotaan lähde, malli ja latausaika.
+LCN7Oj	Valitse lähtö ja saapuminen (paikannimi, koordinaatit tai piste kartalla) ja aika. ”Yksinkertainen”-tilassa sovellus laskee yhden reitin, nopeimman, ja ottaa huomioon maan, matalikot, reittijakojärjestelmät ja merimerkit. ”Edistynyt”-tilassa säädät kaiken: ”Via”-pisteet, säälähteen ja -mallin, moottorin, tuuli- ja aaltorajat sekä enintään kolme vertailtavaa reittiä.
 KRXGfS	Reititys välttää maata ja vesiä, jotka ovat syväystä ja marginaalia matalampia (oletuksena 1,8 m ja 1 m). Alle 5 solmun tuulessa veneen oletetaan ajavan koneella 75 %:n nopeudella matkanopeudesta; vasta-aallokossa nopeus laskee 8 % aaltometriä kohti. Virta lisätään, jos ruutu on rastitettu.
 bDByEE	Kun NOROHE-kartat on asennettu, reititys lukee niiden tarkemmat syvyydet; muualla se käyttää EMODnet-tietoja. Se seuraa merkittyjä väyliä lähdössä, “Via”-pisteissä, saapuessa ja kapeissa kohdissa, kiertää kardinaalimerkit, yksittäiset vaarat ja tuulipuistot sekä noudattaa reittijakojärjestelmiä (ei koskaan vastasuuntaan, ylitys suorassa kulmassa). Säännöt voi ottaa käyttöön tai poistaa käytöstä reititysnäytössä.
 6EKjc4	”Edistynyt”-tilassa lähtösuunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. Reitin sääpainike (🌦) piirtää tuulen, aallot, mainingin ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
@@ -4912,6 +4978,7 @@ Ykj7SP	Paikallaan oleva GPS ei ole koskaan täysin paikallaan: sen sijainti ”v
 1ZZ1cZ	Suodatin yhdistää neljä suojakeinoa. (1) Tasoitettu nopeus pohjan suhteen: rajan alapuolella (oletuksena 0,3 solmua, säädettävissä kohdassa ”Automaattinen tallennus”) vene on paikallaan. (2) Nettosiirtymä: niin kauan kuin tasoitettu sijainti ei etäänny pysähtymiskohdasta enempää kuin GPS:n epävarmuus (oletuksena 15 m, säädettävissä, nostetaan, jos mitattu kohina on suurempi), mitään ei lasketa; sen jälkeen lasketaan siirtymä tästä pisteestä ja sitten nopeus pohjan suhteen kertaa aika. (3) Poikkeavat pisteet: hyppy, jonka laskennallinen nopeus ylittää kaksinkertaisesti uskottavan nopeuden (esimerkiksi 2 NM muutamassa sekunnissa), hylätään. (4) Ankkurissa: ankkurin ympäri kääntyvä vene ei kerrytä matkaa, eikä ankkurivahdin aikana lisätä matkaa. Jos GPS ei saa signaalia yli 2 minuuttiin (tunneli, irronnut johto), osuus piirretään suorana viivana ja merkitään. Paikallaan sovellus tallentaa vain yhden pisteen minuutissa (eikä 10 s välein): ei enää pistepilveä ankkurin ympärillä. Ankkurihälytys ei muutu.
 1a1mG7	Matkan tiedoissa näkyvät matka pohjan suhteen, matka veden suhteen (loki), kun nopeus veden suhteen on tallennettu, aika kulussa ja aika paikallaan. Keskinopeus on matka jaettuna kulussa vietetyllä ajalla (ei kokonaiskestolla, johon sisältyivät yöt ankkurissa). Vanhoja matkoja ei muuteta itsestään: niiden tiedoissa tarjotaan ”Laske matka uudelleen (kohinasuodatin)”. Vanha arvo pysyy näkyvissä, ja ”Palauta vanha arvo” palauttaa alkuperäisen tilan; tallennettuja pisteitä ei koskaan muuteta. Rajoitukset: nopeusrajaa (oletuksena 0,3 solmua) hitaampi ajelehtiminen lasketaan pysähdykseksi; suodatin ei havaitse väärää mutta uskottavaa nopeutta pohjan suhteen. Nämä ovat arvioita päätöksenteon avuksi.
 vKojNW	Kartta: painikkeet
+w7p1jP	🔎 Siirry paikkaan: kirjoita sataman, kaupungin tai saaren nimi, ja kartta siirtyy sinne. Ilman internetiä sovellus löytää jo haetut paikat ja kartoissasi olevat nimet.
 KqzXd9	Piirrä reitti: aseta pisteet napauttamalla karttaa, siirrä niitä sormella ja paina ”Käynnistä reititys”.
 Mc76lB	Valitse näytettävä matka: nykyinen, aiempi matka tai suunnitellut reititykset.
 _Mz2yy	Lähennä / loitonna (tai nipistä kahdella sormella).
@@ -4950,7 +5017,7 @@ KKhf6W	Katkoviivanuoli = todellinen tuuli.
 cPmroG	Keskellä: veneen nopeus, sen alla nopeus veden suhteen ja virta.
 qObIs9	Punainen (paapuuri) ja vihreä (tyyrpuuri) kaari: ne päättyvät kryssin rajakulmaan (säädettävissä).
 wK6g5j	Reititys: Yksinkertainen tai Edistynyt
-AFUvHB	Yksinkertainen: kolme vaihtoehtoa (nopea, mukava, purjehdus) lähdön, saapumisen ja ”Via”-pisteiden perusteella.
+A7Mwhs	Yksinkertainen: yksi reitti, nopein, lähdön, saapumisen ja ajan perusteella. Edistynyt: kaikki asetukset ja enintään kolme vertailtavaa vaihtoehtoa.
 lLIcf_	Edistynyt: lähtösuunnittelija vertaa useita lähtöaikoja (vihreät palkit = hyviä, punaiset = huonoja); ota paras rivi käyttöön napauttamalla.
 IMJkEn	Voit rajoittaa suurinta tuulta ja aallokkoa ja painottaa mukavuutta, nopeutta tai mahdollisimman vähää yöpurjehdusta.
 sM_X5O	Vie lokikirja
@@ -4987,7 +5054,7 @@ miNnZ4	Vakava tilanne, jossa ei ole välitöntä hengenvaaraa (konevika, loukkaa
 fgPQ2m	SÉCURITÉ (turvallisuussanoma)
 giNq5O	Merenkulun turvallisuutta tai säätä koskeva sanoma (vaarallinen kelluva esine, sammunut valo, kovan tuulen varoitus): ”SÉCURITÉ SÉCURITÉ SÉCURITÉ…” ja sitten siirtyminen sanomaa varten ilmoitetulle kanavalle.
 CL-DP9	Radiohiljaisuus
-fEQcQ7	”SEELONCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SEELONCE FEENEE” (hiljaisuuden loppu) tai ”PRUDONCE” (osittainen palaaminen): hätätilanne on ohi.
+BN5B1_	”SILENCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SILENCE FINI”: hätätilanne on ohi, tavallinen liikenne jatkuu. Englanninkielisissä teksteissä nämä ranskan sanat kirjoitetaan kuten ne äännetään: SEELONCE MAYDAY, SEELONCE FEENEE.
 lzPPvQ	Distress, urgency, safety ja kutsu. Jatkuva päivystys merellä.
 XOPTsI	Vain DSC: ei koskaan puhetta. Digitaaliset hätäkutsut.
 -atYjI	Alusten välinen liikenne turvallisuutta ja pelastustoimien koordinointia varten.
@@ -7003,7 +7070,6 @@ yuWyN3	Perä laituriin ankkurilla
 8sTfBt	Välimeri (valinnainen)
 2OXXS0	Laituri ilman pohjaköysiä
 7osWmT	Riittävästi ankkuria ja ketjua
-ese0c4	Ankkurivinssi
 yA8W1x	Tarkista, missä naapurien ketjut ovat
 Nz_8-f	Asetu linjaan kolmen–neljän veneenmitan päähän laiturista.
 VJoyQX	Laske ankkuri ja peruuta päästäen ketjua tasaisesti.
@@ -7324,7 +7390,11 @@ mnPDg-	C07
 8f98jr	”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BI	Ne ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
 3spv7H	Sovelluksessa ei ole mukana karttoja: lisää NOROHE-kartta (norohe.com) tai oma MBTiles-kuvatiedostosi (PNG, JPEG tai WebP). Vanha kartta ei ole ajantasainen kartta. Kuvat toimivat vain taustana: reititys ei lue niistä maata eikä syvyyksiä.
+AFUvHB	Yksinkertainen: kolme vaihtoehtoa (nopea, mukava, purjehdus) lähdön, saapumisen ja ”Via”-pisteiden perusteella.
+HveoCG	Anna lähtö, saapuminen ja ”Via”-pisteet (aseta ne napauttamalla karttaa), lähtöpäivä ja matkanopeus; tila ”Yksinkertainen” tai ”Edistynyt”. Sovellus laskee kolme vaihtoehtoa: ”Nopea”, ”Mukava” ja ”Purjehdus”, käyttäen Open-Meteo-ennusteita (ilmaisia, ei avainta) tai tuotua GRIB-tiedostoa sekä polaariasi. Lähde ja malli valitaan kohdassa ”Asetukset › Reititys ja sää”; tuloksessa kerrotaan lähde, malli ja latausaika.
 OwGZQr	Reititys on päätöksenteon apu, joka perustuu ennusteisiin, jotka voivat olla väärässä. Se ei tunne yksittäisiä vaaroja, väyliä, kieltoalueita eikä reittijakojärjestelmiä (traffic separation schemes). Tarkista reitti aina viralliselta merikartalta.
+PekKp8	Reitityksen tulos (3 reittiä, purjehdussuunnitelma) näkyy tässä.
 _ZVmGH	⚠️ Vain päätöksenteon apu. Reititys väistää maan ja alueet, jotka ovat matalampia kuin syväys + marginaali, suuntaa antavien EMODnet-tietojen mukaan (karkea ruutukoko, vuorovettä ei huomioida); se ei tunne muita vaaroja: tarkista reitti aina virallisesta kartasta ja lisää ”Via”-pisteitä rannikoiden kiertämiseksi.
+fEQcQ7	”SEELONCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SEELONCE FEENEE” (hiljaisuuden loppu) tai ”PRUDONCE” (osittainen palaaminen): hätätilanne on ohi.
 piqk6t	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
 uFtbQi	Reititys on päätöksenteon apu: se perustuu ennusteisiin, jotka erehtyvät, eikä tunne kaikkia vaaroja, kieltoalueita, reittijakojärjestelmiä (traffic separation schemes), tuulipuistoja eikä sotilas- tai kalastusalueita. Tarkista jokainen reitti viralliselta kartalta ja lue tiedonannot merenkulkijoille (NAVTEX).

@@ -1,0 +1,9 @@
+'use strict';
+/* Description du bateau dans la langue du message VHF : couleurs et mots courants, mots inconnus signalés. */
+const { start, ok, count, pause } = require('./_dh');
+(async () => { const T = await start(), P = T.P; const msg = async (id, l) => { await P.evaluate(([id, l]) => { for (const k in id) IDENT.set(k, id[k]); go('vhf'); const s = document.querySelector('#vf_lang'); s.value = l; s.dispatchEvent(new Event('change', { bubbles: true })); }, [id, l]); await pause(350); return P.evaluate(() => [document.querySelector('#vSteps').innerText, (document.querySelector('#vInc') || {}).innerText || '']); };
+  const fr = { type: 'sail', loa: '10.65', hull: 'blanc', deck: 'blanc', marks: 'bande bleue', flares: '4 parachute, 4 à main' };
+  let r = await msg(fr, 'en'); ok(/SAILING YACHT, 10\.65 METRES, HULL WHITE, DECK WHITE, BLUE STRIPE/.test(r[0]) && !/BLANC|BLEUE|BANDE/.test(r[0]) && !r[1], 'message anglais entièrement en anglais');
+  r = await msg({}, 'de'); ok(/WEISS|WEIß/.test(r[0]) && /STREIFEN BLAU/.test(r[0]) && !/BLANC/.test(r[0]), 'allemand'); r = await msg({}, 'nl'); ok(/WIT/.test(r[0]) && /STREEP BLAUW/.test(r[0]), 'néerlandais'); r = await msg({}, 'es'); ok(/BLANCO/.test(r[0]) && /FRANJA AZUL/.test(r[0]), 'espagnol'); r = await msg({}, 'fr'); ok(/BLANC/.test(r[0]) && /BANDE BLEU/.test(r[0]), 'français conservé');
+  r = await msg({ marks: 'bande rouge, bimini bleu marine et gribouillis' }, 'en'); ok(/RED STRIPE, DARK BLUE BIMINI AND GRIBOUILLIS/.test(r[0]) && /gribouillis/.test(r[1]), 'mot inconnu gardé et signalé : ' + r[1]);
+  r = await msg({ hull: 'white', marks: 'blue stripe' }, 'fr'); ok(/BANDE/.test(r[0]) && /BLEU/.test(r[0]), 'saisie en anglais, message français'); await T.stop(); console.log(count()); })().catch(e => { console.error(e); process.exit(1); });

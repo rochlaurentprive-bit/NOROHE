@@ -140,7 +140,7 @@ GT-T4X	Altri
 4luKjq	Preparare
 C-EepR	Risultato
 3Gmwm0	Previsioni
-PekKp8	Il risultato del routing (3 rotte, piano di navigazione) comparirà qui.
+r0xru7	Il risultato del routing e il piano di navigazione appariranno qui.
 D-yOjC	Statistiche
 uOjiD1	Impostazioni
 ZnnXLD	Aiuto
@@ -1043,6 +1043,72 @@ ltIV2M	errore
 vXFwLc	Valori mostrati dall’app
 EjwLVQ	Stato
 nwnAio	{1} byte ({2} B/s)
+9-HvDJ	Le mie batterie e i miei serbatoi
+N7j2_C	Piombo a vaso aperto
+vpdLj9	Gel
+4O-SeD	Piombo-carbonio
+tkPHBK	Servizi
+skeBxQ	Avviamento motore
+ese0c4	Salpancore
+un2XnR	Benzina
+bWlZQ9	Gas (bombola)
+ME5O9B	tipi misti
+Es1YNj	nessuna batteria
+C8yEtV	nessuna misura
+KAVcph	Tipi diversi nello stesso banco: le tensioni di carica non sono uguali.
+-OeLgj	Tensioni diverse nello stesso banco: la capacità non può essere calcolata.
+Hzlhhr	Con questo numero di batterie non si può ottenere la tensione del banco.
+O7eBz4	Indica la capacità di ogni batteria.
+TJC7UZ	Capacità diverse in serie: la più piccola limita il banco.
+sCCmYy	Capacità diverse in parallelo: non invecchiano insieme.
+RsZ8ry	{1} in serie, {2} rami in parallelo
+oGZQWI	{1} batterie in serie
+JSXWxZ	{1} batterie in parallelo
+H1thT7	Utilizzabile consigliato: circa {1} %, cioè {2} Ah (riferimento comune, fa fede la scheda della batteria)
+pfTDQg	Batteria {1}
+zRhMe-	Capacità (Ah)
+APMkwj	Capacità (L)
+YI2Jbm	Capacità (kg)
+6WSqlG	Nome o modello (facoltativo)
+M7zNA1	Nome del banco
+dA8gSF	Uso
+YI_xi7	Tensione del banco
+Y7-y_l	Misura in diretta
+jVjZab	Nessuna misura
+yPsKWw	Collega il banco a un monitor di batteria rilevato: carica, tensione e corrente appaiono con il suo nome.
+reylpU	Aggiungi una batteria
+o1bna_	Aggiungi un banco
+Jdm_95	Elimina il banco
+yiqF7W	Aggiungi un serbatoio
+mxauvn	Elimina il serbatoio
+9a0BLQ	Eliminare questo banco e le sue batterie?
+zXpDSI	Eliminare questo serbatoio?
+a4NPMP	Inserito a mano
+Di50xc	Indicatore rilevato: {1}
+KAtQtx	Livello attuale
+Fchw7N	Un livello inserito a mano non cambia da solo: è indicato come “inserito” e non serve a calcolare il consumo.
+xUtk-1	livello non inserito
+ocjIg9	inserito il
+NksdXH	Descrivi il tuo impianto: un banco raggruppa le batterie collegate insieme. La capacità dei banchi servizi serve all’autonomia e alla pianificazione.
+0hoNmF	Capacità servizi usata dall’app: {1} Ah a {2} V.
+96gANK	Banchi di batterie ({1})
+5gUP5G	Serbatoi aggiunti ({1})
+QVUXdm	Rotte da calcolare
+tKdmCr	Tutte e tre: Veloce, Comfort, Barca a vela
+JVJTcO	Solo Veloce
+HBsCQi	Solo Comfort
+S_EJDf	Solo Barca a vela
+qxutmJ	Calcola la rotta
+Pdosgd	Rotta calcolata.
+6ss3pJ	Non tradotto nel messaggio: {1}. Controlla la descrizione della barca (Modifica identità).
+CC0Zeh	nome letto nelle tue carte
+9pdNYh	il centro della carta
+3P6zQ0	Vai a un luogo
+QCEs0w	Tutto si regola in Avanzata.
+YYfPit	Meteo: {1}.
+iY2byy	Motore sotto {1} nodi di vento.
+sis6Je	Rotta più rapida, crociera a {1} nodi. Terra, bassifondi, schemi di separazione e segnalamento sono presi in considerazione.
+uRBRZk	Nome di un luogo o lat, lon
 YWG_dt	{1} righe
 JV-KFj	binario {1}
 PQ7MAr	altri {1}
@@ -4844,7 +4910,7 @@ BgQ5aD	Ogni consegna è facoltativa: prora con tolleranza ± 15°, allarme barom
 MsBUg7	Replay del viaggio
 53zmOr	Nella scheda di un viaggio, “Rivedi” ripercorre la navigazione sulla carta: riproduzione, cursore del tempo e velocità ×1, ×10, ×60 o ×300. La vista 3D segue la barca riprodotta.
 m_yKEl	Il replay non modifica mai i dati in diretta. Su mobile la barra di riproduzione resta fissa in basso allo schermo.
-HveoCG	Indica partenza, arrivo e punti “Via” (tocca la carta per metterli), la data di partenza e la velocità di crociera; modalità “Semplice” o “Avanzata”. L’app calcola tre varianti: “Rapido”, “Comfort” e “A vela”, con le previsioni Open-Meteo (gratuite, senza chiave) o un file GRIB importato, e la tua polare. La fonte e il modello si scelgono in “Impostazioni › Routing e meteo”; il risultato indica la fonte, il modello e l’ora di download.
+LCN7Oj	Scegli la partenza e l’arrivo (il nome di un luogo, delle coordinate o un punto sulla carta) e l’ora. In “Semplice” l’app calcola una sola rotta, la più rapida, tenendo conto di terra, bassifondi, schemi di separazione e segnalamento. In “Avanzata” regoli tutto: punti “Via”, fonte e modello meteo, motore, limiti di vento e di onde e fino a tre rotte da confrontare.
 KRXGfS	Il routing evita la terra e i fondali inferiori al pescaggio più il margine (1,8 m e 1 m predefiniti). Sotto i 5 nodi di vento si ipotizza la barca a motore al 75 % della velocità di crociera; con mare di prua la velocità cala dell’8 % per metro d’onda. La corrente si aggiunge se la casella è selezionata.
 bDByEE	Con le carte NOROHE installate, il routing legge le loro profondità, più fini; altrove usa i dati EMODnet. Segue i canali segnalati alla partenza, ai punti “Via”, all’arrivo e nei passaggi stretti, aggira i segnali cardinali, i pericoli isolati e i parchi eolici, e rispetta i dispositivi di separazione del traffico (mai contromano, attraversamento ad angolo retto). Queste regole si attivano o si disattivano nella schermata del routing.
 6EKjc4	In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
@@ -4912,6 +4978,7 @@ Ykj7SP	Un GPS immobile non è mai perfettamente immobile: la sua posizione “tr
 1ZZ1cZ	Il filtro combina quattro protezioni. (1) Velocità al fondo smorzata: sotto la soglia (0,3 nodi predefiniti, regolabile in “Registrazione automatica”) la barca è ferma. (2) Spostamento netto: finché la posizione smorzata non si allontana più dell’incertezza del GPS (15 m predefiniti, regolabile, aumentata se il rumore misurato è maggiore) dal punto in cui la barca si è fermata, non si conta nulla; poi si conta lo spostamento da quel punto, quindi la velocità al fondo moltiplicata per il tempo. (3) Punti anomali: un salto la cui velocità implicita supera il doppio della velocità plausibile (per esempio 2 NM in pochi secondi) è scartato. (4) All’ancora: una barca che gira attorno alla sua ancora non conta distanza, e durante la guardia all’ancora non si aggiunge distanza. Se il GPS non riceve più per oltre 2 minuti (galleria, cavo scollegato), il tratto è tracciato in linea retta e segnalato. Da fermo l’app registra solo un punto al minuto (invece di uno ogni 10 s): niente più nuvola di punti attorno all’ancora. L’allarme di ancoraggio non cambia.
 1a1mG7	Il dettaglio di un viaggio mostra la distanza sul fondo, la distanza sull’acqua (log) quando è registrata la velocità sull’acqua, il tempo in rotta e il tempo da fermo. La velocità media è la distanza divisa per il tempo in rotta (e non per la durata totale, che comprendeva le notti all’ancora). I vecchi viaggi non sono modificati d’ufficio: il loro dettaglio propone “Ricalcola la distanza (filtro del rumore)”. Il vecchio valore resta visibile e “Ripristina il vecchio valore” riporta allo stato originale; i punti registrati non vengono mai cambiati. Limiti: una deriva più lenta della soglia di velocità (0,3 nodi predefiniti) è contata come sosta; il filtro non rileva una velocità al fondo sbagliata ma plausibile. Sono stime, un aiuto alla decisione.
 vKojNW	La carta: i pulsanti
+w7p1jP	🔎 Vai a un luogo: scrivi il nome di un porto, di una città o di un’isola e la carta si sposta lì. Senza Internet l’app ritrova i luoghi già cercati e i nomi presenti nelle tue carte.
 KqzXd9	Tracciare una rotta: tocca la carta per mettere i punti, spostali con il dito, poi “Avvia il routing”.
 Mc76lB	Scegli il viaggio mostrato: in corso, un vecchio viaggio o i routing previsti.
 _Mz2yy	Zoom avanti / indietro (o pizzica con due dita).
@@ -4950,7 +5017,7 @@ KKhf6W	Freccia tratteggiata = vento reale.
 cPmroG	Al centro: velocità della barca, sotto velocità sull’acqua e corrente.
 qObIs9	Archi rosso (sinistra) e verde (dritta): si fermano all’angolo limite di bolina (regolabile).
 wK6g5j	Routing: Semplice o Avanzata
-AFUvHB	Semplice: tre varianti (rapido, comfort, a vela) a partire da una partenza, un arrivo e punti “Via”.
+A7Mwhs	Semplice: una sola rotta, la più rapida, da partenza, arrivo e ora. Avanzata: tutte le impostazioni e fino a tre varianti da confrontare.
 lLIcf_	Avanzata: il pianificatore di partenza confronta più orari di partenza (barre verdi = buoni, rosse = cattivi); tocca la riga migliore per usarla.
 IMJkEn	Puoi limitare vento e onde massimi e privilegiare il comfort, la rapidità o meno notte.
 sM_X5O	Esporta il giornale
@@ -4987,7 +5054,7 @@ miNnZ4	Situazione grave ma senza pericolo immediato per la vita (avaria al motor
 fgPQ2m	SÉCURITÉ (safety message)
 giNq5O	Messaggio relativo alla sicurezza della navigazione o al meteo (oggetto galleggiante pericoloso, fanale spento, avviso di burrasca): “SÉCURITÉ SÉCURITÉ SÉCURITÉ…” poi passaggio sul canale indicato per il messaggio.
 CL-DP9	Silenzio radio
-fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che coordina. “SEELONCE FEENEE” (fine del silenzio) o “PRUDONCE” (ripresa parziale): il distress è terminato.
+BN5B1_	“SILENCE MAYDAY”: parlano solo la stazione in pericolo e quella che coordina. “SILENCE FINI”: l’emergenza è terminata, riprende il traffico normale. Nei testi inglesi queste parole francesi si scrivono come si pronunciano: SEELONCE MAYDAY, SEELONCE FEENEE.
 lzPPvQ	Distress, urgency, safety e chiamata. Ascolto permanente in mare.
 XOPTsI	Solo DSC: mai voce. Chiamate digitali di distress.
 -atYjI	Comunicazioni nave-nave per la sicurezza e il coordinamento dei soccorsi.
@@ -7003,7 +7070,6 @@ yuWyN3	Di poppa in banchina sull’ancora
 8sTfBt	Mediterraneo (opzione)
 2OXXS0	Banchina senza corpi morti
 7osWmT	Ancora e catena sufficienti
-ese0c4	Salpancora
 yA8W1x	Verificare dove sono le catene dei vicini
 Nz_8-f	Mettersi in asse, a tre o quattro lunghezze dalla banchina.
 VJoyQX	Dare fondo e poi arretrare filando la catena con regolarità.
@@ -7324,8 +7390,12 @@ mnPDg-	C07
 8f98jr	Menu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BI	Sono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
 3spv7H	L’applicazione non include nessuna carta: aggiungi una carta NOROHE (norohe.com) o un tuo file MBTiles “immagine” (PNG, JPEG o WebP). Una carta vecchia non è una carta aggiornata. Queste immagini fanno solo da sfondo: il routing non vi legge né la terra né le profondità.
+AFUvHB	Semplice: tre varianti (rapido, comfort, a vela) a partire da una partenza, un arrivo e punti “Via”.
+HveoCG	Indica partenza, arrivo e punti “Via” (tocca la carta per metterli), la data di partenza e la velocità di crociera; modalità “Semplice” o “Avanzata”. L’app calcola tre varianti: “Rapido”, “Comfort” e “A vela”, con le previsioni Open-Meteo (gratuite, senza chiave) o un file GRIB importato, e la tua polare. La fonte e il modello si scelgono in “Impostazioni › Routing e meteo”; il risultato indica la fonte, il modello e l’ora di download.
 OwGZQr	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. Non conosce né i pericoli isolati, né i canali, né le zone vietate, né i dispositivi di separazione del traffico. Verifica sempre la rotta sulla carta ufficiale.
+PekKp8	Il risultato del routing (3 rotte, piano di navigazione) comparirà qui.
 _ZVmGH	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i fondali inferiori al pescaggio + margine secondo dati EMODnet indicativi (maglia grossolana, marea non considerata); non conosce gli altri pericoli: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” per aggirare le coste.
+fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che coordina. “SEELONCE FEENEE” (fine del silenzio) o “PRUDONCE” (ripresa parziale): il distress è terminato.
 knTZVP	Energia
 piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
