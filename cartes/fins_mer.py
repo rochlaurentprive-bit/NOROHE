@@ -108,6 +108,9 @@ def terre(db, c, l, B, G):
                     d.polygon(pts, fill=0 if k else 1)
     return np.array(im)
 
+# chenal maritime de l'Elbe : environ 14 à 20 m sous le zéro des cartes
+TEMOINS = {"elbe": [(53.63, 9.53, 12, 24), (53.565, 9.70, 12, 24)]}
+
 def main(carte, zone):
     if zone not in ZONES:
         return 0
@@ -174,7 +177,16 @@ def main(carte, zone):
         e = z[t] - a0[t]
         q = np.percentile(e, [5, 25, 50, 75, 95]) if t.sum() > 200 else [np.nan] * 5
         print("%s : %d mailles, écart avec la carte 5/25/50/75/95 %% : %s" % (nom, len(z), np.round(q, 2)), flush=True)
-        assert t.sum() > 200 and abs(q[2]) < 1.2, nom + " : référence douteuse, rien n'est publié"
+        temoins = [w for w in TEMOINS.get(nom, []) if lon[0] < w[1] - .012 and w[1] + .012 < lon[-1] and lat[-1] < w[0] - .008 and w[0] + .008 < lat[0]]
+        if temoins:
+            # en amont, la carte de base (EMODnet) est vide ou fausse : on contrôle la profondeur du chenal entretenu, pas l'écart
+            for la, lo, mini, maxi in temoins:
+                y = (abs(lat[i] - la) < .008) & (abs(lon[j] - lo) < .012)
+                p = np.percentile(z[y], 97) if y.any() else np.nan
+                print("%s : chenal vers %.3f %.3f : %.1f m" % (nom, la, lo, p), flush=True)
+                assert mini < p < maxi, nom + " : référence douteuse, rien n'est publié"
+        else:
+            assert t.sum() > 200 and abs(q[2]) < 1.2, nom + " : référence douteuse, rien n'est publié"
         neuf[i, j] = z
         credits.append(CREDIT["rws" if nom == "rws" else "de"])
     assert credits
