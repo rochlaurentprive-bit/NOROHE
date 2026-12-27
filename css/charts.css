@@ -33,6 +33,7 @@
 .ch-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2.5rem}@media (max-width:860px){.ch-cols{grid-template-columns:1fr}}
 .ch-info li{margin:.5rem 0;line-height:1.55}.ch-info h3{font-size:1rem;margin:1.3rem 0 .4rem}.ch-code{font-size:.88rem;border:1px dashed rgba(127,170,200,.6);border-radius:10px;padding:.7rem .9rem;overflow-wrap:anywhere;user-select:all}
 #ch_unused{}
+.ch-ver{margin:.4rem 0 .6rem;font-size:.92rem;font-weight:600;color:#cfdde6}
 .ch-src ul{margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.45;color:#cfdde6}.ch-src li{margin:.25rem 0}.ch-prev.ch-mini{max-width:14rem;margin:1rem auto 0}.ch-mini img{width:100%;height:auto;border-radius:10px}.ch-mini figcaption{font-size:.72rem}
 .ch-near{display:flex;flex-wrap:wrap;gap:.4rem}.ch-near button{font:700 .9rem var(--sans);color:#EAF3FA;background:#0c253b;border:1px solid #1d4463;border-radius:999px;padding:.45rem .9rem;min-height:44px;cursor:pointer;box-shadow:0 4px 0 #06182a}
 .ch-how h2{text-align:center}.ch-need{max-width:40rem;margin:1rem auto 2rem;text-align:center;border:1px solid #c9621f;border-radius:12px;padding:.7rem 1rem}
