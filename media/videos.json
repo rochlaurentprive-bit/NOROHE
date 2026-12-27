@@ -1,28 +1,32 @@
 {
  "videos": [
   "film-4-1b.mp4",
-  "clip-instruments.mp4",
   "clip-chart.mp4",
   "clip-safety.mp4",
   "clip-weather.mp4",
-  "clip-energy.mp4",
   "clip-logbook.mp4",
   "ais-4-2.mp4",
   "tides-4-2.mp4",
   "anchor-4-2.mp4",
-  "solar-4-1.mp4"
+  "solar-4-1.mp4",
+  "mob-4-1.mp4",
+  "weather-4-1.mp4",
+  "instruments-4-1.mp4",
+  "energy-4-1.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
-  "clip-instruments.webp",
   "clip-chart.webp",
   "clip-safety.webp",
   "clip-weather.webp",
-  "clip-energy.webp",
   "clip-logbook.webp",
   "ais-4-2.webp",
   "tides-4-2.webp",
   "anchor-4-2.webp",
-  "solar-4-1.webp"
+  "solar-4-1.webp",
+  "mob-4-1.webp",
+  "weather-4-1.webp",
+  "instruments-4-1.webp",
+  "energy-4-1.webp"
  ]
 }
