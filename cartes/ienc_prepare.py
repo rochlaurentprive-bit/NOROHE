@@ -1,6 +1,6 @@
 """Prépare les fonds des cartes intérieures « met diepte » de Rijkswaterstaat (S-57, Zélande et Waddenzee) pour ienc.py.
-Usage : python3 ienc_prepare.py <dossier ENC_ROOT> <sortie.npz> <ouest> <est> <sud> <nord>
-Sondes et courbes tous les 50 cm, comptées sous le zéro des cartes. Chaque maille (1/3840°) garde la valeur la MOINS profonde."""
+Usage : python3 ienc_prepare.py <dossier ENC_ROOT> <sortie.npz> <ouest> <est> <sud> <nord> [mailles par degré, 3840]
+Sondes et courbes tous les 50 cm, comptées sous le zéro des cartes. Chaque maille garde la valeur la MOINS profonde."""
 import glob, os, sys
 os.environ["OGR_S57_OPTIONS"] = "SPLIT_MULTIPOINT=ON,ADD_SOUNDG_DEPTH=ON,UPDATES=APPLY"
 import fiona, numpy as np
@@ -9,7 +9,7 @@ from scipy.interpolate import LinearNDInterpolator
 from scipy.ndimage import distance_transform_edt
 from shapely.geometry import shape, box
 
-N = 3840; K = 2; F = N * K; T = 600
+N = int(sys.argv[7]) if len(sys.argv) > 7 else 3840; K = 2; F = N * K; T = 600
 PLUS = {"DEPARE", "LNDARE", "UNSARE", "SOUNDG", "DEPCNT", "M_COVR"}
 
 def polys(g):
@@ -73,7 +73,7 @@ def main(dossier, sortie, o, e, s, n):
     z = np.where(ok, z, np.inf).reshape(W[1] // K, K, W[0] // K, K).min((1, 3))
     q = np.where(np.isfinite(z), np.floor(np.where(np.isfinite(z), z, 0) * 10 + 1e-3), -32768).astype("<i2")
     print("mailles", (q > -32768).sum(), "de", q[q > -32768].min() / 10, "à", q.max() / 10, "m")
-    np.savez_compressed(sortie, q=q, i=i0 // K, j=j0 // K, date=max(dates))
+    np.savez_compressed(sortie, q=q, i=i0 // K, j=j0 // K, n=N, date=max(dates))
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2], *map(float, sys.argv[3:7]))

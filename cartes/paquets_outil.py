@@ -1,5 +1,5 @@
 """Ouvrir et refaire un paquet NOROHEPK (voir .github/scripts/paquets.py)."""
-import json, os, shutil, struct
+import datetime, json, os, shutil, sqlite3, struct
 
 def ouvre(paquet_):
     with open(paquet_, "rb") as f:
@@ -19,7 +19,26 @@ def ouvre(paquet_):
             noms.append(nom)
     return noms
 
+# date des relevés, quand la source la donne (clé cherchée dans les crédits du fichier)
+DONNEES = [("Rijkswaterstaat Inland ENC", "Fonds Zélande et Wadden : Rijkswaterstaat, éditions de décembre 2026"),
+           ("Rijkswaterstaat 1 m", "bouches du Rhin : relevé 1 m, mai 2026")]
+
+def numerote(fichiers, jour=None):
+    """Version de la carte : un de plus que celle inscrite dans les fichiers, avec la date du jour. Les deux suivent la carte partout."""
+    n = 0
+    for f in fichiers:
+        db = sqlite3.connect(f); r = db.execute("SELECT value FROM metadata WHERE name='carte_version'").fetchone(); db.close(); n = max(n, int(r[0]) if r else 0)
+    n += 1; jour = jour or datetime.date.today().isoformat()
+    for f in fichiers:
+        db = sqlite3.connect(f); a = (db.execute("SELECT value FROM metadata WHERE name='attribution'").fetchone() or [""])[0]
+        d = " · ".join(t for k, t in DONNEES if k in a)
+        db.execute("DELETE FROM metadata WHERE name IN ('carte_version', 'carte_date', 'donnees')")
+        db.executemany("INSERT INTO metadata(name, value) VALUES(?, ?)", [("carte_version", str(n)), ("carte_date", jour)] + ([("donnees", d)] if d else []))
+        db.commit(); db.close()
+    print("version", n, "du", jour, flush=True); return n
+
 def paquet(fichiers, sortie):
+    numerote(fichiers)
     index, o = [], 0
     for f in fichiers:
         s = os.path.getsize(f)

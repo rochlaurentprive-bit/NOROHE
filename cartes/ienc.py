@@ -1,17 +1,51 @@
 """Remplace les fonds néerlandais par ceux des cartes intérieures « met diepte » de Rijkswaterstaat (Zélande, Waddenzee).
 Usage : python3 ienc.py <profondeurs.mbtiles>. Données : cartes/ienc/*.npz (voir ienc_prepare.py).
-cartes/ienc/vides/*.npz (rws1m_prepare.py) ne sert qu'aux eaux encore sans aucun fond."""
+cartes/ienc/vides/*.npz (rws1m_prepare.py) ne sert qu'aux eaux encore sans aucun fond.
+Un relevé préparé à maille plus fine que la carte (champ n) et centré dedans fait affiner toute la carte d'autant :
+dans un chenal de 40 m, la valeur la moins profonde d'une maille de 18 × 29 m rabote sinon jusqu'à 1 ou 2 m de fond."""
 import glob, json, os, sqlite3, sys, zlib
 import numpy as np
 from fins_mer import terre, VIDE
+from lacs import double
 
-ICI = os.path.dirname(os.path.abspath(__file__)); N = 3840
+ICI = os.path.dirname(os.path.abspath(__file__))
 CREDIT = "Rijkswaterstaat Inland ENC (CC0)"; CREDIT1 = "Rijkswaterstaat 1 m (CC0)"
+
+def pas(d):
+    return int(d["n"]) if "n" in d else 3840
+
+def amene(d, n):
+    """Relevé d ramené à n mailles par degré : (valeurs, ligne, colonne)."""
+    q, i, j, m = d["q"], int(d["i"]), int(d["j"]), pas(d)
+    if m < n:
+        k = n // m; return np.repeat(np.repeat(q, k, 0), k, 1), i * k, j * k
+    if m > n:                                                                  # la moins profonde des mailles réunies
+        k = m // n; assert i % k == j % k == 0 and q.shape[0] % k == q.shape[1] % k == 0
+        q = np.where(q == -32768, 32767, q).reshape(q.shape[0] // k, k, q.shape[1] // k, k).min((1, 3)); return np.where(q == 32767, -32768, q).astype("<i2"), i // k, j // k
+    return q, i, j
+
+def affine(db, G, k):
+    """Maille divisée par k (puissance de 2), à blocs géographiques inchangés."""
+    B = G["bloc"]; L = {}
+    lit = lambda c, l: L.get((c, l)) if (c, l) in L else L.setdefault((c, l), (lambda r: None if not r else np.where((a := np.frombuffer(zlib.decompress(r[0]), "<i4").reshape(B, B)) == VIDE, np.nan, a).astype("f4"))(db.execute("SELECT data FROM grille WHERE col=? AND lig=?", (c, l)).fetchone()))
+    db.execute("CREATE TEMP TABLE neuve(col, lig, data)")
+    for c, l in db.execute("SELECT col, lig FROM grille ORDER BY lig, col").fetchall():
+        for x in [x for x in L if x[1] < l]: del L[x]
+        p = np.full((B + 1, B + 1), np.nan, "f4")
+        for u, v, a, b in ((0, 0, slice(0, B), slice(0, B)), (1, 0, slice(0, B), slice(B, B + 1)), (0, 1, slice(B, B + 1), slice(0, B)), (1, 1, slice(B, B + 1), slice(B, B + 1))):
+            t = lit(c + u, l + v)
+            if t is not None: p[a, b] = t[:a.stop - a.start, :b.stop - b.start]
+        m = k
+        while m > 1: p = double(p); m //= 2
+        p = p[:B * k, :B * k]; db.execute("INSERT INTO neuve VALUES(?,?,?)", (c, l, zlib.compress(np.where(np.isfinite(p), np.floor(np.nan_to_num(p) + 1e-3), VIDE).astype("<i4").tobytes(), 9)))
+    db.execute("DELETE FROM grille"); db.execute("INSERT INTO grille(col, lig, data) SELECT col, lig, data FROM neuve"); db.execute("DROP TABLE neuve")
+    G = dict(G, px=G["px"] / k, py=G["py"] / k, w=G["w"] * k, h=G["h"] * k, bloc=B * k)
+    db.execute("UPDATE metadata SET value=? WHERE name='grille'", (json.dumps(G),)); return G
 
 def concerne(bbox):
     o, s, e, n = bbox
-    for f in glob.glob(os.path.join(ICI, "ienc", "**", "*.npz"), recursive=True):
-        d = np.load(f); h, w = d["q"].shape; i, j = int(d["i"]), int(d["j"])
+    for f in glob.glob(os.path.join(ICI, "ienc", "*.npz")) + glob.glob(os.path.join(ICI, "ienc", "vides", "*.npz")):
+        d = np.load(f); h, w = d["q"].shape; i, j, N = int(d["i"]), int(d["j"]), pas(d)
         if o < (j + w) / N and e > j / N and s < 90 - i / N and n > 90 - (i + h) / N: return True
     return False
 
@@ -20,20 +54,26 @@ def main(carte):
     G = json.loads(M["grille"]); B = G["bloc"]
     lots = [np.load(f) for f in sorted(glob.glob(os.path.join(ICI, "ienc", "*.npz")))]
     nb = len(lots); lots += [np.load(f) for f in sorted(glob.glob(os.path.join(ICI, "ienc", "vides", "*.npz")))]
-    marque = ",".join(sorted({str(d["date"]) for d in lots}))
+    marque = ",".join(sorted({str(d["date"]) + ("/%d" % pas(d) if "n" in d else "") for d in lots}))
     if M.get("ienc") == marque: print("fonds Inland ENC déjà présents"); return 0
-    if abs(G["px"] * N - 1) > 1e-6: print("maille trop large pour les fonds Inland ENC"); return 0      # cartes de traversée
+    N = round(1 / G["px"])
+    if N < 3840 or abs(G["px"] * N - 1) > 1e-6: print("maille trop large pour les fonds Inland ENC"); return 0      # cartes de traversée
+    for d in lots[:nb]:
+        x, y = (int(d["j"]) + d["q"].shape[1] / 2) / pas(d), 90 - (int(d["i"]) + d["q"].shape[0] / 2) / pas(d)
+        if pas(d) > N and G["o"] < x < G["o"] + G["w"] * G["px"] and G["n"] - G["h"] * G["py"] < y < G["n"]:
+            G = affine(db, G, pas(d) // N); B = G["bloc"]; N = pas(d); print("carte affinée : 1/%d°" % N, flush=True)
+    lots = [amene(d, N) for d in lots]
     J, I = round(G["o"] * N), round((90 - G["n"]) * N); assert abs(G["o"] * N - J) < 1e-3 and abs((90 - G["n"]) * N - I) < 1e-3
     ecarts, plus, pris, perdu, vides = [], 0, 0, 0, 0
     for l in range(-(-G["h"] // B)):
         for c in range(-(-G["w"] // B)):
             neuf = np.full((B, B), np.nan, "f4"); bouche = np.zeros((B, B), bool); gi, gj = I + l * B, J + c * B
-            for n_, d in enumerate(lots):
-                h, w = cache(d).shape
-                a, b = gi - int(d["i"]), gj - int(d["j"])
+            for n_, (Q, i, j) in enumerate(lots):
+                h, w = Q.shape
+                a, b = gi - i, gj - j
                 i0, i1, j0, j1 = max(0, a), min(h, a + B), max(0, b), min(w, b + B)
                 if i0 >= i1 or j0 >= j1: continue
-                q = cache(d)[i0:i1, j0:j1]; v = neuf[i0 - a:i1 - a, j0 - b:j1 - b]; k = q > -32768
+                q = Q[i0:i1, j0:j1]; v = neuf[i0 - a:i1 - a, j0 - b:j1 - b]; k = q > -32768
                 if n_ >= nb: k &= ~np.isfinite(v); bouche[i0 - a:i1 - a, j0 - b:j1 - b] |= k
                 v[k] = q[k] / 10
             k = np.isfinite(neuf)
@@ -55,12 +95,6 @@ def main(carte):
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (a,))
     db.execute("DELETE FROM metadata WHERE name='ienc'"); db.execute("INSERT INTO metadata(name, value) VALUES('ienc', ?)", (marque,))
     db.commit(); db.execute("VACUUM"); db.close(); return int(pris)
-
-_C = {}
-def cache(d):
-    k = id(d)
-    if k not in _C: _C[k] = d["q"]
-    return _C[k]
 
 if __name__ == "__main__":
     main(sys.argv[1])
