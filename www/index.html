@@ -89343,7 +89343,7 @@ function saveFix(){const F=fix(S.lops);if(!F||F.par)return;const x={id:'f'+Date.
   const note=X(T_.obs)+' ('+F.n+' '+X(T_.tb).toLowerCase()+') : '+fp(F)+(F.n===3?' · '+X(T_.hat)+' '+num(F.hat)+' '+X(NM):'');
   try{if(typeof cur!=='undefined'&&cur){const e=addLog('event',note);if(e){e.nc={k:'obs',lat:F.lat,lon:F.lon};db.put('trips',cur)}msg+=' '+X(T_.inlog)}}catch(e){}
   /* chaque nouveau point observé recale l'estime : elle repart de lui */
-  if(S.dr){S.dr=Object.assign({},S.dr,{t0:NOW(),lat:F.lat,lon:F.lon,src:'obs',unc0:F.n===3?F.hat/2:0});msg+='. '+X(T_.recal)}
+  if(S.dr){S.dr=Object.assign({},S.dr,{t0:NOW(),lat:F.lat,lon:F.lon,src:'obs',unc0:F.n===3?F.hat/2:0});msg+='. '+X(T_.recal).replace(/\.$/,'')}
   S.lops=[];U_.amer=null;U_.msg=msg+'.';save();render();redraw()}
 function startDr(leg){readPrm();const p=P0();if(p.cap===''||p.vit===''||!(p.vit>=0)){U_.msg=X(T_.need);render();return}
   const cv=n360(p.capref==='V'?+p.cap:+p.cap+p.dev*p.devs+p.dec*p.decs),prm={cv,vit:+p.vit,der:+p.der||0,am:p.am,cd:+p.cd||0,ck:+p.ck||0,kp:+p.kp||0,cu:+p.cu||0};
