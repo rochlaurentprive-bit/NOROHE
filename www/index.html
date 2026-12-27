@@ -57008,6 +57008,7 @@ Profondeur minimale à respecter (mètres, 0 = ignorer)|Minimaal aan te houden d
 Tirant d'eau + marge de sécurité. Données EMODnet (mers d'Europe, résolution selon la taille de la zone), hauteur par rapport au zéro des cartes : à vérifier sur une carte marine officielle.|Diepgang + veiligheidsmarge. EMODnet-gegevens (Europese zeeën, resolutie afhankelijk van de gebiedsgrootte), hoogte t.o.v. kaartnul: controleer op een officiële zeekaart.|Draught + safety margin. EMODnet data (European seas, resolution depends on area size), height relative to chart datum: check on an official nautical chart.|Tiefgang + Sicherheitsmarge. EMODnet-Daten (europäische Meere, Auflösung je nach Gebietsgröße), Höhe bezogen auf das Kartennull: auf einer amtlichen Seekarte prüfen.|Calado + margen de seguridad. Datos EMODnet (mares de Europa, resolución según el tamaño de la zona), altura respecto al cero de las cartas: comprobar en una carta náutica oficial.
 Terres {1} et fonds < {2} m {3}|Land {1} en diepte < {2} m {3}|Land {1} and depths < {2} m {3}|Land {1} und Tiefen < {2} m {3}|Tierra {1} y fondos < {2} m {3}
 Terres évitées et fonds < {1} m évités (EMODnet, maille ≈ {2} NM). Maille grossière : ajoute des points « Via » près des côtes.|Land en diepte < {1} m vermeden (EMODnet, raster ≈ {2} NM). Grof raster: voeg «Via»-punten toe bij kusten.|Land and depths < {1} m avoided (EMODnet, grid ≈ {2} NM). Coarse grid: add «Via» points near coasts.|Land und Tiefen < {1} m gemieden (EMODnet, Raster ≈ {2} sm). Grobes Raster: «Via»-Punkte an Küsten setzen.|Tierra y fondos < {1} m evitados (EMODnet, malla ≈ {2} NM). Malla gruesa: añade puntos «Vía» cerca de la costa.
+Profondeur minimale sur le tracé ≈ {1} m (fonds de tes cartes, à vérifier).|Minimale diepte op de route ≈ {1} m (diepten van je kaarten, controleren).|Minimum depth along the route ≈ {1} m (depths from your charts, to be checked).|Minimale Tiefe auf der Route ≈ {1} m (Tiefen deiner Karten, prüfen).|Profundidad mínima en la ruta ≈ {1} m (fondos de tus cartas, a comprobar).
 Profondeur minimale sur le tracé ≈ {1} m (EMODnet, à vérifier).|Minimale diepte op de route ≈ {1} m (EMODnet, controleren).|Minimum depth along the route ≈ {1} m (EMODnet, to be checked).|Minimale Tiefe auf der Route ≈ {1} m (EMODnet, prüfen).|Profundidad mínima en la ruta ≈ {1} m (EMODnet, a comprobar).
 Profondeurs EMODnet indisponibles (hors Europe, hors ligne ou service bloqué) : le routage ignore la terre et les hauts-fonds.|EMODnet-diepten niet beschikbaar (buiten Europa, offline of dienst geblokkeerd): de routering negeert land en ondiepten.|EMODnet depths unavailable (outside Europe, offline or service blocked): routing ignores land and shoals.|EMODnet-Tiefen nicht verfügbar (außerhalb Europas, offline oder Dienst blockiert): das Routing ignoriert Land und Untiefen.|Profundidades EMODnet no disponibles (fuera de Europa, sin conexión o servicio bloqueado): la ruta ignora tierra y bajos.
 Le routage ignore la terre et les hauts-fonds : vérifie le tracé.|De routering negeert land en ondiepten: controleer de route.|Routing ignores land and shoals: check the route.|Das Routing ignoriert Land und Untiefen: Route prüfen.|La ruta ignora tierra y bajos: comprueba el trazado.
@@ -58409,6 +58410,12 @@ Marge de sécurité|Veiligheidsmarge|Safety margin|Sicherheitsmarge|Margen de se
 Aucune|Geen|None|Keine|Ninguno
 Vent et vagues +10 %|Wind en golven +10 %|Wind and waves +10 %|Wind und Wellen +10 %|Viento y olas +10 %
 Vent et vagues +20 %|Wind en golven +20 %|Wind and waves +20 %|Wind und Wellen +20 %|Viento y olas +20 %
+Comparaison des départs en cours|Vertrektijden worden vergeleken|Comparing departures|Abfahrten werden verglichen|Comparando salidas
+Aucun passage entre ces points sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites). Installe la carte NOROHE de la zone.|Geen doorgang tussen deze punten op het diepteraster (ongeveer 1 NM, te grof voor smalle doorgangen). Installeer de NOROHE-kaart van het gebied.|No way through between these points on the depth grid (about 1 NM, too coarse for narrow passes). Install the NOROHE chart for the area.|Kein Durchkommen zwischen diesen Punkten auf dem Tiefenraster (etwa 1 NM, zu grob für enge Durchfahrten). Installiere die NOROHE-Karte des Gebiets.|No hay paso entre estos puntos en la malla de profundidades (alrededor de 1 NM, demasiado gruesa para pasos estrechos). Instala la carta NOROHE de la zona.
+Fonds et chenaux lus dans tes cartes installées. Marée non prise en compte.|Diepten en geulen gelezen uit je geïnstalleerde kaarten. Getij niet meegerekend.|Depths and channels read from your installed charts. Tide not taken into account.|Tiefen und Fahrwasser aus deinen installierten Karten gelesen. Gezeiten nicht berücksichtigt.|Fondos y canales leídos en tus cartas instaladas. Marea no tenida en cuenta.
+Pas de carte NOROHE sur ce trajet : fonds lus à grande maille (environ 1 NM), chenaux non suivis.|Geen NOROHE-kaart op dit traject: diepten op een grof raster (ongeveer 1 NM), geulen niet gevolgd.|No NOROHE chart on this route: depths read on a coarse grid (about 1 NM), channels not followed.|Keine NOROHE-Karte auf dieser Strecke: Tiefen aus grobem Raster (etwa 1 NM), Fahrwasser nicht verfolgt.|Sin carta NOROHE en este trayecto: fondos en malla gruesa (alrededor de 1 NM), canales no seguidos.
+🔶 Départ calculé sans respecter toutes les règles (balisage, rails) : contrôle la route avant de la suivre.|🔶 Vertrek berekend zonder alle regels te volgen (betonning, verkeersbanen): controleer de route voor je ze volgt.|🔶 Departure computed without meeting every rule (buoyage, traffic lanes): check the route before following it.|🔶 Abfahrt berechnet, ohne alle Regeln einzuhalten (Betonnung, Verkehrstrennung): Route vor dem Befolgen prüfen.|🔶 Salida calculada sin respetar todas las reglas (balizamiento, vías de tráfico): comprueba la ruta antes de seguirla.
+Certains trajets passent encore sur des fonds trop faibles, souvent près du départ ou de l’arrivée : calcule la route de ce départ pour les voir en rouge.|Sommige trajecten gaan nog over te ondiep water, vaak bij vertrek of aankomst: bereken de route van dat vertrek om ze in het rood te zien.|Some routes still cross water that is too shallow, often near the start or the arrival: compute the route for that departure to see it in red.|Manche Strecken führen noch über zu flaches Wasser, oft nahe Start oder Ziel: Berechne die Route dieser Abfahrt, um es rot zu sehen.|Algunos trayectos pasan aún por fondos insuficientes, a menudo cerca de la salida o la llegada: calcula la ruta de esa salida para verlos en rojo.
 🔎 Comparer les départs|🔎 Vertrektijden vergelijken|🔎 Compare departures|🔎 Abfahrten vergleichen|🔎 Comparar salidas
 Calculer le routage avec ce départ|Routering berekenen met dit vertrek|Compute the route with this departure|Route mit dieser Abfahrt berechnen|Calcular la ruta con esta salida
 Départ|Vertrek|Departure|Abfahrt|Salida
@@ -58558,6 +58565,7 @@ Bouée latérale|Laterale ton|Lateral buoy|Lateraltonne|Boya lateral
 Profondeurs chargées pour la zone|Dieptes geladen voor het gebied|Depths loaded for the area|Tiefen für das Gebiet geladen|Profundidades cargadas para la zona
 Profondeurs indisponibles : routage sans évitement|Dieptes niet beschikbaar: routering zonder vermijding|Depths unavailable: routing without avoidance|Tiefen nicht verfügbar: Routing ohne Ausweichen|Profundidades no disponibles: rutas sin evitación
 Évitement désactivé|Vermijding uitgeschakeld|Avoidance off|Ausweichen aus|Evitación desactivada
+Les profondeurs seront lues dans tes cartes installées, et complétées en ligne (EMODnet) si besoin.|De diepten worden gelezen uit je geïnstalleerde kaarten en zo nodig online aangevuld (EMODnet).|Depths will be read from your installed charts, and completed online (EMODnet) if needed.|Die Tiefen werden aus deinen installierten Karten gelesen und bei Bedarf online ergänzt (EMODnet).|Las profundidades se leerán en tus cartas instaladas y se completarán en línea (EMODnet) si hace falta.
 Les profondeurs seront chargées au calcul (EMODnet, ou hors ligne si téléchargées).|De dieptes worden bij de berekening geladen (EMODnet, of offline indien gedownload).|Depths will be loaded when calculating (EMODnet, or offline if downloaded).|Die Tiefen werden bei der Berechnung geladen (EMODnet, oder offline, falls heruntergeladen).|Las profundidades se cargarán al calcular (EMODnet, o sin conexión si están descargadas).
 ⚠️ Aide à la décision uniquement. Le routage évite la terre et les hauts-fonds d'après tes cartes NOROHE ou, à défaut, les données EMODnet (marée non prise en compte). Il tient compte des chenaux, cardinales, dangers isolés et rails connus, mais ces données peuvent être incomplètes : vérifie toujours la route sur la carte officielle et ajoute des points « Via » si besoin.|⚠️ Alleen als beslissingshulp. De routering vermijdt land en ondiepten volgens je NOROHE-kaarten of anders de EMODnet-gegevens (getij niet meegenomen). Ze houdt rekening met bekende vaargeulen, kardinalen, losse gevaren en verkeersscheidingsstelsels, maar die gegevens kunnen onvolledig zijn: controleer de route altijd op de officiële kaart en voeg zo nodig «Via»-punten toe.|⚠️ Decision aid only. Routing avoids land and shoals using your NOROHE charts or, failing that, EMODnet data (tide not included). It takes known channels, cardinal marks, isolated dangers and traffic separation schemes into account, but this data may be incomplete: always check the route on the official chart and add "Via" points if needed.|⚠️ Nur Entscheidungshilfe. Das Routing meidet Land und Untiefen anhand deiner NOROHE-Karten oder sonst der EMODnet-Daten (Tide nicht berücksichtigt). Es berücksichtigt bekannte Fahrwasser, Kardinalzeichen, Einzelgefahren und Verkehrstrennungsgebiete, doch diese Daten können unvollständig sein: Route immer auf der offiziellen Karte prüfen und bei Bedarf «Via»-Punkte setzen.|⚠️ Solo ayuda a la decisión. La ruta evita la tierra y los bajos según tus cartas NOROHE o, en su defecto, los datos EMODnet (marea no incluida). Tiene en cuenta los canales, cardinales, peligros aislados y dispositivos de tráfico conocidos, pero esos datos pueden estar incompletos: comprueba siempre la ruta en la carta oficial y añade puntos «Via» si hace falta.
 Tirant d'eau du bateau (mètres)|Diepgang van de boot (meter)|Boat draught (metres)|Tiefgang des Boots (Meter)|Calado del barco (metros)
@@ -64462,7 +64470,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.6-b';
+const APP_VERSION='4.1',APP_BUILD='41.6-c';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -70572,7 +70580,7 @@ function rtThr(){return Math.max(+cfg.minDepth||0,(cfg.draft!=null&&+cfg.draft>0
 const RTM={state:'idle',cell:0,thr:0,land:'wms'};   // état affiché sous la case « Éviter… »
 function rtMaskUi(){
   const e=$('#rtMaskSt');if(!e)return;
-  e.textContent=RTM.state==='ok'?tr('Profondeurs chargées pour la zone')+` (≈ ${RTM.cell.toFixed(1)} NM, < ${RTM.thr.toFixed(1)} m ${tr('évité')})`:RTM.state==='none'?tr('Profondeurs indisponibles : routage sans évitement'):RTM.state==='off'?tr('Évitement désactivé'):tr('Les profondeurs seront chargées au calcul (EMODnet, ou hors ligne si téléchargées).');
+  e.textContent=RTM.state==='ok'?tr('Profondeurs chargées pour la zone')+` (≈ ${RTM.cell.toFixed(1)} NM, < ${RTM.thr.toFixed(1)} m ${tr('évité')})`:RTM.state==='none'?tr('Profondeurs indisponibles : routage sans évitement'):RTM.state==='off'?tr('Évitement désactivé'):tr((()=>{try{return MBT.sign()!==''}catch(e){return false}})()?'Les profondeurs seront lues dans tes cartes installées, et complétées en ligne (EMODnet) si besoin.':'Les profondeurs seront chargées au calcul (EMODnet, ou hors ligne si téléchargées).');
   if(RTM.state==='ok'&&RTM.land!=='wms')e.textContent+=' · '+tr(LAND_MSG)+(RTM.land==='heur'?' · '+tr('Repli prudent actif : les zones négatives isolées de la mer ouverte sont traitées comme terre.'):'');
   e.style.color=RTM.state==='none'||(RTM.state==='ok'&&RTM.land!=='wms')?'var(--warn)':'';
 }
@@ -70655,6 +70663,25 @@ function rtSimpUi(){const e=$('#rSimp');if(!e)return;const adv=rtAv();$('#v-rout
 function rtCalcUi(){const e=$('#rCalc');if(e)e.value=STRATS.some(x=>x.id===cfg.rtCalc)?cfg.rtCalc:'all';$('#rGo').textContent=tr(rtCalcQ()==='all'?'Calculer 3 routages':'Calculer le routage');rtSimpUi();plcNoms()}
 /* source des prévisions : le même réglage que dans Réglages ; proposé ici dès qu'une clé Windy permet de choisir */
 function rtSrcUi(){const f=$('#rSrcF');if(!f)return;f.classList.toggle('hide',!cfg.kPoint);$('#rSrc').value=WXSRC.prov()}
+/* Fonds fins des cartes installées, écart aux dangers et chenaux balisés : le même terrain pour « Calculer » et « Comparer les départs ».
+   Rend {FIN, MF}, {saut:true} s'il faut reprendre avec les services en ligne, ou {msg} si aucun passage n'existe. */
+async function rtTerrain(pts,MK,seul,dire){
+  if(!MK.on||!rtSur('avoidLand'))return{FIN:null,MF:null};
+  const T=await rtGrilleFine(pts,MK.G,dire);
+  if(!T)return seul?{saut:true}:{FIN:null,MF:null};
+  dire(tr('Recherche des chenaux…'));await new Promise(r=>setTimeout(r,30));
+  const M=rtMaskBuild(T,{avoidLand:true,minDepth:MK.thr}),E=rtEcart(M),guide=[];M.D=E;let MF=null;
+  if(seul){const inc=new Uint8Array(T.v.length);for(let q=0;q<inc.length;q++)if(!T.cou[q]&&T.v[q]!==T.v[q]&&T.land[q]!==1)inc[q]=1;MF=M;M.inc=inc;M.DI=rtEcart({rows:M.rows,cols:M.cols,bad:inc})}
+  let W=null;try{const K=(await MBT.objectsIn(T.bb)).map(rtObjet).filter(f=>f&&f.y==='m'),pos=f=>({lat:f.p[0][0],lon:f.p[0][1],type:f.m,nom:f.n}),bal=rtSur('rtMarks');
+    const L=bal?K.filter(f=>f.m==='port'||f.m==='stbd').map(pos):[];
+    W=rtAttrait(M,rtChenaux(L),rtMarkZones(K.filter(f=>bal||f.m==='wind').map(pos)),pts)}catch(e){try{rlog('routage','balisage des cartes : '+e.message)}catch(x){}}
+  const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0),off:0.8/M.cellNM+1,D:E};
+  for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i],W);
+    if(!c)return{msg:'Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).'};
+    guide.push(rtSections(M,E,c,pts[i-1],pts[i],W));if(MF&&MF.touche)return{saut:true};await new Promise(r=>setTimeout(r,0))}
+  const FIN={G:T,guide,M2,blocked:rtMaskBlocker(M,pts,0.2)};FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo);
+  return{FIN,MF};
+}
 async function computePlan(force){
   const st={get textContent(){return $('#rStat').textContent},set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v;const e=$('#rtBusyTx');if(e)e.textContent=tr(v)}};
   const A=parseLL($('#rA').value),B=parseLL($('#rB').value);
@@ -70686,21 +70713,8 @@ async function computePlan(force){
     for(let seul=seulOk;;seul=false){
     depthNote='';common.length=deja;let blocked=null,MF=null;const touche=()=>seul&&MF&&MF.touche;
     MK=seul?{G:null,blocked:null,thr:rtThr(),on:true}:await rtGetMask(pts,m=>{st.textContent=m});blocked=MK.blocked;
-    let FIN=null;
-    if(MK.on&&rtSur('avoidLand')){const T=await rtGrilleFine(pts,MK.G,m=>{st.textContent=m});
-      if(!T&&seul)continue;
-      if(T){st.textContent=tr('Recherche des chenaux…');await new Promise(r=>setTimeout(r,30));
-        const M=rtMaskBuild(T,{avoidLand:true,minDepth:MK.thr}),E=rtEcart(M),guide=[];M.D=E;
-        if(seul){const inc=new Uint8Array(T.v.length);for(let q=0;q<inc.length;q++)if(!T.cou[q]&&T.v[q]!==T.v[q]&&T.land[q]!==1)inc[q]=1;MF=M;M.inc=inc;M.DI=rtEcart({rows:M.rows,cols:M.cols,bad:inc})}
-        let W=null;try{const K=(await MBT.objectsIn(T.bb)).map(rtObjet).filter(f=>f&&f.y==='m'),pos=f=>({lat:f.p[0][0],lon:f.p[0][1],type:f.m,nom:f.n}),bal=rtSur('rtMarks');
-          const L=bal?K.filter(f=>f.m==='port'||f.m==='stbd').map(pos):[];
-          W=rtAttrait(M,rtChenaux(L),rtMarkZones(K.filter(f=>bal||f.m==='wind').map(pos)),pts)}catch(e){try{rlog('routage','balisage des cartes : '+e.message)}catch(x){}}
-        const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0),off:0.8/M.cellNM+1,D:E}
-        for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i],W);
-          if(!c){const msg='Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).';st.textContent=msg;rtEchec(msg);return}
-          guide.push(rtSections(M,E,c,pts[i-1],pts[i],W));if(touche())break;await new Promise(r=>setTimeout(r,0))}
-        if(touche())continue;
-        FIN={G:T,guide,M2,blocked:rtMaskBlocker(M,pts,0.2)};FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo)}}
+    const TR=await rtTerrain(pts,MK,seul,m=>{st.textContent=m});if(TR.saut)continue;if(TR.msg){st.textContent=TR.msg;rtEchec(TR.msg);return}
+    const FIN=TR.FIN;MF=TR.MF;
     if(FIN){blocked=FIN.blocked;if(!MK.G){RTM.state='ok';RTM.cell=FIN.G.cellNM;RTM.thr=MK.thr;RTM.land='wms';rtMaskUi()}}
     if(!FIN&&MK.G){const coupe=rtReach(rtMaskBuild(MK.G,{avoidLand:rtSur('avoidLand'),minDepth:MK.thr}),pts);
       if(coupe){const bout=coupe.ferme==='depart'?coupe.leg:coupe.leg+1;
@@ -70747,7 +70761,7 @@ async function computePlan(force){
       if(res.error&&mkD){res=await calc(i,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
       if(res.error&&tss){res=await calc(i,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
-      if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
+      if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(FIN?`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (fonds de tes cartes, à vérifier).`:`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
       const shoals=FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
       if(res.force)w.push('Une partie du trajet au large n’a pas pu respecter toutes les règles (balisage, rails, éoliennes) : contrôle-la sur la carte avant de la suivre.');
       if(FIN&&shoals.length)w.push('Attention : le tracé passe encore sur des fonds trop faibles (en rouge), près d’un point placé en eau peu profonde ou faute de meilleur passage. Ne le suis pas là sans vérifier.');
@@ -78638,7 +78652,7 @@ function gribUI(){
 let WIN=null;
 $('#rCalc').onchange=e=>{cfg.rtCalc=e.target.value;saveCfg();rtCalcUi()};
 $('#rSrc').onchange=e=>{cfg.wxProv=e.target.value;saveCfg();try{WXSRC.ui()}catch(x){}wxsrcRouteOpts();wxsrcCostUp()};
-GOX.push(v=>{if(v==='route'){rtSrcUi();rtCalcUi()}});rtSrcUi();rtCalcUi();
+GOX.push(v=>{if(v==='route'){rtSrcUi();rtCalcUi();rtMaskUi()}});rtSrcUi();rtCalcUi();
 function rModeSet(m){
   cfg.rMode=m;saveCfg();
   $('#rAdv').classList.toggle('hide',m!=='adv');
@@ -78657,7 +78671,7 @@ async function computeWindow(){
   const V=+$('#rCruise').value;if(!(V>0)){st.textContent='Vitesse de croisière invalide.';return}
   const wxM=$('#rWx').value,wave=$('#rWave').value,cur2=$('#rCur').checked,motor=+$('#rMotor').value||0,maxW=+$('#rMaxW').value||22,maxH=+$('#rMaxH').value||2;
   const range=+$('#wRange').value,step=+$('#wStep').value,marge=+$('#wMargin').value/100,goal=$('#wGoal').value;
-  const pts=[A,...vias,B];$('#wGo').disabled=true;$('#wRes').innerHTML='';
+  const pts=[A,...vias,B];$('#wGo').disabled=$('#rGo').disabled=$('#rUpd').disabled=true;$('#wRes').innerHTML='';rtBusy(true);{const b=$('#rtBusy b');if(b)b.textContent=tr('Comparaison des départs en cours')}
   try{
     let smp,horizon=Infinity;const notes=[];
     if(wxM==='demo'){smp=demoSampler;notes.push('Météo de démonstration (données fictives) : ne pas utiliser pour naviguer.')}
@@ -78668,32 +78682,53 @@ async function computeWindow(){
       smp=makeSampler(L);horizon=L.horizon;notes.push(...L.warns);
     }
     const base=smp;if(marge>0)smp=(la,lo,t)=>{const o=base(la,lo,t);if(o&&o.tws!=null)o.tws*=1+marge;if(o&&o.hs!=null)o.hs*=1+marge;return o};
-    let blocked=(await rtGetMask(pts,m=>{st.textContent=m})).blocked;
-    const RS=await rtGetTss(pts,m=>{st.textContent=m}),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
-    if(RS.W&&RS.W.length){const eol=rtMarkBlocker(RS.W,pts),c=blocked;blocked=Object.assign((a,b)=>(!!c&&c(a,b))||eol(a,b),{depthAt:c&&c.depthAt})}
-    const sansM=blocked;if(RS.Z&&RS.Z.length){const mk=rtMarkBlocker(RS.Z,pts),c=blocked;blocked=Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt})}
-    if(!RS.off&&!RS.T)notes.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
-    const rows=[],n=Math.floor(range/step)+1;
-    for(let i=0;i<n;i++){
-      const t0=tStart+i*step*3600000;
-      st.textContent=TF('Départ {1}/{2}…',i+1,n);await new Promise(r=>setTimeout(r,20));
-      if(t0>horizon){rows.push({t0,out:true});continue}
-      const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,maxTws:maxW,maxHs:maxH,blocked,tss};let res=routeAll(pts,t0,V,smp,od);
-      if(res.error&&blocked!==sansM){const sur=RS.Z.filter(z=>z.why!=='chenal'),f=sur.length?rtMarkBlocker(sur,pts):null,c=sansM;res=routeAll(pts,t0,V,smp,{...od,blocked:f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt}):c})}
-      if(res.error){rows.push({t0,err:res.error});continue}
-      const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH);
-      rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c});
+    /* même terrain et mêmes règles que « Calculer » : fonds et chenaux des cartes installées d'abord, services en ligne si elles ne suffisent pas. Terrain et chenaux ne dépendent pas de l'heure : lus une seule fois pour tous les départs. */
+    const dire=m=>{st.textContent=m;const e=$('#rtBusyTx');if(e)e.textContent=tr(m)},bases=notes.length,n=Math.floor(range/step)+1;let rows=[];
+    const joint=(c,f)=>f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt}):c;
+    for(let seul=rtSur('rtAvoid')&&rtSur('avoidLand')&&MBT.sign()!=='';;seul=false){
+      rows=[];notes.length=bases;
+      const MK=seul?{G:null,blocked:null,thr:rtThr(),on:true}:await rtGetMask(pts,dire),TR=await rtTerrain(pts,MK,seul,dire);
+      if(TR.saut)continue;if(TR.msg){st.textContent=TR.msg;rtEchec(TR.msg);return}
+      const FIN=TR.FIN,MF=TR.MF;if(FIN&&!MK.G){RTM.state='ok';RTM.cell=FIN.G.cellNM;RTM.thr=MK.thr;RTM.land='wms';rtMaskUi()}
+      if(!FIN&&MK.G&&rtReach(rtMaskBuild(MK.G,{avoidLand:rtSur('avoidLand'),minDepth:MK.thr}),pts)){const m='Aucun passage entre ces points sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites). Installe la carte NOROHE de la zone.';st.textContent=m;rtEchec(m);return}
+      const RS=await rtGetTss(pts,dire,seul),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
+      const nu=joint(FIN?FIN.blocked:MK.blocked,RS.W&&RS.W.length?rtMarkBlocker(RS.W,pts):null),Z=RS.Z||[],sur=Z.filter(z=>z.why!=='chenal');
+      const surs=joint(nu,sur.length?rtMarkBlocker(sur,pts):null),tout=joint(surs,Z.length?rtMarkBlocker(Z,pts):null);
+      if(FIN)notes.push('Fonds et chenaux lus dans tes cartes installées. Marée non prise en compte.');
+      else if(MK.G)notes.push('Pas de carte NOROHE sur ce trajet : fonds lus à grande maille (environ 1 NM), chenaux non suivis.');
+      else if(MK.on)notes.push('Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.');
+      if(!RS.off&&!RS.T)notes.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
+      if(!RS.offM&&!RS.Z)notes.push('Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.');
+      let pct=0,reprise=false;
+      const calc=async(i,t0,o)=>{const g=FIN?routeGuideG(pts,t0,V,smp,o,FIN.guide,FIN.M2):routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
+        while(!(r=g.next()).done){pct=Math.max(pct,Math.min(99,Math.floor((i+r.value)/n*100)));if(performance.now()-vu>80){rtPct(pct);await new Promise(z=>setTimeout(z,0));vu=performance.now()}}
+        return r.value};
+      for(let i=0;i<n;i++){
+        const t0=tStart+i*step*3600000;
+        dire(TF('Départ {1}/{2}…',i+1,n));rtPct(pct=Math.max(pct,Math.floor(i/n*100)));await new Promise(r=>setTimeout(r,20));
+        if(t0>horizon){rows.push({t0,out:true});continue}
+        const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,maxTws:maxW,maxHs:maxH,blocked:tout,tss};let res=await calc(i,t0,od),moins=false;
+        if(seul&&(res.error||FIN&&rtHorsCarte(MF,res.path)||MF&&MF.touche)){reprise=true;break}
+        for(const[b,s2]of[[surs,tss],[nu,tss],[surs,null]]){if(!res.error)break;if(b===tout&&s2===tss)continue;res=await calc(i,t0,{...od,blocked:b,tss:s2});moins=!res.error}
+        if(res.error){rows.push({t0,err:res.error});continue}
+        const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH);
+        const fond=(FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):[]).length>0;
+        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond});
+      }
+      if(!reprise)break;
     }
+    if(rows.some(r=>r.moins))notes.push('🔶 Départ calculé sans respecter toutes les règles (balisage, rails) : contrôle la route avant de la suivre.');
+    if(rows.some(r=>r.fond))notes.push('Certains trajets passent encore sur des fonds trop faibles, souvent près du départ ou de l’arrivée : calcule la route de ce départ pour les voir en rouge.');
     const ok=rows.filter(r=>r.hours!=null);
     if(!ok.length){st.textContent=(rows.find(r=>r.err)||{}).err||'Aucun départ calculable (hors de l\'horizon des prévisions).';return}
-    const pool=ok.some(r=>!r.relaxed)?ok.filter(r=>!r.relaxed):ok;
+    const sains=ok.some(r=>!r.moins)?ok.filter(r=>!r.moins):ok,pool=sains.some(r=>!r.relaxed)?sains.filter(r=>!r.relaxed):sains;
     const score=r=>goal==='fast'?r.hours:goal==='comfort'?r.c*100+r.hours*0.01:goal==='night'?r.night*100+r.hours:r.hours*(1+0.8*Math.max(0,r.c-0.6))+0.25*r.night;
     const best=pool.reduce((a,b)=>score(b)<score(a)?b:a),fast=pool.reduce((a,b)=>b.hours<a.hours?b:a);
     WIN={rows,best,fast,goal,maxW,maxH,marge,at:NOW()};
     st.textContent=TF(ok.length>1?'{1} départs comparés.':'{1} départ comparé.',ok.length);
     renderWindow(notes);
   }catch(e){st.textContent='Erreur : '+e.message}
-  finally{$('#wGo').disabled=false}
+  finally{$('#wGo').disabled=$('#rGo').disabled=$('#rUpd').disabled=false;rtBusy(false)}
 }
 function renderWindow(notes){
   const W=WIN;if(!W){$('#wRes').innerHTML='';return}
@@ -78709,7 +78744,7 @@ function renderWindow(notes){
    <button class="b" id="wUse" style="margin-top:8px;width:100%">Calculer le routage avec ce départ</button></div>
   <div class="scroll" style="margin-top:10px"><table class="wt"><tr><th>Départ</th><th>Durée</th><th>Vent</th><th>Vagues</th><th>Nuit</th><th></th></tr>
    ${W.rows.map((r,i)=>r.hours==null?`<tr class="mut"><td>${f(r.t0)}</td><td colspan="5">${r.out?'au-delà des prévisions':'non atteignable'}</td></tr>`
-     :`<tr data-wi="${i}" class="${r===W.best?'wb':''}"><td>${f(r.t0)}</td><td><div class="wbar"><u style="width:${(30+70*(1-(r.hours-hmin)/Math.max(0.01,hmax-hmin))).toFixed(0)}%;background:${r.relaxed?'var(--bad)':r.c>0.8?'var(--acc)':'var(--ok)'}"></u></div>${fmtDur(r.hours*3600)}</td><td>${num(r.maxW,0)}</td><td>${num(r.maxHs)}</td><td>${r.night>0.2?fmtDur(r.night*3600):'–'}</td><td>${tag(r)}${r.relaxed?'⚠️':''}${r.beyond?'…':''}</td></tr>`).join('')}</table></div>
+     :`<tr data-wi="${i}" class="${r===W.best?'wb':''}"><td>${f(r.t0)}</td><td><div class="wbar"><u style="width:${(30+70*(1-(r.hours-hmin)/Math.max(0.01,hmax-hmin))).toFixed(0)}%;background:${r.relaxed?'var(--bad)':r.c>0.8?'var(--acc)':'var(--ok)'}"></u></div>${fmtDur(r.hours*3600)}</td><td>${num(r.maxW,0)}</td><td>${num(r.maxHs)}</td><td>${r.night>0.2?fmtDur(r.night*3600):'–'}</td><td>${tag(r)}${r.relaxed?'⚠️':''}${r.moins?'🔶':''}${r.beyond?'…':''}</td></tr>`).join('')}</table></div>
   <div class="mut" style="margin-top:6px">${[tr('⭐ conseillé'),tr('⚡ le plus rapide'),TF('⚠️ dépasse tes limites ({1} nds / {2} m)',W.maxW,W.maxH),tr("… arrive après l'horizon des prévisions. Touche une ligne pour calculer ce départ.")].map(esc).join(' · ')}</div>
   ${(notes||[]).map(w=>`<div class="mut">⚠️ ${esc(tr(w))}</div>`).join('')}`;
   const use=t=>{$('#rT').value=toLocalInput(t);computePlan(false)};
