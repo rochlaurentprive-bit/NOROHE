@@ -63593,7 +63593,7 @@ const NMAP=(()=>{
       const r=gr.slice();for(let i=a;i<=b;i++)for(let j=c;j<=d;j++){const q=m.get(i+','+j);if(q)for(const o of q)r.push(o)}return r.sort((u,v)=>u.n-v.n)}}}
   /* carte vue de loin (zoom < 10) : seuls les grands feux, bouées d'atterrissage et rails se voient ; le reste n'est pas gardé en mémoire */
   const deLoin=l=>l.filter(o=>{let t='';const m=/"seamark:type": ?"([^"]*)"/.exec(o.tags);if(m)t=m[1];else{prepare(o);t=o.t['seamark:type']||''}return GRAND.test(t)||/separation/.test(t)||SEP.test(t)});
-  const POSES=new Map();
+  const POSES={m:new Map(),l:new Map()};
   function objets(g,R_,z,ox,oy,W,H,pris,keep,cache){
     const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[],aires=[];
     g.save();g.lineJoin=g.lineCap='round';
@@ -63615,23 +63615,31 @@ g.strokeStyle=c;g.lineWidth=1.4;
       const amerTerre=t==='landmark'&&!!tags['seamark:landmark:function']&&tags['seamark:landmark:function']!=='lighthouse';   // clochers, châteaux d’eau… : à partir du zoom 12
       if(visible(t,zz)&&!(amerTerre&&zz<12))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
     if(aires.length){
-      /* place des sigles : fixée une fois par zoom entier sur le terrain, jamais selon la partie visible, pour qu'ils ne bougent pas quand on déplace la carte.
-         Petite zone : un sigle. Grande zone : un par case d'un quadrillage lié à la terre, pour qu'il y en ait toujours un à l'écran. */
-      const CASE=280,ech=2**(z-zz),faits=pris.sigles||(pris.sigles=new Set());
-      if(POSES.size>6000)POSES.clear();
-      const P=POSES.get(zz)||POSES.set(zz,{m:new Map(),l:[]}).get(zz);if(P.m.size>4000){P.m.clear();P.l.length=0}
-      const dedans=(l,x,y)=>{let f=false;for(const p of l)for(let i=1;i<p.length;i++){const ax=wx(p[i-1][0],zz)-x,ay=wy(p[i-1][1],zz)-y,bx=wx(p[i][0],zz)-x,by=wy(p[i][1],zz)-y;if((ay>0)!==(by>0)&&ax-ay*(bx-ax)/(by-ay)>0)f=!f}return f};
-      const FR=[[.5,.5],[.3,.5],[.7,.5],[.5,.3],[.5,.7],[.3,.3],[.7,.7],[.7,.3],[.3,.7],[.15,.5],[.85,.5],[.5,.15],[.5,.85]];
+      /* place des sigles : un point géographique, gardé à tous les zooms. Chaque zone reçoit un premier sigle au zoom où elle devient lisible ; en zoomant, ceux déjà placés ne bougent pas
+         et on n'en ajoute que dans les cases (découpées en quatre à chaque niveau) qui n'en ont pas, pour qu'il y en ait toujours un à l'écran. Coordonnées : fractions de la carte du monde. */
+      const CASE=280,ech=256*2**z,faits=pris.sigles||(pris.sigles=new Set());
+      if(POSES.m.size>20000){POSES.m.clear();POSES.l.clear()}
+      const ray=n=>Math.max(8,1.25*({9:3,10:4,11:4,12:5,13:7}[n]||(n<9?3:n>=16?10:8))),FR=[[.5,.5],[.3,.5],[.7,.5],[.5,.3],[.5,.7],[.3,.3],[.7,.7],[.7,.3],[.3,.7],[.15,.5],[.85,.5],[.5,.15],[.5,.85]];
+      /* deux sigles ne doivent pas se toucher au zoom où ils apparaissent ensemble */
+      const gene=(x,y,n,L)=>{const k=Math.floor(x*4096),h=Math.floor(y*4096);
+        for(let a=k-1;a<=k+1;a++)for(let b=h-1;b<=h+1;b++)for(const q of POSES.l.get(a+'/'+b)||[]){const e=256*2**Math.max(n,q.n),r=ray(Math.max(n,q.n));if(Math.abs(q.x-x)*e<1.35*r*(L+q.L)+3&&Math.abs(q.y-y)*e<r*2.8)return true}return false};
+      const pose=(a,n,cand)=>{for(const[x,y]of cand)if(!gene(x,y,n,a.L.length)&&a.dedans(x,y)){const q={x,y,n,L:a.L.length},k=Math.floor(x*4096)+'/'+Math.floor(y*4096);(POSES.l.get(k)||POSES.l.set(k,[]).get(k)).push(q);return q}return null};
       aires.sort((a,b)=>(a.x1-a.x0)*(a.y1-a.y0)-(b.x1-b.x0)*(b.y1-b.y0));
       for(const a of aires){
-        const b=a.o.bb,X0=wx(b[0],zz),X1=wx(b[2],zz),Y0=wy(b[3],zz),Y1=wy(b[1],zz),l=a.rs*1.35*a.L.length,cle=b.map(v=>v.toFixed(4)).join()+a.L.join();
-        const pose=(k,cand)=>{let q=P.m.get(k);
-          if(q===undefined){q=cand().find(([x,y])=>!P.l.some(c=>Math.abs(c[0]-x)<c[2]+l+3&&Math.abs(c[1]-y)<a.rs*2.8)&&dedans(a.o.l,x,y))||null;P.m.set(k,q);if(q)P.l.push([q[0],q[1],l])}
-          if(!q||faits.has(k))return;faits.add(k);const x=q[0]*ech-ox,y=q[1]*ech-oy;if(x<-l||x>W+l||y<-20||y>H+20)return;
-          a.L.forEach((n,i)=>SIGLE[n](g,x+(i-(a.L.length-1)/2)*a.rs*2.7,y,a.rs))};
-        if(X1-X0<CASE*1.3&&Y1-Y0<CASE*1.3){pose(cle,()=>[[wx(a.o.lon,zz),wy(a.o.lat,zz)],...FR.map(([u,v])=>[X0+(X1-X0)*u,Y0+(Y1-Y0)*v])]);continue}
-        const i0=Math.floor(Math.max(X0,ox/ech)/CASE),i1=Math.floor(Math.min(X1,(ox+W)/ech)/CASE),j0=Math.floor(Math.max(Y0,oy/ech)/CASE),j1=Math.floor(Math.min(Y1,(oy+H)/ech)/CASE);
-        for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)pose(cle+'/'+i+'/'+j,()=>FR.map(([u,v])=>[(i+u)*CASE,(j+v)*CASE]))}}
+        const b=a.o.bb,X0=wx(b[0],0)/256,X1=wx(b[2],0)/256,Y0=wy(b[3],0)/256,Y1=wy(b[1],0)/256,cle=b.map(v=>v.toFixed(4)).join()+a.L.join(),cote=n=>CASE/(256*2**n);
+        let P=null;a.dedans=(x,y)=>{P=P||a.o.l.map(l=>l.map(q=>[wx(q[0],0)/256,wy(q[1],0)/256]));let f=false;for(const l of P)for(let i=1;i<l.length;i++){const u=l[i-1],v=l[i];if((u[1]>y)!==(v[1]>y)&&x<(v[0]-u[0])*(y-u[1])/(v[1]-u[1])+u[0])f=!f}return f};
+        /* n0 : premier zoom où la zone est assez grande pour porter son sigle */
+        let n0=4;while(n0<zz&&((X1-X0)*256*2**n0<=ray(n0)*(2.4*a.L.length+.6)||(Y1-Y0)*256*2**n0<=ray(n0)*2.6))n0++;
+        const racine=()=>{let q=POSES.m.get(cle);if(q===undefined){q=pose(a,n0,[[wx(a.o.lon,0)/256,wy(a.o.lat,0)/256],...FR.map(([u,v])=>[X0+(X1-X0)*u,Y0+(Y1-Y0)*v])]);POSES.m.set(cle,q)}return q?[q]:[]};
+        /* sigles d'une case au niveau n : ceux de la case mère qui y tombent, sinon un nouveau */
+        const cases=(n,i,j)=>{if(n<=n0)return racine();const k=cle+'/'+n+'/'+i+'/'+j;let r=POSES.m.get(k);if(r)return r;const c=cote(n);
+          r=cases(n-1,Math.floor(i/2),Math.floor(j/2)).filter(q=>Math.floor(q.x/c)===i&&Math.floor(q.y/c)===j);
+          if(!r.length&&(X1-X0>c*.5||Y1-Y0>c*.5||!racine().length)){const q=pose(a,n,FR.map(([u,v])=>[(i+u)*c,(j+v)*c]));if(q)r=[q]}
+          POSES.m.set(k,r);return r};
+        const c=cote(zz),i0=Math.floor(Math.max(X0,ox/ech)/c),i1=Math.floor(Math.min(X1,(ox+W)/ech)/c),j0=Math.floor(Math.max(Y0,oy/ech)/c),j1=Math.floor(Math.min(Y1,(oy+H)/ech)/c);
+        for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const q of cases(zz,i,j)){if(faits.has(q))continue;faits.add(q);
+          const l=a.rs*1.35*a.L.length,x=q.x*ech-ox,y=q.y*ech-oy;if(x<-l||x>W+l||y<-20||y>H+20)continue;
+          a.L.forEach((n,i)=>SIGLE[n](g,x+(i-(a.L.length-1)/2)*a.rs*2.7,y,a.rs))}}}
     /* encombrement : sous le zoom 13, un seul symbole par case (cases liées à la carte, pas à l'écran : rien ne change quand on la déplace), le plus important d'abord */
     if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();const rg=v=>v[2]==='landmark'&&v[3]['seamark:landmark:function']?8:RANG(v[2]);vus.sort((a,b)=>rg(a)-rg(b));   /* les amers à terre cèdent la place au balisage */
       let n=0;
@@ -64608,7 +64616,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.8';
+const APP_VERSION='4.1',APP_BUILD='41.8-b';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
