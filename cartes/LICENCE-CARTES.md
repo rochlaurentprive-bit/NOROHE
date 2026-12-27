@@ -24,5 +24,6 @@ Extraites d'OpenStreetMap / OpenSeaMap : base de données sous licence
 - Fonds des eaux néerlandaises : Rijkswaterstaat, CC0. Référence : NAP (différente du LAT).
 - Zélande et mer des Wadden : cartes intérieures (Inland ENC) de Rijkswaterstaat, CC0, éditions de décembre 2026.
   Référence : zéro des cartes.
+- Bouches du Rhin et de la Meuse : relevé 1 m de Rijkswaterstaat (mai 2026), CC0, ramené à peu près aux basses eaux.
 - Balisage, dangers, zones, plans d'eau et trait de côte : © OpenStreetMap contributors, ODbL 1.0
   (trait de côte préparé par osmdata.openstreetmap.de).
