@@ -3323,7 +3323,15 @@ h2,h3,h4{font-weight:800!important}
         <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="port" checked style="width:auto"> <span>Ports et services</span></label>
         <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="cable" checked style="width:auto"> <span>Câbles et conduites sous-marins</span></label>
         <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="zone" checked style="width:auto"> <span>Zones et chenaux</span></label>
-        <div class="mut">Balises, feux, dangers, pieux, ponts et câbles aériens restent toujours affichés.</div></div></div>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="anc" checked style="width:auto"> <span>Zones de mouillage</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="nanc" checked style="width:auto"> <span>Mouillage interdit</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="fish" checked style="width:auto"> <span>Pêche et pêche interdite</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="farm" checked style="width:auto"> <span>Fermes marines</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="mil" checked style="width:auto"> <span>Zones militaires</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="herb" checked style="width:auto"> <span>Herbiers marins</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="eol" checked style="width:auto"> <span>Éoliennes et parcs éoliens</span></label>
+        <label class="ckrow" style="min-height:44px;color:var(--tx)"><input type="checkbox" value="amer" checked style="width:auto"> <span>Amers à terre (clochers, châteaux d’eau, moulins)</span></label>
+        <div class="mut">Balises, feux, dangers, pieux, ponts et câbles aériens restent toujours affichés.</div><div class="mut">Masquer une famille ne change que l’affichage : le routage continue d’éviter les éoliennes.</div></div></div>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="mapGrid" style="width:auto"> Grille latitude / longitude</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="mapSea" checked style="width:auto"> Balises et feux marins (OpenSeaMap)</label>
     <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="mapDepth" style="width:auto"> Profondeurs d'eau en couleur (EMODnet) · touche la carte pour lire la profondeur</label>
@@ -55037,6 +55045,32 @@ phare|vuurtoren|lighthouse|Leuchtturm|faro
 éolienne|windturbine|wind turbine|Windkraftanlage|aerogenerador
 mosquée|moskee|mosque|Moschee|mezquita
 clocher|kerktoren|spire|Kirchturm|campanario
+Zone d’exercice militaire|Militair oefengebied|Military practice area|Militärisches Übungsgebiet|Zona de ejercicios militares
+Herbier marin|Zeegras|Seagrass|Seegraswiese|Pradera marina
+Algues|Zeewier|Seaweed|Seetang|Algas
+Pêcherie fixe|Vaste visinstallatie|Fishing stakes|Fischereianlage|Arte de pesca fijo
+Zone de pêche|Visgebied|Fishing ground|Fischgrund|Zona de pesca
+Zone de production|Productiegebied|Production area|Produktionsgebiet|Zona de producción
+Zone de câbles|Kabelgebied|Cable area|Kabelgebiet|Zona de cables
+Zone de conduites|Leidingengebied|Pipeline area|Rohrleitungsgebiet|Zona de tuberías
+Zone de dépôt|Stortgebied|Dumping ground|Schüttstelle|Zona de vertido
+Restriction|Beperking|Restriction|Beschränkung|Restricción
+mouillage interdit|ankeren verboden|anchoring prohibited|Ankern verboten|fondeo prohibido
+pêche interdite|vissen verboden|fishing prohibited|Fischen verboten|pesca prohibida
+chalutage interdit|trawlvisserij verboden|trawling prohibited|Schleppnetzfischerei verboten|arrastre prohibido
+entrée interdite|toegang verboden|entry prohibited|Einfahrt verboten|entrada prohibida
+plongée interdite|duiken verboden|diving prohibited|Tauchen verboten|buceo prohibido
+dragage interdit|baggeren verboden|dredging prohibited|Baggern verboten|dragado prohibido
+mouillage réglementé|ankeren beperkt|anchoring restricted|Ankern eingeschränkt|fondeo restringido
+pêche réglementée|vissen beperkt|fishing restricted|Fischen eingeschränkt|pesca restringida
+entrée réglementée|toegang beperkt|entry restricted|Einfahrt eingeschränkt|entrada restringida
+vitesse limitée|snelheid beperkt|speed restricted|Geschwindigkeit begrenzt|velocidad limitada
+huîtres et moules|oesters en mosselen|oysters and mussels|Austern und Muscheln|ostras y mejillones
+crustacés|schaaldieren|crustaceans|Krebstiere|crustáceos
+poissons|vis|fish|Fische|peces
+parc éolien|windpark|wind farm|Windpark|parque eólico
+réserve naturelle|natuurreservaat|nature reserve|Naturschutzgebiet|reserva natural
+explosifs|explosieven|explosives|Sprengstoffe|explosivos
 Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
 Lecture des fonds de tes cartes…|Diepten uit je kaarten lezen…|Reading depths from your charts…|Tiefen aus deinen Karten lesen…|Leyendo las profundidades de tus cartas…
 Recherche des chenaux…|Vaargeulen zoeken…|Looking for channels…|Fahrrinnen suchen…|Buscando canales…
@@ -56723,6 +56757,15 @@ Panneaux et bornes|Borden en kilometerpalen|Signs and distance marks|Schilder un
 Ouvrages de quai|Kadewerken|Quay structures|Kaianlagen|Obras de muelle
 Ports et services|Havens en diensten|Harbours and services|Häfen und Dienste|Puertos y servicios
 Câbles et conduites sous-marins|Onderzeese kabels en leidingen|Submarine cables and pipelines|Seekabel und Unterwasserleitungen|Cables y conductos submarinos
+Zones de mouillage|Ankergebieden|Anchorage areas|Ankerplätze|Zonas de fondeo
+Mouillage interdit|Ankeren verboden|No-anchoring areas|Ankern verboten|Fondeo prohibido
+Pêche et pêche interdite|Vissen en visverbod|Fishing and no-fishing areas|Fischerei und Fischereiverbot|Pesca y pesca prohibida
+Fermes marines|Zeeboerderijen|Marine farms|Marikulturen|Granjas marinas
+Zones militaires|Militaire gebieden|Military areas|Militärgebiete|Zonas militares
+Herbiers marins|Zeegrasvelden|Seagrass beds|Seegraswiesen|Praderas marinas
+Éoliennes et parcs éoliens|Windturbines en windparken|Wind turbines and wind farms|Windräder und Windparks|Aerogeneradores y parques eólicos
+Amers à terre (clochers, châteaux d’eau, moulins)|Landmerken (kerktorens, watertorens, molens)|Landmarks ashore (church towers, water towers, windmills)|Landmarken (Kirchtürme, Wassertürme, Mühlen)|Marcas en tierra (campanarios, torres de agua, molinos)
+Masquer une famille ne change que l’affichage : le routage continue d’éviter les éoliennes.|Een groep verbergen verandert alleen de weergave: de routering blijft windturbines vermijden.|Hiding a group only changes the display: routing still avoids wind turbines.|Das Ausblenden ändert nur die Anzeige: Das Routing meidet Windräder weiterhin.|Ocultar un grupo solo cambia la vista: el enrutado sigue evitando los aerogeneradores.
 Zones et chenaux|Zones en vaargeulen|Areas and channels|Gebiete und Fahrwasser|Zonas y canales
 Balises, feux, dangers, pieux, ponts et câbles aériens restent toujours affichés.|Boeien, lichten, gevaren, palen, bruggen en bovengrondse kabels blijven altijd zichtbaar.|Buoys, lights, hazards, piles, bridges and overhead cables are always shown.|Tonnen, Feuer, Gefahren, Pfähle, Brücken und Freileitungen werden immer angezeigt.|Balizas, luces, peligros, pilotes, puentes y cables aéreos se muestran siempre.
 Fond hachuré : profondeur inconnue près des côtes. Considère-le comme peu profond.|Gearceerd: diepte onbekend nabij de kust. Beschouw dit als ondiep.|Hatched: depth unknown near the shore. Treat it as shallow.|Schraffiert: Tiefe in Küstennähe unbekannt. Als flach betrachten.|Rayado: profundidad desconocida cerca de la costa. Considéralo poco profundo.
@@ -63196,6 +63239,7 @@ const NMAP=(()=>{
   function service(g,x,y,r,tags){
     const t=tags['seamark:type']||'',w=Math.max(1,r*.18),tri=(p,c)=>{g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(x+u*r,y+v*r):g.moveTo(x+u*r,y+v*r));g.fillStyle=c;g.fill()};
     if(t==='landmark'&&amer(g,x,y,r,tags))return;
+    if(t!=='anchorage'){const L=siglesDe(t,tags);if(L.length){L.forEach((q,i)=>SIGLE[q](g,x+(i-(L.length-1)/2)*r*2.7,y,r));return}}
     if(tags.leisure==='marina'||(t==='harbour'&&/^(marina|yacht)$/.test(tags['seamark:harbour:category']||''))){disque(g,x,y,r,'rgba(255,255,255,.92)',MAG,w);
       tri([[-.05,-.7],[-.05,.25],[-.55,.25]],MAG);tri([[.1,-.45],[.1,.25],[.5,.25]],MAG);tri([[-.65,.4],[.65,.4],[.35,.65],[-.35,.65]],MAG)}
     else if(t==='anchorage')ancre(g,x,y,r);
@@ -63218,6 +63262,30 @@ const NMAP=(()=>{
   const ZONE=[['cable','#963caa'],['pipeline','#5a3caa'],['restricted','#d21e5a'],['separation','#c814a0'],['fairway','#505a64'],['recommended','#3c3c3c'],['navigation','#3c3c3c'],['production','#787800'],['anchorage','#c814a0']];
   /* dispositifs de séparation du trafic, à la manière des cartes marines : zones et lignes de séparation
      en mauve plein, limites en tirets, flèches dans le sens du trafic (sens du tracé OpenStreetMap) */
+  /* sigles des zones : mouillage, interdictions, pêche, élevages, exercices militaires, herbiers */
+  const POISSON=(g,x,y,r,c)=>{g.beginPath();g.moveTo(x-r*.85,y);g.quadraticCurveTo(x-r*.2,y-r*.75,x+r*.45,y);g.quadraticCurveTo(x-r*.2,y+r*.75,x-r*.85,y);g.moveTo(x+r*.35,y);g.lineTo(x+r*.95,y-r*.45);g.lineTo(x+r*.95,y+r*.45);g.closePath();g.fillStyle=c;g.fill();disque(g,x-r*.5,y-r*.08,Math.max(.8,r*.09),'#fff')};
+  const PANNEAU=(g,x,y,r,dessin)=>{const q=r*1.2;disque(g,x,y,q,'#fff');dessin();seg(g,x-q*.68,y-q*.68,x+q*.68,y+q*.68,'#d2143c',Math.max(1.2,r*.16));disque(g,x,y,q,null,'#d2143c',Math.max(1.3,r*.18))};
+  const SIGLE={
+    mouillage:(g,x,y,r)=>ancre(g,x,y,r),
+    pasMouiller:(g,x,y,r)=>PANNEAU(g,x,y,r,()=>ancre(g,x,y,r*.85)),
+    peche:(g,x,y,r)=>POISSON(g,x,y,r,MAG),
+    pasPecher:(g,x,y,r)=>PANNEAU(g,x,y,r,()=>POISSON(g,x,y,r*.95,ENCRE)),
+    elevage:(g,x,y,r)=>{g.setLineDash([3,2]);g.strokeStyle='#46505a';g.lineWidth=1.2;g.strokeRect(x-r*1.25,y-r*.85,r*2.5,r*1.7);g.setLineDash([]);POISSON(g,x,y,r*.95,'#46505a')},
+    interdit:(g,x,y,r)=>{disque(g,x,y,r*.9,'#d2143c','#fff',1);seg(g,x-r*.5,y,x+r*.5,y,'#fff',Math.max(1.6,r*.3))},
+    militaire:(g,x,y,r)=>{disque(g,x,y,r*1.05,'#fff','#d2143c',Math.max(1.3,r*.18));g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=ENCRE;g.beginPath();g.moveTo(-r*.22,r*.7);g.lineTo(-r*.22,-r*.1);g.quadraticCurveTo(-r*.2,-r*.55,0,-r*.75);g.quadraticCurveTo(r*.2,-r*.55,r*.22,-r*.1);g.lineTo(r*.22,r*.7);g.closePath();g.fill();seg(g,-r*.22,r*.35,r*.22,r*.35,'#fff',1);g.restore()},
+    herbier:(g,x,y,r)=>{g.strokeStyle='#2d7a46';g.lineWidth=Math.max(1.2,r*.2);for(const[d,h]of[[-.6,.5],[-.2,1],[.2,1],[.6,.5]]){g.beginPath();g.moveTo(x+d*r*.5,y+r*.7);g.quadraticCurveTo(x+d*r*.5,y-r*.1,x+d*r*1.2,y+r*(.4-h));g.stroke()}}};
+  const SFAM={mouillage:'anc',pasMouiller:'nanc',peche:'fish',pasPecher:'fish',elevage:'farm',interdit:'zone',militaire:'mil',herbier:'herb'};
+  function siglesDe(t,tags){
+    const L=[],rs=(tags['seamark:'+t+':restriction']||tags['seamark:restricted_area:restriction']||'')+(t==='notice'?tags['seamark:notice:category']||'':'');
+    if(t==='military_area'||(tags.military&&t==='restricted_area')||/military|minefield/.test(tags['seamark:restricted_area:category']||''))L.push('militaire');
+    if(t==='anchorage'||t==='anchor_berth')L.push('mouillage');
+    if(t==='marine_farm')L.push('elevage');
+    if(/^fishing_/.test(t))L.push('peche');
+    if(t==='seagrass'||t==='weed')L.push('herbier');
+    if(/no_anchoring/.test(rs))L.push('pasMouiller');
+    if(/no_(fishing|trawling)/.test(rs))L.push('pasPecher');
+    if(/no_entry/.test(rs)&&t!=='notice')L.push('interdit');
+    return L}
   const TSS='rgba(170,80,230,',SEP=/^separation_(zone|line|boundary|lane|roundabout|crossing)$/;
   function rails(g,o,t,z,ox,oy,W,H){
     const lignes=o.l.map(p=>p.map(([u,v])=>[wx(u,z)-ox,wy(v,z)-oy])),k=Math.max(.55,Math.min(1.6,2**((z-11)*.35)));
@@ -63260,8 +63328,8 @@ const NMAP=(()=>{
       const r=gr.slice();for(let i=a;i<=b;i++)for(let j=c;j<=d;j++){const q=m.get(i+','+j);if(q)for(const o of q)r.push(o)}return r.sort((u,v)=>u.n-v.n)}}}
   /* carte vue de loin (zoom < 10) : seuls les grands feux, bouées d'atterrissage et rails se voient ; le reste n'est pas gardé en mémoire */
   const deLoin=l=>l.filter(o=>{let t='';const m=/"seamark:type": ?"([^"]*)"/.exec(o.tags);if(m)t=m[1];else{prepare(o);t=o.t['seamark:type']||''}return GRAND.test(t)||/separation/.test(t)||SEP.test(t)});
-  function objets(g,R_,z,ox,oy,W,H,pris,keep){
-    const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[];
+  function objets(g,R_,z,ox,oy,W,H,pris,keep,cache){
+    const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[],aires=[];
     g.save();g.lineJoin=g.lineCap='round';
     const o0=unx(ox-m,z),o1=unx(ox+W+m,z),s0=uny(oy+H+m,z),n0=uny(oy-m,z);
     for(const o of R_.dans(o0,s0,o1,n0)){
@@ -63271,11 +63339,24 @@ const NMAP=(()=>{
       if(o.l&&SEP.test(t)){   // deux cartes qui se recouvrent ne doivent pas foncer deux fois la même zone
         const cle=t+o.l[0][0]+'/'+o.l[0].length,faits=pris.rails||(pris.rails=new Set());if(!faits.has(cle)){faits.add(cle);rails(g,o,t,z,ox,oy,W,H)}continue}
       const zone=o.l&&!t.startsWith('buoy_')&&!t.startsWith('beacon_')&&!t.startsWith('light')&&!DANGERS.includes(t)&&ZONE.find(x=>t.includes(x[0]));
-      if(zone||(o.l&&/^(dredged_area|sea_area|seabed_area|military_area|marine_farm)$/.test(t))){
-        if(!lignes(t,zz)||(o.bb&&wx(o.bb[2],z)-wx(o.bb[0],z)<6&&wy(o.bb[1],z)-wy(o.bb[3],z)<6))continue;const c=zone?zone[1]:'#6e786e';g.setLineDash(/cable|restricted|recommended/.test(t)?[7,4]:[]);g.strokeStyle=c;g.lineWidth=1.4;
+      if(zone||(o.l&&/^(dredged_area|sea_area|seabed_area|military_area|marine_farm|seagrass|weed|anchor_berth|fishing_facility|fishing_ground|cable_area|pipeline_area)$/.test(t))){
+        if(!lignes(t,zz)||(o.bb&&wx(o.bb[2],z)-wx(o.bb[0],z)<6&&wy(o.bb[1],z)-wy(o.bb[3],z)<6))continue;const c=t==='military_area'?'#d2143c':/seagrass|weed/.test(t)?'#2d7a46':/anchor_berth|fishing/.test(t)?'#c814a0':zone?zone[1]:'#6e786e';g.setLineDash(/cable|restricted|recommended|military|anchor|fishing|pipeline_area/.test(t)?[7,4]:[]);
+        /* sigle au milieu de la partie visible, si la zone est assez grande à l'écran */
+        if(o.bb){const x0=wx(o.bb[0],z)-ox,x1=wx(o.bb[2],z)-ox,y0=wy(o.bb[3],z)-oy,y1=wy(o.bb[1],z)-oy,L=siglesDe(t,tags).filter(q=>!cache||!cache.has(SFAM[q])),rs=Math.max(8,r*1.25);
+          if(L.length&&x1-x0>rs*(2.4*L.length+.6)&&y1-y0>rs*2.6)aires.push({o,L,rs,x0,x1,y0,y1})}
+g.strokeStyle=c;g.lineWidth=1.4;
         for(const p of o.l){g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(wx(u,z)-ox,wy(v,z)-oy):g.moveTo(wx(u,z)-ox,wy(v,z)-oy));g.stroke()}g.setLineDash([]);continue}
       const amerTerre=t==='landmark'&&!!tags['seamark:landmark:function']&&tags['seamark:landmark:function']!=='lighthouse';   // clochers, châteaux d’eau… : à partir du zoom 12
       if(visible(t,zz)&&!(amerTerre&&zz<12))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
+    if(aires.length){
+      const dedans=(l,x,y)=>{let f=false;for(const p of l)for(let i=1;i<p.length;i++){const ax=wx(p[i-1][0],z)-ox-x,ay=wy(p[i-1][1],z)-oy-y,bx=wx(p[i][0],z)-ox-x,by=wy(p[i][1],z)-oy-y;if((ay>0)!==(by>0)&&ax-ay*(bx-ax)/(by-ay)>0)f=!f}return f};
+      const occupe=pris.sigles||(pris.sigles=[]);
+      aires.sort((a,b)=>(a.x1-a.x0)*(a.y1-a.y0)-(b.x1-b.x0)*(b.y1-b.y0));
+      for(const a of aires){const cx=wx(a.o.lon,z)-ox,cy=wy(a.o.lat,z)-oy,l=a.rs*1.35*a.L.length,cand=[[cx,cy]];
+        const vx0=Math.max(a.x0,0),vx1=Math.min(a.x1,W),vy0=Math.max(a.y0,0),vy1=Math.min(a.y1,H);
+        for(const fy of[.5,.3,.7,.15,.85])for(const fx of[.5,.3,.7,.15,.85])cand.push([vx0+(vx1-vx0)*fx,vy0+(vy1-vy0)*fy]);
+        const q=cand.find(([x,y])=>x>-l&&y>-20&&x<W+l&&y<H+20&&!occupe.some(b=>Math.abs(b[0]-x)<b[2]+l+3&&Math.abs(b[1]-y)<a.rs*2.8)&&dedans(a.o.l,x,y));
+        if(!q)continue;occupe.push([q[0],q[1],l]);a.L.forEach((n,i)=>SIGLE[n](g,q[0]+(i-(a.L.length-1)/2)*a.rs*2.7,q[1],a.rs))}}
     /* encombrement : sous le zoom 13, un seul symbole par case de l'écran, le plus important d'abord */
     if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();const rg=v=>v[2]==='landmark'&&v[3]['seamark:landmark:function']?8:RANG(v[2]);vus.sort((a,b)=>rg(a)-rg(b));   /* les amers à terre cèdent la place au balisage */
       let n=0;
@@ -63499,7 +63580,7 @@ const MBT=(()=>{
     for(const e of shown){const m=(open.get(e.key)||{}).map;if(!m||!m.vector||level(e,z)==null)continue;
       /* de loin, une version allégée ; les fichiers d'objets sont lus deux à la fois */
       const loin=Math.floor(z+1e-6)<10,R=m.list||(loin&&m.loin);
-      if(R)NMAP.objets(g,R,z,ox,oy,W,H,pris,o2=>shownObj(o2,off));
+      if(R)NMAP.objets(g,R,z,ox,oy,W,H,pris,o2=>shownObj(o2,off),off);
       else if(!m.lit&&lecture<2){m.lit=true;lecture++;m.objects().then(l=>{if(loin){m.loin=NMAP.range(NMAP.deLoin(l));m.oublie()}else{m.list=NMAP.range(l);m.loin=null}}).catch(()=>{}).then(()=>{m.lit=false;lecture--;scheduleDraw()})}}
     menage(new Set(shown.map(e=>e.key)));autour(shown,z,ox,oy,W,H)
   }
@@ -63525,11 +63606,19 @@ const MBT=(()=>{
   /* ----- choix des objets affichés : familles masquables. Tout le reste (balises, feux, amers, dangers, pieux, ponts, câbles et conduites aériens, écluses, épis et brise-lames) reste toujours dessiné ----- */
   const FAM={mooring:'moor',berth:'moor',notice:'sign',distance_mark:'sign',waterway_gauge:'sign',shoreline_construction:'quay',crane:'quay',building:'quay',pontoon:'quay',
     harbour:'port',small_craft_facility:'port',harbour_basin:'port',turning_basin:'port',signal_station_traffic:'port',signal_station_warning:'port',radar_station:'port',rescue_station:'port','calling-in_point':'port',
-    cable_submarine:'cable',pipeline_submarine:'cable',restricted_area:'zone',marine_farm:'zone',production_area:'zone',navigation_line:'zone',recommended_track:'zone',separation_boundary:'zone',separation_lane:'zone',separation_zone:'zone',ferry_route:'zone',anchorage:'zone'};
+    cable_submarine:'cable',pipeline_submarine:'cable',restricted_area:'zone',production_area:'zone',navigation_line:'zone',recommended_track:'zone',separation_boundary:'zone',separation_lane:'zone',separation_zone:'zone',ferry_route:'zone',anchorage:'anc',anchor_berth:'anc',marine_farm:'farm',fishing_facility:'fish',fishing_ground:'fish',military_area:'mil',seagrass:'herb',weed:'herb'};
+  /* une zone peut relever de plusieurs familles (« mouillage et pêche interdits ») : elle reste affichée tant que l'une d'elles l'est */
+  const familles=tags=>{const t=tags['seamark:type']||'',rs=tags['seamark:'+t+':restriction']||tags['seamark:restricted_area:restriction']||'',L=[];
+    if(t==='landmark'){if((tags['seamark:landmark:category']||'')==='windmotor')return['eol'];const fn=tags['seamark:landmark:function'];return fn&&fn!=='lighthouse'?['amer']:[]}
+    if(t==='restricted_area'){if(tags.military||/military|minefield/.test(tags['seamark:restricted_area:category']||''))L.push('mil');if(/anchoring/.test(rs))L.push('nanc');if(/fishing|trawling/.test(rs))L.push('fish');if(/entry/.test(rs)||!L.length)L.push('zone');return L}
+    if(t==='production_area'&&/wind_farm/.test(tags['seamark:production_area:category']||''))return['eol'];
+    return FAM[t]?[FAM[t]]:[]};
   const hidden=()=>{try{return new Set(JSON.parse(localStorage.getItem('mbtHide')||'[]'))}catch(e){return new Set()}};
-  const shownObj=(tags,off)=>{const t=tags['seamark:type']||'',f=FAM[t];
-    return!f||!off.has(f)||/^(groyne|breakwater|training_wall)$/.test(tags['seamark:shoreline_construction:category']||'')};
+  const shownObj=(tags,off)=>{if(!off.size)return true;const L=familles(tags);
+    return!L.length||L.some(f=>!off.has(f))||/^(groyne|breakwater|training_wall)$/.test(tags['seamark:shoreline_construction:category']||'')};
   let off=hidden();
+  if(off.has('zone')&&!localStorage.getItem('mbtHide2'))for(const f of['anc','nanc','farm','fish','mil'])off.add(f);   // ces zones suivaient jusqu'ici la case « zones »
+  try{localStorage.setItem('mbtHide2','1');localStorage.setItem('mbtHide',JSON.stringify([...off]))}catch(e){}
   /* ----- objets des cartes NOROHE autour d'un point (hors ligne) ----- */
   const hasObjects=()=>act().some(e=>isNorohe(e)||(open.get(e.key)||{}).map?.objects);
   /* cartes actives qui touchent la zone demandée : les autres fichiers ne sont ni ouverts ni lus */
@@ -79880,10 +79969,10 @@ const SEA_T={buoy_lateral:'Bouée latérale',buoy_cardinal:'Bouée cardinale',bu
  light_major:'Feu principal',light_minor:'Feu secondaire',light_float:'Bateau-feu',light_vessel:'Bateau-feu',wreck:'Épave',rock:'Roche',obstruction:'Obstruction',underwater_rock:'Roche immergée',platform:'Plate-forme',pile:'Pieu',
  mooring:'Mouillage / corps-mort',anchorage:'Zone de mouillage',anchor_berth:'Poste de mouillage',harbour:'Port',gate:'Écluse / porte',landmark:'Amer',notice:'Panneau',pilot_boarding:'Station de pilotage',fog_signal:'Signal de brume',
  cable_submarine:'Câble sous-marin',pipeline_submarine:'Conduite sous-marine',small_craft_facility:'Services plaisance',bridge:'Pont',berth:'Poste à quai',marine_farm:'Élevage marin',restricted_area:'Zone réglementée',
- radar_station:'Station radar',radio_station:'Station radio',separation_zone:'Zone de séparation',separation_line:'Ligne de séparation',separation_lane:'Voie de circulation',vessel_traffic_service:'Service de trafic maritime'};
+ radar_station:'Station radar',radio_station:'Station radio',separation_zone:'Zone de séparation',separation_line:'Ligne de séparation',separation_lane:'Voie de circulation',vessel_traffic_service:'Service de trafic maritime',military_area:'Zone d’exercice militaire',seagrass:'Herbier marin',weed:'Algues',fishing_facility:'Pêcherie fixe',fishing_ground:'Zone de pêche',production_area:'Zone de production',cable_area:'Zone de câbles',pipeline_area:'Zone de conduites',dumping_ground:'Zone de dépôt'};
 const SEA_V={port:'Bâbord',starboard:'Tribord',preferred_channel_starboard:'Chenal préféré à tribord',preferred_channel_port:'Chenal préféré à bâbord',north:'Nord',east:'Est',south:'Sud',west:'Ouest',
  'non-dangerous':'Sans danger pour la navigation',dangerous:'Dangereuse',distributing_supplies:'Épave de ravitaillement',showing_mast:'Mât visible','always_dry':'Toujours émergée','always_underwater':'Toujours immergée','part-submerged':'Partiellement immergée',covers:'Couvre et découvre',awash:'À fleur d\'eau','submerged':'Immergée',
- red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',mosque:'mosquée',spire:'clocher',
+ red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',mosque:'mosquée',spire:'clocher',no_anchoring:'mouillage interdit',no_fishing:'pêche interdite',no_trawling:'chalutage interdit',no_entry:'entrée interdite',no_diving:'plongée interdite',no_dredging:'dragage interdit',restricted_anchoring:'mouillage réglementé',restricted_fishing:'pêche réglementée',restricted_entry:'entrée réglementée',restricted_speed:'vitesse limitée',oysters_mussels:'huîtres et moules',crustaceans:'crustacés',fish:'poissons',wind_farm:'parc éolien',nature_reserve:'réserve naturelle',explosives:'explosifs',
  'cone, point up':'cône pointe en haut','cone, point down':'cône pointe en bas','2 cones point to point':'2 cônes pointe à pointe','2 cones base to base':'2 cônes base à base',sphere:'sphère',cylinder:'cylindre',x_shape:'croix de Saint-André'};
 const sv=v=>String(v).split(';').map(x=>SEA_V[x]!=null?tr(SEA_V[x]):x.replace(/_/g,' ')).join(' / ');
 const LC={white:'W',red:'R',green:'G',yellow:'Y',blue:'Bu',orange:'Or',violet:'Vi'};
@@ -79898,6 +79987,7 @@ function seaDescribe(el){
   const name=t['seamark:name']||t.name;
   L.push([tn,name&&name!==tn?'« '+name+' »':''].filter(Boolean).join(' '));
   const cat=get('category');if(get('function'))L.push(tr('Catégorie')+' : '+sv(get('function')));else if(cat)L.push(tr('Catégorie')+' : '+sv(cat));
+  const rst=get('restriction')||t['seamark:restricted_area:restriction'];if(rst)L.push(tr('Restriction')+' : '+sv(rst.replace(/\s*;\s*/g,';')));
   const col=get('colour');if(col)L.push(tr('Couleur')+' : '+sv(col)+(get('colour_pattern')?' ('+sv(get('colour_pattern'))+')':''));
   const sh=get('shape');if(sh)L.push(tr('Forme')+' : '+sv(sh));
   const tm=t['seamark:topmark:shape'];if(tm)L.push(tr('Voyant')+' : '+sv(tm)+(t['seamark:topmark:colour']?', '+sv(t['seamark:topmark:colour']):''));
