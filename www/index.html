@@ -2704,6 +2704,7 @@ html:not(.lk-relief) .bwc.top{padding-top:31px}
 .bsl{position:absolute;inset:24px 8px 6px;display:flex;flex-direction:column;gap:4px;min-height:0}.bslv{flex:1 1 0;min-height:0}.bslv svg{width:100%;height:100%;display:block}.bsl .bws{white-space:normal;margin:0;text-align:center;font-size:clamp(11px,3.2cqmin,13px);color:var(--mut)}.bsl .bt{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.bsl .bt button{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--rl-bd,var(--line));background:linear-gradient(180deg,var(--rl-hi,var(--card)),var(--rl-lo,var(--card)));color:var(--tx);font:700 13px var(--f-txt,system-ui)}
 
 .bsl{position:absolute;inset:24px 8px 6px;display:flex;flex-direction:column;gap:4px;min-height:0}.bslv{flex:1 1 0;min-height:0}.bslv svg{width:100%;height:100%;display:block}.bsl .bws{white-space:normal;margin:0;text-align:center;font-size:clamp(11px,3.2cqmin,13px);color:var(--mut)}.bsl .bt{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.bsl .bt button{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--rl-bd,var(--line));background:linear-gradient(180deg,var(--rl-hi,var(--card)),var(--rl-lo,var(--card)));color:var(--tx);font:700 13px var(--f-txt,system-ui)}
+a.lnkb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;color:var(--tx)!important;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);font-weight:700;font-size:14px}
 /* @@PHOTOS-CSS : visionneuse de photos, couche « Photos » de la carte */
 img.ph[role=button]:focus-visible,.nphb:focus-visible,.phm:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 img.ph[role=button],.nphb{min-width:44px;min-height:44px}
@@ -3310,7 +3311,7 @@ h2,h3,h4{font-weight:800!important}
     <select id="mapBase"><option value="osm">OpenStreetMap</option><option value="none">Aucun fond (hors ligne)</option></select>
     <div id="mbtBox"><label>Mes cartes (fichiers MBTiles)</label>
       <div class="mut">L'application n'inclut aucune carte : ajoute une carte NOROHE (norohe.com) ou ton propre fichier MBTiles « image » (PNG, JPEG ou WebP). Une carte ancienne n'est pas une carte à jour. Le routage lit les profondeurs des cartes NOROHE ; tes propres images ne servent que de fond.</div>
-      <button type="button" class="b sec" id="mbtAdd">Ajouter un fichier</button><input type="file" id="mbtFile" class="hide">
+      <div class="row" style="margin-top:10px"><button type="button" class="b" id="mbtDl">Télécharger des cartes NOROHE</button><button type="button" class="b sec" id="mbtAdd">Ajouter des fichiers</button><a class="b sec lnkb" id="mbtWeb" target="_blank" rel="noopener" href="https://norohe.com/charts">Page des cartes</a></div><input type="file" id="mbtFile" class="hide" multiple>
       <div class="mut" id="mbtMsg" role="status" aria-live="polite" style="margin-top:14px"></div>
       <div id="mbtPi"></div><div id="mbtList"></div>
       <div id="mbtModeRow" class="hide"><label for="mbtMode">Affichage de mes cartes</label><select id="mbtMode"><option value="over">Par-dessus OpenStreetMap quand il y a Internet</option><option value="replace">À la place d'OpenStreetMap dans la zone couverte</option></select></div>
@@ -3596,7 +3597,7 @@ h2,h3,h4{font-weight:800!important}
 <button id="navShow" class="navfab" aria-label="Déployer le menu" hidden>☰ ›</button>
 
 <!-- @@I18N-BLOCS-DEBUT : langues ajoutées, blocs inertes générés par tools/i18n/i18n.js (ne pas modifier à la main) -->
-<script type="text/plain" id="i18n-da" data-n="7147">
+<script type="text/plain" id="i18n-da" data-n="7168">
 pp5e2XInstrumentbræt
 pEiZSxJævn visning
 cnGXklSparsom · instrumenter 1 gang i sekundet
@@ -4690,6 +4691,27 @@ YYfPitVejr: {1}.
 iY2byyMotor under {1} kn vind.
 sis6JeHurtigste rute, marchfart {1} kn. Land, grunde, trafiksepareringer og afmærkning tages i betragtning.
 uRBRZkStednavn eller lat, lon
+cFhVgpTrafiksepareringer og afmærkning læst fra dine installerede kort: kontrollér det officielle kort.
+TI1J28kan ikke skrive
+zxU0oxkan ikke genoptages, start downloadet igen
+KrPNRJdownload afbrudt
+jJ0gCDikke nok plads på enheden
+1QbeNRDownload {1} område(r) · {2}
+OhpWmyIntet område med det navn.
+uOqJwdoversigt over åbent hav, uden afmærkning
+IeWeiiinstalleret
+u2fSlcventer
+KipyhxForstået: disse kort erstatter ikke de officielle kort.
+xraqT0Søg efter et område
+-KxA7lHer lader browseren ikke appen selv gemme disse store filer. Download de ønskede områder, tryk derefter på “Tilføj filer”, og vælg dem alle på én gang.
+2hyUlTMarkér de ønskede områder: de downloades ét ad gangen og installeres af sig selv. De nærmeste på det viste kort står øverst.
+oI1EeINOROHE-kort til download
+KYGQIm{1} kort downloadet.
+zGgyDH{1} kort tilføjet.
+XLFKhyLæser fil {1} af {2}…
+JDgo0JKortsiden
+ZFNzLGTilføj filer
+_kO4fADownload NOROHE-kort
 YWG_dt{1} linjer
 JV-KFjbinære {1}
 PQ7MArandre {1}
@@ -10799,7 +10821,7 @@ mnPDg-C07
 8f98jrMenuen “Mere” › Manøvrer (klassisk udseende: øverst i Indstillinger): beskriv situationen med nogle få spørgsmål eller ved at tegne den, og vælg derefter en manøvre. Hver er animeret, med sine trin, opmærksomhedspunkter og “Og hvis det går galt?”.
 vwe7BIDet er en hjælp til beslutningen, ikke anvisninger: hver båd reagerer på sin måde. Tegningerne er lavet i hånden, og hver manøvre viser sin gennemlæsningsstatus. Alt bliver på enheden og i sikkerhedskopien.
 </script>
-<script type="text/plain" id="i18n-sv" data-n="7181">
+<script type="text/plain" id="i18n-sv" data-n="7203">
 pp5e2XInstrumentpanel
 pEiZSxSkärmens följsamhet
 cnGXklSnål · mätare 1 gång i sekunden
@@ -11897,6 +11919,28 @@ YYfPitVäder: {1}.
 iY2byyMotor under {1} kn vind.
 sis6JeSnabbaste rutten, marschfart {1} kn. Land, grund, trafikseparering och utmärkning beaktas.
 uRBRZkPlatsnamn eller lat, lon
+cFhVgpTrafikseparering och utmärkning lästa från dina installerade kort: kontrollera det officiella kortet.
+TI1J28det går inte att skriva
+zxU0oxkan inte återupptas, starta nedladdningen igen
+KrPNRJnedladdningen avbröts
+jJ0gCDinte tillräckligt med utrymme på enheten
+1QbeNRLadda ner {1} område(n) · {2}
+OhpWmyInget område med det namnet.
+npPzgbLadda ner
+uOqJwdöversikt över öppet hav, utan utmärkning
+IeWeiiinstallerad
+u2fSlcväntar
+KipyhxJag förstår: dessa kort ersätter inte de officiella korten.
+xraqT0Sök ett område
+-KxA7lHär låter webbläsaren inte appen själv spara dessa stora filer. Ladda ner de områden du vill ha, tryck sedan på ”Lägg till filer” och välj alla på en gång.
+2hyUlTMarkera de områden du vill ha: de laddas ner ett i taget och installeras av sig själva. De som ligger närmast den visade kartan står först.
+oI1EeINOROHE-kort att ladda ner
+KYGQIm{1} kort nedladdade.
+zGgyDH{1} kort tillagda.
+XLFKhyLäser fil {1} av {2}…
+JDgo0JKortsidan
+ZFNzLGLägg till filer
+_kO4fALadda ner NOROHE-kort
 YWG_dt{1} rader
 JV-KFjbinärt {1}
 PQ7MArövrigt {1}
@@ -18036,7 +18080,7 @@ mnPDg-C07
 8f98jrMenyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BIDet är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
 </script>
-<script type="text/plain" id="i18n-nb" data-n="7232">
+<script type="text/plain" id="i18n-nb" data-n="7254">
 e_u7vMDirekte
 pp5e2XInstrumentpanel
 pEiZSxFlyt i visningen
@@ -19143,6 +19187,28 @@ YYfPitVær: {1}.
 iY2byyMotor under {1} kn vind.
 sis6JeRaskeste rute, marsjfart {1} kn. Land, grunner, trafikkseparering og merking tas hensyn til.
 uRBRZkStedsnavn eller lat, lon
+cFhVgpTrafikkseparering og merking lest fra de installerte kartene dine: kontroller det offisielle kartet.
+TI1J28kan ikke skrive
+zxU0oxkan ikke gjenopptas, start nedlastingen på nytt
+KrPNRJnedlastingen ble avbrutt
+jJ0gCDikke nok plass på enheten
+1QbeNRLast ned {1} område(r) · {2}
+OhpWmyIngen områder med det navnet.
+npPzgbLast ned
+uOqJwdoversikt over åpent hav, uten merking
+IeWeiiinstallert
+u2fSlcventer
+KipyhxForstått: disse kartene erstatter ikke de offisielle kartene.
+xraqT0Søk etter et område
+-KxA7lHer lar ikke nettleseren appen lagre disse store filene selv. Last ned områdene du vil ha, trykk så på “Legg til filer” og velg alle på én gang.
+2hyUlTKryss av for områdene du vil ha: de lastes ned ett om gangen og installeres av seg selv. De som er nærmest kartet på skjermen, står øverst.
+oI1EeINOROHE-kart til nedlasting
+KYGQIm{1} kart lastet ned.
+zGgyDH{1} kart lagt til.
+XLFKhyLeser fil {1} av {2}…
+JDgo0JKartsiden
+ZFNzLGLegg til filer
+_kO4fALast ned NOROHE-kart
 YWG_dt{1} linjer
 JV-KFjbinært {1}
 PQ7MArannet {1}
@@ -25325,7 +25391,7 @@ mnPDg-C07
 8f98jrMenyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
 vwe7BIDette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.
 </script>
-<script type="text/plain" id="i18n-fi" data-n="7257">
+<script type="text/plain" id="i18n-fi" data-n="7279">
 e_u7vMSuora
 pp5e2XKojelauta
 pEiZSxNäytön sujuvuus
@@ -26443,6 +26509,28 @@ YYfPitSää: {1}.
 iY2byyMoottori alle {1} kn tuulessa.
 sis6JeNopein reitti, matkanopeus {1} kn. Maa, matalikot, reittijakojärjestelmät ja merimerkit otetaan huomioon.
 uRBRZkPaikannimi tai lat, lon
+cFhVgpReittijaot ja merimerkit luettu asennetuista kartoistasi: tarkista virallinen kartta.
+TI1J28kirjoittaminen ei onnistu
+zxU0oxjatkaminen ei onnistu, aloita lataus uudelleen
+KrPNRJlataus keskeytyi
+jJ0gCDlaitteessa ei ole tarpeeksi tilaa
+1QbeNRLataa {1} aluetta · {2}
+OhpWmyTämän nimistä aluetta ei ole.
+npPzgbLataa
+uOqJwdavomeren yleiskartta ilman merimerkkejä
+IeWeiiasennettu
+u2fSlcodottaa
+KipyhxYmmärrän: nämä kartat eivät korvaa virallisia karttoja.
+xraqT0Etsi alue
+-KxA7lTäällä selain ei anna sovelluksen tallentaa näitä suuria tiedostoja itse. Lataa haluamasi alueet, napauta sitten ”Lisää tiedostoja” ja valitse ne kaikki kerralla.
+2hyUlTValitse haluamasi alueet: ne latautuvat yksi kerrallaan ja asentuvat itsestään. Näytettävää karttaa lähimmät ovat ylimpänä.
+oI1EeILadattavat NOROHE-kartat
+KYGQIm{1} karttaa ladattu.
+zGgyDH{1} karttaa lisätty.
+XLFKhyLuetaan tiedostoa {1}/{2}…
+JDgo0JKarttasivu
+ZFNzLGLisää tiedostoja
+_kO4fALataa NOROHE-karttoja
 YWG_dt{1} riviä
 JV-KFjbinäärinen {1}
 PQ7MArmuut {1}
@@ -32638,7 +32726,7 @@ mnPDg-C07
 8f98jr”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BINe ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
 </script>
-<script type="text/plain" id="i18n-it" data-n="7248">
+<script type="text/plain" id="i18n-it" data-n="7270">
 pp5e2XPlancia
 pEiZSxFluidità dello schermo
 cnGXklRisparmio · quadranti 1 volta al secondo
@@ -33751,6 +33839,28 @@ YYfPitMeteo: {1}.
 iY2byyMotore sotto {1} nodi di vento.
 sis6JeRotta più rapida, crociera a {1} nodi. Terra, bassifondi, schemi di separazione e segnalamento sono presi in considerazione.
 uRBRZkNome di un luogo o lat, lon
+cFhVgpSchemi di separazione e segnalamento letti dalle tue carte installate: controlla la carta ufficiale.
+TI1J28scrittura impossibile
+zxU0oximpossibile riprendere, riavvia il download
+KrPNRJdownload interrotto
+jJ0gCDspazio insufficiente sul dispositivo
+1QbeNRScarica {1} zona/e · {2}
+OhpWmyNessuna zona con questo nome.
+npPzgbScarica
+uOqJwdpanoramica d’altura, senza segnalamento
+IeWeiiinstallata
+u2fSlcin attesa
+KipyhxHo capito: queste carte non sostituiscono le carte ufficiali.
+xraqT0Cerca una zona
+-KxA7lQui il browser non permette all’app di salvare da sola questi file pesanti. Scarica le zone che vuoi, poi tocca “Aggiungi file” e selezionale tutte insieme.
+2hyUlTSpunta le zone che vuoi: si scaricano una dopo l’altra e si installano da sole. Le più vicine alla carta visualizzata sono in cima.
+oI1EeICarte NOROHE da scaricare
+KYGQIm{1} carta/e scaricata/e.
+zGgyDH{1} carte aggiunte.
+XLFKhyLettura del file {1} di {2}…
+JDgo0JPagina delle carte
+ZFNzLGAggiungi file
+_kO4fAScarica carte NOROHE
 YWG_dt{1} righe
 JV-KFjbinario {1}
 PQ7MAraltri {1}
@@ -39942,7 +40052,7 @@ mnPDg-C07
 8f98jrMenu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BISono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
 </script>
-<script type="text/plain" id="i18n-el" data-n="7238">
+<script type="text/plain" id="i18n-el" data-n="7260">
 e_u7vMΖωντανά
 pp5e2XΠίνακας ελέγχου
 pEiZSxΟμαλότητα απεικόνισης
@@ -41056,6 +41166,28 @@ YYfPitΚαιρός: {1}.
 iY2byyΜηχανή κάτω από {1} κόμβους ανέμου.
 sis6JeΤαχύτερη διαδρομή, ταχύτητα ταξιδιού {1} κόμβοι. Λαμβάνονται υπόψη στεριά, ρηχά, διάδρομοι κυκλοφορίας και σήμανση.
 uRBRZkΌνομα τόπου ή lat, lon
+cFhVgpΔιάδρομοι κυκλοφορίας και σήμανση από τους εγκατεστημένους χάρτες σου: έλεγξε τον επίσημο χάρτη.
+TI1J28αδυναμία εγγραφής
+zxU0oxαδύνατη η συνέχιση, ξεκίνα ξανά τη λήψη
+KrPNRJη λήψη διακόπηκε
+jJ0gCDανεπαρκής χώρος στη συσκευή
+1QbeNRΛήψη {1} περιοχών · {2}
+OhpWmyΚαμία περιοχή με αυτό το όνομα.
+npPzgbΛήψη
+uOqJwdεπισκόπηση ανοιχτής θάλασσας, χωρίς σήμανση
+IeWeiiεγκατεστημένος
+u2fSlcσε αναμονή
+KipyhxΚατάλαβα: αυτοί οι χάρτες δεν αντικαθιστούν τους επίσημους.
+xraqT0Αναζήτηση περιοχής
+-KxA7lΕδώ το πρόγραμμα περιήγησης δεν επιτρέπει στην εφαρμογή να αποθηκεύσει μόνη της αυτά τα μεγάλα αρχεία. Κατέβασε τις περιοχές που θέλεις, μετά πάτησε “Προσθήκη αρχείων” και επίλεξέ τες όλες μαζί.
+2hyUlTΕπίλεξε τις περιοχές που θέλεις: κατεβαίνουν η μία μετά την άλλη και εγκαθίστανται μόνες τους. Οι πιο κοντινές στον χάρτη της οθόνης είναι πρώτες.
+oI1EeIΧάρτες NOROHE για λήψη
+KYGQImΛήφθηκαν {1} χάρτες.
+zGgyDHΠροστέθηκαν {1} χάρτες.
+XLFKhyΑνάγνωση αρχείου {1} από {2}…
+JDgo0JΣελίδα χαρτών
+ZFNzLGΠροσθήκη αρχείων
+_kO4fAΛήψη χαρτών NOROHE
 YWG_dt{1} γραμμές
 JV-KFjδυαδικό {1}
 PQ7MArάλλα {1}
@@ -47237,7 +47369,7 @@ mnPDg-C07
 8f98jrΜενού “Άλλα” › Μανούβρες (κλασική εμφάνιση: στην αρχή των Ρυθμίσεων): περίγραψε την περίσταση με μερικές ερωτήσεις ή σχεδιάζοντας τη σκηνή, και μετά διάλεξε μια μανούβρα. Κάθε μία είναι κινούμενη, με τα βήματά της, τα σημεία προσοχής και το “Κι αν αποτύχει;”.
 vwe7BIΕίναι βοηθήματα απόφασης, όχι οδηγίες: κάθε σκάφος αντιδρά με τον τρόπο του. Τα σχήματα είναι σχεδιασμένα με το χέρι και κάθε μανούβρα δείχνει την κατάσταση ελέγχου της. Όλα μένουν στη συσκευή και στο αντίγραφο ασφαλείας.
 </script>
-<script type="text/plain" id="i18n-pt" data-n="7224">
+<script type="text/plain" id="i18n-pt" data-n="7246">
 e_u7vMDireto
 pp5e2XPainel
 pEiZSxFluidez do ecrã
@@ -48347,6 +48479,28 @@ YYfPitMeteo: {1}.
 iY2byyMotor abaixo de {1} nós de vento.
 sis6JeRota mais rápida, cruzeiro a {1} nós. Terra, baixios, esquemas de separação e balizagem são tidos em conta.
 uRBRZkNome de um lugar ou lat, lon
+cFhVgpEsquemas de separação e balizagem lidos nas tuas cartas instaladas: verifica a carta oficial.
+TI1J28não é possível escrever
+zxU0oxnão é possível retomar, reinicia a transferência
+KrPNRJtransferência interrompida
+jJ0gCDespaço insuficiente no dispositivo
+1QbeNRTransferir {1} zona(s) · {2}
+OhpWmyNenhuma zona com esse nome.
+npPzgbTransferir
+uOqJwdvista geral do largo, sem balizagem
+IeWeiiinstalada
+u2fSlcem espera
+KipyhxCompreendi: estas cartas não substituem as cartas oficiais.
+xraqT0Procurar uma zona
+-KxA7lAqui o navegador não deixa a app guardar sozinha estes ficheiros grandes. Transfere as zonas que quiseres, depois toca em “Adicionar ficheiros” e escolhe-as todas ao mesmo tempo.
+2hyUlTAssinala as zonas que quiseres: são transferidas uma a uma e instalam-se sozinhas. As mais próximas da carta mostrada aparecem primeiro.
+oI1EeICartas NOROHE para transferir
+KYGQIm{1} carta(s) transferida(s).
+zGgyDH{1} cartas adicionadas.
+XLFKhyA ler o ficheiro {1} de {2}…
+JDgo0JPágina das cartas
+ZFNzLGAdicionar ficheiros
+_kO4fATransferir cartas NOROHE
 YWG_dt{1} linhas
 JV-KFjbinário {1}
 PQ7MAroutros {1}
@@ -55667,6 +55821,28 @@ Météo : {1}.|Weer: {1}.|Weather: {1}.|Wetter: {1}.|Meteo: {1}.
 Moteur sous {1} nds de vent.|Motor onder {1} kn wind.|Engine below {1} kn of wind.|Motor unter {1} kn Wind.|Motor por debajo de {1} nudos de viento.
 Route la plus rapide, croisière à {1} nds. Terre, hauts-fonds, rails et balisage pris en compte.|Snelste route, kruissnelheid {1} kn. Land, ondiepten, verkeersscheiding en betonning worden gerespecteerd.|Fastest route, cruising at {1} kn. Land, shoals, traffic lanes and buoyage are taken into account.|Schnellste Route, Marschfahrt {1} kn. Land, Untiefen, Verkehrstrennung und Betonnung werden berücksichtigt.|Ruta más rápida, crucero a {1} nudos. Se tienen en cuenta tierra, bajos, dispositivos de tráfico y balizamiento.
 Nom d’un lieu ou lat, lon|Plaatsnaam of lat, lon|Place name or lat, lon|Ortsname oder Lat, Lon|Nombre de un lugar o lat, lon
+Rails et balisage lus dans tes cartes installées : contrôle la carte officielle.|Verkeersscheiding en betonning gelezen uit je geïnstalleerde kaarten: controleer de officiële kaart.|Traffic lanes and buoyage read from your installed charts: check the official chart.|Verkehrstrennung und Betonnung aus deinen installierten Karten gelesen: Prüfe die amtliche Karte.|Dispositivos de tráfico y balizamiento leídos en tus cartas instaladas: comprueba la carta oficial.
+écriture impossible|schrijven niet mogelijk|cannot write|Schreiben nicht möglich|no se puede escribir
+reprise impossible, relance le téléchargement|hervatten niet mogelijk, start de download opnieuw|cannot resume, start the download again|Fortsetzen nicht möglich, starte den Download neu|no se puede reanudar, vuelve a iniciar la descarga
+téléchargement interrompu|download onderbroken|download interrupted|Download unterbrochen|descarga interrumpida
+place insuffisante sur l'appareil|onvoldoende ruimte op het apparaat|not enough space on the device|nicht genug Speicherplatz auf dem Gerät|espacio insuficiente en el dispositivo
+Télécharger {1} zone(s) · {2}|{1} gebied(en) downloaden · {2}|Download {1} area(s) · {2}|{1} Gebiet(e) herunterladen · {2}|Descargar {1} zona(s) · {2}
+Aucune zone de ce nom.|Geen gebied met die naam.|No area with that name.|Kein Gebiet mit diesem Namen.|Ninguna zona con ese nombre.
+Télécharger|Downloaden|Download|Herunterladen|Descargar
+aperçu du large, sans balises|overzicht van open zee, zonder betonning|offshore overview, no buoyage|Übersicht der offenen See, ohne Seezeichen|vista general de altura, sin balizas
+installée|geïnstalleerd|installed|installiert|instalada
+en attente|in de wachtrij|waiting|wartet|en espera
+J’ai compris : ces cartes ne remplacent pas les cartes officielles.|Begrepen: deze kaarten vervangen de officiële kaarten niet.|I understand: these charts do not replace official charts.|Verstanden: Diese Karten ersetzen keine amtlichen Karten.|Entendido: estas cartas no sustituyen a las cartas oficiales.
+Chercher une zone|Een gebied zoeken|Search for an area|Gebiet suchen|Buscar una zona
+Ici, le navigateur ne laisse pas l’appli enregistrer elle-même ces gros fichiers. Télécharge les zones voulues, puis touche « Ajouter des fichiers » et choisis-les toutes en même temps.|Hier laat de browser de app deze grote bestanden niet zelf opslaan. Download de gewenste gebieden, tik daarna op “Bestanden toevoegen” en kies ze allemaal tegelijk.|Here the browser does not let the app save these large files itself. Download the areas you want, then tap “Add files” and select them all at once.|Hier lässt der Browser die App diese großen Dateien nicht selbst speichern. Lade die gewünschten Gebiete herunter, tippe dann auf „Dateien hinzufügen“ und wähle alle auf einmal aus.|Aquí el navegador no permite que la aplicación guarde por sí misma estos archivos grandes. Descarga las zonas que quieras, luego toca «Añadir archivos» y selecciónalas todas a la vez.
+Coche les zones voulues : elles se téléchargent l’une après l’autre et s’installent seules. Les plus proches de la carte affichée sont en tête.|Vink de gewenste gebieden aan: ze worden na elkaar gedownload en vanzelf geïnstalleerd. De gebieden het dichtst bij de getoonde kaart staan bovenaan.|Tick the areas you want: they download one after the other and install themselves. Those closest to the chart on screen come first.|Wähle die gewünschten Gebiete aus: Sie werden nacheinander heruntergeladen und automatisch installiert. Die Gebiete, die der angezeigten Karte am nächsten sind, stehen oben.|Marca las zonas que quieras: se descargan una tras otra y se instalan solas. Las más cercanas a la carta mostrada aparecen primero.
+Cartes NOROHE à télécharger|NOROHE-kaarten om te downloaden|NOROHE charts to download|NOROHE-Karten zum Herunterladen|Cartas NOROHE para descargar
+{1} carte(s) téléchargée(s).|{1} kaart(en) gedownload.|{1} chart(s) downloaded.|{1} Karte(n) heruntergeladen.|{1} carta(s) descargada(s).
+{1} cartes ajoutées.|{1} kaarten toegevoegd.|{1} charts added.|{1} Karten hinzugefügt.|{1} cartas añadidas.
+Lecture du fichier {1} sur {2}…|Bestand {1} van {2} lezen…|Reading file {1} of {2}…|Datei {1} von {2} wird gelesen…|Leyendo el archivo {1} de {2}…
+Page des cartes|Kaartenpagina|Charts page|Kartenseite|Página de cartas
+Ajouter des fichiers|Bestanden toevoegen|Add files|Dateien hinzufügen|Añadir archivos
+Télécharger des cartes NOROHE|NOROHE-kaarten downloaden|Download NOROHE charts|NOROHE-Karten herunterladen|Descargar cartas NOROHE
 {1} lignes|{1} regels|{1} lines|{1} Zeilen|{1} líneas
 binaire {1}|binair {1}|binary {1}|binär {1}|binario {1}
 autres {1}|overige {1}|other {1}|sonstige {1}|otros {1}
@@ -62375,12 +62551,15 @@ const SQLR=(()=>{
     return{cols:names,rowid,pk,without,auto}}
 
   async function open(source){
-    const cache=new Map(),stats={reads:0,bytes:0};
+    const cache=new Map(),stats={reads:0,bytes:0};let suite=-1,run=0;
     const block=i=>{let p=cache.get(i);
       if(p){cache.delete(i);cache.set(i,p);return p}
       const off=i*BL,len=Math.min(BL,source.size-off);
-      p=Promise.resolve(source.read(off,len)).then(b=>{if(b.length!==len)throw new Error('lecture incomplète');stats.reads++;stats.bytes+=len;return b});
-      p.catch(()=>cache.delete(i));cache.set(i,p);if(cache.size>24)cache.delete(cache.keys().next().value);return p};
+      /* lecture continue (un gros enregistrement, des blocs qui se suivent) : quatre blocs d'un coup, moins d'allers-retours avec le téléphone */
+      let n=1;run=i===suite?run+1:0;if(run>1)while(n<4&&off+n*BL<source.size&&!cache.has(i+n))n++;suite=i+n;
+      const tot=Math.min(n*BL,source.size-off),lu=Promise.resolve(source.read(off,tot)).then(b=>{if(b.length!==tot)throw new Error('lecture incomplète');stats.reads++;stats.bytes+=tot;return b});
+      for(let k=n-1;k>=0;k--){const q=lu.then(b=>b.subarray(k*BL,Math.min((k+1)*BL,b.length)));q.catch(()=>cache.delete(i+k));cache.set(i+k,q);p=q}
+      while(cache.size>32)cache.delete(cache.keys().next().value);return p};
     async function bytes(off,len){
       if(off<0||off+len>source.size)throw new Error('fichier tronqué ou abîmé');
       const out=new Uint8Array(len);let n=0;
@@ -62516,19 +62695,25 @@ const NMAP=(()=>{
     const nc=Math.ceil(G.w/B),nl=Math.ceil(G.h/B);
     /* recopie dans la grille T du routage (v < 0 : eau, v > 0 : ce qui découvre ; land = 1 : terre) les sondes et la terre de cette carte */
     async function echantillon(T){
+      if(T.cou){const a=Math.max(0,Math.ceil((G.n-G.h*G.py-T.bb.s)/T.dLa)),b=Math.min(T.rows-1,Math.floor((G.n-T.bb.s)/T.dLa)),c=Math.max(0,Math.ceil((G.o-T.bb.w)/T.dLo)),d=Math.min(T.cols-1,Math.floor((G.o+G.w*G.px-T.bb.w)/T.dLo));for(let i=a;i<=b;i++)if(d>=c)T.cou.fill(1,i*T.cols+c,i*T.cols+d+1)}   // emprise de la carte : dedans, une maille vide est vide aussi dans EMODnet
       const c0=Math.max(0,Math.floor((T.bb.w-G.o)/G.px/B)),c1=Math.min(nc-1,Math.floor((T.bb.e-G.o)/G.px/B)),l0=Math.max(0,Math.floor((G.n-T.bb.n)/G.py/B)),l1=Math.min(nl-1,Math.floor((G.n-T.bb.s)/G.py/B));
-      for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++){
-        const[a,t]=await Promise.all([bloc(c,l),sol(c,l)]);
+      const F=T.fin,neuf=new Uint8Array(T.v.length),file=[];for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++)file.push([c,l]);   // F : mailles déjà renseignées par une carte plus fine, lue avant
+      const un=async(c,l)=>{
         const o=G.o+c*B*G.px,n=G.n-l*B*G.py,e=o+B*G.px,so=n-B*G.py;
         const i0=Math.max(0,Math.ceil((so-T.bb.s)/T.dLa)),i1=Math.min(T.rows-1,Math.floor((n-T.bb.s)/T.dLa)),j0=Math.max(0,Math.ceil((o-T.bb.w)/T.dLo)),j1=Math.min(T.cols-1,Math.floor((e-T.bb.w)/T.dLo));
+        let utile=false;for(let i=i0;i<=i1&&!utile;i++)for(let j=j0;j<=j1;j++)if(!F[i*T.cols+j]){utile=true;break}
+        if(!utile)return;
+        const[a,t]=await Promise.all([bloc(c,l),sol(c,l)]);
         if(a)for(let i=i0;i<=i1;i++){const y=Math.floor((G.n-T.bb.s-i*T.dLa)/G.py)-l*B;if(y<0||y>=B)continue;
-          for(let j=j0;j<=j1;j++){const x=Math.floor((T.bb.w+j*T.dLo-G.o)/G.px)-c*B;if(x<0||x>=B)continue;const d=a[y*B+x];if(d!==VIDE){T.v[i*T.cols+j]=-d/10;T.land[i*T.cols+j]=0}}}
+          for(let j=j0;j<=j1;j++){const x=Math.floor((T.bb.w+j*T.dLo-G.o)/G.px)-c*B;if(x<0||x>=B)continue;const d=a[y*B+x],q=i*T.cols+j;if(d!==VIDE&&!F[q]){T.v[q]=-d/10;T.land[q]=0;neuf[q]=1}}}
         if(t)for(const poly of t){const lignes=new Map();
           for(const an of poly)for(let k=0;k<an.length;k++){const P=an[k],Q=an[(k+1)%an.length],ya=P[1]/1e6,yb=Q[1]/1e6;if(ya===yb)continue;
             for(let i=Math.max(i0,Math.ceil((Math.min(ya,yb)-T.bb.s)/T.dLa));i<=i1;i++){const la=T.bb.s+i*T.dLa;if(la>=Math.max(ya,yb))break;if(la<Math.min(ya,yb))continue;
               (lignes.get(i)||lignes.set(i,[]).get(i)).push((P[0]+(Q[0]-P[0])*(la-ya)/(yb-ya))/1e6)}}
-          for(const[i,xs]of lignes){xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let j=Math.max(j0,Math.ceil((xs[k]-T.bb.w)/T.dLo));j<=Math.min(j1,Math.floor((xs[k+1]-T.bb.w)/T.dLo));j++)T.land[i*T.cols+j]=1}}
-      }
+          for(const[i,xs]of lignes){xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let j=Math.max(j0,Math.ceil((xs[k]-T.bb.w)/T.dLo));j<=Math.min(j1,Math.floor((xs[k+1]-T.bb.w)/T.dLo));j++){const q=i*T.cols+j;if(!F[q]){T.land[q]=1;neuf[q]=1}}}}
+      };
+      const eq=async()=>{for(let x;x=file.shift();)await un(x[0],x[1])};await Promise.all([eq(),eq(),eq(),eq(),eq(),eq()]);
+      for(let q=0;q<neuf.length;q++)if(neuf[q])F[q]=1;
     }
     /* fond terrestre OpenStreetMap (facultatif) : dalles web aux niveaux 11 (zooms 11-12) et 13 */
     const th=meta.fond2?db_.table('fond2'):null,fh=th?db_.finder(th,['niv','col','lig']):null,ch=new Map();
@@ -62899,12 +63084,45 @@ const MBT=(()=>{
   async function pick(){
     try{
       const a=bl(),d=el();
-      if(a){const r=await a.mbtPick();if(!r||!r.id)return;const s=await sourceOf({key:'',kind:'android',id:r.id});msg('Lecture du fichier…');await add(s,{kind:'android',id:r.id,file:r.name}).catch(async x=>{if(!list.some(y=>y.id===r.id))await a.mbtRelease({id:r.id});throw x})}
-      else if(d){const r=await d.pick();if(!r||!r.id)return;const s=await sourceOf({key:'',kind:'desktop',id:r.id});msg('Lecture du fichier…');await add(s,{kind:'desktop',id:r.id,file:r.name}).catch(async x=>{if(!list.some(y=>y.id===r.id))await d.release(r.id);throw x})}
-      else if(window.showOpenFilePicker&&!navigator.userAgentData?.mobile){const[h]=await window.showOpenFilePicker({types:[{description:'MBTiles',accept:{'application/octet-stream':['.mbtiles']}}]});msg('Lecture du fichier…');await addFile(await h.getFile(),h)}
+      const plus=async(kind,src,r)=>{const l=!r?[]:r.files||(r.id?[r]:[]);let n=0,err=null;
+        for(const f of l){msg(l.length>1?TF('Lecture du fichier {1} sur {2}…',n+1,l.length):'Lecture du fichier…');n++;
+          try{await add(await sourceOf({key:'',kind,id:f.id}),{kind,id:f.id,file:f.name})}catch(x){err=Object.assign(new Error((l.length>1?f.name+' : ':'')+tr(x&&x.message||String(x))),{});if(!list.some(y=>y.id===f.id))await src(f.id)}}
+        if(err)throw err;return l.length};let nb=1;
+      if(a){nb=await plus('android',id=>a.mbtRelease({id}),await a.mbtPick());if(!nb)return}
+      else if(d){nb=await plus('desktop',id=>d.release(id),await d.pick());if(!nb)return}
+      else if(window.showOpenFilePicker&&!navigator.userAgentData?.mobile){const H=await window.showOpenFilePicker({multiple:true,types:[{description:'MBTiles',accept:{'application/octet-stream':['.mbtiles']}}]});nb=H.length;let k=0;for(const h of H){msg(nb>1?TF('Lecture du fichier {1} sur {2}…',++k,nb):'Lecture du fichier…');await addFile(await h.getFile(),h)}}
       else{$('#mbtFile').click();return}
-      msg('Carte ajoutée.')
+      msg(nb>1?TF('{1} cartes ajoutées.',nb):'Carte ajoutée.')
     }catch(x){if(x&&x.name==='AbortError')return;fail(x)}}
+  /* ----- cartes NOROHE à télécharger : [id, nom français, nom anglais, Mo, 1 = aperçu du large, ouest, sud, est, nord] ; mêmes fichiers que la page des cartes du site ----- */
+  const CAT=[["1-bretagne","Bretagne","Brittany",73.1,0,-6.0,46.8,-1.5,49.2],["2-manche","Manche","English Channel",95.0,0,-2.5,48.4,2.2,51.2],["3-belgique-zelande","Belgique et Zélande","Belgium and Zeeland",78.5,0,1.8,50.9,4.6,52.1],["4-pays-bas","Pays-Bas","Netherlands",125.4,0,3.3,51.9,7.3,53.7],["5-allemagne-nord","Allemagne, mer du Nord","Germany, North Sea",59.3,0,6.3,53.2,9.5,55.1],["6-allemagne-baltique","Allemagne, Baltique","Germany, Baltic",78.9,0,9.4,53.6,14.5,55.1],["7-eaux-interieures-nl","Eaux intérieures néerlandaises","Dutch inland waters",77.2,0,3.3,50.75,7.3,53.6],["acores-centre","Açores, centre","Azores, central",7.4,0,-29.0,38.2,-26.8,39.2],["acores-est","Açores, est","Azores, east",4.9,0,-26.0,36.8,-24.7,38.1],["acores-ouest","Açores, ouest","Azores, west",1.7,0,-31.5,39.2,-30.9,39.9],["atlantique-gascogne","Gascogne","Bay of Biscay coast",18.1,0,-2.2,43.2,-0.6,45.6],["atlantique-vendee-charentes","Vendée et Charentes","Vendée and Charente",25.3,0,-3.0,45.5,-0.8,47.2],["baltique-aland-turku","Åland et Turku","Åland and Turku",69.9,0,19.2,59.6,23.2,61.2],["baltique-estonie","Estonie","Estonia",40.6,0,21.3,57.8,26.0,59.6],["baltique-golfe-finlande","Golfe de Finlande","Gulf of Finland",86.7,0,22.8,59.3,30.4,60.8],["baltique-gotland","Gotland","Gotland",40.9,0,16.2,56.6,19.8,58.8],["baltique-lituanie-lettonie","Lituanie et Lettonie","Lithuania and Latvia",85.3,0,19.0,54.3,24.5,57.8],["baltique-pologne","Pologne","Poland",39.3,0,14.0,53.8,19.0,55.2],["baltique-stockholm","Archipel de Stockholm","Stockholm archipelago",49.6,0,16.8,58.6,19.8,60.6],["baltique-suede-sud","Suède, sud","Sweden, south",63.6,0,12.8,55.0,17.4,57.2],["botnie-nord","Golfe de Botnie, nord","Gulf of Bothnia, north",171.1,0,17.5,62.8,25.7,66.0],["botnie-sud","Golfe de Botnie, sud","Gulf of Bothnia, south",62.7,0,16.8,60.4,22.0,63.0],["cadix-gibraltar","Cadix et Gibraltar","Cadiz and Gibraltar",17.9,0,-7.5,35.6,-5.0,37.4],["canaries-est","Canaries, est","Canary Islands, east",12.3,0,-15.9,27.5,-13.2,29.6],["canaries-ouest","Canaries, ouest","Canary Islands, west",11.0,0,-18.3,27.5,-15.8,29.0],["cap-vert","Cap-Vert","Cape Verde",13.1,0,-25.5,15.0,-22.5,17.3],["danemark-belts","Danemark, Belts","Denmark, the Belts",24.3,0,9.4,54.8,11.2,56.3],["danemark-jutland-ouest","Jutland, ouest","Jutland, west",21.5,0,7.6,55.0,9.0,57.2],["danemark-oresund","Øresund","Øresund",38.5,0,10.8,54.5,13.2,56.4],["danemark-skagerrak-kattegat","Skagerrak et Kattegat","Skagerrak and Kattegat",36.8,0,8.0,56.2,11.8,58.0],["espagne-cantabrie","Cantabrie","Cantabria",21.9,0,-6.0,43.2,-1.7,44.0],["espagne-galice","Galice","Galicia",49.1,0,-9.8,41.8,-6.0,44.0],["gb-angleterre-est","Angleterre, côte est","England, east coast",40.2,0,-1.8,53.0,1.0,55.8],["gb-cornouailles","Cornouailles","Cornwall",52.2,0,-6.5,49.2,-2.4,51.3],["gb-ecosse-clyde","Écosse, Clyde","Scotland, Clyde",25.9,0,-7.5,54.6,-4.4,56.5],["gb-ecosse-hebrides","Écosse, Hébrides","Scotland, Hebrides",41.0,0,-8.8,56.4,-4.0,58.9],["gb-ecosse-est","Écosse, côte est","Scotland, east coast",50.0,0,-4.5,55.6,-1.2,58.7],["gb-mer-celtique-galles","Mer Celtique et pays de Galles","Celtic Sea and Wales",59.1,0,-5.7,51.2,-2.3,53.5],["gb-mer-irlande","Mer d’Irlande","Irish Sea",23.2,0,-5.5,53.3,-2.7,55.0],["gb-orcades-shetland","Orcades et Shetland","Orkney and Shetland",28.3,0,-4.0,58.5,-0.3,61.2],["gb-tamise-est-anglie","Tamise et Est-Anglie","Thames and East Anglia",42.6,0,0.0,51.1,2.2,53.3],["irlande-est","Irlande, est","Ireland, east",31.6,0,-7.0,51.9,-5.3,55.4],["irlande-nord","Irlande, nord","Ireland, north",26.6,0,-10.3,54.2,-5.4,55.7],["irlande-ouest","Irlande, ouest","Ireland, west",25.5,0,-10.8,52.5,-8.2,54.4],["irlande-sud","Irlande, sud","Ireland, south",24.8,0,-11.1,51.2,-6.8,52.6],["kiel-canal","Canal de Kiel","Kiel Canal",17.1,0,8.8,53.8,10.4,54.6],["madere","Madère","Madeira",5.5,0,-17.5,32.2,-16.0,33.3],["maroc-nord","Maroc, nord","Morocco, north",46.7,0,-10.0,31.5,-5.7,35.9],["maroc-sud","Maroc, sud","Morocco, south",33.7,0,-13.5,27.5,-9.0,31.6],["med-adriatique-nord","Adriatique, nord","Adriatic, north",105.4,0,12.0,42.5,16.0,45.9],["med-adriatique-sud","Adriatique, sud","Adriatic, south",82.8,0,14.8,40.0,19.8,43.6],["med-alboran","Mer d’Alboran","Alboran Sea",31.2,0,-5.6,35.0,-1.5,37.0],["med-algerie","Algérie","Algeria",80.2,0,-2.5,35.0,8.8,37.4],["med-baleares","Baléares","Balearic Islands",23.1,0,0.6,38.3,4.8,40.4],["med-chypre-turquie-sud","Chypre et Turquie, sud","Cyprus and southern Turkey",49.1,0,30.5,34.3,36.3,37.0],["med-corse","Corse","Corsica",22.7,0,8.0,41.3,11.0,43.1],["med-cote-d-azur","Côte d’Azur","French Riviera",38.9,0,5.0,42.8,8.0,44.1],["med-egypte","Égypte","Egypt",30.9,0,25.0,30.8,34.4,32.0],["med-espagne-est","Espagne, est","Spain, east",74.7,0,-0.5,38.8,3.8,42.5],["med-espagne-sud","Espagne, sud","Spain, south",28.0,0,-2.0,36.6,0.6,39.0],["med-golfe-du-lion","Golfe du Lion","Gulf of Lion",19.9,0,2.9,42.2,5.2,43.7],["med-grece-egee-nord","Égée, nord","Aegean, north",56.4,0,22.4,37.7,27.0,41.1],["med-grece-egee-sud","Égée, sud","Aegean, south",43.4,0,22.4,34.5,26.6,37.8],["med-grece-ionienne","Grèce, mer Ionienne","Greece, Ionian Sea",52.5,0,19.0,36.1,22.5,40.0],["med-ionienne-italie","Italie, mer Ionienne","Italy, Ionian Sea",51.0,0,14.9,37.6,19.0,40.7],["med-levant","Levant","Levant",39.1,0,33.8,31.0,36.2,35.0],["med-libye-est","Libye, est","Libya, east",31.9,0,19.5,30.0,25.6,33.2],["med-libye-ouest","Libye, ouest","Libya, west",46.3,0,11.3,30.2,19.6,33.6],["med-ligurie-toscane","Ligurie et Toscane","Liguria and Tuscany",53.0,0,7.8,42.2,11.5,44.5],["med-sardaigne","Sardaigne","Sardinia",36.9,0,7.6,38.5,10.3,41.4],["med-sicile-malte","Sicile et Malte","Sicily and Malta",54.7,0,11.8,35.5,16.0,39.1],["med-tunisie","Tunisie","Tunisia",50.9,0,8.0,33.3,11.8,37.9],["med-turquie-ouest","Turquie, ouest","Turkey, west",96.1,0,26.4,34.8,30.7,40.6],["med-tyrrhenienne","Mer Tyrrhénienne","Tyrrhenian Sea",74.4,0,11.0,39.8,15.8,42.5],["norvege-alesund","Ålesund","Ålesund",74.9,0,4.4,61.0,8.5,63.2],["norvege-bergen","Bergen","Bergen",94.3,0,4.1,59.0,7.5,61.4],["norvege-finnmark","Finnmark","Finnmark",101.4,0,21.0,69.6,31.5,71.5],["norvege-helgeland","Helgeland","Helgeland",93.2,0,10.5,64.8,15.0,67.2],["norvege-lofoten","Lofoten","Lofoten",90.1,0,11.5,67.0,17.5,69.2],["norvege-oslofjord","Fjord d’Oslo","Oslofjord",46.2,0,9.0,58.6,11.5,60.0],["norvege-sud","Norvège, sud","Norway, south",82.6,0,5.0,57.6,9.5,59.2],["norvege-tromso","Tromsø","Tromsø",75.0,0,15.0,68.8,22.0,70.6],["norvege-trondheim","Trondheim","Trondheim",120.5,0,6.7,62.8,12.0,65.0],["portugal-nord","Portugal, nord","Portugal, north",22.5,0,-10.0,39.0,-8.4,42.0],["portugal-sud","Portugal, sud","Portugal, south",39.2,0,-9.8,36.7,-7.0,39.2],["suede-ouest","Suède, côte ouest","Sweden, west coast",58.4,0,10.5,56.3,13.0,59.3],["islande-ouest","Islande, ouest","Iceland, west",66.4,0,-25.0,63.1,-19.0,66.7],["islande-est","Islande, est","Iceland, east",49.7,0,-19.0,63.1,-13.0,66.7],["feroe","Féroé","Faroe Islands",6.8,0,-7.8,61.3,-6.2,62.5],["atlantique-traversee","Large Atlantique (aperçu)","Atlantic offshore (overview)",36.7,1,-36.0,15.0,-5.0,50.0],["atlantique-nord-traversee","Large Atlantique nord (aperçu)","North Atlantic offshore (overview)",63.7,1,-36.0,50.0,12.0,72.0],["mediterranee-traversee","Large Méditerranée (aperçu)","Mediterranean offshore (overview)",34.3,1,-6.0,30.0,36.5,46.0],["mer-du-nord-baltique-traversee","Large mer du Nord et Baltique (aperçu)","North Sea and Baltic offshore (overview)",71.9,1,-5.0,48.0,31.0,66.0]];
+  const DEPOT='https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/cartes-monde/',page=()=>'https://norohe.com/'+(I18N.lang==='fr'?'fr/':'')+'charts';
+  const natif=()=>{const a=bl(),H=window.Capacitor&&window.Capacitor.PluginHeaders,h=Array.isArray(H)&&H.find(x=>x.name==='BoatLink');
+    if(a&&(h.methods||[]).some(m=>m.name==='mbtDownload'))return{kind:'android',get:n=>a.mbtDownload({name:n}),stop:n=>a.mbtDownloadStop({name:n}),libere:id=>a.mbtRelease({id}),suivi:f=>a.addListener('mbtProgress',f)};
+    const d=el();if(d&&d.download)return{kind:'desktop',get:n=>d.download(n),stop:n=>d.stop(n),libere:id=>d.release(id),suivi:f=>d.progress(f)};return null};
+  const DL={file:[],cours:null,pct:0,err:{},fait:0,ecoute:false};let dlVue=null;
+  const fichier=z=>z[0]+'_standard.norohe.mbtiles',aBord=z=>list.some(e=>e.pname===z[0]+'_standard');
+  async function telecharge(){
+    const N=natif();if(!N||DL.cours)return;if(!DL.ecoute){DL.ecoute=true;N.suivi(p=>{if(DL.cours&&p.name===fichier(DL.cours)){DL.pct=p.total?Math.floor(p.done/p.total*100):0;dlVue&&dlVue()}})}
+    while(DL.file.length){const z=DL.cours=DL.file.shift();DL.pct=0;delete DL.err[z[0]];dlVue&&dlVue();
+      try{const r=await N.get(fichier(z));await add(await sourceOf({key:'',kind:N.kind,id:r.id}),{kind:N.kind,id:r.id,file:r.name});DL.fait++}
+      catch(x){const m=String(x&&x.message||x).replace(/^.*Error: /,'');if(m!=='annulé')DL.err[z[0]]=m}
+      DL.cours=null;dlVue&&dlVue()}
+    msg(DL.fait?TF('{1} carte(s) téléchargée(s).',DL.fait):'')}
+  function catalogue(){
+    const N=natif(),L=I18N.lang==='fr'?1:2,c={lat:MV.lat!=null?MV.lat:46,lon:MV.lon!=null?MV.lon:-2},ch=new Set(),nom=z=>z[L],mo=I18N.lang==='fr'?'Mo':'MB';
+    const loin=z=>{const a=Math.max(z[6],Math.min(z[8],c.lat)),b=Math.max(z[5],Math.min(z[7],c.lon));return hav(c,{lat:a,lon:b})},ordre=CAT.slice().sort((a,b)=>a[4]-b[4]||loin(a)-loin(b));
+    const M=mbModal(tr('Cartes NOROHE à télécharger'),`<p class="mut">${esc(tr(N?'Coche les zones voulues : elles se téléchargent l’une après l’autre et s’installent seules. Les plus proches de la carte affichée sont en tête.':'Ici, le navigateur ne laisse pas l’appli enregistrer elle-même ces gros fichiers. Télécharge les zones voulues, puis touche « Ajouter des fichiers » et choisis-les toutes en même temps.'))}</p>
+      <input id="dlQ" autocomplete="off" placeholder="${esc(tr('Chercher une zone'))}"><div id="dlL" style="max-height:46vh;overflow:auto;margin:10px 0"></div>
+      <label class="tg"><span>${esc(tr('J’ai compris : ces cartes ne remplacent pas les cartes officielles.'))}</span><input type="checkbox" id="dlOk"></label>
+      <div class="row" style="margin-top:12px">${N?'<button type="button" class="b" id="dlGo" disabled></button>':''}<a class="b sec lnkb" target="_blank" rel="noopener" href="${page()}">${esc(tr('Page des cartes'))}</a></div>`,{wide:true,onClose:()=>{dlVue=null}});
+    const B=M.body,q=B.querySelector('#dlQ'),ok=B.querySelector('#dlOk'),go=B.querySelector('#dlGo'),l=B.querySelector('#dlL'),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const etat=z=>DL.cours===z?`<b>${DL.pct} %</b> <button type="button" class="b sec" data-stop="${z[0]}">${esc(tr('Arrêter'))}</button>`:DL.file.includes(z)?esc(tr('en attente')):DL.err[z[0]]?`<span style="color:var(--bad)">${esc(tr(DL.err[z[0]]))}</span>`:aBord(z)?'✓ '+esc(tr('installée')):'';
+    const dessine=dlVue=()=>{const k=norm(q.value.trim());
+      l.innerHTML=ordre.filter(z=>!k||norm(z[1]+' '+z[2]).includes(k)).map(z=>`<div class="row" style="align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--line);flex-wrap:nowrap">${N?`<input type="checkbox" data-z="${z[0]}" aria-label="${esc(nom(z))}" style="width:24px;height:24px;flex:none"${ch.has(z[0])?' checked':''}${DL.cours===z||DL.file.includes(z)?' disabled':''}>`:''}<div style="flex:1;min-width:0"><b>${esc(nom(z))}</b><div class="mut" style="font-size:12.5px">${Math.round(z[3])} ${mo}${z[4]?' · '+esc(tr('aperçu du large, sans balises')):''}</div></div><div class="mut" style="text-align:right">${etat(z)}</div>${N?'':`<a class="b sec lnkb" ${ok.checked?`href="${DEPOT+fichier(z)}"`:'aria-disabled="true" style="opacity:.45"'} rel="noopener">${esc(tr('Télécharger'))}</a>`}</div>`).join('')||`<div class="mut">${esc(tr('Aucune zone de ce nom.'))}</div>`;
+      l.querySelectorAll('[data-z]').forEach(e=>e.onchange=()=>{e.checked?ch.add(e.dataset.z):ch.delete(e.dataset.z);bouton()});l.querySelectorAll('[data-stop]').forEach(e=>e.onclick=()=>N.stop(fichier(DL.cours)));bouton()};
+    const bouton=()=>{if(!go)return;const S=CAT.filter(z=>ch.has(z[0]));go.disabled=!ok.checked||!S.length;go.textContent=S.length?TF('Télécharger {1} zone(s) · {2}',S.length,Math.round(S.reduce((a,z)=>a+z[3],0))+' '+mo):tr('Télécharger')};
+    q.oninput=dessine;ok.onchange=dessine;if(go)go.onclick=()=>{for(const z of ordre)if(ch.has(z[0])&&DL.cours!==z&&!DL.file.includes(z))DL.file.push(z);ch.clear();DL.fait=0;dessine();telecharge()};dessine()}
   const msg=(t,bad)=>{const m=$('#mbtMsg');if(m){m.textContent=t;m.style.color=bad?'var(--bad)':''}};
   const fail=x=>msg(tr('Fichier refusé :')+' '+tr(x&&x.message||String(x)),true);
   /* ----- dessin ----- */
@@ -62937,15 +63155,15 @@ const MBT=(()=>{
     /* fichiers ouverts : ceux de la vue, et quelques autres consultés récemment */
     const max=Math.max(12,Math.ceil(vus.size*1.4));if(open.size>max)for(const[k,o]of[...open].sort((a,b)=>a[1].u-b[1].u)){if(open.size<=max)break;if(vus.has(k)||!o.map||Date.now()-o.u<20000)continue;forget(k)}}
   let menT=0;const menageSoon=()=>{if(!menT)menT=setTimeout(()=>{menT=0;menage(new Set())},25000)};
-  function tileOf(e,o,z,x,y){
+  function tileOf(e,o,z,x,y,muet){
     const k=e.key+'/'+z+'/'+x+'/'+y;let t=tiles.get(k);
-    if(t){tiles.delete(k);tiles.set(k,t);t.d=tour;return t}
+    if(t){tiles.delete(k);tiles.set(k,t);t.d=tour;if(!muet)t.vu=tour;return t}
     if(busy.size>=12)return null;
-    t={img:null,ok:false,d:tour};tiles.set(k,t);busy.add(k);
-    const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);scheduleDraw()};
+    t={img:null,ok:false,d:tour,vu:muet?-9:tour};tiles.set(k,t);busy.add(k);
+    const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);muet?muet(t):scheduleDraw()};
     o.map.tile(z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}const u=URL.createObjectURL(b),img=new Image();
       img.onload=()=>{t.img=img;t.ok=true;URL.revokeObjectURL(u);done()};img.onerror=()=>{URL.revokeObjectURL(u);done()};img.src=u})
-      .catch(x_=>{tiles.delete(k);busy.delete(k);o.err=x_&&x_.message||'lecture impossible';o.map=null;ui();scheduleDraw()});
+      .catch(x_=>{tiles.delete(k);busy.delete(k);if(muet)return muet(null);o.err=x_&&x_.message||'lecture impossible';o.map=null;ui();scheduleDraw()});
     return t}
   /* dessine les cartes visibles ; renvoie celles qui couvrent la vue (pour les crédits) */
   const level=(e,z)=>{let zz=Math.min(Math.floor(z+1e-9),e.maxz);if(zz<e.minz){if(e.minz-zz>2)return null;zz=e.minz}return Math.max(0,zz)};   // sur-zoom au-delà du maximum ; en deçà du minimum, deux niveaux au plus
@@ -62982,8 +63200,26 @@ const MBT=(()=>{
       const loin=Math.floor(z+1e-6)<10,R=m.list||(loin&&m.loin);
       if(R)NMAP.objets(g,R,z,ox,oy,W,H,pris,o2=>shownObj(o2,off));
       else if(!m.lit&&lecture<2){m.lit=true;lecture++;m.objects().then(l=>{if(loin){m.loin=NMAP.range(NMAP.deLoin(l));m.oublie()}else{m.list=NMAP.range(l);m.loin=null}}).catch(()=>{}).then(()=>{m.lit=false;lecture--;scheduleDraw()})}}
-    menage(new Set(shown.map(e=>e.key)))
+    menage(new Set(shown.map(e=>e.key)));autour(shown,z,ox,oy,W,H)
   }
+  /* tuiles préparées d'avance quand la carte est au repos : d'abord le tour de l'écran, du côté où l'on se déplace, puis le niveau de zoom au-dessus et celui en dessous.
+     Une tuile à la fois, jamais pendant un geste, et seulement tant qu'il reste de la place en mémoire. */
+  let auT=0,auN=0,vuP=null;
+  function autour(shown,z,ox,oy,W,H){
+    const n=++auN,lo=unx(ox+W/2,z),la=uny(oy+H/2,z),dir=vuP?[Math.sign(lo-vuP[0]),Math.sign(vuP[1]-la)]:[0,0];if(!vuP||dir[0]||dir[1])vuP=[lo,la,dir];const[sx,sy]=vuP[2];
+    clearTimeout(auT);auT=setTimeout(()=>{
+      const plan=[],voir=(zv,marge,prio)=>{const f=2**(zv-z),X=ox*f,Y=oy*f,w=W*f,h=H*f,cx=X+w/2,cy=Y+h/2,[lw,lh]=[W,H],a=cx-lw/2,b=cy-lh/2;
+          for(const e of act()){const zz=level(e,zv);if(zz==null||!meets(e,unx(a-256,zv),uny(b+lh+256,zv),unx(a+lw+256,zv),uny(b-256,zv)))continue;const o=ready(e);if(!o.map||o.map.vector)continue;
+            const s2=2**(zv-zz),nn=2**zz,x0=Math.floor(a/s2/256)-marge,x1=Math.floor((a+lw)/s2/256)+marge,y0=Math.max(0,Math.floor(b/s2/256)-marge),y1=Math.min(nn-1,Math.floor((b+lh)/s2/256)+marge);
+            for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(!meets(e,unx(x*256,zz),uny((y+1)*256,zz),unx((x+1)*256,zz),uny(y*256,zz)))continue;
+              const dx=(x+.5)*256*s2-cx,dy=(y+.5)*256*s2-cy;plan.push([prio+Math.hypot(dx,dy)/2000-(dx*sx+dy*sy)/4000,e,zz,((x%nn)+nn)%nn,y])}}};
+      voir(z,1,0);voir(z-1,0,.35);if(z+1<=18)voir(z+1,0,20);plan.sort((a,b)=>a[0]-b[0]);const garde=new Set(plan.map(q=>q[1].key+'/'+q[2]+'/'+q[3]+'/'+q[4]));
+      const suite=()=>{if(n!==auN||document.hidden)return;let m=0;for(const t of tiles.values())m+=t.p||0;
+        if(m>BUDGET*.8||tiles.size>480){for(const[k,t]of tiles){if(m<=BUDGET*.75&&tiles.size<=460)break;if(t.d>=tour-1||busy.has(k)||garde.has(k))continue;m-=t.p||0;tiles.delete(k);vide(t)}   // les tuiles des zones quittées laissent la place
+          if(m>BUDGET*.8||tiles.size>480)return}
+        if(busy.size){auT=setTimeout(suite,150);return}
+        for(let q;q=plan.shift();){const[,e,zz,x,y]=q,o=open.get(e.key);if(!o||!o.map||tiles.has(e.key+'/'+zz+'/'+x+'/'+y))continue;tileOf(e,o,zz,x,y,()=>{if(n===auN)auT=setTimeout(suite,25);else scheduleDraw()});return}};
+      suite()},350)}
   const credits=shown=>shown.map(e=>esc(e.attribution||e.name));
   /* ----- choix des objets affichés : familles masquables. Tout le reste (balises, feux, amers, dangers, pieux, ponts, câbles et conduites aériens, écluses, épis et brise-lames) reste toujours dessiné ----- */
   const FAM={mooring:'moor',berth:'moor',notice:'sign',distance_mark:'sign',waterway_gauge:'sign',shoreline_construction:'quay',crane:'quay',building:'quay',pontoon:'quay',
@@ -63001,9 +63237,9 @@ const MBT=(()=>{
     for(const m of await mapsIn(bb.w,bb.s,bb.e,bb.n)){if(!m.objects)continue;
       for(const o of await m.objects())if(o.lat>=bb.s&&o.lat<=bb.n&&o.lon>=bb.w&&o.lon<=bb.e)out.push(o)}
     return out}
-  /* sondes des cartes installées recopiées dans la grille T ; les cartes les plus fines passent en dernier. Rend le nombre de cartes lues. */
+  /* sondes des cartes installées recopiées dans la grille T ; les cartes les plus fines passent en premier, les autres comblent. Rend le nombre de cartes lues. */
   async function sondesIn(T,prog){
-    const L=(await mapsIn(T.bb.w,T.bb.s,T.bb.e,T.bb.n)).filter(m=>m.echantillon).sort((a,b)=>b.maille-a.maille);
+    const L=(await mapsIn(T.bb.w,T.bb.s,T.bb.e,T.bb.n)).filter(m=>m.echantillon).sort((a,b)=>a.maille-b.maille);T.fin=new Uint8Array(T.v.length);
     for(const[i,m]of L.entries()){prog&&prog(i+1,L.length);await m.echantillon(T)}
     return L.length}
   async function objectsAt(lat,lon,R){
@@ -63050,7 +63286,8 @@ const MBT=(()=>{
   function init(){
     const L=$('#mbtList');if(!L)return;
     $('#mbtAdd').onclick=pick;
-    $('#mbtFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;msg('Lecture du fichier…');try{await addFile(f);msg('Carte ajoutée.')}catch(x){fail(x)}};
+    $('#mbtFile').onchange=async ev=>{const F=[...ev.target.files];ev.target.value='';let n=0;try{for(const f of F){msg(F.length>1?TF('Lecture du fichier {1} sur {2}…',++n,F.length):'Lecture du fichier…');await addFile(f)}if(F.length)msg(F.length>1?TF('{1} cartes ajoutées.',F.length):'Carte ajoutée.')}catch(x){fail(x)}};
+    $('#mbtDl').onclick=catalogue;$('#mbtWeb').href=page();
     document.querySelectorAll('#mbtObjRow input').forEach(c=>{c.checked=!off.has(c.value);c.onchange=()=>{c.checked?off.delete(c.value):off.add(c.value);localStorage.setItem('mbtHide',JSON.stringify([...off]));scheduleDraw()}});
     $('#mbtMode').value=mode();$('#mbtMode').onchange=ev=>{localStorage.setItem('mbtMode',ev.target.value);scheduleDraw()};
     L.addEventListener('change',ev=>{const r=ev.target.closest('.mbtRow'),e=r&&list.find(x=>x.key===r.dataset.k);if(!e)return;for(const x of same(e)){x.visible=ev.target.checked;if(x.visible){forget(x.key);ready(x)}}save();norohe(ev.target.checked&&isNorohe(e));scheduleDraw()});
@@ -63067,7 +63304,7 @@ const MBT=(()=>{
       box.innerHTML=l.map(f=>`<button type="button" class="b sec" data-f="${esc(f.name)}" data-s="${+f.size}" data-notr>＋ ${esc(f.name)} · ${sizeTxt(+f.size)}</button>`).join('');
       box.onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const e={kind:'pi',id:b.dataset.f,size:+b.dataset.s,key:''};msg('Lecture du fichier…');
         try{await add(await sourceOf(e),{kind:'pi',id:e.id,file:e.id});msg('Carte ajoutée.')}catch(x){fail(x)}}}catch(e){}}
-  return{init,inView,draw,covers,hides,credits,hasObjects,objectsAt,objectsIn,sondesIn,addFile,remove,ui,get list(){return list},state:k=>open.get(k),info:()=>({ouvertes:[...open.values()].filter(o=>o.map).length,tuiles:tiles.size,mo:Math.round([...tiles.values()].reduce((a,t)=>a+(t.p||0),0)/1048576)})}
+  return{init,inView,draw,covers,hides,credits,hasObjects,objectsAt,objectsIn,sondesIn,attente:()=>[...busy].filter(k=>{const t=tiles.get(k);return t&&t.vu>=tour-1}).length,sign:()=>act().map(e=>e.key).join(),addFile,remove,ui,get list(){return list},state:k=>open.get(k),info:()=>({ouvertes:[...open.values()].filter(o=>o.map).length,tuiles:tiles.size,mo:Math.round([...tiles.values()].reduce((a,t)=>a+(t.p||0),0)/1048576)})}
 })();
 const MAPSRC={
   osm:{u:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,max:19},
@@ -63654,7 +63891,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.2';
+const APP_VERSION='4.1',APP_BUILD='41.3';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -68472,12 +68709,17 @@ function rtMaskAt(M,la,lo){
 }
 // Retourne f(a,b) : vrai si le segment a→b traverse une cellule interdite (échantillonné au quart de maille).
 // free : points (départ, arrivée, vias) autour desquels (rayon grace, en NM) on tolère les cellules interdites (port, mouillage).
+// M.D (facultatif) : distance en mailles à la maille interdite la plus proche ; on saute d'un coup l'eau libre, le résultat est le même.
 function rtMaskBlocker(M,free,grace){
-  const gr=grace!=null?grace:Math.max(1.5,M.cellNM*1.3),pts=free||[];
+  const gr=grace!=null?grace:Math.max(1.5,M.cellNM*1.3),pts=free||[],{bad,rows,cols,dLa,dLo,D}=M,S=M.bb.s,W=M.bb.w,off=M.off||0,cl=Math.cos((M.bb.s+M.bb.n)/2*D2R),
+    red=Math.min(1,Math.cos(Math.max(Math.abs(M.bb.s),Math.abs(M.bb.n))*D2R)/cl)/1.09;
   const near=(la,lo)=>pts.some(p=>hav(p,{lat:la,lon:lo})<gr);
   return(a,b)=>{
-    const n=Math.max(1,Math.ceil(hav(a,b)/(M.cellNM*0.25)));
-    for(let k=1;k<=n;k++){const t=k/n,la=a.lat+(b.lat-a.lat)*t,lo=a.lon+(b.lon-a.lon)*t;if(rtMaskAt(M,la,lo)&&!near(la,lo))return true}
+    const L=hav(a,b),n=Math.max(1,Math.ceil(L/(M.cellNM*0.25))),pas=L/n/M.cellNM||1e-9,dy=b.lat-a.lat,dx=b.lon-a.lon;
+    for(let k=1;k<=n;k++){const t=k/n,la=a.lat+dy*t,lo=a.lon+dx*t,i=Math.round((la-S)/dLa),j=Math.round((lo-W)/dLo);
+      if(i<0||j<0||i>=rows||j>=cols)continue;
+      const q=i*cols+j;if(bad[q]===1){if(!near(la,lo))return true;continue}
+      if(D){const e=((D[q]-off)*red-2)/pas;if(e>1)k+=Math.floor(e)-1}}
     return false;
   };
 }
@@ -68548,13 +68790,13 @@ function rtAStar(G,M,E,thr,A,B,W){
     let best=-1,bd=Infinity;for(let i=Math.max(0,ci-m);i<=Math.min(R-1,ci+m);i++)for(let j=Math.max(0,cj-m);j<=Math.min(C-1,cj+m);j++){if(M.bad[i*C+j])continue;const d=(i-ci)**2+(j-cj)**2;if(d<bd){bd=d;best=i*C+j}}return best};
   const a=maille(A),b=maille(B);if(a<0||b<0)return null;
   const mini=W?0.35:1,cout=k=>{const d=G.v[k];if(W&&W.ch[k])return mini+(d===d&&-d<thr+1?0.3:0);
-    let c=1+3*Math.max(0,1-E[k]*h/0.2)+1.2*Math.max(0,1-E[k]*h/2)+(W?W.pen[k]:0);   /* au large, on garde de l'eau : jusqu'à 2 NM des dangers quand le détour est faible */if(d!==d)c+=2;else if(-d<thr+2)c+=0.6;return c};
+    let c=1+3*Math.max(0,1-E[k]*h/0.2)+1.2*Math.max(0,1-E[k]*h/2)+(W?W.pen[k]:0);   /* au large, on garde de l'eau : jusqu'à 2 NM des dangers quand le détour est faible */if(d!==d)c+=M.inc&&M.inc[k]?0:2;else if(-d<thr+2)c+=0.6;return c};
   const g=new Float32Array(N).fill(Infinity),de=new Int32Array(N).fill(-1),vu=new Uint8Array(N),bi=Math.floor(b/C),bj=b%C;
   const est=k=>{const x=Math.abs(Math.floor(k/C)-bi),y=Math.abs(k%C-bj);return(Math.max(x,y)+0.414*Math.min(x,y))*mini*1.001};
   const K=[],F=[],push=(k,f)=>{let i=K.length;K.push(k);F.push(f);while(i){const p=(i-1)>>1;if(F[p]<=f)break;K[i]=K[p];F[i]=F[p];i=p}K[i]=k;F[i]=f};
   const pop=()=>{const r=K[0],k=K.pop(),f=F.pop(),n=K.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&F[c+1]<F[c])c++;if(F[c]>=f)break;K[i]=K[c];F[i]=F[c];i=c}K[i]=k;F[i]=f}return r};
   g[a]=0;push(a,est(a));
-  while(K.length){const k=pop();if(vu[k])continue;vu[k]=1;if(k===b){const l=[];for(let q=b;q>=0;q=de[q])l.push(q);return l.reverse()}
+  while(K.length){const k=pop();if(vu[k])continue;vu[k]=1;if(k===b){const l=[];for(let q=b;q>=0;q=de[q]){l.push(q);if(M.inc&&M.DI[q]*h<2&&M.DI[q]<E[q]+1)M.touche=true}return l.reverse()}
     const i=Math.floor(k/C),j=k%C;
     for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++){if(!x&&!y)continue;const u=i+x,v=j+y;if(u<0||v<0||u>=R||v>=C)continue;const q=u*C+v;if(vu[q]||M.bad[q]||(x&&y&&(M.bad[u*C+j]||M.bad[i*C+v])))continue;   /* pas de passage en biais entre deux mailles interdites */
       const n=g[k]+(x&&y?1.414:1)*cout(q);if(n<g[q]){g[q]=n;de[q]=k;push(q,n+est(q))}}}
@@ -68564,7 +68806,7 @@ function rtAStar(G,M,E,thr,A,B,W){
 function rtSections(M,E,cells,A,B,W){
   const C=M.cols,h=M.cellNM,pt=k=>({lat:M.bb.s+Math.floor(k/C)*M.dLa,lon:M.bb.w+(k%C)*M.dLo});
   const CH=W&&W.ch,libre=(i,j,min)=>{const a=cells[i],b=cells[j],dans=CH&&CH[a]&&CH[b],ai=Math.floor(a/C),aj=a%C,bi=Math.floor(b/C),bj=b%C,n=Math.ceil(Math.max(Math.abs(bi-ai),Math.abs(bj-aj))*8)||1;
-    for(let s=0;s<=n;s++){const k=Math.round(ai+(bi-ai)*s/n)*C+Math.round(aj+(bj-aj)*s/n);if(M.bad[k]||E[k]<min||dans&&!CH[k]||W&&W.pen[k]&&!CH[k])return false}return true};
+    for(let s=0;s<=n;s++){const k=Math.round(ai+(bi-ai)*s/n)*C+Math.round(aj+(bj-aj)*s/n);if(M.bad[k]||E[k]<min||dans&&!CH[k]||W&&W.pen[k]&&!CH[k])return false;if(M.inc&&M.DI[k]<min)M.touche=true}return true};
   const bon=(i,j)=>{let m=Infinity;for(let q=i;q<=j;q++)if(E[cells[q]]<m)m=E[cells[q]];return libre(i,j,Math.min(m,Math.max(2,0.25/h)))};
   const tirer=(deb,fin)=>{const l=[deb];let i=deb;   /* points à garder entre deux mailles du chemin : chaque tronçon droit est vérifié */
     while(i<fin){let ok=i+1,pas=2;while(i+pas<fin&&bon(i,i+pas)){ok=i+pas;pas*=2}
@@ -68588,7 +68830,7 @@ function rtSections(M,E,cells,A,B,W){
 function rtSuivre(P,t0,V,smp,o){
   const path=[{lat:P[0].lat,lon:P[0].lon,t:t0,p:null}];let t=t0;
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=hav(a,b),n=Math.max(1,Math.ceil(d/1.5));
-    for(let k=1;k<=n;k++){const q={lat:a.lat+(b.lat-a.lat)*k/n,lon:a.lon+(b.lon-a.lon)*k/n},s=smp(q.lat,q.lon,t),hdg=bearing(a,b),v=boat(V,hdg,s,{motorBelow:o.motorBelow||3,motorUp:true});
+    for(let k=1;k<=n;k++){const q={lat:a.lat+(b.lat-a.lat)*k/n,lon:a.lon+(b.lon-a.lon)*k/n},s=smp(q.lat,q.lon,t),hdg=bearing(a,b),v=boat(V,hdg,s,{motorBelow:o.motorBelow||3,motorUp:true});if(v.motor&&o.vu)o.vu.moteur=true;
       let sog=v.stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R),motor=v.motor,stw=v.stw;
       if(sog<0.45*V){stw=0.75*V;motor=true;sog=Math.max(1,stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R))}
       t+=d/n/sog*3600000;path.push({...q,t,hdg,wd:s.wdir||0,stw,sog,tws:v.tws,twa:v.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor,chenal:true})}}
@@ -68693,6 +68935,7 @@ function rtTssBlocker(T,free){
   return(a,b,hdg)=>{
     const h=hdg!=null?hdg:bearing(a,b);
     const q=cadre([a,b],0),vu=B=>B[0]<=q[2]&&B[2]>=q[0]&&B[1]<=q[3]&&B[3]>=q[1];
+    if(!BL.some(vu)&&!BG.some(vu)&&!BZ.some(vu))return false;
     const L={lanes:T.lanes.filter((x,i)=>vu(BL[i])),lines:T.lines.filter((x,i)=>vu(BG[i])),zones:T.zones.filter((x,i)=>vu(BZ[i]))};
     if(!L.lanes.length&&!L.lines.length&&!L.zones.length)return false;
     for(const g of L.lines){if(rtCross(a,b,g.a,g.b)){const d=rtDiff(h,g.brg);if((d<70||d>110)&&!near(a)&&!near(b))return true}}
@@ -68738,7 +68981,8 @@ function rtMarkBlocker(Z,free){
   return(a,b)=>{
     const la0=Math.min(a.lat,b.lat)-0.006,la1=Math.max(a.lat,b.lat)+0.006,lo0=Math.min(a.lon,b.lon)-0.01,lo1=Math.max(a.lon,b.lon)+0.01;
     const C=[];
-    for(let i=Math.floor(la0*20);i<=Math.floor(la1*20);i++)for(let j=Math.floor(lo0*12);j<=Math.floor(lo1*12);j++)for(const z of cases.get(i+','+j)||[])if(z.lat>=la0&&z.lat<=la1&&z.lon>=lo0&&z.lon<=lo1)C.push(z);
+    for(let i=Math.floor(la0*20);i<=Math.floor(la1*20);i++)for(let j=Math.floor(lo0*12);j<=Math.floor(lo1*12);j++)for(const z of cases.get(i+','+j)||[]){if(!(z.lat>=la0&&z.lat<=la1&&z.lon>=lo0&&z.lon<=lo1))continue;   // distance du segment à la marque, dans le même plan que rtMarkHit
+      const c=Math.cos(z.lat*D2R)*60,ax=(a.lon-z.lon)*c,ay=(a.lat-z.lat)*60,dx=(b.lon-a.lon)*c,dy=(b.lat-a.lat)*60,u=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(ax+u*dx,ay+u*dy)<z.r+1e-6)C.push(z)}
     if(!C.length)return false;
     const n=Math.max(1,Math.ceil(hav(a,b)/0.04));
     for(let k=1;k<=n;k++){const t=k/n,p={lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t};if(C.some(z=>rtMarkHit(z,p))&&!near(p))return true}
@@ -68755,7 +68999,7 @@ function* routeLegG(A,B,t0,V,smp,o){
   const brg0=bearing(A,B), maxIt=Math.ceil(400/dt);
   let front=[{lat:A.lat,lon:A.lon,t:t0,p:null}], best=null, relaxed=0;
   /* positions déjà atteintes plus tôt : on n'y revient pas, sinon devant une côte ou un balisage le calcul tourne en rond et rend un tracé en zigzags */
-  const cell=Math.max(0.15,Math.min(1,V*dt*0.2)),kLo=Math.cos(A.lat*D2R),seen=new Set(),cle=p=>Math.floor(p.lat*60/cell)+','+Math.floor(p.lon*60*kLo/cell);
+  const cell=Math.max(0.15,Math.min(1,V*dt*0.2)),kLo=Math.cos(A.lat*D2R),seen=new Set(),cle=p=>(Math.floor(p.lat*60/cell)+1e5)*1e6+Math.floor(p.lon*60*kLo/cell)+5e5;
   seen.add(cle(A));
   for(let it=0;it<maxIt&&front.length&&!best;it++){
     const bins=new Map();
@@ -68765,18 +69009,19 @@ function* routeLegG(A,B,t0,V,smp,o){
       if(ok.length)items=ok;else relaxed++;
     }
     for(const{n,s}of items){
+      if(o.vu&&((s.tws||0)>o.vu.w||(s.hs||0)>o.vu.h))o.vu.limite=true;
       const dB=hav(n,B),toB=bearing(n,B);
       for(let k=0;k<=nHd;k++){
         const hdg=k<nHd?k*360/nHd:toB;
-        const b=boat(V,hdg,s,o);
+        const b=boat(V,hdg,s,o);if(b.motor&&o.vu)o.vu.moteur=true;
         const vx=b.stw*Math.sin(hdg*D2R)+(s.cu||0), vy=b.stw*Math.cos(hdg*D2R)+(s.cv||0);
         const sog=Math.hypot(vx,vy); if(sog<0.3)continue;
-        const info={hdg,wd:s.wdir||0,stw:b.stw,sog,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor};
+        const info=()=>({hdg,wd:s.wdir||0,stw:b.stw,sog,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor});
         if(k===nHd){
           const sp=vx*Math.sin(toB*D2R)+vy*Math.cos(toB*D2R);
-          if(sp>0.3&&dB<=sp*dt&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info,hdg:toB};continue}
+          if(sp>0.3&&dB<=sp*dt&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info(),hdg:toB};continue}
         }
-        const np={lat:n.lat+vy*dt/60,lon:n.lon+vx*dt/(60*Math.cos(n.lat*D2R)),t:n.t+dt*3600000,p:n,...info};
+        const np={lat:n.lat+vy*dt/60,lon:n.lon+vx*dt/(60*Math.cos(n.lat*D2R))};
         /* les essais rapides d'abord : la terre, le balisage et les rails (coûteux) ne sont vérifiés que pour un point qui serait retenu */
         if(seen.has(cle(np)))continue;
         const ang=((bearing(A,np)-brg0+540)%360)-180; if(Math.abs(ang)>100)continue;
@@ -68784,7 +69029,7 @@ function* routeLegG(A,B,t0,V,smp,o){
         if(c&&d<=c.d)continue;
         if(blk&&blk(n,np))continue;
         if(tss&&tss(n,np,hdg))continue;
-        np.d=d;bins.set(key,np);
+        np.t=n.t+dt*3600000;np.p=n;Object.assign(np,info());np.d=d;bins.set(key,np);
       }
     }
     front=[...bins.values()];
@@ -69599,12 +69844,23 @@ function rtMaskUi(){
   e.style.color=RTM.state==='none'||(RTM.state==='ok'&&RTM.land!=='wms')?'var(--warn)':'';
 }
 /* grille fine du trajet, lue dans les cartes NOROHE installées (environ 110 m, plus large pour les très longs trajets). null : aucune carte ne couvre le trajet. */
+const RTG={cle:''};
+/* la route passe-t-elle dans une zone que les cartes installées ne couvrent pas (ou à moins de 0,8 NM) ? Pendant le calcul, ces mailles sont supposées libres : si la meilleure route les évite, les connaître n'y changerait rien. */
+function rtHorsCarte(M,path){
+  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(hav(a,b)/M.cellNM));
+    for(let k=0;k<=n;k++){const x=Math.round((a.lat+(b.lat-a.lat)*k/n-M.bb.s)/M.dLa),y=Math.round((a.lon+(b.lon-a.lon)*k/n-M.bb.w)/M.dLo);
+      if(x>=0&&y>=0&&x<M.rows&&y<M.cols&&M.DI[x*M.cols+y]*M.cellNM<0.8)return true}}
+  return false;
+}
 async function rtGrilleFine(pts,coarse,prog){
   const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon),bb={s:Math.min(...la)-0.2,n:Math.max(...la)+0.2,w:Math.min(...lo)-0.35,e:Math.max(...lo)+0.35},k=Math.cos((bb.s+bb.n)/2*D2R);
   const dLa=Math.max(0.001,Math.sqrt((bb.n-bb.s)*(bb.e-bb.w)*k/1800000)),dLo=dLa/k,rows=Math.floor((bb.n-bb.s)/dLa)+1,cols=Math.floor((bb.e-bb.w)/dLo)+1;
   bb.n=bb.s+(rows-1)*dLa;bb.e=bb.w+(cols-1)*dLo;
-  const T={bb,rows,cols,dLa,dLo,cellNM:dLa*60,v:new Float32Array(rows*cols).fill(NaN),land:new Uint8Array(rows*cols).fill(255)};
-  try{if(!await MBT.sondesIn(T,()=>prog&&prog(tr('Lecture des fonds de tes cartes…'))))return null}catch(e){try{rlog('routage','fonds des cartes : '+e.message)}catch(x){}return null}
+  const T={bb,rows,cols,dLa,dLo,cellNM:dLa*60,v:new Float32Array(rows*cols).fill(NaN),land:new Uint8Array(rows*cols).fill(255),cou:new Uint8Array(rows*cols)};
+  const cleT=[bb.s,bb.n,bb.w,bb.e].join()+'|'+MBT.sign();
+  if(RTG.cle===cleT){T.v=RTG.v;T.land=RTG.land;T.cou=RTG.cou}
+  else try{if(!await MBT.sondesIn(T,()=>prog&&prog(tr('Lecture des fonds de tes cartes…'))))return null;Object.assign(RTG,{cle:cleT,v:T.v,land:T.land,cou:T.cou})}catch(e){try{rlog('routage','fonds des cartes : '+e.message)}catch(x){}return null}
+  if(coarse){T.v=T.v.slice();T.land=T.land.slice()}
   let lu=0;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const q=i*cols+j;if(T.v[q]===T.v[q]||T.land[q]===1){lu++;continue}
     if(!coarse)continue;const a=Math.round((bb.s+i*dLa-coarse.bb.s)/coarse.dLa),c=Math.round((bb.w+j*dLo-coarse.bb.w)/coarse.dLo);
     if(a>=0&&c>=0&&a<coarse.rows&&c<coarse.cols){T.v[q]=coarse.v[a*coarse.cols+c];if(coarse.land)T.land[q]=coarse.land[a*coarse.cols+c]}}
@@ -69621,7 +69877,8 @@ async function rtGetMask(pts,prog){
 /* Rails : lus dans OpenStreetMap / OpenSeaMap pour la zone du trajet, gardés sur l'appareil. null = non vérifiables (hors ligne, service indisponible). */
 const rtEolienne=t=>!!t&&(t['generator:source']==='wind'||/wind/.test(t['seamark:platform:category']||'')||t['seamark:landmark:category']==='windmotor');
 // objet d'une carte NOROHE -> même forme que la réponse du service (rails, marques, éoliennes)
-function rtObjet(o){
+function rtObjet(o){return o._r!==undefined?o._r:o._r=rtObjetLu(o)}
+function rtObjetLu(o){
   let t={};try{t=JSON.parse(o.tags)}catch(e){}
   if(rtEolienne(t))return{y:'m',m:'wind',p:[[o.lat,o.lon]]};
   const y=t['seamark:type']||o.type||'';
@@ -69631,12 +69888,12 @@ function rtObjet(o){
   const c=t['seamark:'+y+':category']||'',m=/isolated/.test(y)?'danger':/cardinal/.test(y)?c:c==='port'?'port':c==='starboard'?'stbd':'';
   return/^(port|stbd|north|south|east|west|danger)$/.test(m)?{y:'m',m,n:t['seamark:name']||t.name||'',p:[[o.lat,o.lon]]}:null;
 }
-async function rtGetTss(pts,prog){
+async function rtGetTss(pts,prog,seul){
   const offT=!rtSur('rtTss'),offM=!rtSur('rtMarks');
   const bb=bboxOf(pts),key=[bb.s,bb.w,bb.n,bb.e].map(x=>x.toFixed(2)).join(',');
   let C={};try{C=JSON.parse(localStorage.getItem('rtTss3')||'{}')}catch(e){}
   let F=C[key]&&NOW()-C[key].at<30*864e5?C[key].F:null;
-  if(!F){prog&&prog(tr('Rails de navigation…'));
+  if(!F&&!seul){prog&&prog(tr('Rails de navigation…'));
     try{const j=await ovRace(`[out:json][timeout:20];(way["seamark:type"~"^separation_(lane|zone|line)$"](${key});node["seamark:type"~"^(buoy|beacon)_(lateral|cardinal|isolated_danger)$"](${key});node["generator:source"="wind"](${key}););out tags geom;`,[],{each:12000,total:20000});
       F=(j.elements||[]).map(e=>{if(e.type==='node'&&rtEolienne(e.tags))return{y:'m',m:'wind',p:[[+e.lat.toFixed(5),+e.lon.toFixed(5)]]};if(e.type==='node'){const t=e.tags||{},y=t['seamark:type']||'',c=t['seamark:'+y+':category']||'';const m=/isolated/.test(y)?'danger':/cardinal/.test(y)?c:c==='port'?'port':c==='starboard'?'stbd':'';return/^(port|stbd|north|south|east|west|danger)$/.test(m)?{y:'m',m,p:[[+e.lat.toFixed(5),+e.lon.toFixed(5)]]}:null}
         if(!e.geometry||e.geometry.length<2)return null;const P=e.geometry.map(g=>[+g.lat.toFixed(5),+g.lon.toFixed(5)]),z=P[0],w=P[P.length-1];return{y:e.tags['seamark:type'].slice(11),p:P,c:z[0]===w[0]&&z[1]===w[1]?1:0}}).filter(Boolean);
@@ -69645,8 +69902,8 @@ async function rtGetTss(pts,prog){
   // objets des cartes NOROHE installées : les éoliennes toujours ; rails et balisage quand le service n'a pas répondu
   let K=[];try{K=(await MBT.objectsIn(bb)).map(rtObjet).filter(Boolean)}catch(e){}
   const service=!!F;F=service?F.concat(K.filter(f=>f.m==='wind')):K;
-  if(!F.length&&!service)return{T:null,Z:null,off:offT,offM};
-  return{off:offT,offM,service,
+  if(!F.length&&!service&&!seul)return{T:null,Z:null,off:offT,offM};
+  return{off:offT,offM,service:!service&&seul?'cartes':service,
     W:rtMarkZones(F.filter(f=>f.m==='wind').map(f=>({type:'wind',lat:f.p[0][0],lon:f.p[0][1]}))),   // appliqué à part : jamais abandonné avec le balisage
     T:offT?null:rtTssBuild(F.filter(f=>f.y!=='m').map(f=>({type:f.y,closed:!!f.c,pts:f.p.map(q=>({lat:q[0],lon:q[1]}))}))),
     Z:offM?null:rtMarkZones(F.filter(f=>f.y==='m'&&f.m!=='wind').map(f=>({type:f.m,lat:f.p[0][0],lon:f.p[0][1]})))};
@@ -69666,7 +69923,7 @@ function rtCalcUi(){const e=$('#rCalc');if(e)e.value=STRATS.some(x=>x.id===cfg.r
 /* source des prévisions : le même réglage que dans Réglages ; proposé ici dès qu'une clé Windy permet de choisir */
 function rtSrcUi(){const f=$('#rSrcF');if(!f)return;f.classList.toggle('hide',!cfg.kPoint);$('#rSrc').value=WXSRC.prov()}
 async function computePlan(force){
-  const st={set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v;const e=$('#rtBusyTx');if(e)e.textContent=tr(v)}};
+  const st={get textContent(){return $('#rStat').textContent},set textContent(v){$('#rStat').textContent=v;$('#wpStat').textContent=v;const e=$('#rtBusyTx');if(e)e.textContent=tr(v)}};
   const A=parseLL($('#rA').value),B=parseLL($('#rB').value);
   if(!A||!B){st.textContent='Renseigne départ et arrivée en degrés décimaux (ex : 47.52, -3.05).';return}
   const vias=$('#rV').value.split('\n').map(s=>s.trim()).filter(Boolean).map(parseLL);
@@ -69681,6 +69938,7 @@ async function computePlan(force){
   $('#rGo').disabled=$('#rUpd').disabled=$('#wpGo').disabled=true;
   rtBusy(true);
   try{
+    const seulOk=rtSur('rtAvoid')&&rtSur('avoidLand')&&MBT.sign()!=='',avance=seulOk?rtGrilleFine(pts,null).catch(()=>null):null;   // les cartes se lisent pendant que la météo se télécharge
     if(wxM==='demo'){smp=demoSampler;setRouteMeteo({smp,bb:null,wave:true,cur:true,t0,horizon:Infinity});common.push('Météo de démonstration (données fictives) : ne pas utiliser pour naviguer.')}
     else{
       if(!wxSrcReady())throw new Error(WX_NOSRC);
@@ -69689,19 +69947,26 @@ async function computePlan(force){
       if(!L||NOW()-L.at>3600000){L=await loadAll(bb,wxM,wave,cur2,m=>{st.textContent=m});L.at=NOW();gridCache[key]=L}
       smp=makeSampler(L);horizon=L.horizon;common.push(...L.warns);setRouteMeteo({smp,bb:{...bb},wave:!!L.wave,cur:!!L.cur,t0,horizon:L.horizon,meta:L.meta,at:L.at});srcNote=wxsrcNote(L.meta,L);
     }
-    let blocked=null,depthNote='';
-    const MK=await rtGetMask(pts,m=>{st.textContent=m});blocked=MK.blocked;
+    /* Premier essai avec les seules cartes installées, sans attendre Internet. Dès que le calcul touche une maille qu'elles ne renseignent pas, il est repris avec les services en ligne : même route qu'avant dans les deux cas. */
+    let depthNote,MK,routes;const deja=common.length;
+    st.textContent=seulOk?tr('Lecture des fonds de tes cartes…'):st.textContent;await avance;
+    for(let seul=seulOk;;seul=false){
+    depthNote='';common.length=deja;let blocked=null,MF=null;const touche=()=>seul&&MF&&MF.touche;
+    MK=seul?{G:null,blocked:null,thr:rtThr(),on:true}:await rtGetMask(pts,m=>{st.textContent=m});blocked=MK.blocked;
     let FIN=null;
     if(MK.on&&rtSur('avoidLand')){const T=await rtGrilleFine(pts,MK.G,m=>{st.textContent=m});
+      if(!T&&seul)continue;
       if(T){st.textContent=tr('Recherche des chenaux…');await new Promise(r=>setTimeout(r,30));
-        const M=rtMaskBuild(T,{avoidLand:true,minDepth:MK.thr}),E=rtEcart(M),guide=[];
+        const M=rtMaskBuild(T,{avoidLand:true,minDepth:MK.thr}),E=rtEcart(M),guide=[];M.D=E;
+        if(seul){const inc=new Uint8Array(T.v.length);for(let q=0;q<inc.length;q++)if(!T.cou[q]&&T.v[q]!==T.v[q]&&T.land[q]!==1)inc[q]=1;MF=M;M.inc=inc;M.DI=rtEcart({rows:M.rows,cols:M.cols,bad:inc})}
         let W=null;try{const K=(await MBT.objectsIn(T.bb)).map(rtObjet).filter(f=>f&&f.y==='m'),pos=f=>({lat:f.p[0][0],lon:f.p[0][1],type:f.m,nom:f.n}),bal=rtSur('rtMarks');
           const L=bal?K.filter(f=>f.m==='port'||f.m==='stbd').map(pos):[];
           W=rtAttrait(M,rtChenaux(L),rtMarkZones(K.filter(f=>bal||f.m==='wind').map(pos)),pts)}catch(e){try{rlog('routage','balisage des cartes : '+e.message)}catch(x){}}
-        const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0)};
+        const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0),off:0.8/M.cellNM+1,D:E}
         for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i],W);
           if(!c){const msg='Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).';st.textContent=msg;rtEchec(msg);return}
-          guide.push(rtSections(M,E,c,pts[i-1],pts[i],W));await new Promise(r=>setTimeout(r,0))}
+          guide.push(rtSections(M,E,c,pts[i-1],pts[i],W));if(touche())break;await new Promise(r=>setTimeout(r,0))}
+        if(touche())continue;
         FIN={G:T,guide,M2,blocked:rtMaskBlocker(M,pts,0.2)};FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo)}}
     if(FIN){blocked=FIN.blocked;if(!MK.G){RTM.state='ok';RTM.cell=FIN.G.cellNM;RTM.thr=MK.thr;RTM.land='wms';rtMaskUi()}}
     if(!FIN&&MK.G){const coupe=rtReach(rtMaskBuild(MK.G,{avoidLand:rtSur('avoidLand'),minDepth:MK.thr}),pts);
@@ -69712,7 +69977,7 @@ async function computePlan(force){
     if(MK.G)depthNote=`Terres ${rtSur('avoidLand')?'évitées':'non évitées'} et fonds < ${MK.thr.toFixed(1)} m (tirant d'eau + marge) évités (EMODnet, maille ≈ ${MK.G.cellNM.toFixed(1)} NM${MK.G.fail?`, ${MK.G.fail} requêtes manquantes`:''}). Maille grossière, marée non prise en compte : ajoute des points « Via » près des côtes.`;
     else if(MK.on&&!FIN)common.push("Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.");
     if(FIN)depthNote=`Fonds lus dans tes cartes (maille ≈ ${Math.round(FIN.G.cellNM*1852)} m) : fonds < ${MK.thr.toFixed(1)} m évités, chenaux balisés suivis près du départ, des étapes et de l’arrivée (moteur si le vent ne permet pas). Marée non prise en compte, écluses et ponts non gérés : contrôle le tracé avec les bouées et la carte officielle.`;
-    const RS=await rtGetTss(pts,m=>{st.textContent=m}),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
+    const RS=await rtGetTss(pts,m=>{st.textContent=m},seul),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
     if(RS.off)common.push('Règles des rails désactivées : vérifie toi-même les traversées.');
     else if(!RS.T)common.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
     const eol=RS.W&&RS.W.length?rtMarkBlocker(RS.W,pts):null;
@@ -69721,22 +69986,28 @@ async function computePlan(force){
     const nu=blocked,plus=(c,f)=>f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt,coarse:c&&c.coarse}):c,blk0=plus(nu,mkD);
     if(RS.offM)common.push('Respect du balisage désactivé : vérifie de quel côté passer chaque marque.');
     else if(!RS.Z)common.push('Balisage non vérifié (hors ligne ou service indisponible) : contrôle la carte officielle.');
+    else if(RS.service==='cartes')common.push('Rails et balisage lus dans tes cartes installées : contrôle la carte officielle.');
     else if(RS.service===false)common.push('Service en ligne indisponible : rails et balisage vérifiés avec les seuls objets des cartes installées, contrôle la carte officielle.');
     else if(mk)common.push('Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.');
     const avec=c=>mk?Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt}):c,both=avec(blk0),gros=blk0&&blk0.coarse&&(eol?Object.assign((a,b)=>blk0.coarse(a,b)||eol(a,b),{depthAt:blk0.coarse.depthAt}):blk0.coarse);
     if(MK.G&&rtSur('avoidLand')&&!gros)common.push(tr('Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.'));
     const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}].filter(d=>rtCalcQ()==='all'||d.id===rtCalcQ());
-    const routes=[];
+    routes=[];
     /* avancement : un tiers par stratégie ; il ne recule pas quand un calcul est repris avec une règle de moins */
     let pct=0;const essais=[0,0,0];
     const calc=async(i,o)=>{if(++essais[i]>1)st.textContent='Pas de passage avec toutes les règles : nouvel essai…';const g=FIN?routeGuideG(pts,t0,V,smp,o,FIN.guide,FIN.M2):routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
       while(!(r=g.next()).done){pct=Math.max(pct,Math.min(99,Math.floor((i+r.value)/defs.length*100)));
         if(performance.now()-vu>80){rtPct(pct);await new Promise(z=>setTimeout(z,0));vu=performance.now()}}
       return r.value};
+    let ref=null;   // Rapide déjà calculé : si aucune limite de vent ou de mer n'a été rencontrée, Confort est la même route ; si le moteur n'a jamais servi, Voilier aussi
     for(const[i,d]of defs.entries()){
       rtPct(pct=Math.max(pct,Math.floor(i/defs.length*100)));
       st.textContent=`Calcul du routage « ${d.name} »…`;await new Promise(r=>setTimeout(r,30));
-      let res=await calc(i,d.o),w=[];
+      const vu={w:maxW,h:maxH};let res,w=[];
+      if(ref&&(d.id==='comfort'?!ref.vu.limite:d.id==='sail'&&!ref.vu.moteur)){res={...ref.res};pct=Math.floor((i+1)/defs.length*100)}
+      else{res=await calc(i,{...d.o,vu});if(d.id==='fast'&&!res.error)ref={res,vu}}
+      if(seul&&FIN&&!res.error&&rtHorsCarte(MF,res.path))MF.touche=true;
+      if(touche()||seul&&res.error)break;
       if(res.error&&gros){res=await calc(i,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
       if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
       if(res.error&&mk){res=await calc(i,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
@@ -69754,13 +70025,14 @@ async function computePlan(force){
         stats:{dist:res.dist,hours:res.hours,avg:res.avg,motorH:res.motorH,maxW:res.maxW,maxHs:res.maxHs,maxSw:res.maxSw,direct:res.direct,cruise:V,end:res.path[res.path.length-1].t},
         route:res.path.map(n=>({la:+n.lat.toFixed(4),lo:+n.lon.toFixed(4),t:n.t,h:Math.round(n.hdg||0),w:n.stw||0,g:n.sog||0,ws:n.tws||0,wa:n.twa||0,hs:n.hs||0,sh:n.sh||0,cu:n.cu||0,cv:n.cv||0,m:n.motor?1:0,wd:Math.round(n.wd||0)}))});
     }
+    if(!seul||!touche()&&routes.length===defs.length)break}
     if(!routes.some(r=>r.route)){st.textContent=routes[0].error;rtEchec(routes[0].error);return}
     if(srcNote)common.unshift(srcNote);
     common.unshift(USER_POLAR&&POLAR_ON?`Polaire « ${USER_POLAR.name} » à ${Math.round(POLAR_PERF*100)} %.`:USER_POLAR?'Polaire importée désactivée (Réglages) : polaire générique utilisée.':'Polaire générique (importe celle de ton bateau pour un routage plus fiable).');
     common.push(depthNote||(MK.on?'Le routage ignore ici la terre et les hauts-fonds : vérifie le tracé sur la carte officielle.':'Évitement désactivé : le routage ignore la terre et les hauts-fonds, vérifie le tracé sur la carte officielle.'));
     plan={at:NOW(),form:{A:$('#rA').value,B:$('#rB').value,V:$('#rV').value,wx:wxM,wave,cur:cur2,motor,motorUp,maxW,maxH,t0},src:srcNote,warns:common,routes,sel:Math.max(0,routes.findIndex(r=>r.route))};
     localStorage.setItem('plan',JSON.stringify(plan));
-    st.textContent=defs.length>1?'3 routages calculés.':'Routage calculé.';try{rtAfterPlan()}catch(e){}renderPlan();drawPlanOnWindy();FX.key='';updFxLbl();if(RW.open){if(RW.mode!=='here')RW.mode='route';rwBuild()}
+    st.textContent=plan.routes.length>1?'3 routages calculés.':'Routage calculé.';try{rtAfterPlan()}catch(e){}renderPlan();drawPlanOnWindy();FX.key='';updFxLbl();if(RW.open){if(RW.mode!=='here')RW.mode='route';rwBuild()}
   }catch(e){st.textContent='Erreur météo : '+e.message;rtEchec('Erreur météo : '+e.message)}
   finally{$('#rGo').disabled=$('#rUpd').disabled=false;$('#wpGo').disabled=WP.length<2;rtBusy(false)}
 }
@@ -84433,7 +84705,7 @@ const VHF=(()=>{
     const L=[];
     if(posFresh()){L.push({c:'lab',p:[label||x('pos',l)]});L.push({c:'big',p:[posTxt(D.lat,D.lon)],sp:posSp(D.lat,D.lon,l)});L.push({c:'txt',p:['UTC '+utc(T.lat)],sp:'UTC '+digits(utc(T.lat).replace(':',''),l)})}
     else{L.push({c:'lab',p:[label||x('pos',l)]});L.push({c:'big',p:[x('posUnk',l)]});
-      L.push({c:'txt',p:[x('brg',l)+' ',ST.rb?ST.rb+'°':H('rb',l),' · ',x('dst',l)+' ',ST.rd?ST.rd+' '+x('mi',l):H('rd',l),' · ',x('frm',l)+' ',ST.rf?ST.rf.toUpperCase():H('rf',l)]})}
+      L.push({c:'txt',p:[x('brg',l)+' ',ST.rb?ST.rb+'°':H('rb',l),' · ',x('dst',l)+' ',ST.rd?ST.rd+' '+x('mi',l):H('rd',l),' · ',x('frm',l)+' ',ST.rf?vhfTrad(ST.rf,l,0,1):H('rf',l)]})}
     return L}
   const holeName=l=>val('name')?val('name').toLocaleUpperCase():H('name',l);
   const callTok=l=>val('call')?val('call').toUpperCase():H('call',l);
@@ -84490,22 +84762,55 @@ acier|steel|staal|Stahl|acero
 aluminium|aluminium|aluminium|Aluminium|aluminio
 parachute/fusées parachute/fusée parachute|parachute rockets/parachute|parachutevuurpijlen/parachute|Fallschirmraketen/Fallschirm|bengalas con paracaídas/paracaídas
 à main/feux à main/feu à main|hand flares/hand flare/hand-held|handstakellichten/handfakkels|Handfackeln/Handfackel|bengalas de mano/bengala de mano
+incendie/feu à bord|fire|brand|Feuer/Brand|incendio
+voie d'eau/voie d’eau|taking on water/leak|waterinbraak/lek|Wassereinbruch/Leck|vía de agua
+échoué/échouement|aground|aan de grond|auf Grund|varado
+démâté/démâtage|dismasted|ontmast|entmastet|desarbolado
+panne moteur/panne de moteur|engine failure|motorstoring/motorpech|Motorausfall/Maschinenschaden|avería de motor
+blessé/un blessé|injured person|gewonde|Verletzter|herido
+blessés|injured persons|gewonden|Verletzte|heridos
+malade|sick person|zieke|Kranker|enfermo
+homme à la mer|man overboard|man overboord|Mann über Bord|hombre al agua
+collision/abordage|collision|aanvaring|Kollision|abordaje/colisión
+assistance immédiate|immediate assistance|directe hulp|sofortige Hilfe|asistencia inmediata
+assistance médicale|medical assistance|medische hulp|medizinische Hilfe|asistencia médica
+assistance|assistance|hulp|Hilfe|asistencia
+remorquage/remorque|towing/tow|sleephulp|Schlepphilfe|remolque
+pompe/pompes|pumps/pump|pompen/pomp|Pumpen/Pumpe|bombas/bomba
+conteneur/container|container|container|Container|contenedor
+tronc d'arbre/tronc d’arbre/tronc|tree trunk|boomstam|Baumstamm|tronco
+filet de pêche/filet|fishing net|visnet|Fischernetz|red de pesca/red
+épave|wreck|wrak|Wrack|pecio/naufragio
+bouée|buoy|boei/ton|Tonne/Boje|boya
+objet|object|voorwerp|Gegenstand|objeto
+à la dérive/dérivant|adrift|op drift|treibend|a la deriva
+éteint/éteinte|unlit|gedoofd|erloschen|apagado/apagada
+phare|lighthouse|vuurtoren|Leuchtturm|faro
+port|harbour|haven|Hafen|puerto
+jetée|pier|pier|Mole|muelle
+île|island|eiland|Insel|isla
 fumigène/fumigènes|smoke signals/smoke|rooksignalen/rook|Rauchsignale/Rauch|señales fumígenas/humo`,VMX=`et/&|and|en|und|y
 avec|with|met|mit|con
 sans|without|zonder|ohne|sin`;
-  const VMOTS=(()=>{const m=new Map(),add=(t,k)=>t.split('\n').forEach(li=>{const f=li.split('|').map(c=>c.split('/'));f.forEach(c=>c.forEach(w=>{const q=w.toLowerCase();if(!m.has(q))m.set(q,{k,f})}))});add(VMC,'c');add(VMN,'n');add(VMX,'x');return m})();
+  const VMOTS=(()=>{const m=new Map();for(const o of[V.nat,V.as,V.hz])for(const k in o){const[a,b,c,d,e]=o[k],f=[a,b,c,d,e].map(v=>[v]);f.forEach(c2=>m.set(c2[0].toLowerCase(),{k:'n',f}))}const add=(t,k)=>t.split('\n').forEach(li=>{const f=li.split('|').map(c=>c.split('/'));f.forEach(c=>c.forEach(w=>{const q=w.toLowerCase();if(!m.has(q))m.set(q,{k,f})}))});add(VMC,'c');add(VMN,'n');add(VMX,'x');return m})();
   let vhfInconnus=new Set();
-  const vhfTrad=(txt,l)=>{const li=VLG.indexOf(l);if(li<0)return txt.toUpperCase();
-    return txt.split(/\s*[,;]\s*/).filter(Boolean).map(seg=>{const w=seg.trim().split(/\s+/),O=[];
-      for(let i=0;i<w.length;){let n=Math.min(4,w.length-i),e=null;for(;n>0;n--){e=VMOTS.get(w.slice(i,i+n).join(' ').toLowerCase());if(e)break}
-        if(e){O.push({k:e.k,t:e.f[li][0]});i+=n}
+  const VFEM={fr:{blanc:'blanche',bleu:'bleue',vert:'verte',noir:'noire',gris:'grise',brun:'brune',violet:'violette','échoué':'échouée'},es:{blanco:'blanca',rojo:'roja',negro:'negra',amarillo:'amarilla',morado:'morada'}},
+    VNF={fr:/^(bande|capote|housse|grand-voile|voile|coque|ligne|annexe|éolienne|bouée|pompe)/i,es:/^(franja|capota|funda|mayor|génova|velas|cubierta|cabina|línea|bandera|boya|red)/i};
+  /* fem : la couleur qui suit s'accorde avec un nom féminin (coque, cubierta…) ; muet : un nom propre est normal ici, rien à signaler */
+  const vhfTrad=(txt,l,fem,muet)=>{const li=VLG.indexOf(l);txt=String(txt);if(li<0)return txt.toUpperCase();let deja=true;
+    const out=txt.split(/\s*[,;]\s*/).filter(Boolean).map(seg=>{const w=seg.trim().split(/\s+/),O=[];let g=!!fem;
+      for(let i=0;i<w.length;){let n=Math.min(6,w.length-i),e=null,q='';for(;n>0;n--){q=w.slice(i,i+n).join(' ').toLowerCase();e=VMOTS.get(q);if(e)break}
+        if(e){if(!e.f[li].some(v=>v.toLowerCase()===q))deja=false;O.push({k:e.k,t:e.f[li][0]});i+=n}
         else{const q=w[i];if(/^(de|du|la|le|les|l'|à|a|the|der|die|das|den|het|van|of|el|los|las|del)$/i.test(q)){i++;continue}   // petits mots : inutiles à la radio
-          if(!/^[\d.,°×x+-]+$/.test(q))vhfInconnus.add(q);O.push({k:/^[\d.,]+$/.test(q)?'d':'?',t:q});i++}}
+          if(!/^[\d.,°×x+-]+$/.test(q)){deja=false;if(!muet)vhfInconnus.add(q)}O.push({k:/^[\d.,]+$/.test(q)?'d':'?',t:q});i++}}
       if(l==='en')for(let i=0;i<O.length-1;i++)if(O[i].k==='n'&&O[i+1].k==='c'){const t=O[i];O[i]=O[i+1];O[i+1]=t}   // l'anglais dit la couleur avant l'objet
-      return O.map(o=>o.t).join(' ')}).join(', ').toLocaleUpperCase(l)};
+      if(l!=='en'&&O[0]&&O[0].k==='c')for(let i=0;i<O.length-1;i++)if(O[i].k==='c'&&O[i+1].k==='n'){const t=O[i];O[i]=O[i+1];O[i+1]=t;i++}   // et les autres après
+      for(const o of O)if(o.k==='n')g=!!VNF[l]&&VNF[l].test(o.t);else if(o.k==='c'&&g&&VFEM[l]&&VFEM[l][o.t])o.t=VFEM[l][o.t];
+      return O.map(o=>o.t).join(' ')}).join(', ');
+    return(deja?txt:out).toLocaleUpperCase(l)};   // tout est déjà dans la bonne langue : on garde ce que l'utilisateur a écrit
   /* morceaux d'une ligne : valeurs connues, sinon étiquettes à remplir */
   const desc=l=>{const t=val('type'),d=[];
-    if(val('loa'))d.push(dec(val('loa'),l)+' '+x('m',l));if(val('hull'))d.push(x('hull',l)+' '+vhfTrad(val('hull'),l));if(val('deck'))d.push(x('deck',l)+' '+vhfTrad(val('deck'),l));if(val('marks'))d.push(vhfTrad(val('marks'),l));
+    if(val('loa'))d.push(dec(val('loa'),l)+' '+x('m',l));if(val('hull'))d.push(x('hull',l)+' '+vhfTrad(val('hull'),l,l==='fr'));if(val('deck'))d.push(x('deck',l)+' '+vhfTrad(val('deck'),l,l==='es'));if(val('marks'))d.push(vhfTrad(val('marks'),l));
     if(t!=='motor'&&t!=='sail'&&!d.length)return[H('d',l)];
     const p=[t==='motor'?x('motor',l):t==='sail'?x('sail',l):H('type',l)];d.forEach(v=>p.push(', ',v));return p};
   const gear=l=>{const g=[];if(+val('raft')>0)g.push(x('raft',l).replace('{n}',val('raft')));[['epirb','epirb'],['plb','plb'],['aismob','aismob']].forEach(([k,w])=>{const n=IDENT.bcCount(k);if(n>1)g.push(x(w+'N',l).replace('{n}',n));else if(n===1)g.push(x(w,l))});if(val('flares'))g.push(vhfTrad(val('flares'),l));return g};
@@ -84552,14 +84857,14 @@ sans|without|zonder|ohne|sin`;
     }else if(type==='securite'){
       S.push(asn(['Facultatif : appel ASN de sécurité « à tous les navires » depuis le menu de la radio (jamais la touche DISTRESS).','Puis la voix sur le canal 16.'],'Appel ASN de sécurité (facultatif)'));
       const L=[sig('SECURITE',3),{c:'sig',p:['ALL STATIONS ALL STATIONS ALL STATIONS']},{c:'sig',p:['THIS IS']},...ownId(l)];
-      L.push(...posLines(l));L.push({c:'lab',p:['']},{c:'sig',p:!V.hz[ST.hz]?[H('hz',l)]:ST.hz!=='haz3'?[x('hz',l,ST.hz)]:ST.hzx?[ST.hzx.toUpperCase()]:[x('hz',l,ST.hz)+' : ',H('hzx',l)]});if(ST.hz!=='haz3'&&ST.hzx)L.push({c:'txt',p:[ST.hzx]});
+      L.push(...posLines(l));L.push({c:'lab',p:['']},{c:'sig',p:!V.hz[ST.hz]?[H('hz',l)]:ST.hz!=='haz3'?[x('hz',l,ST.hz)]:ST.hzx?[vhfTrad(ST.hzx,l)]:[x('hz',l,ST.hz)+' : ',H('hzx',l)]});if(ST.hz!=='haz3'&&ST.hzx)L.push({c:'txt',p:[vhfTrad(ST.hzx,l)]});
       L.push({c:'sig',p:['OVER']});S.push({k:'step',title:'Message de sécurité (canal 16)',lines:L});
     }else if(type==='relay'){
       S.push({k:'asn',title:'Avant de relayer',items:['Relaie seulement une détresse que tu as ENTENDUE et qui n’a reçu aucune réponse, ou si le navire en détresse ne peut pas émettre.','Note le nom, la position, la nature et l’heure UTC de ce que tu as entendu : complète les champs ci-dessous.'],plain:1});
       const L=[sig('MAYDAY RELAY',3),{c:'sig',p:['ALL STATIONS ALL STATIONS ALL STATIONS']},{c:'sig',p:['THIS IS']},...ownId(l),{c:'sig',p:[x('rel1',l)]},
         {c:'txt',p:[x('rel2',l)+' ',ST.rT?ST.rT+' UTC':H('rT',l),' '+x('ch16',l)]},{c:'lab',p:['']},
         {c:'sig',p:['MAYDAY ',ST.rName?ST.rName.toUpperCase():H('rName',l)]},{c:'txt',p:[x('pos',l)+' ',ST.rPos?ST.rPos:H('rPos',l)]},
-        {c:'txt',p:[ST.rNat?ST.rNat.toUpperCase():H('rNat',l)]},{c:'txt',p:[ST.rAs?ST.rAs.toUpperCase():H('rAs',l)]},{c:'sig',p:['OVER']}];
+        {c:'txt',p:[ST.rNat?vhfTrad(ST.rNat,l):H('rNat',l)]},{c:'txt',p:[ST.rAs?vhfTrad(ST.rAs,l):H('rAs',l)]},{c:'sig',p:['OVER']}];
       S.push({k:'step',title:'Relais de détresse (canal 16)',lines:L});
     }else if(type==='cancel'){
       S.push(asn(['Si ta radio le permet, annule l’alerte ASN par ASN (voir son mode d’emploi). Dans tous les cas, annule aussi par la voix.','Écoute le canal 16 ensuite : réponds aux appels concernant cette alerte.'],'Annuler l’alerte ASN'));
@@ -84576,7 +84881,7 @@ sans|without|zonder|ohne|sin`;
           const n=persons();if(ST.req==='berth'){pp.push(', '+x('pob',l)+' ',n?String(n):H('n',l))}
           R.push({c:'txt',p:pp});
           if(ST.req==='berth'){R.push({c:'txt',p:[x('eta',l)+' ',ST.eta?ST.eta:H('eta',l),', ',ST.nights||H('nights',l),' '+x('nts',l)]})}}
-        else R.push({c:'txt',p:[x('int',l)+' ',ST.intent?ST.intent:H('intent',l)]});
+        else R.push({c:'txt',p:[x('int',l)+' ',ST.intent?vhfTrad(ST.intent,l):H('intent',l)]});
         R.push({c:'sig',p:['OVER']});S.push({k:'step',title:'Après la réponse (souvent sur un autre canal)',lines:R});
         S.push({k:'asn',title:'Rappel',items:['Appelle d’abord sur le canal indiqué pour le lieu (capitainerie, écluse, pont) ou sur le 16 s’il n’y en a pas : tu seras renvoyé sur un canal de travail.','Après trois appels sans réponse à deux minutes d’intervalle, arrête et réessaie plus tard (Rec. UIT-R M.1171).'],plain:1})}
       else{L.length=0;L.push({c:'sig',p:[st]},{c:'sig',p:['THIS IS']},{c:'big',p:[holeName(l),' ',holeName(l)],sp:spN()},{c:'sig',p:['RADIO CHECK']},{c:'sig',p:['OVER']});

@@ -16,6 +16,7 @@ import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.view.WindowManager;
 
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -70,6 +71,7 @@ public class BoatLinkPlugin extends Plugin {
         android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
+        i.putExtra(android.content.Intent.EXTRA_ALLOW_MULTIPLE, true);
         i.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         startActivityForResult(call, i, "mbtPicked");
     }
@@ -78,23 +80,109 @@ public class BoatLinkPlugin extends Plugin {
     private void mbtPicked(PluginCall call, ActivityResult result) {
         if (call == null) return;
         android.content.Intent data = result.getData();
-        android.net.Uri uri = data == null ? null : data.getData();
-        if (result.getResultCode() != android.app.Activity.RESULT_OK || uri == null) { call.resolve(new JSObject()); return; }
-        try {
-            getContext().getContentResolver().takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        } catch (SecurityException e) {
-            // fournisseur sans accès durable : la carte devra être ajoutée à nouveau après un redémarrage
+        java.util.ArrayList<android.net.Uri> l = new java.util.ArrayList<>();
+        if (result.getResultCode() == android.app.Activity.RESULT_OK && data != null) {
+            android.content.ClipData c = data.getClipData();   // plusieurs fichiers choisis d'un coup
+            if (c != null) for (int i = 0; i < c.getItemCount(); i++) { if (c.getItemAt(i).getUri() != null) l.add(c.getItemAt(i).getUri()); }
+            else if (data.getData() != null) l.add(data.getData());
         }
-        String name = uri.getLastPathSegment();
-        try (android.database.Cursor c = getContext().getContentResolver().query(uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (c != null && c.moveToFirst() && c.getString(0) != null) name = c.getString(0);
-        } catch (Exception e) {
-            // nom indisponible : on garde la fin de l'adresse
+        if (l.isEmpty()) { call.resolve(new JSObject()); return; }
+        JSArray files = new JSArray();
+        for (android.net.Uri uri : l) {
+            try {
+                getContext().getContentResolver().takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException e) {
+                // fournisseur sans accès durable : la carte devra être ajoutée à nouveau après un redémarrage
+            }
+            String name = uri.getLastPathSegment();
+            try (android.database.Cursor c = getContext().getContentResolver().query(uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (c != null && c.moveToFirst() && c.getString(0) != null) name = c.getString(0);
+            } catch (Exception e) {
+                // nom indisponible : on garde la fin de l'adresse
+            }
+            JSObject o = new JSObject();
+            o.put("id", uri.toString());
+            o.put("name", name);
+            files.put(o);
         }
-        JSObject o = new JSObject();
-        o.put("id", uri.toString());
-        o.put("name", name);
-        call.resolve(o);
+        JSObject r = new JSObject();
+        r.put("files", files);
+        call.resolve(r);
+    }
+
+    /* ----- téléchargement des cartes NOROHE : dans le dossier de l'appli, repris là où il s'était arrêté ----- */
+    private static final String MBT_SRC = "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/cartes-monde/";
+    private final ExecutorService mbtNet = Executors.newSingleThreadExecutor();
+    private final java.util.Set<String> mbtStop = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    private java.io.File mbtDir() {
+        java.io.File d = getContext().getExternalFilesDir("cartes");
+        if (d == null) d = new java.io.File(getContext().getFilesDir(), "cartes");
+        d.mkdirs();
+        return d;
+    }
+
+    @PluginMethod
+    public void mbtDownload(final PluginCall call) {
+        final String name = call.getString("name", "");
+        if (!name.matches("[a-z0-9_-]+\\.norohe\\.mbtiles")) { call.reject("nom refusé"); return; }
+        mbtStop.remove(name);
+        mbtNet.execute(() -> {
+            java.io.File part = new java.io.File(mbtDir(), name + ".part"), fin = new java.io.File(mbtDir(), name);
+            java.net.HttpURLConnection c = null;
+            try {
+                if (mbtStop.remove(name)) { call.reject("annulé"); return; }
+                long deja = part.exists() ? part.length() : 0;
+                c = (java.net.HttpURLConnection) new java.net.URL(MBT_SRC + name).openConnection();
+                c.setConnectTimeout(20000);
+                c.setReadTimeout(30000);
+                c.setRequestProperty("Accept-Encoding", "identity");
+                if (deja > 0) c.setRequestProperty("Range", "bytes=" + deja + "-");
+                int code = c.getResponseCode();
+                if (code == 416) { part.delete(); call.reject("reprise impossible, relance le téléchargement"); return; }
+                if (code != 200 && code != 206) { call.reject("HTTP " + code); return; }
+                if (code == 200) deja = 0;
+                long total = deja + c.getContentLengthLong();
+                if (total <= deja) total = 0;
+                if (total > 0 && mbtDir().getUsableSpace() < total - deja + 50L * 1048576) { call.reject("place insuffisante sur l'appareil"); return; }
+                long fait = deja, vu = 0;
+                try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream out = new java.io.FileOutputStream(part, deja > 0)) {
+                    byte[] b = new byte[131072];
+                    int n;
+                    while ((n = in.read(b)) > 0) {
+                        if (mbtStop.remove(name)) { call.reject("annulé"); return; }
+                        out.write(b, 0, n);
+                        fait += n;
+                        long t = System.currentTimeMillis();
+                        if (t - vu > 400) {
+                            vu = t;
+                            JSObject o = new JSObject();
+                            o.put("name", name);
+                            o.put("done", fait);
+                            o.put("total", total);
+                            notifyListeners("mbtProgress", o);
+                        }
+                    }
+                }
+                if (total > 0 && fait != total) { call.reject("téléchargement interrompu"); return; }
+                fin.delete();
+                if (!part.renameTo(fin)) { call.reject("écriture impossible"); return; }
+                JSObject o = new JSObject();
+                o.put("id", android.net.Uri.fromFile(fin).toString());
+                o.put("name", name);
+                call.resolve(o);
+            } catch (Exception e) {
+                call.reject("téléchargement interrompu");   // le début reste sur l'appareil : la reprise continue à cet endroit
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        });
+    }
+
+    @PluginMethod
+    public void mbtDownloadStop(PluginCall call) {
+        mbtStop.add(call.getString("name", ""));
+        call.resolve();
     }
 
     private java.nio.channels.FileChannel mbtChannel(String id) throws Exception {
@@ -148,7 +236,11 @@ public class BoatLinkPlugin extends Plugin {
             try {
                 android.os.ParcelFileDescriptor p = mbtOpen.remove(id);
                 if (p != null) p.close();
-                getContext().getContentResolver().releasePersistableUriPermission(android.net.Uri.parse(id), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                android.net.Uri u = android.net.Uri.parse(id);
+                if ("file".equals(u.getScheme())) {   // carte téléchargée par l'appli : le fichier part avec elle
+                    java.io.File f = new java.io.File(String.valueOf(u.getPath()));
+                    if (mbtDir().getCanonicalPath().equals(f.getCanonicalFile().getParent())) f.delete();
+                } else getContext().getContentResolver().releasePersistableUriPermission(u, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
             } catch (Exception e) {
                 // accès déjà retiré
             }

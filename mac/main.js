@@ -71,6 +71,8 @@ ipcMain.handle('mbt:pick', () => mbtiles().pick());
 ipcMain.handle('mbt:stat', (e, id) => mbtiles().stat(id));
 ipcMain.handle('mbt:read', (e, id, o, l) => mbtiles().read(id, o, l));
 ipcMain.handle('mbt:release', (e, id) => mbtiles().release(id));
+ipcMain.handle('mbt:download', (e, n) => mbtiles().download(n, p => { if (!e.sender.isDestroyed()) e.sender.send('mbt:progress', p); }));
+ipcMain.handle('mbt:stop', (e, n) => mbtiles().stop(n));
 ipcMain.handle('boat:awake', (e, on) => {
   if (on && blocker == null) blocker = powerSaveBlocker.start('prevent-display-sleep');
   if (!on && blocker != null) { powerSaveBlocker.stop(blocker); blocker = null; }
