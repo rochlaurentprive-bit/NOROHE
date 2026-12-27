@@ -63178,7 +63178,7 @@ async function mbtOpen(source){
     await db_.scan(ot.root,(r,id)=>{const o=db_.colsOf(ot,r,id);if(Number.isFinite(o.lat)&&Number.isFinite(o.lon))l.push({lat:o.lat,lon:o.lon,tags:String(o.tags||'{}'),geo:o.geometrie||null})});return l})().catch(e=>{objs=null;throw e}));
   /* cartes NOROHE « vecteur » : fonds recalculés à chaque zoom, objets dessinés directement sur la carte */
   const vec=meta.norohe_vecteur==='1',fonds=vec&&typeof DecompressionStream==='function'?NMAP.fonds(db_,meta):null;
-  return{oublie:()=>{objs=null},name:plain(meta.name),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,echantillon:fonds?fonds.echantillon:null,
+  return{oublie:()=>{objs=null},name:plain(meta.name),version:+meta.carte_version||0,vdate:/^\d{4}-\d\d-\d\d$/.test(meta.carte_date||'')?meta.carte_date:'',donnees:plain(meta.donnees||''),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,echantillon:fonds?fonds.echantillon:null,
     vector:vec&&!!objects&&!fonds,list:null,maille:fonds?JSON.parse(meta.grille).py:0,
     /* x, y au découpage habituel du web (y vers le sud) ; MBTiles compte les lignes depuis le sud (TMS) */
     async tile(z,x,y,veut){if(fonds&&z>=10)return fonds.rendu(z,x,y,veut);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y,veut):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
@@ -63724,10 +63724,10 @@ const MBT=(()=>{
   async function addPack(source,parts,entry,keep){
     const maps=[];for(const p of parts)maps.push(await mbtOpen(slice(source,p)));   // tout est vérifié avant d'enregistrer
     const pname=String(entry.file||'').replace(/(\.norohe)?\.mbtiles$/i,'');
-    for(const x of list.filter(x=>x.pack&&x.pname===pname&&x.psize===source.size))await remove(x.key,true,entry.id);
+    for(const x of list.filter(x=>x.pack&&x.pname===pname))await remove(x.key,true,entry.id);
     const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),base={key:id,...entry};
     if(keep)await keep(base);
-    maps.forEach((map,i)=>{const e={...base,key:id+'-'+i,src:id,pack:id,pname,psize:source.size,part:parts[i],name:map.name||pname,size:map.size,bounds:map.bounds,minz:map.minz,maxz:map.maxz,attribution:map.attribution,visible:true};
+    maps.forEach((map,i)=>{const e={...base,key:id+'-'+i,src:id,pack:id,pname,psize:source.size,part:parts[i],name:map.name||pname,size:map.size,bounds:map.bounds,minz:map.minz,maxz:map.maxz,attribution:map.attribution,version:map.version,vdate:map.vdate,donnees:map.donnees,visible:true};
       list.push(e);open.set(e.key,{map,err:'',p:Promise.resolve()})});
     save();norohe(true);ui();scheduleDraw()}
   async function add(source,entry,keep){
@@ -63735,7 +63735,7 @@ const MBT=(()=>{
     const map=await mbtOpen(source);   // refus (vectoriel, fichier abîmé…) avant d'enregistrer quoi que ce soit
     const same=list.find(x=>x.name===(map.name||entry.file)&&x.size===map.size);
     if(same)await remove(same.key,true,entry.id);
-    const e={key:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...entry,name:map.name||entry.file,size:map.size,bounds:map.bounds,minz:map.minz,maxz:map.maxz,attribution:map.attribution,visible:true};
+    const e={key:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...entry,name:map.name||entry.file,size:map.size,bounds:map.bounds,minz:map.minz,maxz:map.maxz,attribution:map.attribution,version:map.version,vdate:map.vdate,donnees:map.donnees,visible:true};
     if(keep)await keep(e);
     list.push(e);save();open.set(e.key,{map,err:'',p:Promise.resolve()});if(isNorohe(e))norohe(true);ui();scheduleDraw();return e}
   async function addFile(f,handle){
@@ -63974,7 +63974,7 @@ const MBT=(()=>{
   function ui(){
     const L=$('#mbtList');if(!L)return;
     L.innerHTML=groups().map(g=>{const e=g[0],bad=g.map(x=>open.get(x.key)).find(o=>o&&!o.map&&o.err),err=bad&&bad.err||absents.get(srcKey(e));
-      return `<div class="mbtRow" data-k="${e.key}"><label class="ckrow"><input type="checkbox" class="mbtVis"${e.visible?' checked':''} style="width:auto" aria-label="${esc(tr('Afficher sur la carte'))}"> <b data-notr>${esc(e.pack?'NOROHE '+e.pname.replace('_',' · '):e.name)}</b></label>
+      return `<div class="mbtRow" data-k="${e.key}"><label class="ckrow"><input type="checkbox" class="mbtVis"${e.visible?' checked':''} style="width:auto" aria-label="${esc(tr('Afficher sur la carte'))}"> <b data-notr>${esc(e.pack?'NOROHE '+e.pname.replace('_',' · '):e.name)}${e.version?` · v${e.version} · ${esc(e.vdate.split('-').reverse().join('/'))}`:''}</b></label>${e.donnees?`<div class="mut" data-notr style="font-size:12.5px">${esc(e.donnees)}</div>`:''}
       <div class="mut" data-notr>${esc(zone(e.bounds))} · zoom ${Math.min(...g.map(x=>x.minz))}–${Math.max(...g.map(x=>x.maxz))} · ${sizeTxt(e.psize||e.size)}</div>${err||e.kind==='session'?`<div class="mbtWarn">${esc(tr(e.kind==='session'&&!files.has(srcKey(e))?'Ce navigateur ne garde pas un si gros fichier : ajoute-le à nouveau.':e.kind==='session'?'Gardée jusqu’à la fermeture de l’appli : ce navigateur ne garde pas un si gros fichier.':err||''))}</div>`:''}
       <div class="row">${err&&e.kind==='handle'?`<button type="button" class="b sec mbtAgain">${esc(tr('Autoriser à nouveau'))}</button>`:''}<button type="button" class="b sec mbtGo">${esc(tr('Voir sur la carte'))}</button><button type="button" class="b sec mbtDel">${esc(tr('Supprimer'))}</button></div></div>`}).join('')||`<div class="mut">${esc(tr('Aucune carte ajoutée.'))}</div>`;
     $('#mbtModeRow').classList.toggle('hide',!list.length);
@@ -64636,7 +64636,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.9-c';
+const APP_VERSION='4.1',APP_BUILD='41.9-d';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
