@@ -1,0 +1,22 @@
+name: Sonde fonds Rotterdam (RWS 1 m)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/sonde-rotterdam.yml']
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin >/dev/null; mkdir d; export GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif
+          ok=0
+          for f in bodemhoogte_1mtr_historie/bodemhoogte_1mtr_202605 bodemhoogte_1mtr_historie/bodemhoogte_1mtr_202601 bodemhoogte_1mtr_historie/bodemhoogte_1mtr_202510; do
+            U=/vsicurl/https://downloads.rijkswaterstaatdata.nl/$f.tif; gdalinfo $U | head -60 || continue
+            gdalwarp -q -t_srs EPSG:4326 -te 3.9453125 51.6796875 4.75 52.0078125 -tr 0.00013020833333333333 0.00013020833333333333 -r max -ot Float32 -dstnodata -9999 -co COMPRESS=DEFLATE -co PREDICTOR=3 -multi -wo NUM_THREADS=ALL_CPUS $U d/rws1m_rotterdam.tif && ok=1 && echo $f > d/source.txt && break
+          done; [ $ok = 1 ]; ls -l d
+          for n in nllat2018 nlgeo2018; do curl -sSfL -o d/$n.tif https://cdn.proj.org/nl_nsgi_$n.tif; done
+          cd d; git init -q; git checkout -q -b donnees-vhf; git add .; git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Rijkswaterstaat 1 m (CC0), secteur de Rotterdam"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-vhf
