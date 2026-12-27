@@ -54123,6 +54123,14 @@ Autre seuil de profondeur (m, vide = profondeur de sécurité)|Andere dieptedrem
 Autre seuil sous la quille (m, vide = marge de sécurité)|Andere drempel onder de kiel (m, leeg = veiligheidsmarge)|Other threshold under keel (m, empty = safety margin)|Anderer Grenzwert unter dem Kiel (m, leer = Sicherheitsreserve)|Otro umbral bajo la quilla (m, vacío = margen de seguridad)
 Alerte de quart sous la profondeur de sécurité|Wachtalarm onder de veilige diepte|Watch alert below the safety depth|Wachalarm unterhalb der Sicherheitstiefe|Alerta de guardia por debajo de la profundidad de seguridad
 Autre seuil de quart (m, vide = aucun)|Andere wachtdrempel (m, leeg = geen)|Other watch threshold (m, empty = none)|Anderer Wach-Grenzwert (m, leer = keiner)|Otro umbral de guardia (m, vacío = ninguno)
+église|kerk|church|Kirche|iglesia
+château d’eau|watertoren|water tower|Wasserturm|torre de agua
+moulin|molen|windmill|Windmühle|molino
+cheminée|schoorsteen|chimney|Schornstein|chimenea
+phare|vuurtoren|lighthouse|Leuchtturm|faro
+éolienne|windturbine|wind turbine|Windkraftanlage|aerogenerador
+mosquée|moskee|mosque|Moschee|mezquita
+clocher|kerktoren|spire|Kirchturm|campanario
 Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
 Lecture des fonds de tes cartes…|Diepten uit je kaarten lezen…|Reading depths from your charts…|Tiefen aus deinen Karten lesen…|Leyendo las profundidades de tus cartas…
 Recherche des chenaux…|Vaargeulen zoeken…|Looking for channels…|Fahrrinnen suchen…|Buscando canales…
@@ -62021,6 +62029,7 @@ const NMAP=(()=>{
     const plein=(c,p)=>{g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(x+u*r,y+v*r):g.moveTo(x+u*r,y+v*r));g.closePath();g.fillStyle=c;g.fill()};
     const pied=()=>{disque(g,x,y+r*.55,r*.22,'#fff',ENCRE,w)};
     if(fn==='church'){trait(0,-1,0,0,-.4,-.7,.4,-.7);disque(g,x,y+r*.4,r*.45,'#fff',ENCRE,w);disque(g,x,y+r*.4,r*.12,ENCRE)}
+    else if(fn==='mosque'){trait(0,-1,0,0);disque(g,x,y+r*.4,r*.45,'#fff',ENCRE,w);g.beginPath();g.arc(x,y-r*.75,r*.32,.6,5.7);g.strokeStyle=ENCRE;g.lineWidth=w*1.3;g.stroke()}
     else if(fn==='lighthouse'){plein(MAG,[[.1,.2],[1.05,-.55],[.75,-.95]]);plein(ENCRE,[[0,-.75],[.2,-.2],[.75,-.15],[.3,.2],[.48,.75],[0,.42],[-.48,.75],[-.3,.2],[-.75,-.15],[-.2,-.2]])}
     else if(fn==='water_tower'){plein(ENCRE,[[-.6,-.9],[.6,-.9],[.45,-.3],[-.45,-.3]]);trait(-.2,-.3,-.35,.5,.2,-.3,.35,.5);pied()}
     else if(cat==='windmill'){trait(-.75,-.9,.75,.6,.75,-.9,-.75,.6);disque(g,x,y-r*.15,r*.18,ENCRE);pied()}
@@ -78372,7 +78381,7 @@ const SEA_T={buoy_lateral:'Bouée latérale',buoy_cardinal:'Bouée cardinale',bu
  radar_station:'Station radar',radio_station:'Station radio',separation_zone:'Zone de séparation',separation_line:'Ligne de séparation',separation_lane:'Voie de circulation',vessel_traffic_service:'Service de trafic maritime'};
 const SEA_V={port:'Bâbord',starboard:'Tribord',preferred_channel_starboard:'Chenal préféré à tribord',preferred_channel_port:'Chenal préféré à bâbord',north:'Nord',east:'Est',south:'Sud',west:'Ouest',
  'non-dangerous':'Sans danger pour la navigation',dangerous:'Dangereuse',distributing_supplies:'Épave de ravitaillement',showing_mast:'Mât visible','always_dry':'Toujours émergée','always_underwater':'Toujours immergée','part-submerged':'Partiellement immergée',covers:'Couvre et découvre',awash:'À fleur d\'eau','submerged':'Immergée',
- red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',
+ red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',mosque:'mosquée',spire:'clocher',
  'cone, point up':'cône pointe en haut','cone, point down':'cône pointe en bas','2 cones point to point':'2 cônes pointe à pointe','2 cones base to base':'2 cônes base à base',sphere:'sphère',cylinder:'cylindre',x_shape:'croix de Saint-André'};
 const sv=v=>String(v).split(';').map(x=>SEA_V[x]!=null?tr(SEA_V[x]):x.replace(/_/g,' ')).join(' / ');
 const LC={white:'W',red:'R',green:'G',yellow:'Y',blue:'Bu',orange:'Or',violet:'Vi'};
