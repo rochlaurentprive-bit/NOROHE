@@ -1,0 +1,33 @@
+name: Sonde VHF Allemagne
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/sonde-vhf.yml']
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null; mkdir d
+          for Z in schleswig-holstein niedersachsen hamburg bremen mecklenburg-vorpommern; do
+            for k in 1 2 3 4 5 6; do curl -sSfL -o z.pbf https://download.geofabrik.de/europe/germany/$Z-latest.osm.pbf && break; sleep 30; done
+            osmium tags-filter --no-progress -O z.pbf -o f.pbf w/waterway=river,canal nwr/lock=yes nwr/waterway=lock_gate nwr/man_made=bridge w/bridge=movable w/bridge:movable nwr/harbour nwr/leisure=marina nwr/landuse=harbour nwr/industrial=port n/seamark:type=buoy_lateral n/waterway=milestone n/seamark:type=distance_mark nwr/seamark:type=lock_basin,gate,bridge,harbour,light_major,light_minor n/railway=bridge
+            osmium export --no-progress f.pbf -f geojsonseq -x print_record_separator=false -o f.jsonl
+            python3 - "$Z" <<'P'
+          import json,sys,gzip
+          K=("name","seamark:name","seamark:type","waterway","lock","bridge","man_made","harbour","leisure","distance","seamark:distance_mark:distance","description","lock_name","bridge:name","bridge:movable","railway","CEMT")
+          g=gzip.open(f"d/{sys.argv[1]}.json.gz","wt")
+          for l in open("f.jsonl"):
+              o=json.loads(l);p={k:v for k,v in o["properties"].items() if k in K}
+              if p.get("waterway")in("river","canal") and not any(x in str(p.get("name")) for x in("Elbe","Weser","Hunte","Ems","Kanal","Trave","Leda","Este","Oste","Peene","Kiel")):continue
+              if len(p)<1:continue
+              t=o["geometry"]
+              if t["type"]!="Point" and not(p.get("waterway")in("river","canal") and t["type"]=="LineString"):
+                  q=[];f=lambda c:q.append(c) if isinstance(c[0],(int,float)) else [f(x) for x in c];f(t["coordinates"]);t={"type":"Point","coordinates":[sum(x[i] for x in q)/len(q) for i in(0,1)]}
+              g.write(json.dumps([p,t["coordinates"]],ensure_ascii=False)+"\n")
+          P
+          done; ls -l d; cd d; git init -q; git checkout -q -b donnees-vhf; git add .; git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Allemagne : voies d'eau et ouvrages"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-vhf
