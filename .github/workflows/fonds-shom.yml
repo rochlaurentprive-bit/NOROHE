@@ -6,12 +6,35 @@ on:
 permissions:
   contents: write
 jobs:
-  s:
+  mnt:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q numpy netCDF4 pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" mnt /tmp/d
+      - uses: actions/upload-artifact@v4
+        with: {name: part-mnt, path: /tmp/d}
+  lots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" lots L3D_MAR_NHDF_2016_2018_PACK_DL /tmp/d ${{ matrix.i }} 15
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.i }}', path: /tmp/d}
+  range:
+    needs: [mnt, lots]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: /tmp/d, merge-multiple: true}
       - run: |
-          mkdir /tmp/d && python3 cartes/sondes/shom.py /tmp/d; cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom; git add .
-          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Fonds Shom : recensement"
+          cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Fonds Shom réduits"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom
