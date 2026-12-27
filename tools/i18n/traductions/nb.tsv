@@ -909,7 +909,7 @@ ucyJJN	Fold inn værpanelet
 mSie73	Minimer avspillingen
 wO-6vO	Utvid avspillingen
 u0leMO	Mine kart (MBTiles-filer)
-3spv7H	Appen inneholder ingen kart: legg til et NOROHE-kart (norohe.com) eller din egen MBTiles-fil av typen “bilde” (PNG, JPEG eller WebP). Et gammelt kart er ikke et oppdatert kart. Disse bildene brukes som bakgrunn: værrutingen leser verken land eller dybder i dem.
+42BJaZ	Appen inneholder ingen kart: legg til et NOROHE-kart (norohe.com) eller din egen MBTiles-bildefil (PNG, JPEG eller WebP). Et gammelt kart er ikke et oppdatert kart. Rutingen leser dybdene i NOROHE-kartene; dine egne bilder er bare bakgrunn.
 _nVVBj	Legg til en fil
 j0J1-V	Visning av mine kart
 30oqSH	Oppå OpenStreetMap når det er Internett
@@ -3340,7 +3340,7 @@ gq038f	Dybder lastet for området
 CgpRbl	Dybder utilgjengelig: ruting uten unngåelse
 ApW1AH	Unngåelse slått av
 bkcXRR	Dybdene lastes ved beregningen (EMODnet, eller frakoblet hvis nedlastet).
-_ZVmGH	⚠️ Kun hjelp til beslutninger. Rutingen unngår land og dybder mindre enn dypgående + margin ut fra veiledende EMODnet-data (grov maske, tidevann ikke medregnet); den kjenner ikke de andre farene: sjekk alltid ruten på det offisielle sjøkartet og legg til “Via”-punkter for å gå utenom kystene.
+Cwgdt6	⚠️ Kun beslutningsstøtte. Rutingen unngår land og grunner ut fra NOROHE-kartene dine eller ellers EMODnet-data (tidevann ikke medregnet). Den tar hensyn til kjente leder, kardinalmerker, frittliggende grunner og trafikkseparasjon, men dataene kan være ufullstendige: kontroller alltid ruten på det offisielle sjøkartet og legg til “Via”-punkter ved behov.
 y_vWU7	Sikkerhetsmargin under kjølen (meter)
 BoBA66	Rutingen unngår land og dybder mindre enn dypgående + margin. Feltet “Minste dybde” over er fortsatt en nedre grense hvis du setter en større verdi der.
 7qRTQK	Foreslå ny beregning av ruten hvis vinden eller posisjonen min avviker fra varselet
@@ -4846,10 +4846,11 @@ MsBUg7	Avspilling av turer
 m_yKEl	Avspillingen endrer aldri direktedataene. På mobil ligger avspillingslinjen fast nederst på skjermen.
 HveoCG	Oppgi start, ankomst og “Via”-punkter (trykk på kartet for å sette dem), avreisedato og marsjfart; modus “Enkel” eller “Avansert”. Appen beregner tre varianter: “Rask”, “Komfort” og “Seilbåt”, med varslene fra Open-Meteo (gratis, uten nøkkel) eller en importert GRIB-fil, og polaren din. Kilde og modell velges under “Innstillinger › Ruting og vær”; resultatet viser kilde, modell og nedlastingstidspunkt.
 KRXGfS	Rutingen unngår land og dybder mindre enn dypgående pluss margin (1,8 m og 1 m som standard). Under 5 knop vind antas båten å gå for motor med 75 % av marsjfarten; i motsjø synker farten med 8 % per meter bølgehøyde. Strømmen legges til hvis boksen er krysset av.
+bDByEE	Når NOROHE-kart er installert, leser rutingen de finere dybdene i dem; andre steder bruker den EMODnet-data. Den følger de merkede ledene ved avgang, ved “Via”-punkter, ved ankomst og i trange passasjer, går utenom kardinalmerker, frittliggende grunner og vindparker og respekterer trafikkseparasjonssystemene (aldri mot retningen, kryssing i rett vinkel). Du slår reglene av eller på på rutingskjermen.
 6EKjc4	I “Avansert” sammenligner avgangsplanleggeren flere avgangstidspunkter og foreslår det beste vinduet. En knapp for været langs ruten (🌦) tegner vind, bølger, dønning og strøm time for time langs ruten din. Tre visninger: “Ruting”, “Min rute” og “Herfra”.
-OwGZQr	Rutingen er en beslutningsstøtte, basert på varsler som kan ta feil. Den kjenner verken frittliggende farer, leier, forbudte områder eller trafikkseparasjonssystemer. Sjekk alltid ruten i det offisielle kartet.
+QDWQ8I	Rutingen er beslutningsstøtte basert på varsler som kan ta feil. Dataene om dybder og merking kan være ufullstendige, og den kjenner ikke forbudte områder. Den er ennå ikke kontrollert til sjøs. Kontroller alltid ruten på det offisielle sjøkartet.
 DzQMgJ	Rutekontroll og land/sjø-maske
-piqk6t	Hver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
+yloTAM	Hver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
 maQWnS	Land/sjø-masken hentes fra EMODnet-tjenesten; er den utilgjengelig, behandler en forsiktig reserveløsning negative områder avskåret fra åpent hav som land, og skjermen sier det. Under en tur vil et banner foreslå “Beregn på nytt fra min posisjon” hvis du avviker mer enn 2 NM fra ruten, eller hvis den sanne vinden avviker vedvarende fra varselet.
 iQxrEs	Denne kontrollen er ikke validert mot den virkelige tjenesten: behandle den som en veiledende kontroll, aldri som en tillatelse til å passere.
 91Vv5k	Vær, tidevann og strøm
@@ -4972,7 +4973,7 @@ Tp4yyF	Innstillingene er delt i grupper: trykk på en tittel for å åpne den (b
 Lv-ea8	Haptisk tilbakemelding kan stilles (av, lett, middels, sterk); MOB-varselet vibrerer alltid for fullt.
 bKq1YN	Denne appen er en hjelp: den erstatter verken oppdaterte offisielle sjøkart (SHOM, UKHO, nasjonal sjøkartlegging…), navigasjonsinstrumentene eller skipperens skjønn.
 2wY2Bg	Bakgrunnskartene (OpenStreetMap), OpenSeaMap-merkene og EMODnet-dybdene er veiledende: grov maske, data som kan være gamle, vannhøyder ikke korrigert for tidevann. Bruk dem aldri til å passere en grunne eller gå inn i en havn.
-uFtbQi	Rutingen er en beslutningsstøtte: den bygger på varsler som tar feil, og kjenner verken alle farer, forbudte områder, trafikkseparasjonssystemer, vindparker, militære områder eller fiskefelt. Sjekk hver rute i et offisielt kart og les navigasjonsvarslene (AVURNAV/NAVTEX).
+mQ7xdf	Rutingen er beslutningsstøtte: den bygger på varsler som kan ta feil, og på dybde- og merkedata som kan være ufullstendige. Den kjenner ikke alle farer og heller ikke forbudte områder, militærområder eller fiskefelt. Kontroller hver rute på et offisielt sjøkart og les etterretninger for sjøfarende (NAVTEX).
 Zp-Ab2	Følg de internasjonale reglene til forebygging av sammenstøt på sjøen (Sjøveisreglene / COLREG): kontinuerlig utkikk (regel 5), sikker fart (regel 6), tydelig manøver i god tid (regel 8). Skipperen har alene ansvaret for båten og mannskapet, uansett hva som vises.
 kjDjvR	Båtens data (vind, fart, dybde, posisjon) avhenger av sensorene dine, kalibreringen og Wi-Fi/GPS-forbindelsen, som kan bli brutt. Kontroller mot instrumentene og med egne øyne. Ha en reservenavigasjon (papirkart, kompass, VHF) og sjekk det offisielle værvarselet før du drar.
 xsFB3y	Radioen på, full effekt (25 W), kanal 16.
@@ -7322,3 +7323,8 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
 vwe7BI	Dette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.
+3spv7H	Appen inneholder ingen kart: legg til et NOROHE-kart (norohe.com) eller din egen MBTiles-fil av typen “bilde” (PNG, JPEG eller WebP). Et gammelt kart er ikke et oppdatert kart. Disse bildene brukes som bakgrunn: værrutingen leser verken land eller dybder i dem.
+OwGZQr	Rutingen er en beslutningsstøtte, basert på varsler som kan ta feil. Den kjenner verken frittliggende farer, leier, forbudte områder eller trafikkseparasjonssystemer. Sjekk alltid ruten i det offisielle kartet.
+_ZVmGH	⚠️ Kun hjelp til beslutninger. Rutingen unngår land og dybder mindre enn dypgående + margin ut fra veiledende EMODnet-data (grov maske, tidevann ikke medregnet); den kjenner ikke de andre farene: sjekk alltid ruten på det offisielle sjøkartet og legg til “Via”-punkter for å gå utenom kystene.
+piqk6t	Hver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
+uFtbQi	Rutingen er en beslutningsstøtte: den bygger på varsler som tar feil, og kjenner verken alle farer, forbudte områder, trafikkseparasjonssystemer, vindparker, militære områder eller fiskefelt. Sjekk hver rute i et offisielt kart og les navigasjonsvarslene (AVURNAV/NAVTEX).

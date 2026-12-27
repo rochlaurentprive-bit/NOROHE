@@ -909,7 +909,7 @@ ucyJJN	Fäll in väderpanelen
 mSie73	Minimera uppspelningen
 wO-6vO	Fäll ut uppspelningen
 u0leMO	Mina sjökort (MBTiles-filer)
-3spv7H	Appen innehåller inga sjökort: lägg till ett NOROHE-kort (norohe.com) eller din egen MBTiles-fil av bildtyp (PNG, JPEG eller WebP). Ett gammalt sjökort är inte ett uppdaterat sjökort. Bilderna används som bakgrund: väderroutingen läser varken land eller djup ur dem.
+42BJaZ	Appen innehåller inga sjökort: lägg till ett NOROHE-sjökort (norohe.com) eller din egen MBTiles-bildfil (PNG, JPEG eller WebP). Ett gammalt sjökort är inte ett uppdaterat sjökort. Ruttberäkningen läser djupen i NOROHE-sjökorten; dina egna bilder är bara bakgrund.
 _nVVBj	Lägg till en fil
 j0J1-V	Hur mina sjökort visas
 30oqSH	Ovanpå OpenStreetMap när internet finns
@@ -3340,7 +3340,7 @@ gq038f	Djup laddade för området
 CgpRbl	Djup inte tillgängliga: routing utan undvikande
 ApW1AH	Undvikandet avstängt
 bkcXRR	Djupen laddas vid beräkningen (EMODnet, eller offline om de laddats ner).
-_ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare än djupgående + marginal enligt vägledande EMODnet-data (grovt rutnät, tidvattnet inte medräknat); den känner inte till andra faror: kontrollera alltid rutten på det officiella sjökortet och lägg till ”Via”-punkter för att gå runt kusterna.
+Cwgdt6	⚠️ Endast beslutsstöd. Ruttberäkningen undviker land och grund utifrån dina NOROHE-sjökort eller annars EMODnet-data (tidvatten ingår inte). Den tar hänsyn till kända farleder, kardinalmärken, isolerade faror och trafiksepareringar, men uppgifterna kan vara ofullständiga: kontrollera alltid rutten på det officiella sjökortet och lägg till “Via”-punkter vid behov.
 y_vWU7	Säkerhetsmarginal under kölen (meter)
 BoBA66	Routingen undviker land och djup under djupgående + marginal. Fältet ”Minsta djup” ovan är fortfarande ett golv om du anger ett större värde.
 7qRTQK	Föreslå att rutten räknas om när vinden eller min position avviker från prognosen
@@ -4846,10 +4846,11 @@ MsBUg7	Uppspelning av resan
 m_yKEl	Uppspelningen ändrar aldrig livedata. På mobilen ligger uppspelningsraden kvar längst ner på skärmen.
 HveoCG	Ange avgång, ankomst och ”Via”-punkter (tryck på kartan för att placera dem), avgångsdatum och marschfart; läget ”Enkel” eller ”Avancerad”. Appen beräknar tre varianter: ”Snabb”, ”Komfort” och ”Segling”, med Open-Meteos prognoser (gratis, utan nyckel) eller en importerad GRIB-fil, och din polar. Källa och modell väljs i ”Inställningar › Routing och väder”; resultatet anger källa, modell och nedladdningstid.
 KRXGfS	Routingen undviker land och djup under djupgående plus marginal (1,8 m och 1 m som standard). Under 5 knops vind antas båten gå för motor i 75 % av marschfarten; i motsjö minskar farten med 8 % per meter vågor. Strömmen läggs till om rutan är ikryssad.
+bDByEE	När NOROHE-sjökort är installerade läser ruttberäkningen deras finare djup; på andra platser används EMODnet-data. Den följer de utprickade farlederna vid avgång, vid “Via”-punkter, vid ankomst och i trånga passager, går runt kardinalmärken, isolerade faror och vindkraftsparker och respekterar trafiksepareringssystemen (aldrig mot riktningen, korsning i rät vinkel). Du slår på eller av reglerna på ruttskärmen.
 6EKjc4	I läget ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår det bästa fönstret. En knapp för ruttväder (🌦) ritar vind, vågor, dyning och ström timme för timme längs rutten. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
-OwGZQr	Routingen är ett beslutsstöd som bygger på prognoser som kan slå fel. Den känner varken till isolerade faror, farleder, förbjudna områden eller trafiksepareringssystem (traffic separation schemes). Kontrollera alltid rutten i det officiella sjökortet.
+QDWQ8I	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
 DzQMgJ	Ruttkontroll och land/hav-mask
-piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
+yloTAM	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 maQWnS	Land/hav-masken hämtas från tjänsten EMODnet; är den inte tillgänglig behandlar ett försiktigt reservläge isolerade negativa områden i öppet hav som land, och skärmen säger det. Om du under en resa avviker mer än 2 NM från rutten eller den verkliga vinden länge skiljer sig från prognosen föreslår en banderoll ”Räkna om från min position”.
 iQxrEs	Den här kontrollen har inte validerats mot den verkliga tjänsten: se den som en vägledande kontroll, aldrig som ett tillstånd att passera.
 91Vv5k	Väder, tidvatten och ström
@@ -4972,7 +4973,7 @@ Tp4yyF	Inställningarna är indelade i grupper: tryck på en rubrik för att öp
 Lv-ea8	Haptisk återkoppling kan ställas in (av, lätt, medel, stark); MOB-larmet vibrerar alltid för fullt.
 bKq1YN	Den här appen är ett hjälpmedel: den ersätter varken uppdaterade officiella sjökort (SHOM, UKHO, nationell sjökartering…), navigationsinstrument eller skepparens omdöme.
 2wY2Bg	Bakgrundskartorna (OpenStreetMap), OpenSeaMap-märkena och EMODnet-djupen är vägledande: grovt rutnät, ibland gamla data, vattendjup inte korrigerade för tidvattnet. Använd dem aldrig för att passera ett grund eller gå in i en hamn.
-uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
+mQ7xdf	Ruttberäkningen är ett beslutsstöd: den bygger på prognoser som kan vara fel och på djup- och utprickningsdata som kan vara ofullständiga. Den känner inte till alla faror och inte heller förbjudna, militära eller fiskeområden. Kontrollera varje rutt på ett officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
 Zp-Ab2	Följ de internationella sjövägsreglerna (COLREG): ständig look-out (regel 5), safe speed (regel 6), tydlig manöver i god tid (regel 8). Skepparen är ensam ansvarig för båten och besättningen, vad appen än visar.
 kjDjvR	Båtens data (vind, fart, djup, position) beror på dina sensorer, deras kalibrering och Wi-Fi-/GPS-länken, som kan brytas. Stäm av mot instrumenten och dina ögon. Ha en reservnavigation (papperssjökort, kompass, VHF) och kontrollera den officiella väderprognosen före avgång.
 xsFB3y	Radion på, full effekt (25 W), kanal 16.
@@ -7322,3 +7323,8 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BI	Det är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
+3spv7H	Appen innehåller inga sjökort: lägg till ett NOROHE-kort (norohe.com) eller din egen MBTiles-fil av bildtyp (PNG, JPEG eller WebP). Ett gammalt sjökort är inte ett uppdaterat sjökort. Bilderna används som bakgrund: väderroutingen läser varken land eller djup ur dem.
+OwGZQr	Routingen är ett beslutsstöd som bygger på prognoser som kan slå fel. Den känner varken till isolerade faror, farleder, förbjudna områden eller trafiksepareringssystem (traffic separation schemes). Kontrollera alltid rutten i det officiella sjökortet.
+_ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare än djupgående + marginal enligt vägledande EMODnet-data (grovt rutnät, tidvattnet inte medräknat); den känner inte till andra faror: kontrollera alltid rutten på det officiella sjökortet och lägg till ”Via”-punkter för att gå runt kusterna.
+piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
+uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).

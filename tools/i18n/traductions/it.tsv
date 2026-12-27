@@ -909,7 +909,7 @@ ucyJJN	Riduci il pannello meteo
 mSie73	Riduci il replay
 wO-6vO	Espandi il replay
 u0leMO	Le mie carte (file MBTiles)
-3spv7H	L’applicazione non include nessuna carta: aggiungi una carta NOROHE (norohe.com) o un tuo file MBTiles “immagine” (PNG, JPEG o WebP). Una carta vecchia non è una carta aggiornata. Queste immagini fanno solo da sfondo: il routing non vi legge né la terra né le profondità.
+42BJaZ	L’app non include alcuna carta: aggiungi una carta NOROHE (norohe.com) o il tuo file MBTiles di immagini (PNG, JPEG o WebP). Una carta vecchia non è una carta aggiornata. Il routing legge le profondità delle carte NOROHE; le tue immagini servono solo da sfondo.
 _nVVBj	Aggiungi un file
 j0J1-V	Visualizzazione delle mie carte
 30oqSH	Sopra OpenStreetMap quando c’è Internet
@@ -3340,7 +3340,7 @@ gq038f	Profondità caricate per la zona
 CgpRbl	Profondità non disponibili: routing senza evitamento
 ApW1AH	Evitamento disattivato
 bkcXRR	Le profondità saranno caricate al calcolo (EMODnet, o offline se scaricate).
-_ZVmGH	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i fondali inferiori al pescaggio + margine secondo dati EMODnet indicativi (maglia grossolana, marea non considerata); non conosce gli altri pericoli: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” per aggirare le coste.
+Cwgdt6	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i bassi fondali secondo le tue carte NOROHE o, in mancanza, i dati EMODnet (marea non considerata). Tiene conto dei canali, dei segnali cardinali, dei pericoli isolati e dei dispositivi di separazione noti, ma questi dati possono essere incompleti: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” se serve.
 y_vWU7	Margine di sicurezza sotto la chiglia (metri)
 BoBA66	Il routing evita la terra e i fondali inferiori a pescaggio + margine. Il campo “Profondità minima” qui sopra resta un limite inferiore se inserisci un valore più grande.
 7qRTQK	Proponi di ricalcolare la rotta se il vento o la mia posizione si scostano dalla previsione
@@ -4846,10 +4846,11 @@ MsBUg7	Replay del viaggio
 m_yKEl	Il replay non modifica mai i dati in diretta. Su mobile la barra di riproduzione resta fissa in basso allo schermo.
 HveoCG	Indica partenza, arrivo e punti “Via” (tocca la carta per metterli), la data di partenza e la velocità di crociera; modalità “Semplice” o “Avanzata”. L’app calcola tre varianti: “Rapido”, “Comfort” e “A vela”, con le previsioni Open-Meteo (gratuite, senza chiave) o un file GRIB importato, e la tua polare. La fonte e il modello si scelgono in “Impostazioni › Routing e meteo”; il risultato indica la fonte, il modello e l’ora di download.
 KRXGfS	Il routing evita la terra e i fondali inferiori al pescaggio più il margine (1,8 m e 1 m predefiniti). Sotto i 5 nodi di vento si ipotizza la barca a motore al 75 % della velocità di crociera; con mare di prua la velocità cala dell’8 % per metro d’onda. La corrente si aggiunge se la casella è selezionata.
+bDByEE	Con le carte NOROHE installate, il routing legge le loro profondità, più fini; altrove usa i dati EMODnet. Segue i canali segnalati alla partenza, ai punti “Via”, all’arrivo e nei passaggi stretti, aggira i segnali cardinali, i pericoli isolati e i parchi eolici, e rispetta i dispositivi di separazione del traffico (mai contromano, attraversamento ad angolo retto). Queste regole si attivano o si disattivano nella schermata del routing.
 6EKjc4	In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
-OwGZQr	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. Non conosce né i pericoli isolati, né i canali, né le zone vietate, né i dispositivi di separazione del traffico. Verifica sempre la rotta sulla carta ufficiale.
+QDWQ8I	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
 DzQMgJ	Verifica della rotta e maschera terra / mare
-piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
+yloTAM	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 maQWnS	La maschera terra / mare è chiesta al servizio EMODnet; se non è disponibile, un ripiego prudente tratta le zone negative isolate dal mare aperto come terra, e la schermata lo dice. Durante un viaggio, se ti scosti di oltre 2 NM dalla rotta o se il vento reale si scosta a lungo dalla previsione, un banner propone “Ricalcola dalla mia posizione”.
 iQxrEs	Questa verifica non è convalidata sul servizio reale: trattala come un controllo indicativo, mai come un’autorizzazione a passare.
 91Vv5k	Meteo, maree e correnti
@@ -4972,7 +4973,7 @@ Tp4yyF	Le Impostazioni sono in gruppi: tocca un titolo per aprirlo (un solo grup
 Lv-ea8	Feedback aptico regolabile (disattivato, leggero, medio, forte); l’allerta MOB vibra sempre al massimo.
 bKq1YN	Questa app è un aiuto: non sostituisce né le carte nautiche ufficiali aggiornate (SHOM, UKHO, idrografia nazionale…), né gli strumenti di navigazione, né il giudizio dello skipper.
 2wY2Bg	Le mappe di sfondo (OpenStreetMap), i segnalamenti OpenSeaMap e le profondità EMODnet sono indicativi: maglia grossolana, dati a volte vecchi, altezze d’acqua non corrette dalla marea. Non usarli mai per superare un basso fondale o entrare in un porto.
-uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
+mQ7xdf	Il routing è un aiuto alla decisione: si basa su previsioni che possono sbagliare e su dati di fondali e segnalamento a volte incompleti. Non conosce tutti i pericoli, né le zone vietate, militari o di pesca. Verifica ogni rotta su una carta ufficiale e leggi gli avvisi ai naviganti (NAVTEX).
 Zp-Ab2	Rispetta il Regolamento internazionale per prevenire gli abbordi in mare (RIPAM / COLREG): vedetta permanente (regola 5), velocità di sicurezza (regola 6), manovra decisa e tempestiva (regola 8). Lo skipper resta l’unico responsabile della sua barca e del suo equipaggio, qualunque sia l’informazione mostrata.
 kjDjvR	I dati della barca (vento, velocità, profondità, posizione) dipendono dai tuoi sensori, dalla loro taratura e dal collegamento Wi-Fi/GPS, che può interrompersi. Confrontali con i tuoi strumenti e con i tuoi occhi. Tieni un mezzo di navigazione di riserva (carta cartacea, bussola, VHF) e verifica il meteo ufficiale prima di partire.
 xsFB3y	Radio accesa, potenza massima (25 W), canale 16.
@@ -7322,4 +7323,9 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BI	Sono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
+3spv7H	L’applicazione non include nessuna carta: aggiungi una carta NOROHE (norohe.com) o un tuo file MBTiles “immagine” (PNG, JPEG o WebP). Una carta vecchia non è una carta aggiornata. Queste immagini fanno solo da sfondo: il routing non vi legge né la terra né le profondità.
+OwGZQr	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. Non conosce né i pericoli isolati, né i canali, né le zone vietate, né i dispositivi di separazione del traffico. Verifica sempre la rotta sulla carta ufficiale.
+_ZVmGH	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i fondali inferiori al pescaggio + margine secondo dati EMODnet indicativi (maglia grossolana, marea non considerata); non conosce gli altri pericoli: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” per aggirare le coste.
 knTZVP	Energia
+piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
+uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
