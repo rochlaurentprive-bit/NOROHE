@@ -11636,8 +11636,22 @@ const NMAP=(()=>{
       if(niv==='awash')for(const a of[-.32,.32])for(const b of[-.32,.32])disque(g,x+a*r,y+b*r,w/2,ENCRE)}
     else pointille(g,x,y,r)}
   function ancre(g,x,y,r){const w=Math.max(1,r*.2);seg(g,x,y-r*.65,x,y+r*.8,MAG,w);seg(g,x-r*.45,y-r*.3,x+r*.45,y-r*.3,MAG,w);disque(g,x,y-r*.78,r*.22,null,MAG,w);g.beginPath();g.ellipse(x,y+r*.15,r*.75,r*.65,0,.35,2.79);g.stroke()}
+  function amer(g,x,y,r,tags){   // vrai si un symbole d'amer a été dessiné
+    const cat=(tags['seamark:landmark:category']||'').split(';')[0],fn=tags['seamark:landmark:function']||'',w=Math.max(1,r*.18);
+    const trait=(...p)=>{g.beginPath();for(let i=0;i<p.length;i+=4){g.moveTo(x+p[i]*r,y+p[i+1]*r);g.lineTo(x+p[i+2]*r,y+p[i+3]*r)}g.strokeStyle=ENCRE;g.lineWidth=w;g.stroke()};
+    const plein=(c,p)=>{g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(x+u*r,y+v*r):g.moveTo(x+u*r,y+v*r));g.closePath();g.fillStyle=c;g.fill()};
+    const pied=()=>{disque(g,x,y+r*.55,r*.22,'#fff',ENCRE,w)};
+    if(fn==='church'){trait(0,-1,0,0,-.4,-.7,.4,-.7);disque(g,x,y+r*.4,r*.45,'#fff',ENCRE,w);disque(g,x,y+r*.4,r*.12,ENCRE)}
+    else if(fn==='lighthouse'){plein(MAG,[[.1,.2],[1.05,-.55],[.75,-.95]]);plein(ENCRE,[[0,-.75],[.2,-.2],[.75,-.15],[.3,.2],[.48,.75],[0,.42],[-.48,.75],[-.3,.2],[-.75,-.15],[-.2,-.2]])}
+    else if(fn==='water_tower'){plein(ENCRE,[[-.6,-.9],[.6,-.9],[.45,-.3],[-.45,-.3]]);trait(-.2,-.3,-.35,.5,.2,-.3,.35,.5);pied()}
+    else if(cat==='windmill'){trait(-.75,-.9,.75,.6,.75,-.9,-.75,.6);disque(g,x,y-r*.15,r*.18,ENCRE);pied()}
+    else if(cat==='chimney'){plein(ENCRE,[[-.18,-1],[.18,-1],[.32,.4],[-.32,.4]]);pied()}
+    else if(cat==='tower'||cat==='spire'){trait(-.35,.4,-.18,-.9,.35,.4,.18,-.9,-.18,-.9,.18,-.9);pied()}
+    else return false;
+    return true}
   function service(g,x,y,r,tags){
     const t=tags['seamark:type']||'',w=Math.max(1,r*.18),tri=(p,c)=>{g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(x+u*r,y+v*r):g.moveTo(x+u*r,y+v*r));g.fillStyle=c;g.fill()};
+    if(t==='landmark'&&amer(g,x,y,r,tags))return;
     if(tags.leisure==='marina'||(t==='harbour'&&/^(marina|yacht)$/.test(tags['seamark:harbour:category']||''))){disque(g,x,y,r,'rgba(255,255,255,.92)',MAG,w);
       tri([[-.05,-.7],[-.05,.25],[-.55,.25]],MAG);tri([[.1,-.45],[.1,.25],[.5,.25]],MAG);tri([[-.65,.4],[.65,.4],[.35,.65],[-.35,.65]],MAG)}
     else if(t==='anchorage')ancre(g,x,y,r);
@@ -11708,9 +11722,11 @@ const NMAP=(()=>{
       if(zone||(o.l&&/^(dredged_area|sea_area|seabed_area|military_area|marine_farm)$/.test(t))){
         if(!lignes(t,zz)||(o.bb&&wx(o.bb[2],z)-wx(o.bb[0],z)<6&&wy(o.bb[1],z)-wy(o.bb[3],z)<6))continue;const c=zone?zone[1]:'#6e786e';g.setLineDash(/cable|restricted|recommended/.test(t)?[7,4]:[]);g.strokeStyle=c;g.lineWidth=1.4;
         for(const p of o.l){g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(wx(u,z)-ox,wy(v,z)-oy):g.moveTo(wx(u,z)-ox,wy(v,z)-oy));g.stroke()}g.setLineDash([]);continue}
-      if(visible(t,zz))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
+      const amerTerre=t==='landmark'&&!!tags['seamark:landmark:function']&&tags['seamark:landmark:function']!=='lighthouse';   // clochers, châteaux d’eau… : à partir du zoom 12
+      if(visible(t,zz)&&!(amerTerre&&zz<12))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
     /* encombrement : sous le zoom 13, un seul symbole par case de l'écran, le plus important d'abord */
-    if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();vus.sort((a,b)=>RANG(a[2])-RANG(b[2]));let n=0;
+    if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();const rg=v=>v[2]==='landmark'&&v[3]['seamark:landmark:function']?8:RANG(v[2]);vus.sort((a,b)=>rg(a)-rg(b));   /* les amers à terre cèdent la place au balisage */
+      let n=0;
       for(const v of vus){const k=Math.round(v[0]/pas)+','+Math.round(v[1]/pas),d=RANG(v[2])<=1;if(!d&&pris_.has(k))continue;pris_.add(k);vus[n++]=v}vus.length=n;vus.reverse()}
     if(z>=12)for(const[x,y,,tags]of vus)secteurs(g,x,y,z,tags);
     g.font='700 10px '+FTXT;g.textBaseline='middle';g.textAlign='left';
@@ -27794,7 +27810,7 @@ const SEA_T={buoy_lateral:'Bouée latérale',buoy_cardinal:'Bouée cardinale',bu
  radar_station:'Station radar',radio_station:'Station radio',separation_zone:'Zone de séparation',separation_line:'Ligne de séparation',separation_lane:'Voie de circulation',vessel_traffic_service:'Service de trafic maritime'};
 const SEA_V={port:'Bâbord',starboard:'Tribord',preferred_channel_starboard:'Chenal préféré à tribord',preferred_channel_port:'Chenal préféré à bâbord',north:'Nord',east:'Est',south:'Sud',west:'Ouest',
  'non-dangerous':'Sans danger pour la navigation',dangerous:'Dangereuse',distributing_supplies:'Épave de ravitaillement',showing_mast:'Mât visible','always_dry':'Toujours émergée','always_underwater':'Toujours immergée','part-submerged':'Partiellement immergée',covers:'Couvre et découvre',awash:'À fleur d\'eau','submerged':'Immergée',
- red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',
+ red:'rouge',green:'vert',yellow:'jaune',black:'noir',white:'blanc',blue:'bleu',orange:'orange',grey:'gris',brown:'brun',conical:'conique',can:'cylindrique',spherical:'sphérique',pillar:'espar',spar:'espar',barrel:'tonneau',stake:'piquet',tower:'tour',cairn:'cairn',cross:'croix',church:'église',water_tower:'château d’eau',windmill:'moulin',chimney:'cheminée',lighthouse:'phare',windmotor:'éolienne',
  'cone, point up':'cône pointe en haut','cone, point down':'cône pointe en bas','2 cones point to point':'2 cônes pointe à pointe','2 cones base to base':'2 cônes base à base',sphere:'sphère',cylinder:'cylindre',x_shape:'croix de Saint-André'};
 const sv=v=>String(v).split(';').map(x=>SEA_V[x]!=null?tr(SEA_V[x]):x.replace(/_/g,' ')).join(' / ');
 const LC={white:'W',red:'R',green:'G',yellow:'Y',blue:'Bu',orange:'Or',violet:'Vi'};
@@ -27808,7 +27824,7 @@ function seaDescribe(el){
   const tn=SEA_T[ty]?tr(SEA_T[ty]):!ty&&t.leisure==='marina'?tr('Port de plaisance'):!ty&&(t.waterway==='lock_gate'||t.lock==='yes')?tr('Écluse / porte'):String(ty||'').replace(/_/g,' ');
   const name=t['seamark:name']||t.name;
   L.push([tn,name&&name!==tn?'« '+name+' »':''].filter(Boolean).join(' '));
-  const cat=get('category');if(cat)L.push(tr('Catégorie')+' : '+sv(cat));
+  const cat=get('category');if(get('function'))L.push(tr('Catégorie')+' : '+sv(get('function')));else if(cat)L.push(tr('Catégorie')+' : '+sv(cat));
   const col=get('colour');if(col)L.push(tr('Couleur')+' : '+sv(col)+(get('colour_pattern')?' ('+sv(get('colour_pattern'))+')':''));
   const sh=get('shape');if(sh)L.push(tr('Forme')+' : '+sv(sh));
   const tm=t['seamark:topmark:shape'];if(tm)L.push(tr('Voyant')+' : '+sv(tm)+(t['seamark:topmark:colour']?', '+sv(t['seamark:topmark:colour']):''));
