@@ -62,7 +62,7 @@ def main(chemin, bbox):
             rings = anneaux(s if g.area else shapely.Polygon())
             if g.area and not rings:
                 continue
-            n += ajoute(db, "emodnet-mil/%s/%s" % (nom[-4:], p["gid"]), s, tags, rings)
+            n += ajoute(db, "emodnet-mil/%s" % (f.get("id") or "%s.%s" % (nom, p.get("gid", n))), s, tags, rings)
             if g.area:
                 deja.append(g)
     credits = [CREDIT] if n else []
