@@ -63008,7 +63008,7 @@ async function mbtOpen(source){
   return{oublie:()=>{objs=null},name:plain(meta.name),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,echantillon:fonds?fonds.echantillon:null,
     vector:vec&&!!objects&&!fonds,list:null,maille:fonds?JSON.parse(meta.grille).py:0,
     /* x, y au découpage habituel du web (y vers le sud) ; MBTiles compte les lignes depuis le sud (TMS) */
-    async tile(z,x,y){if(fonds&&z>=10)return fonds.rendu(z,x,y);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
+    async tile(z,x,y,veut){if(fonds&&z>=10)return fonds.rendu(z,x,y,veut);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y,veut):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
 }
 
 /* ----- cartes NOROHE « vecteur » : fonds et objets dessinés à l'écran, nets à tous les zooms ----- */
@@ -63018,136 +63018,16 @@ const NMAP=(()=>{
   const inflate=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   const latOf=(Y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*Y/(256*2**z))))/D2R;
   let file=Promise.resolve();const tour=()=>{const p=file.then(()=>new Promise(ok=>setTimeout(ok,0)));file=p;return p};
-  /* ----- fonds : grille des profondeurs et terre, par blocs ----- */
-  function fonds(db_,meta){
-    let G;try{G=JSON.parse(meta.grille)}catch(e){return null}
-    const tg=db_.table('grille'),tc=db_.table('cote');if(!tg||!tc||!(G.px>0&&G.py>0&&G.bloc>0))return null;
-    const fg=db_.finder(tg,['col','lig']),fc=db_.finder(tc,['col','lig']),cg=new Map(),cc=new Map(),B=G.bloc;
-    const lu=(cache,max,k,make)=>{let p=cache.get(k);if(p){cache.delete(k);cache.set(k,p);return p}p=make();p.catch(()=>cache.delete(k));cache.set(k,p);if(cache.size>max)cache.delete(cache.keys().next().value);return p};
-    const bloc=(c,l)=>lu(cg,36,c+','+l,async()=>{const o=await fg.get([c,l]);if(!o||!o.data)return null;const u=await inflate(o.data);return new Int32Array(u.buffer,u.byteOffset,B*B)});
-    const sol=(c,l)=>lu(cc,48,c+','+l,async()=>{const o=await fc.get([c,l]);return o&&o.data?JSON.parse(new TextDecoder().decode(await inflate(o.data))):null});
-    const nc=Math.ceil(G.w/B),nl=Math.ceil(G.h/B);
-    /* recopie dans la grille T du routage (v < 0 : eau, v > 0 : ce qui découvre ; land = 1 : terre) les sondes et la terre de cette carte */
-    async function echantillon(T){
-      if(T.cou){const a=Math.max(0,Math.ceil((G.n-G.h*G.py-T.bb.s)/T.dLa)),b=Math.min(T.rows-1,Math.floor((G.n-T.bb.s)/T.dLa)),c=Math.max(0,Math.ceil((G.o-T.bb.w)/T.dLo)),d=Math.min(T.cols-1,Math.floor((G.o+G.w*G.px-T.bb.w)/T.dLo));for(let i=a;i<=b;i++)if(d>=c)T.cou.fill(1,i*T.cols+c,i*T.cols+d+1)}   // emprise de la carte : dedans, une maille vide est vide aussi dans EMODnet
-      const c0=Math.max(0,Math.floor((T.bb.w-G.o)/G.px/B)),c1=Math.min(nc-1,Math.floor((T.bb.e-G.o)/G.px/B)),l0=Math.max(0,Math.floor((G.n-T.bb.n)/G.py/B)),l1=Math.min(nl-1,Math.floor((G.n-T.bb.s)/G.py/B));
-      const F=T.fin,neuf=new Uint8Array(T.v.length),file=[];for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++)file.push([c,l]);   // F : mailles déjà renseignées par une carte plus fine, lue avant
-      const un=async(c,l)=>{
-        const o=G.o+c*B*G.px,n=G.n-l*B*G.py,e=o+B*G.px,so=n-B*G.py;
-        const i0=Math.max(0,Math.ceil((so-T.bb.s)/T.dLa)),i1=Math.min(T.rows-1,Math.floor((n-T.bb.s)/T.dLa)),j0=Math.max(0,Math.ceil((o-T.bb.w)/T.dLo)),j1=Math.min(T.cols-1,Math.floor((e-T.bb.w)/T.dLo));
-        let utile=false;for(let i=i0;i<=i1&&!utile;i++)for(let j=j0;j<=j1;j++)if(!F[i*T.cols+j]){utile=true;break}
-        if(!utile)return;
-        const[a,t]=await Promise.all([bloc(c,l),sol(c,l)]);
-        if(a)for(let i=i0;i<=i1;i++){const y=Math.floor((G.n-T.bb.s-i*T.dLa)/G.py)-l*B;if(y<0||y>=B)continue;
-          for(let j=j0;j<=j1;j++){const x=Math.floor((T.bb.w+j*T.dLo-G.o)/G.px)-c*B;if(x<0||x>=B)continue;const d=a[y*B+x],q=i*T.cols+j;if(d!==VIDE&&!F[q]){T.v[q]=-d/10;T.land[q]=0;neuf[q]=1}}}
-        if(t)for(const poly of t){const lignes=new Map();
-          for(const an of poly)for(let k=0;k<an.length;k++){const P=an[k],Q=an[(k+1)%an.length],ya=P[1]/1e6,yb=Q[1]/1e6;if(ya===yb)continue;
-            for(let i=Math.max(i0,Math.ceil((Math.min(ya,yb)-T.bb.s)/T.dLa));i<=i1;i++){const la=T.bb.s+i*T.dLa;if(la>=Math.max(ya,yb))break;if(la<Math.min(ya,yb))continue;
-              (lignes.get(i)||lignes.set(i,[]).get(i)).push((P[0]+(Q[0]-P[0])*(la-ya)/(yb-ya))/1e6)}}
-          for(const[i,xs]of lignes){xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let j=Math.max(j0,Math.ceil((xs[k]-T.bb.w)/T.dLo));j<=Math.min(j1,Math.floor((xs[k+1]-T.bb.w)/T.dLo));j++){const q=i*T.cols+j;if(!F[q]){T.land[q]=1;neuf[q]=1}}}}
-      };
-      const eq=async()=>{for(let x;x=file.shift();)await un(x[0],x[1])};await Promise.all([eq(),eq(),eq(),eq(),eq(),eq()]);
-      for(let q=0;q<neuf.length;q++)if(neuf[q])F[q]=1;
-    }
-    /* fond terrestre OpenStreetMap (facultatif) : dalles web aux niveaux 11 (zooms 11-12) et 13 */
-    const th=meta.fond2?db_.table('fond2'):null,fh=th?db_.finder(th,['niv','col','lig']):null,ch=new Map();
-    const habit=(n,c,l)=>lu(ch,12,n+','+c+','+l,async()=>{const o=await fh.get([n,c,l]);return o&&o.data?encadrer(JSON.parse(new TextDecoder().decode(await inflate(o.data)))):null});
-    async function voisins(z,tx,ty){   // les dalles touchées, et une petite marge pour les noms à cheval
-      if(!fh||z<11)return[];const n=z>=13?13:11,k=2**(z-n),m=.3,l=[];
-      for(let c=Math.floor((tx-m)/k);c<=Math.floor((tx+1+m)/k);c++)for(let r=Math.floor((ty-m/4)/k);r<=Math.floor((ty+1+m/4)/k);r++)l.push(habit(n,c,r));
-      return(await Promise.all(l)).filter(Boolean)}
-    async function rendu(z,tx,ty){
-      const W=256*2**z,lo0=tx*256/W*360-180,lo1=(tx+1)*256/W*360-180,la1=latOf(ty*256,z),la0=latOf((ty+1)*256,z);
-      if(lo1<G.o||lo0>G.o+G.w*G.px||la0>G.n||la1<G.n-G.h*G.py)return null;
-      const fx=lo=>(lo-G.o)/G.px-.5,fy=la=>(G.n-la)/G.py-.5,borne=(v,m)=>Math.max(0,Math.min(m-1,v));
-      const RI=Math.max(3,Math.min(18,Math.round(320/(G.py*111320))));   // bord sans sonde : jusqu’à ~320 m des dernières sondes
-      const c0=borne(Math.floor((fx(lo0)-RI-2)/B),nc),c1=borne(Math.floor((fx(lo1)+RI+2)/B),nc),l0=borne(Math.floor((fy(la1)-RI-2)/B),nl),l1=borne(Math.floor((fy(la0)+RI+2)/B),nl);
-      const grid=new Map(),terres=[],attente=[];
-      for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++)attente.push(bloc(c,l).then(a=>a&&grid.set(c+l*nc,a)),sol(c,l).then(t=>t&&terres.push(...t)));
-      await Promise.all(attente);
-      const D=await voisins(z,tx,ty);
-      await tour();
-      /* les mailles utiles à la tuile, recopiées dans un tableau à part : lecture bien plus rapide */
-      const i0=Math.floor(fx(lo0))-RI-3,j0=Math.floor(fy(la1))-RI-3,Fw=Math.ceil(fx(lo1))+RI+4-i0,Fh=Math.ceil(fy(la0))+RI+4-j0,F=new Float32Array(Fw*Fh).fill(NaN);
-      for(const[k,a]of grid){const bc=(k%nc)*B,bl=Math.floor(k/nc)*B;
-        for(let j=Math.max(bl,j0,0);j<Math.min(bl+B,j0+Fh,G.h);j++)for(let i=Math.max(bc,i0,0);i<Math.min(bc+B,i0+Fw,G.w);i++){const v=a[(j-bl)*B+i-bc];if(v!==VIDE)F[(j-j0)*Fw+i-i0]=v/10}}
-      const cell=(i,j)=>{i-=i0;j-=j0;return i<0||j<0||i>=Fw||j>=Fh?NaN:F[j*Fw+i]};
-      const cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
-      const val=(x,y)=>{   // interpolation bicubique (courbes lisses) ; au bord des données, moyenne des voisins connus
-        if(x<-.5||y<-.5||x>G.w-.5||y>G.h-.5)return NaN;
-        const i=Math.floor(x),j=Math.floor(y),ax=x-i,ay=y-j,r=[0,0,0,0];let ok=true;
-        for(let k=0;k<4&&ok;k++){const a=cell(i-1,j-1+k),b=cell(i,j-1+k),c=cell(i+1,j-1+k),d=cell(i+2,j-1+k);r[k]=cr(a,b,c,d,ax);ok=r[k]===r[k]}
-        if(ok)return cr(r[0],r[1],r[2],r[3],ay);
-        if(!(cell(Math.round(x),Math.round(y))===cell(Math.round(x),Math.round(y))))return NaN;
-        let s=0,w=0;for(const[u,v,q]of[[i,j,(1-ax)*(1-ay)],[i+1,j,ax*(1-ay)],[i,j+1,(1-ax)*ay],[i+1,j+1,ax*ay]]){const c=cell(u,v);if(c===c){s+=c*q;w+=q}}
-        return w?s/w:NaN};
-      const P=4,N=256/P+1,V=new Float32Array(N*N),xs=new Float64Array(N),ys=new Float64Array(N);
-      for(let i=0;i<N;i++){xs[i]=fx((tx*256+i*P)/W*360-180);ys[i]=fy(latOf(ty*256+i*P,z))}
-      let mn=Infinity,mx=-Infinity;
-      for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=val(xs[i],ys[j]);V[j*N+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
-      const R=Math.min(2,Math.max(1,window.devicePixelRatio||1)),cv=document.createElement('canvas');cv.width=cv.height=256*R;
-      const g=cv.getContext('2d');g.scale(R,R);g.lineJoin=g.lineCap='round';
-      const image=()=>{const c=document.createElement('canvas');c.width=c.height=256*R;const x=c.getContext('2d');x.scale(R,R);x.lineJoin=x.lineCap='round';return[c,x]};
-      const pres=(x,y)=>{const i=Math.round(x),j=Math.round(y);for(let v=j-RI;v<=j+RI;v++)for(let u=i-RI;u<=i+RI;u++){const c=cell(u,v);if(c===c)return true}return false};
-      const vides=[];
-      for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const k=j*N+i;if((V[k]===V[k]&&V[k+1]===V[k+1]&&V[k+N]===V[k+N]&&V[k+N+1]===V[k+N+1])||!pres((xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2))continue;vides.push(i*P,j*P)}
-      if(mn===Infinity&&!terres.length&&!vides.length&&!D.length)return null;
-      if(fh)cv.eau=true;   // eau sans donnée : sous toutes les cartes
-      if(vides.length){const[c,h]=image();h.beginPath();for(let n=0;n<vides.length;n+=2)h.rect(vides[n],vides[n+1],P,P);h.fillStyle=LAV[0][1];h.fill();h.clip();
-        h.beginPath();for(let d=-256;d<256;d+=8){h.moveTo(d,256);h.lineTo(d+256,0)}h.strokeStyle='rgba(20,60,100,.45)';h.lineWidth=1;h.stroke();cv.inconnu=c}
-      /* aplats : pour chaque seuil, la partie de chaque maille plus profonde que le seuil */
-      const aplat=(t,coul)=>{g.beginPath();
-        for(let j=0;j<N-1;j++){let debut=-1;const fin=i=>{if(debut>=0){g.rect(debut*P,j*P,(i-debut)*P,P);debut=-1}};
-          for(let i=0;i<N-1;i++){const k=j*N+i,a=V[k],b=V[k+1],c=V[k+N+1],d=V[k+N];
-            if(a!==a||b!==b||c!==c||d!==d){fin(i);continue}
-            const A=a>t,Bb=b>t,C=c>t,D=d>t;if(A&&Bb&&C&&D){if(debut<0)debut=i;continue}fin(i);if(!(A||Bb||C||D))continue;
-            const pts=[],x=i*P,y=j*P,cx=(u,v)=>(t-u)/(v-u)*P;
-            if(A)pts.push(x,y);if(A!==Bb)pts.push(x+cx(a,b),y);if(Bb)pts.push(x+P,y);if(Bb!==C)pts.push(x+P,y+cx(b,c));if(C)pts.push(x+P,y+P);if(C!==D)pts.push(x+cx(d,c),y+P);if(D)pts.push(x,y+P);if(D!==A)pts.push(x,y+cx(a,d));
-            g.moveTo(pts[0],pts[1]);for(let n=2;n<pts.length;n+=2)g.lineTo(pts[n],pts[n+1]);g.closePath()}
-          fin(N-1)}
-        g.fillStyle=coul;g.fill()};
-      /* eau moins profonde que le minimum réglé : rouge clair ; au-delà, les bleus habituels */
-      const S=OPT.seuil,teintes=S>0?[[0,FAIBLE],[S,LAV.filter(([t])=>t<=S).pop()[1]],...LAV.filter(([t])=>t>S)]:LAV;
-      aplat(-1e9,ESTRAN);for(const[t,c]of teintes)if(mx>t)aplat(t,c);
-      /* courbes */
-      const etiq=[];
-      for(const t of(z>=13?[...COURBES,1,3,4,8]:COURBES)){if(t<mn||t>mx)continue;const mil=[];g.beginPath();
-        for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const k=j*N+i,a=V[k],b=V[k+1],c=V[k+N+1],d=V[k+N];if(a!==a||b!==b||c!==c||d!==d)continue;
-          const x=i*P,y=j*P,p=[],cx=(u,v)=>(t-u)/(v-u)*P;
-          if((a>t)!==(b>t))p.push(x+cx(a,b),y);if((b>t)!==(c>t))p.push(x+P,y+cx(b,c));if((d>t)!==(c>t))p.push(x+cx(d,c),y+P);if((a>t)!==(d>t))p.push(x,y+cx(a,d));
-          for(let n=0;n+3<p.length;n+=4){g.moveTo(p[n],p[n+1]);g.lineTo(p[n+2],p[n+3]);mil.push([(p[n]+p[n+2])/2,(p[n+1]+p[n+3])/2])}}
-        g.strokeStyle=t<=0?'rgb(84,104,60)':'rgb(38,88,138)';g.lineWidth=t===0||t===5?1.2:.8;g.stroke();etiq.push([t,mil])}
-      /* terre et trait de côte */
-      const X=x=>(x/1e6+180)/360*W-tx*256,Y=y=>wy(y/1e6,z)-ty*256,solide=new Path2D();
-      const fin=360e6/W*.6;   // points plus serrés qu'un demi-pixel : inutiles à cette échelle
-      for(let n=0;n<terres.length;n++)terres[n]=terres[n].map(an=>{if(an.length<12)return an;const r=[an[0]];let[px,py]=an[0];for(let i=1;i<an.length-1;i++){const[x,y]=an[i];if(Math.abs(x-px)>fin||Math.abs(y-py)>fin){r.push(an[i]);px=x;py=y}}r.push(an[an.length-1]);return r});
-      const[ct,gt]=image();if(terres.length||D.length)cv.terre=ct;
-      for(const poly of terres){const p=new Path2D();for(const an of poly){an.forEach(([x,y],i)=>i?p.lineTo(X(x),Y(y)):p.moveTo(X(x),Y(y)));p.closePath()}gt.fillStyle=fh?'rgb(242,239,233)':SOL;gt.fill(p,'evenodd');solide.addPath(p)}
-      const surBord=(a,b,o,pas,max)=>{if(Math.abs(a-b)>2)return false;const r=(a/1e6-o)/pas;return Math.abs(r-Math.round(r))*Math.abs(pas)*1e6<2||Math.abs(a/1e6-(o+max*pas))<2e-6};
-      gt.strokeStyle='rgb(90,80,60)';gt.lineWidth=1;gt.beginPath();
-      for(const poly of terres)for(const an of poly)for(let i=1;i<an.length;i++){const[ax,ay]=an[i-1],[bx,by]=an[i];
-        if(surBord(ax,bx,G.o,G.px*B,G.w/B)||surBord(ay,by,G.n,-G.py*B,G.h/B))continue;gt.moveTo(X(ax),Y(ay));gt.lineTo(X(bx),Y(by))}
-      gt.stroke();
-      if(D.length)habiller(gt,D,z,W,tx,ty,solide);
-      const aTerre=(x,y)=>{g.save();g.setTransform(1,0,0,1,0,0);const r=g.isPointInPath(solide,x,y,'evenodd');g.restore();return r};
-      /* chiffres des courbes, puis sondes (décimale en indice ; soulignée : découvre) */
-      const mis=[];
-      const texte=(s,x,y,c)=>{g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.5;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
-      if(z>=10){g.font='italic 600 10px '+FTXT;g.textAlign='center';g.textBaseline='middle';
-        for(const[t,mil]of etiq)for(const qy of[64,192])for(const qx of[64,192]){let best=null,d=54*54;for(const[x,y]of mil){const e=(x-qx)**2+(y-qy)**2;if(e<d&&x>12&&x<244&&y>8&&y<248&&!mis.some(m=>(m[0]-x)**2+(m[1]-y)**2<700)&&!aTerre(x,y)){d=e;best=[x,y]}}
-          if(best){mis.push(best);texte(String(Math.abs(t)),best[0],best[1],t<0?'rgb(60,80,40)':'rgb(20,60,110)');
-            if(t<0){const w=g.measureText(String(-t)).width;g.beginPath();g.moveTo(best[0]-w/2,best[1]+6);g.lineTo(best[0]+w/2,best[1]+6);g.strokeStyle='rgb(60,80,40)';g.lineWidth=1;g.stroke()}}}}
-      if(z>=11){g.textBaseline='alphabetic';g.textAlign='left';
-        const ps=z>=14?256/5:64;
-        for(let y=ps/2;y<256;y+=ps)for(let x=ps/2;x<256;x+=ps){const v=val(fx((tx*256+x)/W*360-180),fy(latOf(ty*256+y,z)));if(v!==v||aTerre(x,y)||mis.some(m=>(m[0]-x)**2+(m[1]-y)**2<400))continue;
-          const a=Math.abs(v),dm=a<21?Math.round(a*10):Math.floor(a)*10,ent=String(Math.floor(dm/10)),dix=a<21&&dm%10?String(dm%10):'';
-          g.font='italic 11px '+FTXT;const w1=g.measureText(ent).width;g.font='italic 8px '+FTXT;const w2=dix?g.measureText(dix).width:0,x0=x-(w1+w2)/2;
-          g.font='italic 11px '+FTXT;texte(ent,x0,y+3,'rgb(12,40,62)');if(dix){g.font='italic 8px '+FTXT;texte(dix,x0+w1,y+6,'rgb(12,40,62)')}
-          if(v<=-.05){g.beginPath();g.moveTo(x0,y+6);g.lineTo(x0+w1,y+6);g.strokeStyle='rgb(12,40,62)';g.lineWidth=1;g.stroke()}}}
-      if(D.length)noms(gt,D,z,W,tx,ty);
-      return cv}
-    return{rendu,echantillon}}
-  /* ----- fond terrestre, à la manière d'OpenStreetMap ----- */
+  /* ----- le peintre : tout ce qui dessine une tuile de fond, sans rien lire ni attendre -----
+     Écrit pour tourner tel quel dans la page et dans un Web Worker : son texte y est envoyé (voir ATELIER). Il ne doit donc rien utiliser du reste de l'appli :
+     tout lui arrive par ses paramètres (FTXT : police ; toile(n) : fabrique un canevas carré de n points). */
+  function peintre(FTXT,toile){
+    const D2R=Math.PI/180,VIDE=-2147483648;
+    const LAV=[[0,'rgb(108,172,214)'],[2,'rgb(146,198,228)'],[5,'rgb(178,217,238)'],[10,'rgb(205,232,245)'],[20,'rgb(224,242,250)'],[50,'rgb(240,249,253)']];
+    const COURBES=[-3,-2,-1,0,2,5,10,20,50,100,200,500,1000,2000,3000,4000,5000],ESTRAN='rgb(176,190,132)',FAIBLE='rgb(247,184,176)',SOL='rgb(246,233,186)';
+    const latOf=(Y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*Y/(256*2**z))))/D2R;
+    const wy=(lat,z)=>(1-Math.log(Math.tan(lat*D2R)+1/Math.cos(lat*D2R))/Math.PI)/2*256*2**z;
+    /* fond terrestre, à la manière d'OpenStreetMap */
   function encadrer(d){   // cadre de chaque objet, calculé une fois : on ne dessine que le visible
     for(const c in d){if(c==='n')continue;for(const o of d[c]){const a=Array.isArray(o[0])?o[0]:o;
       let x0=a[0],x1=a[0],y0=a[1],y1=a[1];for(let i=2;i<a.length;i+=2){const x=a[i],y=a[i+1];if(x<x0)x0=x;else if(x>x1)x1=x;if(y<y0)y0=y;else if(y>y1)y1=y}
@@ -63177,6 +63057,226 @@ const NMAP=(()=>{
       g.font=(rang<=2?'700 ':'600 ')+t+'px '+FTXT;const w=g.measureText(nom).width/2,b=[px-w,py-t/2,px+w,py+t/2];
       if(b[2]<0||b[0]>256||b[3]<0||b[1]>256||pris.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))continue;
       pris.push(b);g.strokeText(nom,px,py);g.fillText(nom,px,py)}}
+    /* q : {z,tx,ty,G (grille du fichier),R (points par pixel),seuil,fh (fond terrestre présent),grid (blocs de sondes, clé c+l*nc),terres,D (dalles du fond terrestre)} */
+    function peindre(q){
+      const{z,tx,ty,G,R,seuil,fh,grid,terres,D}=q,B=G.bloc,nc=Math.ceil(G.w/B);
+      const W=256*2**z,lo0=tx*256/W*360-180,lo1=(tx+1)*256/W*360-180,la1=latOf(ty*256,z),la0=latOf((ty+1)*256,z);
+      const fx=lo=>(lo-G.o)/G.px-.5,fy=la=>(G.n-la)/G.py-.5;
+      const RI=Math.max(3,Math.min(18,Math.round(320/(G.py*111320))));
+      /* les mailles utiles à la tuile, recopiées dans un tableau à part : lecture bien plus rapide */
+      const i0=Math.floor(fx(lo0))-RI-3,j0=Math.floor(fy(la1))-RI-3,Fw=Math.ceil(fx(lo1))+RI+4-i0,Fh=Math.ceil(fy(la0))+RI+4-j0,F=new Float32Array(Fw*Fh).fill(NaN);
+      for(const[k,a]of grid){const bc=(k%nc)*B,bl=Math.floor(k/nc)*B;
+        for(let j=Math.max(bl,j0,0);j<Math.min(bl+B,j0+Fh,G.h);j++)for(let i=Math.max(bc,i0,0);i<Math.min(bc+B,i0+Fw,G.w);i++){const v=a[(j-bl)*B+i-bc];if(v!==VIDE)F[(j-j0)*Fw+i-i0]=v/10}}
+      const cell=(i,j)=>{i-=i0;j-=j0;return i<0||j<0||i>=Fw||j>=Fh?NaN:F[j*Fw+i]};
+      const cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+      const val=(x,y)=>{   // interpolation bicubique (courbes lisses) ; au bord des données, moyenne des voisins connus
+        if(x<-.5||y<-.5||x>G.w-.5||y>G.h-.5)return NaN;
+        const i=Math.floor(x),j=Math.floor(y),ax=x-i,ay=y-j,r=[0,0,0,0];let ok=true;
+        for(let k=0;k<4&&ok;k++){const a=cell(i-1,j-1+k),b=cell(i,j-1+k),c=cell(i+1,j-1+k),d=cell(i+2,j-1+k);r[k]=cr(a,b,c,d,ax);ok=r[k]===r[k]}
+        if(ok)return cr(r[0],r[1],r[2],r[3],ay);
+        if(!(cell(Math.round(x),Math.round(y))===cell(Math.round(x),Math.round(y))))return NaN;
+        let s=0,w=0;for(const[u,v,q]of[[i,j,(1-ax)*(1-ay)],[i+1,j,ax*(1-ay)],[i,j+1,(1-ax)*ay],[i+1,j+1,ax*ay]]){const c=cell(u,v);if(c===c){s+=c*q;w+=q}}
+        return w?s/w:NaN};
+      const P=4,N=256/P+1,V=new Float32Array(N*N),xs=new Float64Array(N),ys=new Float64Array(N);
+      for(let i=0;i<N;i++){xs[i]=fx((tx*256+i*P)/W*360-180);ys[i]=fy(latOf(ty*256+i*P,z))}
+      let mn=Infinity,mx=-Infinity;
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=val(xs[i],ys[j]);V[j*N+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+      const cv=toile(256*R);
+      const g=cv.getContext('2d');g.scale(R,R);g.lineJoin=g.lineCap='round';
+      const image=()=>{const c=toile(256*R);const x=c.getContext('2d');x.scale(R,R);x.lineJoin=x.lineCap='round';return[c,x]};
+      const pres=(x,y)=>{const i=Math.round(x),j=Math.round(y);for(let v=j-RI;v<=j+RI;v++)for(let u=i-RI;u<=i+RI;u++){const c=cell(u,v);if(c===c)return true}return false};
+      const vides=[];
+      for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const k=j*N+i;if((V[k]===V[k]&&V[k+1]===V[k+1]&&V[k+N]===V[k+N]&&V[k+N+1]===V[k+N+1])||!pres((xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2))continue;vides.push(i*P,j*P)}
+      if(mn===Infinity&&!terres.length&&!vides.length&&!D.length)return null;
+      if(fh)cv.eau=true;   // eau sans donnée : sous toutes les cartes
+      if(vides.length){const[c,h]=image();h.beginPath();for(let n=0;n<vides.length;n+=2)h.rect(vides[n],vides[n+1],P,P);h.fillStyle=LAV[0][1];h.fill();h.clip();
+        h.beginPath();for(let d=-256;d<256;d+=8){h.moveTo(d,256);h.lineTo(d+256,0)}h.strokeStyle='rgba(20,60,100,.45)';h.lineWidth=1;h.stroke();cv.inconnu=c}
+      /* aplats : pour chaque seuil, la partie de chaque maille plus profonde que le seuil */
+      const aplat=(t,coul)=>{g.beginPath();
+        for(let j=0;j<N-1;j++){let debut=-1;const fin=i=>{if(debut>=0){g.rect(debut*P,j*P,(i-debut)*P,P);debut=-1}};
+          for(let i=0;i<N-1;i++){const k=j*N+i,a=V[k],b=V[k+1],c=V[k+N+1],d=V[k+N];
+            if(a!==a||b!==b||c!==c||d!==d){fin(i);continue}
+            const A=a>t,Bb=b>t,C=c>t,D=d>t;if(A&&Bb&&C&&D){if(debut<0)debut=i;continue}fin(i);if(!(A||Bb||C||D))continue;
+            const pts=[],x=i*P,y=j*P,cx=(u,v)=>(t-u)/(v-u)*P;
+            if(A)pts.push(x,y);if(A!==Bb)pts.push(x+cx(a,b),y);if(Bb)pts.push(x+P,y);if(Bb!==C)pts.push(x+P,y+cx(b,c));if(C)pts.push(x+P,y+P);if(C!==D)pts.push(x+cx(d,c),y+P);if(D)pts.push(x,y+P);if(D!==A)pts.push(x,y+cx(a,d));
+            g.moveTo(pts[0],pts[1]);for(let n=2;n<pts.length;n+=2)g.lineTo(pts[n],pts[n+1]);g.closePath()}
+          fin(N-1)}
+        g.fillStyle=coul;g.fill()};
+      /* eau moins profonde que le minimum réglé : rouge clair ; au-delà, les bleus habituels */
+      const S=seuil,teintes=S>0?[[0,FAIBLE],[S,LAV.filter(([t])=>t<=S).pop()[1]],...LAV.filter(([t])=>t>S)]:LAV;
+      aplat(-1e9,ESTRAN);for(const[t,c]of teintes)if(mx>t)aplat(t,c);
+      /* courbes */
+      const etiq=[];
+      for(const t of(z>=13?[...COURBES,1,3,4,8]:COURBES)){if(t<mn||t>mx)continue;const mil=[];g.beginPath();
+        for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const k=j*N+i,a=V[k],b=V[k+1],c=V[k+N+1],d=V[k+N];if(a!==a||b!==b||c!==c||d!==d)continue;
+          const x=i*P,y=j*P,p=[],cx=(u,v)=>(t-u)/(v-u)*P;
+          if((a>t)!==(b>t))p.push(x+cx(a,b),y);if((b>t)!==(c>t))p.push(x+P,y+cx(b,c));if((d>t)!==(c>t))p.push(x+cx(d,c),y+P);if((a>t)!==(d>t))p.push(x,y+cx(a,d));
+          for(let n=0;n+3<p.length;n+=4){g.moveTo(p[n],p[n+1]);g.lineTo(p[n+2],p[n+3]);mil.push([(p[n]+p[n+2])/2,(p[n+1]+p[n+3])/2])}}
+        g.strokeStyle=t<=0?'rgb(84,104,60)':'rgb(38,88,138)';g.lineWidth=t===0||t===5?1.2:.8;g.stroke();etiq.push([t,mil])}
+      /* terre et trait de côte */
+      const X=x=>(x/1e6+180)/360*W-tx*256,Y=y=>wy(y/1e6,z)-ty*256,solide=new Path2D();
+      const fin=360e6/W*.6;   // points plus serrés qu'un demi-pixel : inutiles à cette échelle
+      for(let n=0;n<terres.length;n++)terres[n]=terres[n].map(an=>{if(an.length<12)return an;const r=[an[0]];let[px,py]=an[0];for(let i=1;i<an.length-1;i++){const[x,y]=an[i];if(Math.abs(x-px)>fin||Math.abs(y-py)>fin){r.push(an[i]);px=x;py=y}}r.push(an[an.length-1]);return r});
+      const[ct,gt]=image();if(terres.length||D.length)cv.terre=ct;
+      /* chaque anneau est projeté une seule fois (X, Y) : le tracé, le trait de côte et le test « à terre » relisent ces tableaux */
+      const anneaux=[];
+      for(const poly of terres){const p=new Path2D();for(const an of poly){const n=an.length,xs=new Float64Array(n),ys=new Float64Array(n);let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+          for(let i=0;i<n;i++){const x=xs[i]=X(an[i][0]),y=ys[i]=Y(an[i][1]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;i?p.lineTo(x,y):p.moveTo(x,y)}
+          p.closePath();anneaux.push([xs,ys,x0,y0,x1,y1])}gt.fillStyle=fh?'rgb(242,239,233)':SOL;gt.fill(p,'evenodd');solide.addPath(p)}
+      const surBord=(a,b,o,pas,max)=>{if(Math.abs(a-b)>2)return false;const r=(a/1e6-o)/pas;return Math.abs(r-Math.round(r))*Math.abs(pas)*1e6<2||Math.abs(a/1e6-(o+max*pas))<2e-6};
+      gt.strokeStyle='rgb(90,80,60)';gt.lineWidth=1;gt.beginPath();
+      {let q=0;for(const poly of terres)for(const an of poly){const[xs,ys]=anneaux[q++];for(let i=1;i<an.length;i++){const[ax,ay]=an[i-1],[bx,by]=an[i];
+        if(surBord(ax,bx,G.o,G.px*B,G.w/B)||surBord(ay,by,G.n,-G.py*B,G.h/B))continue;gt.moveTo(xs[i-1],ys[i-1]);gt.lineTo(xs[i],ys[i])}}}
+      gt.stroke();
+      if(D.length)habiller(gt,D,z,W,tx,ty,solide);
+      /* point à terre ? règle pair-impair sur tous les anneaux, comme isPointInPath(solide,…,'evenodd') mais sans repasser par le canevas ;
+         un anneau dont le cadre ne contient pas le point compte toujours un nombre pair de croisements : on le saute */
+      const aTerre=(x,y)=>{let d=false;for(const[xs,ys,x0,y0,x1,y1]of anneaux){if(x<x0||x>x1||y<y0||y>y1)continue;
+          for(let i=0,j=xs.length-1;i<xs.length;j=i++){const yi=ys[i],yj=ys[j];if((yi>y)!==(yj>y)&&x<(xs[j]-xs[i])*(y-yi)/(yj-yi)+xs[i])d=!d}}return d};
+      /* chiffres des courbes, puis sondes (décimale en indice ; soulignée : découvre) */
+      const mis=[];
+      const texte=(s,x,y,c)=>{g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.5;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
+      if(z>=10){g.font='italic 600 10px '+FTXT;g.textAlign='center';g.textBaseline='middle';
+        for(const[t,mil]of etiq)for(const qy of[64,192])for(const qx of[64,192]){let best=null,d=54*54;for(const[x,y]of mil){const e=(x-qx)**2+(y-qy)**2;if(e<d&&x>12&&x<244&&y>8&&y<248&&!mis.some(m=>(m[0]-x)**2+(m[1]-y)**2<700)&&!aTerre(x,y)){d=e;best=[x,y]}}
+          if(best){mis.push(best);texte(String(Math.abs(t)),best[0],best[1],t<0?'rgb(60,80,40)':'rgb(20,60,110)');
+            if(t<0){const w=g.measureText(String(-t)).width;g.beginPath();g.moveTo(best[0]-w/2,best[1]+6);g.lineTo(best[0]+w/2,best[1]+6);g.strokeStyle='rgb(60,80,40)';g.lineWidth=1;g.stroke()}}}}
+      if(z>=11){g.textBaseline='alphabetic';g.textAlign='left';
+        const ps=z>=14?256/5:64;
+        for(let y=ps/2;y<256;y+=ps)for(let x=ps/2;x<256;x+=ps){const v=val(fx((tx*256+x)/W*360-180),fy(latOf(ty*256+y,z)));if(v!==v||aTerre(x,y)||mis.some(m=>(m[0]-x)**2+(m[1]-y)**2<400))continue;
+          const a=Math.abs(v),dm=a<21?Math.round(a*10):Math.floor(a)*10,ent=String(Math.floor(dm/10)),dix=a<21&&dm%10?String(dm%10):'';
+          g.font='italic 11px '+FTXT;const w1=g.measureText(ent).width;g.font='italic 8px '+FTXT;const w2=dix?g.measureText(dix).width:0,x0=x-(w1+w2)/2;
+          g.font='italic 11px '+FTXT;texte(ent,x0,y+3,'rgb(12,40,62)');if(dix){g.font='italic 8px '+FTXT;texte(dix,x0+w1,y+6,'rgb(12,40,62)')}
+          if(v<=-.05){g.beginPath();g.moveTo(x0,y+6);g.lineTo(x0+w1,y+6);g.strokeStyle='rgb(12,40,62)';g.lineWidth=1;g.stroke()}}}
+      if(D.length)noms(gt,D,z,W,tx,ty);
+      return cv}
+    return{peindre,encadrer}}
+  let ici=null,NFOND=0;const ICI=()=>ici||(ici=peintre(FTXT,n=>{const c=document.createElement('canvas');c.width=c.height=n;return c}));
+  /* ----- l'atelier : des Web Workers qui dessinent les tuiles sur un OffscreenCanvas et renvoient des ImageBitmap -----
+     Le fil principal reste libre pour les gestes. Chaque ouvrier garde en mémoire les blocs déjà reçus (décompressés) ; le fil principal tient la même liste (mêmes règles, même ordre)
+     pour ne renvoyer que les blocs nouveaux. Au moindre doute (police absente, erreur, navigateur trop ancien) : retour au dessin sur le fil principal, image identique. */
+  function ouvrier(peintre,FTXT,MAXC){
+    const P=peintre(FTXT,n=>new OffscreenCanvas(n,n)),td=new TextDecoder();
+    const inflate=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+    const C={g:new Map(),s:new Map(),h:new Map()};
+    const pose=(t,k,v)=>{const m=C[t];m.delete(k);m.set(k,v);if(m.size>MAXC[t])m.delete(m.keys().next().value)};
+    let pret=Promise.resolve(),file=Promise.resolve();
+    async function tuile(m){
+      await pret;const grid=new Map(),terres=[],D=[],manque=[];
+      for(const[t,k,n,d]of m.pieces){let v;
+        if(d!==undefined){if(d===null)v=null;else{const u=await inflate(new Uint8Array(d));v=t==='g'?new Int32Array(u.buffer,u.byteOffset,m.B*m.B):t==='s'?JSON.parse(td.decode(u)):P.encadrer(JSON.parse(td.decode(u)))}pose(t,k,v)}
+        else{if(!C[t].has(k)){manque.push(k);continue}v=C[t].get(k);pose(t,k,v)}
+        if(v){if(t==='g')grid.set(n,v);else if(t==='s')terres.push(...v);else D.push(v)}}
+      if(manque.length)return postMessage({id:m.id,manque});
+      const cv=P.peindre(Object.assign(m.q,{grid,terres,D}));
+      if(!cv)return postMessage({id:m.id,nul:true});
+      const L=[cv,cv.terre,cv.inconnu];let blobs=null;
+      if(m.blob)blobs=await Promise.all(L.map(c=>c?c.convertToBlob({type:'image/webp',quality:.93}):null));
+      const B_=L.map(c=>c?c.transferToImageBitmap():null);
+      postMessage({id:m.id,a:B_[0],terre:B_[1],inconnu:B_[2],eau:!!cv.eau,blobs},B_.filter(Boolean))}
+    onmessage=ev=>{const m=ev.data;
+      if(m.polices){pret=(async()=>{if(!new OffscreenCanvas(1,1).getContext('2d'))throw new Error('pas de canevas 2D');for(const f of m.polices){const ff=new FontFace(f.famille,f.src,f.desc);self.fonts.add(ff);if(/url\(/.test(f.src))await ff.load()}})();
+        pret.then(()=>postMessage({pret:true}),e=>postMessage({pret:false,err:String(e&&e.message||e)}));return}
+      file=file.then(()=>tuile(m)).catch(e=>postMessage({id:m.id,err:String(e&&e.message||e)}))}}
+  const ATELIER=(()=>{
+    const MAXC={g:96,s:128,h:32};let L=null,mort=false,seq=0,libre=[];
+    const polices=()=>{const l=[];for(const sh of document.styleSheets){let R;try{R=sh.cssRules}catch(e){continue}
+        for(const r of R){if(!(r instanceof CSSFontFaceRule))continue;const st=r.style,v=n=>st.getPropertyValue(n).trim(),fam=v('font-family').replace(/^['"]|['"]$/g,'');if(fam!=='Manrope'&&fam!=='Manrope Repli')continue;
+          const desc={};for(const[a,b]of[['style','font-style'],['weight','font-weight'],['unicodeRange','unicode-range'],['featureSettings','font-feature-settings'],['ascentOverride','ascent-override'],['descentOverride','descent-override'],['lineGapOverride','line-gap-override']])if(v(b))desc[a]=v(b);
+          l.push({famille:fam,src:v('src'),desc})}}return l};
+    function cree(){
+      const n=(navigator.deviceMemory||4)<=2?1:Math.max(1,Math.min(3,(navigator.hardwareConcurrency||2)-1)),pol=polices();
+      const src='('+ouvrier.toString()+')('+peintre.toString()+','+JSON.stringify(FTXT)+','+JSON.stringify(MAXC)+')',url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+      return Array.from({length:n},()=>{const k=new Worker(url),att=new Map(),M={g:new Map(),s:new Map(),h:new Map()};
+        const w={k,n:0,chaine:Promise.resolve(),
+          connu(t,c){const m=M[t],a=m.has(c);m.delete(c);m.set(c,1);if(m.size>MAXC[t])m.delete(m.keys().next().value);return a},   // même règle que « pose » chez l'ouvrier
+          oublie(){for(const t in M)M[t].clear()},
+          demande(m,tr){m.id=++seq;return new Promise((ok,ko)=>{att.set(m.id,[ok,ko]);k.postMessage(m,tr)})},
+          rend(){w.n--;const f=libre.shift();if(f)f()}};
+        w.pret=new Promise(ok=>{const t=setTimeout(()=>ok(false),8000);
+          k.onmessage=ev=>{const m=ev.data;if('pret'in m){clearTimeout(t);return ok(m.pret)}const a=att.get(m.id);if(!a)return;att.delete(m.id);m.err?a[1](new Error(m.err)):a[0](m)}});
+        k.onerror=ev=>{panne(ev);for(const a of att.values())a[1](new Error('ouvrier'));att.clear()};
+        k.postMessage({polices:pol});return w})}
+    function panne(e){if(mort)return;mort=true;try{logErr('cartes : dessin en arrière-plan arrêté ('+(e&&e.message||e)+'), retour au dessin direct')}catch(_){}if(L)for(const w of L){try{w.k.terminate()}catch(_){}}for(const f of libre.splice(0))f()}
+    /* un ouvrier libre (deux tuiles au plus chacun), sinon on attend son tour ; null : pas d'atelier, dessiner ici */
+    async function prend(){
+      if(mort)return null;
+      if(!L){if(typeof Worker!=='function'||typeof OffscreenCanvas!=='function'||!OffscreenCanvas.prototype.transferToImageBitmap||typeof CSSFontFaceRule!=='function'){mort=true;return null}
+        try{L=cree()}catch(e){panne(e);return null}}
+      if(!(await Promise.all(L.map(w=>w.pret))).every(Boolean)){panne(new Error('ouvrier non prêt'));return null}
+      for(;;){if(mort)return null;const w=L.reduce((a,b)=>b.n<a.n?b:a);if(w.n<2){w.n++;return w}await new Promise(ok=>libre.push(ok))}}
+    return{prend,panne,etat:()=>({ouvriers:L?L.length:0,mort})}})();
+  /* ----- fonds : grille des profondeurs et terre, par blocs ----- */
+  function fonds(db_,meta){
+    let G;try{G=JSON.parse(meta.grille)}catch(e){return null}
+    const tg=db_.table('grille'),tc=db_.table('cote');if(!tg||!tc||!(G.px>0&&G.py>0&&G.bloc>0))return null;
+    const fg=db_.finder(tg,['col','lig']),fc=db_.finder(tc,['col','lig']),cg=new Map(),cc=new Map(),B=G.bloc,fid='f'+(++NFOND)+':';
+    const lu=(cache,max,k,make)=>{let p=cache.get(k);if(p){cache.delete(k);cache.set(k,p);return p}p=make();p.catch(()=>cache.delete(k));cache.set(k,p);if(cache.size>max)cache.delete(cache.keys().next().value);return p};
+    const bloc=(c,l)=>lu(cg,36,c+','+l,async()=>{const o=await fg.get([c,l]);if(!o||!o.data)return null;const u=await inflate(o.data);return new Int32Array(u.buffer,u.byteOffset,B*B)});
+    const sol=(c,l)=>lu(cc,48,c+','+l,async()=>{const o=await fc.get([c,l]);return o&&o.data?JSON.parse(new TextDecoder().decode(await inflate(o.data))):null});
+    const nc=Math.ceil(G.w/B),nl=Math.ceil(G.h/B);
+    /* recopie dans la grille T du routage (v < 0 : eau, v > 0 : ce qui découvre ; land = 1 : terre) les sondes et la terre de cette carte */
+    async function echantillon(T){
+      if(T.cou){const a=Math.max(0,Math.ceil((G.n-G.h*G.py-T.bb.s)/T.dLa)),b=Math.min(T.rows-1,Math.floor((G.n-T.bb.s)/T.dLa)),c=Math.max(0,Math.ceil((G.o-T.bb.w)/T.dLo)),d=Math.min(T.cols-1,Math.floor((G.o+G.w*G.px-T.bb.w)/T.dLo));for(let i=a;i<=b;i++)if(d>=c)T.cou.fill(1,i*T.cols+c,i*T.cols+d+1)}   // emprise de la carte : dedans, une maille vide est vide aussi dans EMODnet
+      const c0=Math.max(0,Math.floor((T.bb.w-G.o)/G.px/B)),c1=Math.min(nc-1,Math.floor((T.bb.e-G.o)/G.px/B)),l0=Math.max(0,Math.floor((G.n-T.bb.n)/G.py/B)),l1=Math.min(nl-1,Math.floor((G.n-T.bb.s)/G.py/B));
+      const F=T.fin,neuf=new Uint8Array(T.v.length),file=[];for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++)file.push([c,l]);   // F : mailles déjà renseignées par une carte plus fine, lue avant
+      const un=async(c,l)=>{
+        const o=G.o+c*B*G.px,n=G.n-l*B*G.py,e=o+B*G.px,so=n-B*G.py;
+        const i0=Math.max(0,Math.ceil((so-T.bb.s)/T.dLa)),i1=Math.min(T.rows-1,Math.floor((n-T.bb.s)/T.dLa)),j0=Math.max(0,Math.ceil((o-T.bb.w)/T.dLo)),j1=Math.min(T.cols-1,Math.floor((e-T.bb.w)/T.dLo));
+        let utile=false;for(let i=i0;i<=i1&&!utile;i++)for(let j=j0;j<=j1;j++)if(!F[i*T.cols+j]){utile=true;break}
+        if(!utile)return;
+        const[a,t]=await Promise.all([bloc(c,l),sol(c,l)]);
+        if(a)for(let i=i0;i<=i1;i++){const y=Math.floor((G.n-T.bb.s-i*T.dLa)/G.py)-l*B;if(y<0||y>=B)continue;
+          for(let j=j0;j<=j1;j++){const x=Math.floor((T.bb.w+j*T.dLo-G.o)/G.px)-c*B;if(x<0||x>=B)continue;const d=a[y*B+x],q=i*T.cols+j;if(d!==VIDE&&!F[q]){T.v[q]=-d/10;T.land[q]=0;neuf[q]=1}}}
+        if(t)for(const poly of t){const lignes=new Map();
+          for(const an of poly)for(let k=0;k<an.length;k++){const P=an[k],Q=an[(k+1)%an.length],ya=P[1]/1e6,yb=Q[1]/1e6;if(ya===yb)continue;
+            for(let i=Math.max(i0,Math.ceil((Math.min(ya,yb)-T.bb.s)/T.dLa));i<=i1;i++){const la=T.bb.s+i*T.dLa;if(la>=Math.max(ya,yb))break;if(la<Math.min(ya,yb))continue;
+              (lignes.get(i)||lignes.set(i,[]).get(i)).push((P[0]+(Q[0]-P[0])*(la-ya)/(yb-ya))/1e6)}}
+          for(const[i,xs]of lignes){xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let j=Math.max(j0,Math.ceil((xs[k]-T.bb.w)/T.dLo));j<=Math.min(j1,Math.floor((xs[k+1]-T.bb.w)/T.dLo));j++){const q=i*T.cols+j;if(!F[q]){T.land[q]=1;neuf[q]=1}}}}
+      };
+      const eq=async()=>{for(let x;x=file.shift();)await un(x[0],x[1])};await Promise.all([eq(),eq(),eq(),eq(),eq(),eq()]);
+      for(let q=0;q<neuf.length;q++)if(neuf[q])F[q]=1;
+    }
+    /* fond terrestre OpenStreetMap (facultatif) : dalles web aux niveaux 11 (zooms 11-12) et 13 */
+    const th=meta.fond2?db_.table('fond2'):null,fh=th?db_.finder(th,['niv','col','lig']):null,ch=new Map();
+    const habit=(n,c,l)=>lu(ch,12,n+','+c+','+l,async()=>{const o=await fh.get([n,c,l]);return o&&o.data?ICI().encadrer(JSON.parse(new TextDecoder().decode(await inflate(o.data)))):null});
+    /* ce qu'il faut lire pour une tuile : blocs de sondes et de côte, dalles du fond terrestre */
+    function besoin(z,tx,ty){
+      const W=256*2**z,lo0=tx*256/W*360-180,lo1=(tx+1)*256/W*360-180,la1=latOf(ty*256,z),la0=latOf((ty+1)*256,z);
+      if(lo1<G.o||lo0>G.o+G.w*G.px||la0>G.n||la1<G.n-G.h*G.py)return null;
+      const fx=lo=>(lo-G.o)/G.px-.5,fy=la=>(G.n-la)/G.py-.5,borne=(v,m)=>Math.max(0,Math.min(m-1,v));
+      const RI=Math.max(3,Math.min(18,Math.round(320/(G.py*111320))));   // bord sans sonde : jusqu’à ~320 m des dernières sondes
+      const c0=borne(Math.floor((fx(lo0)-RI-2)/B),nc),c1=borne(Math.floor((fx(lo1)+RI+2)/B),nc),l0=borne(Math.floor((fy(la1)-RI-2)/B),nl),l1=borne(Math.floor((fy(la0)+RI+2)/B),nl);
+      const blocs=[],dalles=[];for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++)blocs.push([c,l]);
+      if(fh&&z>=11){const n=z>=13?13:11,k=2**(z-n),m=.3;for(let c=Math.floor((tx-m)/k);c<=Math.floor((tx+1+m)/k);c++)for(let r=Math.floor((ty-m/4)/k);r<=Math.floor((ty+1+m/4)/k);r++)dalles.push([n,c,r])}
+      return{blocs,dalles}}
+    const R_=()=>Math.min(2,Math.max(1,window.devicePixelRatio||1));
+    /* dessin sur le fil principal (secours : pas de Web Worker ou pas d'OffscreenCanvas) */
+    async function renduIci(z,tx,ty,b){
+      const grid=new Map(),terres=[],attente=[];
+      for(const[c,l]of b.blocs)attente.push(bloc(c,l).then(a=>a&&grid.set(c+l*nc,a)),sol(c,l).then(t=>t&&terres.push(...t)));
+      await Promise.all(attente);
+      const D=(await Promise.all(b.dalles.map(d=>habit(d[0],d[1],d[2])))).filter(Boolean);
+      await tour();
+      return ICI().peindre({z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh,grid,terres,D})}
+    /* dessin dans l'atelier : le fil principal ne fait que lire les blocs encore inconnus de l'ouvrier choisi (octets compressés, tels que dans le fichier) */
+    const brut=async(f,cle)=>{const o=await f.get(cle);return o&&o.data?o.data.slice().buffer:null};
+    async function renduLa(w,z,tx,ty,b,veut){
+      const pieces=[],lire=[],envoi=[];
+      const piece=(t,k,n,f,cle)=>{const p=[t,k,n];pieces.push(p);if(!w.connu(t,k))lire.push(brut(f,cle).then(d=>{p[3]=d;if(d)envoi.push(d)}))};
+      for(const[c,l]of b.blocs){piece('g',fid+'g'+c+','+l,c+l*nc,fg,[c,l]);piece('s',fid+'s'+c+','+l,0,fc,[c,l])}
+      for(const d of b.dalles)piece('h',fid+'h'+d.join(','),0,fh,d);
+      const avant=w.chaine;let fini;w.chaine=new Promise(ok=>fini=ok);   // les envois partent dans l'ordre des décisions : la mémoire de l'ouvrier reste connue ici sans lui demander
+      let r;try{await Promise.all(lire);await avant;r=w.demande({q:{z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh},B,pieces,blob:!!veut},envoi)}finally{fini()}
+      r=await r;
+      if(r.manque){w.oublie();return null}
+      if(r.nul)return false;
+      const a=r.a;if(r.terre)a.terre=r.terre;if(r.inconnu)a.inconnu=r.inconnu;if(r.eau)a.eau=true;if(r.blobs)a.blobs=r.blobs;return a}
+    async function rendu(z,tx,ty,veut){
+      const b=besoin(z,tx,ty);if(!b)return null;
+      for(let essai=0;essai<2;essai++){const w=await ATELIER.prend();if(!w)break;
+        try{const r=await renduLa(w,z,tx,ty,b,veut);if(r===false)return null;if(r)return r}catch(e){ATELIER.panne(e);break}finally{w.rend()}}
+      return renduIci(z,tx,ty,b)}
+    return{rendu,echantillon}}
   /* ----- objets : pictogrammes IALA région A et INT1 ----- */
   const PAL={red:'#dc1e28',green:'#008c3c',yellow:'#facd00',black:'#0a0a0a',white:'#ffffff',orange:'#f08214',blue:'#1e50be',grey:'#828282'};
   const ENCRE='#12161f',MAG='#c5008c',CARD={north:[['black','yellow'],[1,1]],south:[['yellow','black'],[-1,-1]],east:[['black','yellow','black'],[1,-1]],west:[['yellow','black','yellow'],[-1,1]]};
@@ -63385,7 +63485,7 @@ g.strokeStyle=c;g.lineWidth=1.4;
       if(zz>=13&&!(t==='cable_submarine')){const nom=tags['seamark:name']||tags.name||'';if(nom)etiquette(nom,x+r*1.1,y-r,ENCRE);if(feu)etiquette(feu,x+r*1.9,y+r*.9,MAG);
         const ta=tags['seamark:bridge:clearance_height']||tags.maxheight;if(ta&&t==='bridge')etiquette('TA '+ta+' m',x-14,y+r+9,ENCRE)}}
     g.restore()}
-  return{fonds,objets,range,deLoin,opt:OPT}
+  return{fonds,objets,range,deLoin,opt:OPT,atelier:ATELIER}
 })();
 
 /* ----- liste des cartes de l'utilisateur, accès au fichier selon la plateforme, dessin ----- */
@@ -63540,20 +63640,25 @@ const MBT=(()=>{
     const cle=(e,z,x,y)=>[VER,e.name,e.size,NMAP.opt.seuil.toFixed(1),Math.min(2,window.devicePixelRatio||1),z,x,y].join('|'),bon=(e,o,z)=>!mort&&z>=9&&z<=11&&!!(o.map&&o.map.echantillon);
     const lit=async k=>{const d=await base();return new Promise(ok=>{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})};
     const enBlob=c=>c&&c.getContext?new Promise(ok=>c.toBlob(ok,'image/webp',.93)):Promise.resolve(null);
-    async function garde(k,img){try{const r={k,u:Date.now(),eau:!!img.eau,a:await enBlob(img),terre:await enBlob(img.terre),inconnu:await enBlob(img.inconnu)};if(!r.a)return;const d=await base();
+    async function garde(k,img){try{const b=img.blobs;img.blobs=null;const r=b?{k,u:Date.now(),eau:!!img.eau,a:b[0],terre:b[1],inconnu:b[2]}:{k,u:Date.now(),eau:!!img.eau,a:await enBlob(img),terre:await enBlob(img.terre),inconnu:await enBlob(img.inconnu)};if(!r.a)return;const d=await base();
         await new Promise((ok,ko)=>{const t=d.transaction('t','readwrite');t.objectStore('t').put(r);t.oncomplete=ok;t.onerror=t.onabort=()=>ko(t.error)});
         if(++n%60===1){const t=d.transaction('t','readwrite').objectStore('t'),c=t.count();c.onsuccess=()=>{let trop=c.result-MAX;if(trop>0)t.index('u').openCursor().onsuccess=ev=>{const q=ev.target.result;if(q&&trop-->0){q.delete();q.continue()}}}}}catch(e){mort=true}}   // plus de place : on s'en passe
     async function tuile(e,o,z,x,y){if(!bon(e,o,z))return o.map.tile(z,x,y);const k=cle(e,z,x,y);let r=null;try{r=await lit(k)}catch(x_){mort=true}
       if(r){try{if(r.vide)return null;const[a,b,c]=await Promise.all([r.a,r.terre,r.inconnu].map(q=>q?createImageBitmap(q):null));if(b)a.terre=b;if(c)a.inconnu=c;if(r.eau)a.eau=true;return a}catch(x_){}}
-      const im=await o.map.tile(z,x,y);if(im&&im.getContext){const f=()=>garde(k,im);window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,600)}return im}
+      const im=await o.map.tile(z,x,y,true);if(im&&(im.getContext||im.blobs)){const f=()=>garde(k,im);window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,600)}return im}
     return{tuile}})();
   let menT=0;const menageSoon=()=>{if(!menT)menT=setTimeout(()=>{menT=0;menage(new Set())},25000)};
+  /* tuiles qui arrivent : la carte est redessinée tout de suite pour la première, puis à intervalles (la dernière arrivée est toujours montrée).
+     Sans cela chaque tuile déclenche un dessin complet de l'écran, qui prend au processeur le temps dont les tuiles suivantes ont besoin.
+     L'intervalle suit l'appareil : quatre fois la durée du dernier dessin complet, entre 120 et 600 ms. */
+  let arrT=0,arrD=0;
+  const arrive=()=>{const n=performance.now(),pas=Math.max(120,Math.min(600,4*(renderMap.ms||0)));if(n-arrD>=pas){arrD=n;scheduleDraw()}else if(!arrT)arrT=setTimeout(()=>{arrT=0;arrD=performance.now();scheduleDraw()},pas-(n-arrD))};
   function tileOf(e,o,z,x,y,muet){
     const k=e.key+'/'+z+'/'+x+'/'+y;let t=tiles.get(k);
     if(t){tiles.delete(k);tiles.set(k,t);t.d=tour;if(!muet)t.vu=tour;return t}
     if(busy.size>=12)return null;
     t={img:null,ok:false,d:tour,vu:muet?-9:tour};tiles.set(k,t);busy.add(k);
-    const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);muet?muet(t):scheduleDraw()};
+    const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);muet?muet(t):arrive()};
     TC.tuile(e,o,z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}const u=URL.createObjectURL(b),img=new Image();
       img.onload=()=>{t.img=img;t.ok=true;URL.revokeObjectURL(u);done()};img.onerror=()=>{URL.revokeObjectURL(u);done()};img.src=u})
       .catch(x_=>{tiles.delete(k);busy.delete(k);if(muet)return muet(null);o.err=x_&&x_.message||'lecture impossible';o.map=null;ui();scheduleDraw()});
@@ -63736,17 +63841,20 @@ const unx=(x,z)=>x/(256*2**z)*360-180;
 const uny=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/(256*2**z))))*R2D;
 let MV={lat:47,lon:-3,z:12,auto:true}, MD={pts:[],ov:null,alt:[]};
 const RW={open:false,mode:'route',layer:'wind',samples:null,cur:0,busy:false,err:'',msg:'',horizon:Infinity,at:0,slow:false,t:0};
-const scheduleDraw=()=>{if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;renderMap()})};
+const scheduleDraw=()=>{if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;const t=performance.now();renderMap();renderMap.ms=performance.now()-t})};   // durée du dessin : sert à espacer les dessins pendant le chargement des tuiles
 const GLISSE={on:false,img:null,vue:null,at:0,q:0};
 function glisseFin(){if(!GLISSE.on)return;GLISSE.on=false;GLISSE.vue=null;if(GLISSE.q){cancelAnimationFrame(GLISSE.q);GLISSE.q=0}scheduleDraw()}
-function glisseImage(){   // une image pendant le glissement ; rend false quand il faut tout redessiner
+function glisseImage(){   // une image pendant le geste (glissement, pincement, zoom animé) ; rend false quand il faut tout redessiner
   const c=$('#map'),v=GLISSE.vue,W=c.clientWidth,H=c.clientHeight;
-  if(!v||v.z!==MV.z||v.W!==W||v.H!==H)return false;
-  const dx=v.ox-(wx(MV.lon,v.z)-W/2),dy=v.oy-(wy(MV.lat,v.z)-H/2),loin=Math.max(Math.abs(dx)/W,Math.abs(dy)/H);
-  if(loin>.35||(loin>.08&&NOW()-GLISSE.at>350))return false;
-  const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=v.fond;g.fillRect(0,0,c.width,c.height);const k=c.width/W;g.drawImage(GLISSE.img,Math.round(dx*k),Math.round(dy*k));g.restore();
-  g.save();g.setTransform(c.width/W,0,0,c.height/H,0,0);mapEchelle(g,H,v.z,v.crH);g.restore();
-  VT={ox:v.ox-dx,oy:v.oy-dy,z:v.z,W,H};
+  if(!v||v.W!==W||v.H!==H)return false;
+  /* l'image gardée a été dessinée au zoom v.z ; au zoom courant elle est agrandie e fois et posée en (dx, dy) */
+  const z=MV.z,e=2**(z-v.z),ox=wx(MV.lon,z)-W/2,oy=wy(MV.lat,z)-H/2,dx=v.ox*e-ox,dy=v.oy*e-oy;
+  const loin=Math.max(dx/W,dy/H,1-e-dx/W,1-e-dy/H,0),ech=Math.abs(z-v.z);   // loin : part de l'écran que l'image ne couvre plus
+  if(loin>.35||ech>1.6||((loin>.08||ech>.3)&&NOW()-GLISSE.at>350))return false;
+  const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=v.fond;g.fillRect(0,0,c.width,c.height);const k=c.width/W;
+  if(e===1)g.drawImage(GLISSE.img,Math.round(dx*k),Math.round(dy*k));else g.drawImage(GLISSE.img,dx*k,dy*k,c.width*e,c.height*e);g.restore();
+  g.save();g.setTransform(c.width/W,0,0,c.height/H,0,0);mapEchelle(g,H,z,v.crH);g.restore();
+  VT={ox,oy,z,W,H};
   return true;
 }
 function glisseDraw(){if(!GLISSE.q)GLISSE.q=requestAnimationFrame(()=>{GLISSE.q=0;if(GLISSE.on&&!glisseImage())renderMap()})}
@@ -63939,9 +64047,29 @@ function mesDraw(g,P,H,crH){
   g.restore()}
 (()=>{
   const c=$('#map'),ptrs=new Map();let last=0,tap=null;
-  const zoomBy=d=>{MV.z=Math.max(3,Math.min(window.ANCMAP?ANCMAP.zmax():18,MV.z+d));MV.auto=false;scheduleDraw()};
+  const borne=z=>Math.max(3,Math.min(window.ANCMAP?ANCMAP.zmax():18,z));
+  const zoomBy=d=>{MV.z=borne(MV.z+d);MV.auto=false;scheduleDraw()};
   const rel=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  /* ----- gestes continus : pendant le geste, l'image déjà dessinée est déplacée et agrandie (une seule opération par image) ; la carte nette est redessinée à la fin -----
+     Pincement : le point entre les doigts reste sous les doigts. Molette et boutons : un niveau, animé, autour du curseur. Pavé tactile : zoom continu. Lâcher en mouvement : la carte continue sur sa lancée.
+     À la fin, le zoom revient au niveau entier le plus proche (tuiles nettes). Vue 3D et mouillage : comportement d'avant (ces vues se redessinent en entier). */
+  const direct=()=>M3D||!!(window.ANCMAP&&ANCMAP.on()),calme=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ancrer=(a,x,y,z)=>{const W=c.clientWidth,H=c.clientHeight;MV.z=z;MV.lon=unx(wx(a.lon,z)-(x-W/2),z);MV.lat=uny(wy(a.lat,z)-(y-H/2),z)};   // le point a de la carte sous le point (x, y) de l'écran
+  const sous=(x,y)=>{const W=c.clientWidth,H=c.clientHeight,z=MV.z;return{lon:unx(wx(MV.lon,z)-W/2+x,z),lat:uny(wy(MV.lat,z)-H/2+y,z)}};   // le point de la carte sous (x, y), d'après la vue voulue (l'image à l'écran peut avoir une image de retard)
+  const depart=()=>{if(!GLISSE.on||!GLISSE.vue){GLISSE.on=true;renderMap()}};   // image de départ du geste
+  let ZA=null,PZ=null,IN=null,VIT=[],molT=0;
+  const repere=o=>{o.la=MV.lat;o.lo=MV.lon},ailleurs=o=>o.la!==undefined&&(o.la!==MV.lat||o.lo!==MV.lon||MV.auto);   // la vue a été changée par autre chose que le geste (bouton bateau, cadrage de la route…) : le geste s'arrête, il ne la reprend pas
+  const zPas=()=>{if(!ZA)return;if(ailleurs(ZA)){ZA=null;MV.z=borne(Math.round(MV.z));GLISSE.on=true;glisseFin();return}const t=ZA.ms?Math.min(1,(performance.now()-ZA.t0)/ZA.ms):1;ancrer(ZA.a,ZA.x,ZA.y,ZA.z0+(ZA.z1-ZA.z0)*(1-(1-t)**3));repere(ZA);
+    if(t<1){GLISSE.on=true;glisseDraw();ZA.q=requestAnimationFrame(zPas)}else{const fin=ZA.fin;ZA=null;if(fin)glisseFin();else{GLISSE.on=true;glisseDraw()}}};
+  const zoomVers=(z1,x,y,fin=true,ms=160)=>{z1=borne(z1);MV.auto=false;
+    if(direct()){MV.z=Math.round(z1);scheduleDraw();return}
+    if(ZA)cancelAnimationFrame(ZA.q);if(IN){cancelAnimationFrame(IN.q);IN=null}
+    depart();ZA={a:sous(x,y),x,y,z0:MV.z,z1,t0:performance.now(),ms:calme()?0:ms,fin};ZA.q=requestAnimationFrame(zPas)};
+  const inPas=()=>{if(!IN)return;if(ailleurs(IN)){IN=null;GLISSE.on=true;glisseFin();return}const n=performance.now(),dt=Math.min(40,n-IN.t),z=MV.z;IN.t=n;MV.lon=unx(wx(MV.lon,z)-IN.vx*dt,z);MV.lat=uny(wy(MV.lat,z)-IN.vy*dt,z);repere(IN);
+    const f=Math.exp(-dt/280);IN.vx*=f;IN.vy*=f;if(Math.hypot(IN.vx,IN.vy)<.04){IN=null;glisseFin();return}
+    GLISSE.on=true;glisseDraw();IN.q=requestAnimationFrame(inPas)};
   c.onpointerdown=e=>{
+    if(IN){cancelAnimationFrame(IN.q);IN=null}VIT=[];
     c.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});last=0;
     const[x,y]=rel(e);
     if(ptrs.size===1){tap={x,y,t:NOW(),moved:false};
@@ -63964,13 +64092,25 @@ function mesDraw(g,P,H,crH){
       WP[d.i]=toGeo(x,y);scheduleDraw();return;
     }
     const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(ptrs.size===1){MV.auto=false;const z=MV.z;MV.lon=unx(wx(MV.lon,z)-dx,z);MV.lat=uny(wy(MV.lat,z)-dy,z);
-      if(M3D||window.ANCMAP&&ANCMAP.on())scheduleDraw();else{GLISSE.on=true;glisseDraw()}}
-    else if(ptrs.size===2){glisseFin();const[a,b]=[...ptrs.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);
-      if(last){if(dd/last>1.5){zoomBy(1);last=dd}else if(dd/last<0.67){zoomBy(-1);last=dd}}else last=dd}
+    if(ptrs.size===1){if(ZA)return;MV.auto=false;const z=MV.z;MV.lon=unx(wx(MV.lon,z)-dx,z);MV.lat=uny(wy(MV.lat,z)-dy,z);
+      VIT.push([e.timeStamp,e.clientX,e.clientY]);if(VIT.length>12)VIT.shift();   // heure de l'évènement, pas celle de son traitement : la vitesse reste juste même si l'écran a du retard
+      if(direct())scheduleDraw();else{GLISSE.on=true;glisseDraw()}}
+    else if(ptrs.size===2){const[a,b]=[...ptrs.values()],dd=Math.hypot(a.x-b.x,a.y-b.y)||1;
+      if(direct()){glisseFin();if(last){if(dd/last>1.5){zoomBy(1);last=dd}else if(dd/last<0.67){zoomBy(-1);last=dd}}else last=dd;return}
+      const r=c.getBoundingClientRect(),mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+      if(!PZ){if(ZA){cancelAnimationFrame(ZA.q);ZA=null}depart();PZ={d:dd,z:MV.z,a:sous(mx,my)};MV.auto=false}
+      ancrer(PZ.a,mx,my,borne(PZ.z+Math.log2(dd/PZ.d)));GLISSE.on=true;glisseDraw()}
   };
   c.onpointerup=c.onpointercancel=e=>{
-    glisseFin();
+    let suite=false;   // l'image du geste continue encore un instant : fin de pincement animée, ou carte lancée
+    if(PZ&&ptrs.size===2){   // fin du pincement : niveau entier le plus proche dans le sens du geste (0,3 niveau suffit pour passer au suivant)
+      const z=MV.z,dz=z-PZ.z,zi=Math.abs(dz)<.3?Math.round(PZ.z):dz>0?Math.floor(z+.7):Math.ceil(z-.7),[a,b]=[...ptrs.values()],r=c.getBoundingClientRect();
+      PZ=null;zoomVers(zi,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);suite=true}
+    else if(ptrs.size===1&&e.type==='pointerup'&&GLISSE.on&&!ZA&&tap&&tap.moved&&!WPE.drag&&!MES.drag&&!calme()){
+      const p1=VIT[VIT.length-1],p0=p1&&VIT.find(v=>p1[0]-v[0]<=120),dt=p0?p1[0]-p0[0]:0;   // vitesse sur les 120 dernières millisecondes du geste
+      if(dt>=25&&e.timeStamp-p1[0]<90){let vx=(p1[1]-p0[1])/dt,vy=(p1[2]-p0[2])/dt;const v=Math.hypot(vx,vy);
+        if(v>.35){if(v>4){vx*=4/v;vy*=4/v}IN={vx,vy,t:performance.now()};repere(IN);IN.q=requestAnimationFrame(inPas);suite=true}}}
+    if(!suite&&!ZA)glisseFin();
     const[x,y]=rel(e),ok=e.type==='pointerup',d=WPE.drag;
     if(d&&d.id===e.pointerId){WPE.drag=null;if(d.moved){WPE.sel=-1;wpChanged()}else if(ok)wpTap(x,y);ptrs.delete(e.pointerId);tap=null;last=0;return}
     if(MES.drag&&MES.drag.id===e.pointerId){MES.drag=null;ptrs.delete(e.pointerId);tap=null;last=0;return}
@@ -63984,11 +64124,16 @@ function mesDraw(g,P,H,crH){
     else if(!WPE.on&&ok&&tap&&!tap.moved&&ptrs.size===1&&($('#mapDepth').checked||$('#mapSea').checked||MBT.hasObjects()))mapObjTap(x,y);
     tap=null;ptrs.delete(e.pointerId);last=0;
   };
-  c.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1:-1)};
+  c.onwheel=e=>{e.preventDefault();const u=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*400:e.deltaY;if(!u)return;
+    if(direct()){zoomBy(u<0?1:-1);return}
+    const[x,y]=rel(e),cible=ZA?ZA.z1:MV.z;
+    if(Math.abs(u)>=50&&!e.ctrlKey){clearTimeout(molT);zoomVers(Math.round(cible)+(u<0?1:-1),x,y);return}   // un cran de molette : un niveau
+    zoomVers(cible-u*(e.ctrlKey?.012:.006),x,y,false,70);   // pavé tactile (petits pas, ou pincement = Ctrl) : zoom continu, puis niveau entier le plus proche
+    clearTimeout(molT);molT=setTimeout(()=>zoomVers(Math.round(ZA?ZA.z1:MV.z),x,y),220)};
   $('#m3d').onclick=()=>setM3D(!M3D);$('#map3dCb').onchange=e=>setM3D(e.target.checked);$('#wpToggle').addEventListener('click',()=>{if(M3D)setM3D(false)});
   $('#mMes').onclick=()=>{MES.on=!MES.on;MES.pts=[];MES.drag=null;const b=$('#mMes');b.setAttribute('aria-pressed',MES.on);b.style.outline=MES.on?'2px solid var(--acc)':'';if(MES.on)MV.auto=false;scheduleDraw()};
   $('#mFind').onclick=()=>plcDlg({title:tr('Aller à un lieu'),center:{lat:MV.lat,lon:MV.lon,name:tr('le centre de la carte')},actions:[{k:'go',label:tr('Voir')}],onPick:p=>plcVoir(p)});
-  $('#mZin').onclick=()=>zoomBy(1);$('#mZout').onclick=()=>zoomBy(-1);$('#mFit').onclick=()=>drawMapSel(true);$('#mBoat').onclick=()=>{if(!fresh('lat')||D.lat==null){const b=$('#mBoat');b.textContent='🚫';setTimeout(()=>b.textContent='⛵',1500);try{toast&&toast('Position du bateau inconnue')}catch(e){}return}MV.auto=false;MV.lat=D.lat;MV.lon=D.lon;if(MV.z<13)MV.z=14;scheduleDraw()};
+  $('#mZin').onclick=()=>zoomVers(Math.round(ZA?ZA.z1:MV.z)+1,c.clientWidth/2,c.clientHeight/2);$('#mZout').onclick=()=>zoomVers(Math.round(ZA?ZA.z1:MV.z)-1,c.clientWidth/2,c.clientHeight/2);$('#mFit').onclick=()=>drawMapSel(true);$('#mBoat').onclick=()=>{if(!fresh('lat')||D.lat==null){const b=$('#mBoat');b.textContent='🚫';setTimeout(()=>b.textContent='⛵',1500);try{toast&&toast('Position du bateau inconnue')}catch(e){}return}MV.auto=false;MV.lat=D.lat;MV.lon=D.lon;if(MV.z<13)MV.z=14;scheduleDraw()};
   let b=localStorage.getItem('mapBase');if(b&&b!=='osm'&&b!=='none'){b='osm';localStorage.setItem('mapBase',b)}if(b)$('#mapBase').value=b;   // 40.2-s : un ancien fond retiré retombe sur OpenStreetMap
   $('#mapGrid').checked=localStorage.getItem('mapGrid')==='1';$('#mapSea').checked=localStorage.getItem('mapSea')!=='0';$('#mapDepth').checked=localStorage.getItem('mapDepth')==='1';$('#mapIso').checked=localStorage.getItem('mapIso')==='1';
   const onLayer=()=>{localStorage.setItem('mapBase',$('#mapBase').value);localStorage.setItem('mapSea',$('#mapSea').checked?'1':'0');localStorage.setItem('mapDepth',$('#mapDepth').checked?'1':'0');localStorage.setItem('mapIso',$('#mapIso').checked?'1':'0');tileErr=0;for(const k in tileCache)if(!tileCache[k].ok)delete tileCache[k];scheduleDraw()};
@@ -64299,7 +64444,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.5';
+const APP_VERSION='4.1',APP_BUILD='41.6';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
