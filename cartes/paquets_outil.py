@@ -1,5 +1,5 @@
 """Ouvrir et refaire un paquet NOROHEPK (voir .github/scripts/paquets.py)."""
-import datetime, json, os, shutil, sqlite3, struct
+import datetime, zoneinfo, json, os, shutil, sqlite3, struct
 
 def ouvre(paquet_):
     with open(paquet_, "rb") as f:
@@ -28,7 +28,7 @@ def numerote(fichiers, jour=None):
     n = 0
     for f in fichiers:
         db = sqlite3.connect(f); r = db.execute("SELECT value FROM metadata WHERE name='carte_version'").fetchone(); db.close(); n = max(n, int(r[0]) if r else 0)
-    n += 1; jour = jour or datetime.date.today().isoformat()
+    n += 1; jour = jour or datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Brussels")).date().isoformat()
     for f in fichiers:
         db = sqlite3.connect(f); a = (db.execute("SELECT value FROM metadata WHERE name='attribution'").fetchone() or [""])[0]
         d = " · ".join(t for k, t in DONNEES if k in a)
