@@ -12,7 +12,9 @@ for mot in ("MNT", "Litto3D", "L3D", "topo-bathym"):
         r = re.findall(r"<gmd:MD_Metadata.*?</gmd:MD_Metadata>", t, re.S); n = re.search(r'numberOfRecordsMatched="(\d+)"', t)
         print(mot, p, len(r), n and n[1], "" if r else t[:200], flush=True)
         for x in r:
-            i = re.search(r"<gmd:fileIdentifier>.*?>([^<\s][^<]*)<", x, re.S)[1]; ti = re.search(r"<gmd:title>.*?>([^<\s][^<]*)<", x, re.S)
+            i = re.search(r"<gmd:fileIdentifier[^>]*>\s*(?:<[^>]*>)?\s*([^<\s][^<]*)<", x)
+            if not i: print("fiche sans identifiant", repr(x[:300])); continue
+            i = i[1].strip(); ti = re.search(r"<gmd:title>.*?>([^<\s][^<]*)<", x, re.S)
             out[i] = {"t": html.unescape(ti[1]) if ti else "", "b": re.findall(r"<gco:Decimal>([^<]+)<", x)[:4], "l": "uverte" in x,
                       "u": sorted({html.unescape(q) for q in re.findall(r"<gmd:URL>([^<]+)<", x) if re.search(r"telechargement|\.7z|\.zip", q)})}
         if not r or not n or p + 50 > int(n[1]): break
