@@ -92,3 +92,70 @@ urgence	urgency			à sourcer
 sécurité (message)	safety (message)			à sourcer
 points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations			à sourcer
 échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names			à sourcer
+garde	spring	springi		usage courant, à confirmer
+garde avant	bow spring	keulaspringi		usage courant, à confirmer
+garde arrière	stern spring	peräspringi		usage courant, à confirmer
+pointe avant	bow line	keulaköysi		usage courant, à confirmer
+pointe arrière	stern line	peräköysi		usage courant, à confirmer
+amarre	mooring line	kiinnitysköysi		usage courant, à confirmer
+pare-battage	fender	lepuuttaja		usage courant, à confirmer
+taquet	cleat	knaapi		usage courant, à confirmer
+maître-bau	midships	keskilaiva		usage courant, à confirmer
+hanche	quarter	peränkulma		usage courant, à confirmer
+catway	finger pontoon	sormilaituri		usage courant, à confirmer
+box à pieux	box berth	paalupaikka		usage courant, à confirmer
+duc d’Albe	dolphin	Albe-paalu		usage courant, à confirmer
+pendille	lazy line	pohjaköysi		usage courant, à confirmer
+coffre	mooring buoy	kiinnityspoiju		usage courant, à confirmer
+à couple	rafting up	kylkikiinnitys		usage courant, à confirmer
+quai	quay	laituri		usage courant, à confirmer
+ponton	pontoon	ponttoni		usage courant, à confirmer
+pas d’hélice (effet)	prop walk	potkurivaikutus		usage courant, à confirmer
+propulseur d’étrave	bow thruster	keulapotkuri		usage courant, à confirmer
+barre franche	tiller	pinna		usage courant, à confirmer
+barre à roue	wheel	ruoriratas		usage courant, à confirmer
+safran	rudder	peräsin		usage courant, à confirmer
+point mort	neutral	vapaa		usage courant, à confirmer
+guindeau	windlass	ankkurivinssi		usage courant, à confirmer
+gaffe	boathook	venehaka		usage courant, à confirmer
+écoute	sheet	skuutti		usage courant, à confirmer
+drisse	halyard	nostin		usage courant, à confirmer
+bôme	boom	puomi		usage courant, à confirmer
+spi	spinnaker	spinnu		usage courant, à confirmer
+à contre	aback	bakilla		usage courant, à confirmer
+à la cape	hove-to	piissä		usage courant, à confirmer
+lofer	luff up	nostaa tuuleen		usage courant, à confirmer
+abattre	bear away	laskea		usage courant, à confirmer
+louvoyer	beat	luovia		usage courant, à confirmer
+ligne de vie	jackline	turvaliina		usage courant, à confirmer
+longe	tether	turvaköysi		usage courant, à confirmer
+sous-cutale	crotch strap	haarahihna		usage courant, à confirmer
+bouée de sauvetage	lifebuoy	pelastusrengas		usage courant, à confirmer
+élingue de récupération	recovery sling	nostolenkki		usage courant, à confirmer
+fusée parachute	parachute flare	laskuvarjoraketti		usage courant, à confirmer
+feu à main	hand flare	käsisoihtu		usage courant, à confirmer
+corne de brume	foghorn	sumutorvi		usage courant, à confirmer
+son bref / prolongé (usage app existant)	short / prolonged	lyhyt / pitkä		usage courant, à confirmer
+dérive (leeway)	leeway	sorto		usage courant, à confirmer
+route surface	water track	kurssi veden suhteen		usage courant, à confirmer
+point observé	observed fix	havaittu paikka		usage courant, à confirmer
+point estimé	estimated position	arvioitu paikka		usage courant, à confirmer
+amer	landmark	maamerkki		usage courant, à confirmer
+alignement	transit	linja		usage courant, à confirmer
+chapeau (point)	cocked hat	virhekolmio		usage courant, à confirmer
+rose des caps	compass rose	kompassiruusu		usage courant, à confirmer
+déclinaison / variation	variation	eranto		usage courant, à confirmer
+relèvement constant	steady bearing	muuttumaton suuntima		usage courant, à confirmer
+sonde (carte)	sounding	syvyyslukema		usage courant, à confirmer
+isobathe	depth contour	syvyyskäyrä		usage courant, à confirmer
+estran	foreshore	vuorovesiranta		usage courant, à confirmer
+vive-eau	springs	springi		usage courant, à confirmer
+morte-eau	neaps	nippu		usage courant, à confirmer
+renverse	slack water	virran kääntyminen		usage courant, à confirmer
+affaler	lower sails	laskea (purjeet)		usage courant, à confirmer
+choquer	ease	löysätä		usage courant, à confirmer
+border	sheet in	kiristää		usage courant, à confirmer
+fasseyer	flog	lepattaa		usage courant, à confirmer
+allure	point of sail	kulkusuunta		usage courant, à confirmer
+bascule (vent)	wind shift	kääntymä		usage courant, à confirmer
+adonnante / refusante	lift / header	nosto / lasku		usage courant, à confirmer

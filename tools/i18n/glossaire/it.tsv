@@ -91,4 +91,59 @@ détresse	distress			à sourcer
 urgence	urgency			à sourcer
 sécurité (message)	safety (message)			à sourcer
 points cardinaux abrégés (N, NE, E, SE, S, SO, O, NO)	compass point abbreviations			à sourcer
-échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names			à sourcer
+échelle de Beaufort (noms des degrés 0 à 12)	Beaufort scale names	Calma ; Bava di vento ; Brezza leggera ; Brezza tesa ; Vento moderato ; Vento teso ; Vento fresco ; Vento forte ; Burrasca moderata ; Burrasca forte ; Tempesta ; Tempesta violenta ; Uragano	MeteoSvizzera, « Beaufort_Tabelle_IT_gam.pdf » (https://www.meteosvizzera.admin.ch/dam/jcr:08425f94-9261-4332-bee7-56ef54fe94a8/Beaufort_Tabelle_IT_gam.pdf)	sourcé
+guardia (quart)	watch	guardia	traduction NOROHE (it)	usage courant, à confirmer
+veille au mouillage	anchor watch	guardia all’ancora	traduction NOROHE (it)	usage courant, à confirmer
+chaîne filée	chain out	catena filata	traduction NOROHE (it)	usage courant, à confirmer
+dérapage (ancre)	anchor drag	aratura	traduction NOROHE (it)	usage courant, à confirmer
+chef de bord	skipper	comandante	traduction NOROHE (it)	usage courant, à confirmer
+trajet	trip	viaggio	traduction NOROHE (it)	usage courant, à confirmer
+escale	stopover	scalo	traduction NOROHE (it)	usage courant, à confirmer
+balise de détresse	beacon	radiofaro	traduction NOROHE (it)	usage courant, à confirmer
+fanal, feu de navigation	navigation light	fanale	traduction NOROHE (it)	usage courant, à confirmer
+drisse	halyard	drizza	traduction NOROHE (it)	usage courant, à confirmer
+écoute	sheet	scotta	traduction NOROHE (it)	usage courant, à confirmer
+lofer	head up	orzare	traduction NOROHE (it)	usage courant, à confirmer
+abattre	bear away	poggiare	traduction NOROHE (it)	usage courant, à confirmer
+choquer	ease	lascare	traduction NOROHE (it)	usage courant, à confirmer
+border	sheet in	cazzare	traduction NOROHE (it)	usage courant, à confirmer
+affaler	drop, lower	ammainare	traduction NOROHE (it)	usage courant, à confirmer
+à contre (voile)	aback	a collo	traduction NOROHE (it)	usage courant, à confirmer
+fasseyer	flog	fileggiare	traduction NOROHE (it)	usage courant, à confirmer
+à la cape	hove-to	alla cappa	traduction NOROHE (it)	usage courant, à confirmer
+erre	way on	abbrivio	traduction NOROHE (it)	usage courant, à confirmer
+dérive (du vent)	leeway	scarroccio	traduction NOROHE (it)	usage courant, à confirmer
+amer	mark, landmark	punto cospicuo	traduction NOROHE (it)	usage courant, à confirmer
+relèvement polaire (gisement)	relative bearing	rilevamento polare	traduction NOROHE (it)	usage courant, à confirmer
+cap compas	compass course	prora bussola	traduction NOROHE (it)	usage courant, à confirmer
+route surface	water track	rotta di superficie	traduction NOROHE (it)	usage courant, à confirmer
+sonde (carte)	sounding, charted depth	sondaggio	traduction NOROHE (it)	usage courant, à confirmer
+isobathe	depth contour	isobata	traduction NOROHE (it)	usage courant, à confirmer
+sondeur	echo sounder	ecoscandaglio	traduction NOROHE (it)	usage courant, à confirmer
+traceur	chartplotter	chartplotter	traduction NOROHE (it)	usage courant, à confirmer
+vive-eau	springs	sizigie	traduction NOROHE (it)	usage courant, à confirmer
+morte-eau	neaps	quadratura	traduction NOROHE (it)	usage courant, à confirmer
+étale, renverse	slack water	stanca	traduction NOROHE (it)	usage courant, à confirmer
+garde (amarre)	spring line	spring	traduction NOROHE (it)	usage courant, à confirmer
+pointe avant / arrière	bow / stern line	cima di prua / di poppa	traduction NOROHE (it)	usage courant, à confirmer
+amarre	line, mooring line	cima, ormeggio	traduction NOROHE (it)	usage courant, à confirmer
+pare-battage	fender	parabordo	traduction NOROHE (it)	usage courant, à confirmer
+taquet	cleat	galloccia	traduction NOROHE (it)	usage courant, à confirmer
+maître-bau	amidships	mezza nave (baglio massimo)	traduction NOROHE (it)	usage courant, à confirmer
+safran	rudder blade	pala del timone	traduction NOROHE (it)	usage courant, à confirmer
+pas d’hélice	prop walk	effetto dell’elica	traduction NOROHE (it)	usage courant, à confirmer
+propulseur d’étrave	bow thruster	elica di prua	traduction NOROHE (it)	usage courant, à confirmer
+catway	finger berth	finger	traduction NOROHE (it)	usage courant, à confirmer
+pendille	lazy line	trappa (su corpo morto)	traduction NOROHE (it)	usage courant, à confirmer
+duc d’Albe	dolphin	briccola	traduction NOROHE (it)	usage courant, à confirmer
+coffre	mooring buoy	gavitello	traduction NOROHE (it)	usage courant, à confirmer
+gaffe	boathook	mezzo marinaio	traduction NOROHE (it)	usage courant, à confirmer
+guindeau	windlass	salpancora	traduction NOROHE (it)	usage courant, à confirmer
+accoster	berth	ormeggiare, accostare	traduction NOROHE (it)	usage courant, à confirmer
+appareiller	leave the berth	disormeggiare	traduction NOROHE (it)	usage courant, à confirmer
+filières	guardrails	draglie	traduction NOROHE (it)	usage courant, à confirmer
+bôme	boom	boma	traduction NOROHE (it)	usage courant, à confirmer
+capote	sprayhood	cappottina	traduction NOROHE (it)	usage courant, à confirmer
+rouf	coachroof	tuga	traduction NOROHE (it)	usage courant, à confirmer
+descente	companionway	tambuccio	traduction NOROHE (it)	usage courant, à confirmer
+chargeur solaire / régulateur	charge controller	regolatore	traduction NOROHE (it)	usage courant, à confirmer
