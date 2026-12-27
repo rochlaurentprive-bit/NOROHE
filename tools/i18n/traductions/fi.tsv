@@ -2545,7 +2545,7 @@ wU04gr	Tähän henkilöön on liitetty {1} henkilöllisyystodistus(ta). Mitä ni
 2GK4x8	Poista henkilö, säilytä todistukset (irrotettuina)
 vPv0OM	Säilytetyt todistukset jäävät Asiakirjat-välilehdelle, edelleen salattuina, ilman liitettyä henkilöä.
 GzEBZC	Henkilötodistukset
-Qp4Guv	Lisää todistus
+Qp4Guv	Lisää tila
 1IJb_b	Skannattu tai tuotu henkilöllisyystodistus tallennetaan aina salattuna. Se näkyy myös Asiakirjat-välilehdellä (luokka Miehistö), ilman kaksoiskappaletta.
 SfHcI0	Tallenna ensin henkilö lisätäksesi hänen henkilötodistuksensa.
 PMZXG5	Tällä henkilöllä ei ole henkilötodistusta.
@@ -7455,3 +7455,4 @@ uFtbQi	Reititys on päätöksenteon apu: se perustuu ennusteisiin, jotka erehtyv
 l49s02	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
 NguFkk	Kulutus
 wNgj_l	Syvyydet luettu kartoistasi (ruutu ≈ {1} m): alle {2} m:n syvyydet vältetään, merkittyjä väyliä seurataan lähdön, välipisteiden ja saapumisen lähellä (kone, jos tuuli ei salli). Vuorovettä ei huomioida, sulkuja ja siltoja ei käsitellä: tarkista reitti poijuista ja viralliselta merikartalta.
+hqxrC5	Lisää todistus

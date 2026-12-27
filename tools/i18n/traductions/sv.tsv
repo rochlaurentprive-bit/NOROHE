@@ -2545,7 +2545,7 @@ wU04gr	{1} ID-handling(ar) är kopplade till personen. Vad ska göras med dem?
 2GK4x8	Ta bort personen, behåll handlingarna (frikopplade)
 vPv0OM	Sparade handlingar ligger kvar i fliken Dokument, alltid krypterade, utan kopplad person.
 GzEBZC	ID-handlingar
-Qp4Guv	Lägg till handling
+Qp4Guv	Lägg till ett utrymme
 1IJb_b	Skannad eller importerad lagras en ID-handling alltid krypterad. Den syns även i fliken Dokument (kategori Besättning), utan dubblett.
 SfHcI0	Spara personen först för att lägga till ID-handlingar.
 PMZXG5	Ingen ID-handling för den här personen.
@@ -7455,3 +7455,4 @@ uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel oc
 l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
 NguFkk	Förbr.
 wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
+hqxrC5	Lägg till handling

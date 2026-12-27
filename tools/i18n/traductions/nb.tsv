@@ -2545,7 +2545,7 @@ wU04gr	{1} ID-dokument(er) er knyttet til denne personen. Hva skal skje med dem?
 2GK4x8	Slett personen, behold dokumentene (uten tilknytning)
 vPv0OM	Dokumentene du beholder, blir liggende i fanen Dokumenter, fortsatt kryptert, uten tilknyttet person.
 GzEBZC	ID-dokumenter
-Qp4Guv	Legg til dokument
+Qp4Guv	Legg til et rom
 1IJb_b	Skannet eller importert: et ID-dokument lagres alltid kryptert. Det vises også i fanen Dokumenter (kategorien Mannskap), uten dobbeltlagring.
 SfHcI0	Lagre personen først for å legge til ID-dokumentene.
 PMZXG5	Ingen ID-dokument for denne personen.
@@ -7455,3 +7455,4 @@ uFtbQi	Rutingen er en beslutningsstøtte: den bygger på varsler som tar feil, o
 l49s02	{1} dag av {2} har brukt mer enn det som ble produsert (underskudd som må dekkes av motoren eller landstrøm).
 NguFkk	Forbruk
 wNgj_l	Dybder lest fra kartene dine (rutenett ≈ {1} m): dybder < {2} m unngås, merkede leder følges nær avgang, delmål og ankomst (motor hvis vinden ikke tillater det). Tidevann er ikke tatt med, sluser og broer håndteres ikke: kontroller ruten mot bøyene og det offisielle kartet.
+hqxrC5	Legg til dokument

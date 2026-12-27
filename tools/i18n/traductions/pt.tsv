@@ -2545,7 +2545,7 @@ wU04gr	{1} documento(s) de identificação estão ligados a esta pessoa. O que f
 2GK4x8	Eliminar a pessoa, manter os documentos (desligados)
 vPv0OM	Os documentos mantidos ficam no separador Documentos, sempre cifrados, sem pessoa associada.
 GzEBZC	Documentos de identificação
-Qp4Guv	Adicionar um documento
+Qp4Guv	Adicionar um espaço
 1IJb_b	Digitalizado ou importado, um documento de identificação é sempre guardado cifrado. Aparece também no separador Documentos (categoria Tripulação), sem duplicados.
 SfHcI0	Guarda primeiro a pessoa para adicionar os documentos de identificação.
 PMZXG5	Nenhum documento de identificação para esta pessoa.
@@ -7455,3 +7455,4 @@ uFtbQi	O routing é uma ajuda à decisão: apoia-se em previsões que falham e n
 l49s02	{1} dia em {2} consumiu mais do que se produziu (défice a compensar com o motor ou o cais).
 NguFkk	Cons.
 wNgj_l	Fundos lidos nas tuas cartas (malha ≈ {1} m): fundos < {2} m evitados, canais balizados seguidos perto da partida, das etapas e da chegada (motor se o vento não permitir). Maré não considerada, eclusas e pontes não geridas: verifica o traçado com as boias e a carta oficial.
+hqxrC5	Adicionar um documento

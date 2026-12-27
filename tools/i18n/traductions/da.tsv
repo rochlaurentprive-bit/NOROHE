@@ -2545,7 +2545,7 @@ wU04gr	{1} ID-dokument(er) er knyttet til denne person. Hvad skal der ske med de
 2GK4x8	Slet personen, behold dokumenterne (uden tilknytning)
 vPv0OM	De beholdte dokumenter bliver i fanen Dokumenter, stadig krypteret, uden tilknyttet person.
 GzEBZC	ID-dokumenter
-Qp4Guv	Tilføj et dokument
+Qp4Guv	Tilføj et rum
 1IJb_b	Scannet eller importeret gemmes et ID-dokument altid krypteret. Det vises også i fanen Dokumenter (kategorien Besætning), uden dublet.
 SfHcI0	Gem først personen for at tilføje ID-dokumenter.
 PMZXG5	Intet ID-dokument for denne person.
@@ -7455,3 +7455,4 @@ uFtbQi	Routingen er beslutningsstøtte: den bygger på prognoser, der tager fejl
 l49s02	{1} dag ud af {2} brugte mere, end der blev produceret (underskud, der skal dækkes af motoren eller landstrøm).
 NguFkk	Forbrug
 wNgj_l	Dybder læst i dine kort (net ≈ {1} m): dybder < {2} m undgået, afmærkede sejlløb følges nær afgang, mellempunkter og ankomst (motor, hvis vinden ikke tillader det). Tidevand er ikke medregnet, sluser og broer håndteres ikke: kontrollér ruten med bøjerne og det officielle søkort.
+hqxrC5	Tilføj et dokument
