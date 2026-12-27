@@ -1,13 +1,11 @@
 """Ajoute à un paquet NOROHE les amers utiles à l'estime (OpenStreetMap) : phares, clochers d'église,
-châteaux d'eau, moulins, grandes cheminées et tours, à moins de 5 km d'une eau.
+châteaux d'eau, moulins, grandes cheminées et tours, visibles depuis une eau navigable.
 Usage : python3 amers.py paquet_entree paquet_sortie"""
 import json, math, os, sqlite3, sys, zlib
 from shapely.geometry import Point, Polygon
 from shapely import STRtree
 from paquets_outil import ouvre, paquet
 from seamarks import overpass_q
-
-PORTEE = 5000.0  # m
 
 def requete(b):
     o, s, e, n = b
@@ -17,6 +15,12 @@ def requete(b):
         f'nwr["man_made"="tower"]["tower:type"~"^(observation|communication|bell_tower|cooling)$"]{z};'
         f'nwr["building"~"^(church|cathedral)$"]{z};'
         f'nwr["amenity"="place_of_worship"]["building"~"^(basilica|chapel)$"]["tower:type"]{z};);out tags center qt;')
+
+def haut(t):
+    try:
+        return float(t.get("height", "0").split()[0].replace(",", "."))
+    except (ValueError, IndexError):
+        return 0.0
 
 def genre(t):
     """(catégorie, fonction) au sens OpenSeaMap, ou None."""
@@ -28,12 +32,11 @@ def genre(t):
     if m == "windmill":
         return "windmill", ""
     if m == "chimney":
-        try:
-            return ("chimney", "") if float(t.get("height", "0").split()[0].replace(",", ".")) >= 30 else None
-        except (ValueError, IndexError):
-            return None
-    if m == "tower":
-        return ("spire", "church") if t.get("tower:type") == "bell_tower" else ("tower", "")
+        return ("chimney", "") if haut(t) >= 30 else None
+    if m == "tower":   # les autres tours ne sont gardées que si elles sont hautes : trop nombreuses sinon
+        if t.get("tower:type") == "bell_tower":
+            return "spire", "church"
+        return ("tower", "") if haut(t) >= 30 else None
     return "spire", "church"
 
 def terres(db):
@@ -58,12 +61,10 @@ def main(entree, sortie):
 
     def pres_de_l_eau(lat, lon):
         k = math.cos(math.radians(lat))
-        for r in (300, 1000, 2000, 3500, PORTEE):
-            for a in range(0, 360, 15):
-                p = Point(lon + r * math.sin(math.radians(a)) / (111320 * k), lat + r * math.cos(math.radians(a)) / 111320)
-                if not a_terre(p):
-                    return True
-        return False
+        # au moins 15 % d'eau dans un rayon de 3 km : un étang ou un fossé ne suffit pas
+        eau = sum(not a_terre(Point(lon + r * math.sin(math.radians(a)) / (111320 * k), lat + r * math.cos(math.radians(a)) / 111320))
+                  for r in (500, 1200, 2000, 2700, 3000) for a in range(0, 360, 15))
+        return eau >= 18
 
     base = sqlite3.connect(next(n for n in noms if "_balises_" in n))
     pris = [(a, o, "lighthouse" if "lighthouse" in g else "") for a, o, t, g in
