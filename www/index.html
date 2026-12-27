@@ -63439,6 +63439,7 @@ const NMAP=(()=>{
       const r=gr.slice();for(let i=a;i<=b;i++)for(let j=c;j<=d;j++){const q=m.get(i+','+j);if(q)for(const o of q)r.push(o)}return r.sort((u,v)=>u.n-v.n)}}}
   /* carte vue de loin (zoom < 10) : seuls les grands feux, bouées d'atterrissage et rails se voient ; le reste n'est pas gardé en mémoire */
   const deLoin=l=>l.filter(o=>{let t='';const m=/"seamark:type": ?"([^"]*)"/.exec(o.tags);if(m)t=m[1];else{prepare(o);t=o.t['seamark:type']||''}return GRAND.test(t)||/separation/.test(t)||SEP.test(t)});
+  const POSES=new Map();
   function objets(g,R_,z,ox,oy,W,H,pris,keep,cache){
     const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[],aires=[];
     g.save();g.lineJoin=g.lineCap='round';
@@ -63460,18 +63461,27 @@ g.strokeStyle=c;g.lineWidth=1.4;
       const amerTerre=t==='landmark'&&!!tags['seamark:landmark:function']&&tags['seamark:landmark:function']!=='lighthouse';   // clochers, châteaux d’eau… : à partir du zoom 12
       if(visible(t,zz)&&!(amerTerre&&zz<12))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
     if(aires.length){
-      const dedans=(l,x,y)=>{let f=false;for(const p of l)for(let i=1;i<p.length;i++){const ax=wx(p[i-1][0],z)-ox-x,ay=wy(p[i-1][1],z)-oy-y,bx=wx(p[i][0],z)-ox-x,by=wy(p[i][1],z)-oy-y;if((ay>0)!==(by>0)&&ax-ay*(bx-ax)/(by-ay)>0)f=!f}return f};
-      const occupe=pris.sigles||(pris.sigles=[]);
+      /* place des sigles : fixée une fois par zoom entier sur le terrain, jamais selon la partie visible, pour qu'ils ne bougent pas quand on déplace la carte.
+         Petite zone : un sigle. Grande zone : un par case d'un quadrillage lié à la terre, pour qu'il y en ait toujours un à l'écran. */
+      const CASE=280,ech=2**(z-zz),faits=pris.sigles||(pris.sigles=new Set());
+      if(POSES.size>6000)POSES.clear();
+      const P=POSES.get(zz)||POSES.set(zz,{m:new Map(),l:[]}).get(zz);if(P.m.size>4000){P.m.clear();P.l.length=0}
+      const dedans=(l,x,y)=>{let f=false;for(const p of l)for(let i=1;i<p.length;i++){const ax=wx(p[i-1][0],zz)-x,ay=wy(p[i-1][1],zz)-y,bx=wx(p[i][0],zz)-x,by=wy(p[i][1],zz)-y;if((ay>0)!==(by>0)&&ax-ay*(bx-ax)/(by-ay)>0)f=!f}return f};
+      const FR=[[.5,.5],[.3,.5],[.7,.5],[.5,.3],[.5,.7],[.3,.3],[.7,.7],[.7,.3],[.3,.7],[.15,.5],[.85,.5],[.5,.15],[.5,.85]];
       aires.sort((a,b)=>(a.x1-a.x0)*(a.y1-a.y0)-(b.x1-b.x0)*(b.y1-b.y0));
-      for(const a of aires){const cx=wx(a.o.lon,z)-ox,cy=wy(a.o.lat,z)-oy,l=a.rs*1.35*a.L.length,cand=[[cx,cy]];
-        const vx0=Math.max(a.x0,0),vx1=Math.min(a.x1,W),vy0=Math.max(a.y0,0),vy1=Math.min(a.y1,H);
-        for(const fy of[.5,.3,.7,.15,.85])for(const fx of[.5,.3,.7,.15,.85])cand.push([vx0+(vx1-vx0)*fx,vy0+(vy1-vy0)*fy]);
-        const q=cand.find(([x,y])=>x>-l&&y>-20&&x<W+l&&y<H+20&&!occupe.some(b=>Math.abs(b[0]-x)<b[2]+l+3&&Math.abs(b[1]-y)<a.rs*2.8)&&dedans(a.o.l,x,y));
-        if(!q)continue;occupe.push([q[0],q[1],l]);a.L.forEach((n,i)=>SIGLE[n](g,q[0]+(i-(a.L.length-1)/2)*a.rs*2.7,q[1],a.rs))}}
-    /* encombrement : sous le zoom 13, un seul symbole par case de l'écran, le plus important d'abord */
+      for(const a of aires){
+        const b=a.o.bb,X0=wx(b[0],zz),X1=wx(b[2],zz),Y0=wy(b[3],zz),Y1=wy(b[1],zz),l=a.rs*1.35*a.L.length,cle=b.map(v=>v.toFixed(4)).join()+a.L.join();
+        const pose=(k,cand)=>{let q=P.m.get(k);
+          if(q===undefined){q=cand().find(([x,y])=>!P.l.some(c=>Math.abs(c[0]-x)<c[2]+l+3&&Math.abs(c[1]-y)<a.rs*2.8)&&dedans(a.o.l,x,y))||null;P.m.set(k,q);if(q)P.l.push([q[0],q[1],l])}
+          if(!q||faits.has(k))return;faits.add(k);const x=q[0]*ech-ox,y=q[1]*ech-oy;if(x<-l||x>W+l||y<-20||y>H+20)return;
+          a.L.forEach((n,i)=>SIGLE[n](g,x+(i-(a.L.length-1)/2)*a.rs*2.7,y,a.rs))};
+        if(X1-X0<CASE*1.3&&Y1-Y0<CASE*1.3){pose(cle,()=>[[wx(a.o.lon,zz),wy(a.o.lat,zz)],...FR.map(([u,v])=>[X0+(X1-X0)*u,Y0+(Y1-Y0)*v])]);continue}
+        const i0=Math.floor(Math.max(X0,ox/ech)/CASE),i1=Math.floor(Math.min(X1,(ox+W)/ech)/CASE),j0=Math.floor(Math.max(Y0,oy/ech)/CASE),j1=Math.floor(Math.min(Y1,(oy+H)/ech)/CASE);
+        for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)pose(cle+'/'+i+'/'+j,()=>FR.map(([u,v])=>[(i+u)*CASE,(j+v)*CASE]))}}
+    /* encombrement : sous le zoom 13, un seul symbole par case (cases liées à la carte, pas à l'écran : rien ne change quand on la déplace), le plus important d'abord */
     if(zz<13){const pas=r*(zz<=10?5:3),pris_=new Set();const rg=v=>v[2]==='landmark'&&v[3]['seamark:landmark:function']?8:RANG(v[2]);vus.sort((a,b)=>rg(a)-rg(b));   /* les amers à terre cèdent la place au balisage */
       let n=0;
-      for(const v of vus){const k=Math.round(v[0]/pas)+','+Math.round(v[1]/pas),d=RANG(v[2])<=1;if(!d&&pris_.has(k))continue;pris_.add(k);vus[n++]=v}vus.length=n;vus.reverse()}
+      for(const v of vus){const k=Math.round((v[0]+ox)/pas)+','+Math.round((v[1]+oy)/pas),d=RANG(v[2])<=1;if(!d&&pris_.has(k))continue;pris_.add(k);vus[n++]=v}vus.length=n;vus.reverse()}
     if(z>=12)for(const[x,y,,tags]of vus)secteurs(g,x,y,z,tags);
     g.font='700 10px '+FTXT;g.textBaseline='middle';g.textAlign='left';
     const etiquette=(s,x,y,c)=>{const w=g.measureText(s).width,b=[x,y-6,x+w,y+6];if(pris.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return;pris.push(b);g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=3;g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
@@ -64444,7 +64454,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.6';
+const APP_VERSION='4.1',APP_BUILD='41.6-b';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
