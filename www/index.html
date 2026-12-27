@@ -3770,6 +3770,9 @@ Autre seuil sous la quille (m, vide = marge de sécurité)|Andere drempel onder 
 Alerte de quart sous la profondeur de sécurité|Wachtalarm onder de veilige diepte|Watch alert below the safety depth|Wachalarm unterhalb der Sicherheitstiefe|Alerta de guardia por debajo de la profundidad de seguridad
 Autre seuil de quart (m, vide = aucun)|Andere wachtdrempel (m, leeg = geen)|Other watch threshold (m, empty = none)|Anderer Wach-Grenzwert (m, leer = keiner)|Otro umbral de guardia (m, vacío = ninguno)
 Calcul du routage en cours|Route wordt berekend|Calculating the route|Route wird berechnet|Calculando la ruta
+Lecture des fonds de tes cartes…|Diepten uit je kaarten lezen…|Reading depths from your charts…|Tiefen aus deinen Karten lesen…|Leyendo las profundidades de tus cartas…
+Recherche des chenaux…|Vaargeulen zoeken…|Looking for channels…|Fahrrinnen suchen…|Buscando canales…
+Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).|Geen voldoende diepe vaargeul tussen deze punten in de diepten van je kaarten (sluis, dam of te grote minimumdiepte).|No channel deep enough found between these points in your chart depths (lock, dam, or minimum depth too large).|Zwischen diesen Punkten wurde in den Kartentiefen keine ausreichend tiefe Rinne gefunden (Schleuse, Damm oder zu große Mindesttiefe).|No se encontró un canal bastante profundo entre estos puntos en tus cartas (esclusa, presa o profundidad mínima excesiva).
 Aucun routage trouvé|Geen route gevonden|No route found|Keine Route gefunden|No se encontró ruta
 Que faire : place le départ et l’arrivée en eau libre, hors des écluses, des ports et des passes étroites, ou ajoute des points « Via » le long du chenal.|Wat te doen: zet vertrek en aankomst in open water, buiten sluizen, havens en smalle doorgangen, of voeg «Via»-punten toe langs de vaargeul.|What to do: put the start and finish in open water, outside locks, harbours and narrow passages, or add “Via” points along the channel.|Was tun: Start und Ziel ins offene Wasser setzen, außerhalb von Schleusen, Häfen und engen Durchfahrten, oder «Via»-Punkte entlang der Fahrrinne ergänzen.|Qué hacer: coloca la salida y la llegada en aguas abiertas, fuera de esclusas, puertos y pasos estrechos, o añade puntos «Via» a lo largo del canal.
 Aucun passage : le départ est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).|Geen doorgang: het vertrekpunt is ingesloten door land of te ondiep water op het dieptenraster (ongeveer 1 NM, te grof voor smalle doorgangen).|No passage: the start is closed in by land or shallows on the depth grid (about 1 NM, too coarse for narrow passages).|Kein Durchkommen: Der Start ist im Tiefenraster (etwa 1 sm, zu grob für enge Durchfahrten) von Land oder Flachs eingeschlossen.|Sin paso: la salida está cerrada por tierra o bajos en la malla de profundidades (cerca de 1 NM, demasiado gruesa para pasos estrechos).
@@ -11440,7 +11443,7 @@ async function mbtOpen(source){
     await db_.scan(ot.root,(r,id)=>{const o=db_.colsOf(ot,r,id);if(Number.isFinite(o.lat)&&Number.isFinite(o.lon))l.push({lat:o.lat,lon:o.lon,tags:String(o.tags||'{}'),geo:o.geometrie||null})});return l})().catch(e=>{objs=null;throw e}));
   /* cartes NOROHE « vecteur » : fonds recalculés à chaque zoom, objets dessinés directement sur la carte */
   const vec=meta.norohe_vecteur==='1',fonds=vec&&typeof DecompressionStream==='function'?NMAP.fonds(db_,meta):null;
-  return{name:plain(meta.name),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,
+  return{name:plain(meta.name),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,echantillon:fonds?fonds.echantillon:null,
     vector:vec&&!!objects&&!fonds,list:null,maille:fonds?JSON.parse(meta.grille).py:0,
     /* x, y au découpage habituel du web (y vers le sud) ; MBTiles compte les lignes depuis le sud (TMS) */
     async tile(z,x,y){if(fonds&&z>=10)return fonds.rendu(z,x,y);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
@@ -11462,6 +11465,22 @@ const NMAP=(()=>{
     const bloc=(c,l)=>lu(cg,96,c+','+l,async()=>{const o=await fg.get([c,l]);if(!o||!o.data)return null;const u=await inflate(o.data);return new Int32Array(u.buffer,u.byteOffset,B*B)});
     const sol=(c,l)=>lu(cc,64,c+','+l,async()=>{const o=await fc.get([c,l]);return o&&o.data?JSON.parse(new TextDecoder().decode(await inflate(o.data))):null});
     const nc=Math.ceil(G.w/B),nl=Math.ceil(G.h/B);
+    /* recopie dans la grille T du routage (v < 0 : eau, v > 0 : ce qui découvre ; land = 1 : terre) les sondes et la terre de cette carte */
+    async function echantillon(T){
+      const c0=Math.max(0,Math.floor((T.bb.w-G.o)/G.px/B)),c1=Math.min(nc-1,Math.floor((T.bb.e-G.o)/G.px/B)),l0=Math.max(0,Math.floor((G.n-T.bb.n)/G.py/B)),l1=Math.min(nl-1,Math.floor((G.n-T.bb.s)/G.py/B));
+      for(let c=c0;c<=c1;c++)for(let l=l0;l<=l1;l++){
+        const[a,t]=await Promise.all([bloc(c,l),sol(c,l)]);
+        const o=G.o+c*B*G.px,n=G.n-l*B*G.py,e=o+B*G.px,so=n-B*G.py;
+        const i0=Math.max(0,Math.ceil((so-T.bb.s)/T.dLa)),i1=Math.min(T.rows-1,Math.floor((n-T.bb.s)/T.dLa)),j0=Math.max(0,Math.ceil((o-T.bb.w)/T.dLo)),j1=Math.min(T.cols-1,Math.floor((e-T.bb.w)/T.dLo));
+        if(a)for(let i=i0;i<=i1;i++){const y=Math.floor((G.n-T.bb.s-i*T.dLa)/G.py)-l*B;if(y<0||y>=B)continue;
+          for(let j=j0;j<=j1;j++){const x=Math.floor((T.bb.w+j*T.dLo-G.o)/G.px)-c*B;if(x<0||x>=B)continue;const d=a[y*B+x];if(d!==VIDE){T.v[i*T.cols+j]=-d/10;T.land[i*T.cols+j]=0}}}
+        if(t)for(const poly of t){const lignes=new Map();
+          for(const an of poly)for(let k=0;k<an.length;k++){const P=an[k],Q=an[(k+1)%an.length],ya=P[1]/1e6,yb=Q[1]/1e6;if(ya===yb)continue;
+            for(let i=Math.max(i0,Math.ceil((Math.min(ya,yb)-T.bb.s)/T.dLa));i<=i1;i++){const la=T.bb.s+i*T.dLa;if(la>=Math.max(ya,yb))break;if(la<Math.min(ya,yb))continue;
+              (lignes.get(i)||lignes.set(i,[]).get(i)).push((P[0]+(Q[0]-P[0])*(la-ya)/(yb-ya))/1e6)}}
+          for(const[i,xs]of lignes){xs.sort((u,v)=>u-v);for(let k=0;k+1<xs.length;k+=2)for(let j=Math.max(j0,Math.ceil((xs[k]-T.bb.w)/T.dLo));j<=Math.min(j1,Math.floor((xs[k+1]-T.bb.w)/T.dLo));j++)T.land[i*T.cols+j]=1}}
+      }
+    }
     /* fond terrestre OpenStreetMap (facultatif) : dalles web aux niveaux 11 (zooms 11-12) et 13 */
     const th=meta.fond2?db_.table('fond2'):null,fh=th?db_.finder(th,['niv','col','lig']):null,ch=new Map();
     const habit=(n,c,l)=>lu(ch,24,n+','+c+','+l,async()=>{const o=await fh.get([n,c,l]);return o&&o.data?encadrer(JSON.parse(new TextDecoder().decode(await inflate(o.data)))):null});
@@ -11559,7 +11578,7 @@ const NMAP=(()=>{
           if(v<=-.05){g.beginPath();g.moveTo(x0,y+6);g.lineTo(x0+w1,y+6);g.strokeStyle='rgb(12,40,62)';g.lineWidth=1;g.stroke()}}}
       if(D.length)noms(gt,D,z,W,tx,ty);
       return cv}
-    return{rendu}}
+    return{rendu,echantillon}}
   /* ----- fond terrestre, à la manière d'OpenStreetMap ----- */
   function encadrer(d){   // cadre de chaque objet, calculé une fois : on ne dessine que le visible
     for(const c in d){if(c==='n')continue;for(const o of d[c]){const a=Array.isArray(o[0])?o[0]:o;
@@ -11907,6 +11926,12 @@ const MBT=(()=>{
     for(const e of objMaps()){if(!meets(e,bb.w,bb.s,bb.e,bb.n))continue;
       for(const o of await open.get(e.key).map.objects())if(o.lat>=bb.s&&o.lat<=bb.n&&o.lon>=bb.w&&o.lon<=bb.e)out.push(o)}
     return out}
+  /* sondes des cartes installées recopiées dans la grille T ; les cartes les plus fines passent en dernier. Rend le nombre de cartes lues. */
+  async function sondesIn(T,prog){
+    act().forEach(ready);await Promise.all(act().map(e=>ready(e).p));
+    const L=act().filter(e=>{const o=open.get(e.key);return o&&o.map&&o.map.echantillon&&meets(e,T.bb.w,T.bb.s,T.bb.e,T.bb.n)}).sort((a,b)=>open.get(b.key).map.maille-open.get(a.key).map.maille);
+    for(const[i,e]of L.entries()){prog&&prog(i+1,L.length);await open.get(e.key).map.echantillon(T)}
+    return L.length}
   async function objectsAt(lat,lon,R){
     const kx=111320*Math.cos(lat*D2R),ky=111320,found=new Map();
     for(const e of objMaps()){
@@ -11968,7 +11993,7 @@ const MBT=(()=>{
       box.innerHTML=l.map(f=>`<button type="button" class="b sec" data-f="${esc(f.name)}" data-s="${+f.size}" data-notr>＋ ${esc(f.name)} · ${sizeTxt(+f.size)}</button>`).join('');
       box.onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const e={kind:'pi',id:b.dataset.f,size:+b.dataset.s,key:''};msg('Lecture du fichier…');
         try{await add(await sourceOf(e),{kind:'pi',id:e.id,file:e.id});msg('Carte ajoutée.')}catch(x){fail(x)}}}catch(e){}}
-  return{init,inView,draw,covers,hides,credits,hasObjects,objectsAt,objectsIn,addFile,remove,ui,get list(){return list},state:k=>open.get(k)}
+  return{init,inView,draw,covers,hides,credits,hasObjects,objectsAt,objectsIn,sondesIn,addFile,remove,ui,get list(){return list},state:k=>open.get(k)}
 })();
 const MAPSRC={
   osm:{u:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,max:19},
@@ -17390,6 +17415,91 @@ function rtReach(M,pts,grace){
   for(let i=0;i<pts.length-1;i++){const A=remplir(cellule(pts[i]));if(A.vu[cellule(pts[i+1])])continue;return{leg:i,ferme:A.n<=remplir(cellule(pts[i+1])).n?'depart':'arrivee'}}
   return null;
 }
+/* ----- Chenaux : sur la grille fine des cartes installées, on cherche d'abord par où passer (A*), puis on route à la voile au large et on suit ce passage là où c'est étroit. ----- */
+function rtEcart(M){   // distance de chaque maille à la maille interdite la plus proche, en mailles (chanfrein, plafonnée)
+  const R=M.rows,C=M.cols,d=new Float32Array(R*C).fill(60);
+  for(let k=0;k<R*C;k++)if(M.bad[k])d[k]=0;
+  const voir=(k,q,c)=>{if(d[q]+c<d[k])d[k]=d[q]+c};
+  for(let i=0;i<R;i++)for(let j=0;j<C;j++){const k=i*C+j;if(j)voir(k,k-1,1);if(i){voir(k,k-C,1);if(j)voir(k,k-C-1,1.414);if(j<C-1)voir(k,k-C+1,1.414)}}
+  for(let i=R-1;i>=0;i--)for(let j=C-1;j>=0;j--){const k=i*C+j;if(j<C-1)voir(k,k+1,1);if(i<R-1){voir(k,k+C,1);if(j)voir(k,k+C-1,1.414);if(j<C-1)voir(k,k+C+1,1.414)}}
+  return d;
+}
+/* G : grille fine, M = rtMaskBuild(G,…), E = rtEcart(M). Rend la liste des mailles de A à B, ou null. */
+function rtAStar(G,M,E,thr,A,B){
+  const R=M.rows,C=M.cols,N=R*C,h=M.cellNM;
+  const maille=p=>{const ci=Math.max(0,Math.min(R-1,Math.round((p.lat-M.bb.s)/M.dLa))),cj=Math.max(0,Math.min(C-1,Math.round((p.lon-M.bb.w)/M.dLo))),m=Math.ceil(0.8/h);
+    let best=-1,bd=Infinity;for(let i=Math.max(0,ci-m);i<=Math.min(R-1,ci+m);i++)for(let j=Math.max(0,cj-m);j<=Math.min(C-1,cj+m);j++){if(M.bad[i*C+j])continue;const d=(i-ci)**2+(j-cj)**2;if(d<bd){bd=d;best=i*C+j}}return best};
+  const a=maille(A),b=maille(B);if(a<0||b<0)return null;
+  const cout=k=>{const d=G.v[k];let c=1+3*Math.max(0,1-E[k]*h/0.2);if(d!==d)c+=2;else if(-d<thr+2)c+=0.6;return c};
+  const g=new Float32Array(N).fill(Infinity),de=new Int32Array(N).fill(-1),vu=new Uint8Array(N),bi=Math.floor(b/C),bj=b%C;
+  const est=k=>{const x=Math.abs(Math.floor(k/C)-bi),y=Math.abs(k%C-bj);return(Math.max(x,y)+0.414*Math.min(x,y))*1.001};
+  const K=[],F=[],push=(k,f)=>{let i=K.length;K.push(k);F.push(f);while(i){const p=(i-1)>>1;if(F[p]<=f)break;K[i]=K[p];F[i]=F[p];i=p}K[i]=k;F[i]=f};
+  const pop=()=>{const r=K[0],k=K.pop(),f=F.pop(),n=K.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&F[c+1]<F[c])c++;if(F[c]>=f)break;K[i]=K[c];F[i]=F[c];i=c}K[i]=k;F[i]=f}return r};
+  g[a]=0;push(a,est(a));
+  while(K.length){const k=pop();if(vu[k])continue;vu[k]=1;if(k===b){const l=[];for(let q=b;q>=0;q=de[q])l.push(q);return l.reverse()}
+    const i=Math.floor(k/C),j=k%C;
+    for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++){if(!x&&!y)continue;const u=i+x,v=j+y;if(u<0||v<0||u>=R||v>=C)continue;const q=u*C+v;if(vu[q]||M.bad[q]||(x&&y&&(M.bad[u*C+j]||M.bad[i*C+v])))continue;   /* pas de passage en biais entre deux mailles interdites */
+      const n=g[k]+(x&&y?1.414:1)*cout(q);if(n<g[q]){g[q]=n;de[q]=k;push(q,n+est(q))}}}
+  return null;
+}
+/* Le chemin en mailles devient des tronçons droits qui ne s'approchent pas plus des dangers que lui, puis des sections « large » (à la voile) et « chenal » (à suivre). */
+function rtSections(M,E,cells,A,B){
+  const C=M.cols,h=M.cellNM,pt=k=>({lat:M.bb.s+Math.floor(k/C)*M.dLa,lon:M.bb.w+(k%C)*M.dLo});
+  const libre=(i,j,min)=>{const a=cells[i],b=cells[j],ai=Math.floor(a/C),aj=a%C,bi=Math.floor(b/C),bj=b%C,n=Math.ceil(Math.max(Math.abs(bi-ai),Math.abs(bj-aj))*8)||1;
+    for(let s=0;s<=n;s++){const k=Math.round(ai+(bi-ai)*s/n)*C+Math.round(aj+(bj-aj)*s/n);if(M.bad[k]||E[k]<min)return false}return true};
+  const bon=(i,j)=>{let m=Infinity;for(let q=i;q<=j;q++)if(E[cells[q]]<m)m=E[cells[q]];return libre(i,j,Math.min(m,Math.max(2,0.25/h)))};
+  const tirer=(deb,fin)=>{const l=[deb];let i=deb;   /* points à garder entre deux mailles du chemin : chaque tronçon droit est vérifié */
+    while(i<fin){let ok=i+1,pas=2;while(i+pas<fin&&bon(i,i+pas)){ok=i+pas;pas*=2}
+      let haut=Math.min(fin,i+pas);while(haut-ok>1){const m=(ok+haut)>>1;if(bon(i,m))ok=m;else haut=m}
+      if(haut===fin&&bon(i,haut))ok=haut;l.push(ok);i=ok}
+    return l.map(x=>pt(cells[x]))};
+  /* chaque maille du chemin : étroit si un danger est à moins de 0,3 NM */
+  const etroit=cells.map(k=>E[k]*h<0.3),dist=[0];for(let q=1;q<cells.length;q++)dist.push(dist[q-1]+hav(pt(cells[q-1]),pt(cells[q])));
+  const bouche=(val,max)=>{for(let q=0;q<etroit.length;){let r=q;while(r<etroit.length&&etroit[r]===etroit[q])r++;if(etroit[q]!==val&&q>0&&r<etroit.length&&dist[r]-dist[q]<max)etroit.fill(val,q,r);q=r}};
+  bouche(true,2);
+  const sec=[];let deb=0;
+  for(let q=1;q<=cells.length;q++){if(q<cells.length&&etroit[q]===etroit[deb])continue;
+    const fin=Math.min(q,cells.length-1),P=tirer(deb,fin);
+    if(fin>deb)sec.push({chenal:etroit[deb],pts:P,i0:deb,i1:fin});deb=fin;if(q>=cells.length)break}
+  if(!sec.length)sec.push({chenal:true,pts:[pt(cells[0]),pt(cells[0])]});
+  sec[0].pts.unshift({lat:A.lat,lon:A.lon});sec[sec.length-1].pts.push({lat:B.lat,lon:B.lon});
+  return sec;
+}
+/* suit une suite de points : vitesse à la voile ou au moteur selon le vent à cet endroit */
+function rtSuivre(P,t0,V,smp,o){
+  const path=[{lat:P[0].lat,lon:P[0].lon,t:t0,p:null}];let t=t0;
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=hav(a,b),n=Math.max(1,Math.ceil(d/1.5));
+    for(let k=1;k<=n;k++){const q={lat:a.lat+(b.lat-a.lat)*k/n,lon:a.lon+(b.lon-a.lon)*k/n},s=smp(q.lat,q.lon,t),hdg=bearing(a,b),v=boat(V,hdg,s,{motorBelow:o.motorBelow||3,motorUp:true});
+      let sog=v.stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R),motor=v.motor,stw=v.stw;
+      if(sog<0.45*V){stw=0.75*V;motor=true;sog=Math.max(1,stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R))}
+      t+=d/n/sog*3600000;path.push({...q,t,hdg,wd:s.wdir||0,stw,sog,tws:v.tws,twa:v.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor,chenal:true})}}
+  return path;
+}
+/* retire les allers-retours inutiles (moins d'un quart du chemin parcouru est gagné) quand le raccourci est libre */
+function rtSansBoucles(P,blk){
+  for(let i=0;i<P.length-2;i++){let fait=hav(P[i],P[i+1]),jj=-1,lf=0;
+    for(let j=i+2;j<Math.min(P.length,i+12);j++){fait+=hav(P[j-1],P[j]);const d=hav(P[i],P[j]);if(d<fait*0.3&&fait>0.8&&!(blk&&blk(P[i],P[j]))){jj=j;lf=fait}}
+    if(jj<0)continue;
+    const dt=(P[jj].t-P[i].t)*hav(P[i],P[jj])/lf,gain=P[jj].t-P[i].t-dt;
+    P.splice(i+1,jj-i-1);for(let k=i+1;k<P.length;k++)P[k]={...P[k],t:P[k].t-gain};P[i+1].hdg=bearing(P[i],P[i+1]);
+  }
+  return P;
+}
+/* G : grille fine ; blk : obstacles de base (fonds fins) ; o : réglages de la stratégie (o.blocked s'ajoute au large : balisage, éoliennes…) */
+function* routeGuideG(pts,t0,V,smp,o,guide){
+  let path=[],t=t0,relaxed=0;const total=guide.reduce((n,l)=>n+l.length,0)||1;let fait=0;
+  for(const[li,leg]of guide.entries())for(const sec of leg){
+    let part=null;
+    if(!sec.chenal){const A=sec.pts[0],B=sec.pts[sec.pts.length-1],essais=[[A,B]];if(sec.pts.length>2)essais.push(sec.pts);
+      for(const e of essais){const morceau=[];let tt=t,ok=true;
+        for(let i=1;i<e.length&&ok;i++){const g=routeLegG(e[i-1],e[i],tt,V,smp,o);let r;while(!(r=g.next()).done)yield(fait+r.value*(i/e.length))/total;
+          if(!r.value)ok=false;else{relaxed+=r.value.relaxed||0;if(morceau.length)r.value.shift();morceau.push(...r.value);tt=morceau[morceau.length-1].t}}
+        if(ok){part=rtSansBoucles(morceau,o.blocked);break}}}
+    if(!part)part=rtSuivre(sec.pts,t,V,smp,o);
+    if(path.length)part.shift();path=path.concat(part);if(part.length)t=part[part.length-1].t;fait++;yield fait/total;
+  }
+  return Object.assign(rtBilan(path,t,t0,pts),{relaxed});
+}
 /* Côte fine : raster terre/mer F={bb:{w,s,e,n},W,H,px (NM),land:Uint8Array} ; la grille des profondeurs (≈ 1 NM) laisse passer les pointes et les îlots. */
 function rtFineAt(F,la,lo){
   const x=Math.floor((lo-F.bb.w)/(F.bb.e-F.bb.w)*F.W),y=Math.floor((F.bb.n-la)/(F.bb.n-F.bb.s)*F.H);
@@ -17579,6 +17689,9 @@ function* routeAllG(pts,t0,V,smp,o){
     if(path.length)leg.shift();
     path=path.concat(leg);t=leg[leg.length-1].t;
   }
+  return Object.assign(rtBilan(path,t,t0,pts),{relaxed});
+}
+function rtBilan(path,t,t0,pts){
   let dist=0,motorH=0,maxW=0,maxHs=0,maxSw=0;
   for(let i=1;i<path.length;i++){
     const n=path[i];dist+=hav(path[i-1],n);
@@ -17586,7 +17699,7 @@ function* routeAllG(pts,t0,V,smp,o){
     maxW=Math.max(maxW,n.tws||0);maxHs=Math.max(maxHs,n.hs||0);maxSw=Math.max(maxSw,n.sh||0);
   }
   const hours=(t-t0)/3600000;
-  return{path,dist,hours,avg:hours>0?dist/hours:0,motorH,maxW,maxHs,maxSw,relaxed,direct:hav(pts[0],pts[pts.length-1])};
+  return{path,dist,hours,avg:hours>0?dist/hours:0,motorH,maxW,maxHs,maxSw,direct:hav(pts[0],pts[pts.length-1])};
 }
 function demoSampler(lat,lon,t){
   const h=t/3600000,ph=h*2*Math.PI/12.42;
@@ -18365,6 +18478,18 @@ function rtMaskUi(){
   if(RTM.state==='ok'&&RTM.land!=='wms')e.textContent+=' · '+tr(LAND_MSG)+(RTM.land==='heur'?' · '+tr('Repli prudent actif : les zones négatives isolées de la mer ouverte sont traitées comme terre.'):'');
   e.style.color=RTM.state==='none'||(RTM.state==='ok'&&RTM.land!=='wms')?'var(--warn)':'';
 }
+/* grille fine du trajet, lue dans les cartes NOROHE installées (environ 110 m, plus large pour les très longs trajets). null : aucune carte ne couvre le trajet. */
+async function rtGrilleFine(pts,coarse,prog){
+  const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon),bb={s:Math.min(...la)-0.2,n:Math.max(...la)+0.2,w:Math.min(...lo)-0.35,e:Math.max(...lo)+0.35},k=Math.cos((bb.s+bb.n)/2*D2R);
+  const dLa=Math.max(0.001,Math.sqrt((bb.n-bb.s)*(bb.e-bb.w)*k/1800000)),dLo=dLa/k,rows=Math.floor((bb.n-bb.s)/dLa)+1,cols=Math.floor((bb.e-bb.w)/dLo)+1;
+  bb.n=bb.s+(rows-1)*dLa;bb.e=bb.w+(cols-1)*dLo;
+  const T={bb,rows,cols,dLa,dLo,cellNM:dLa*60,v:new Float32Array(rows*cols).fill(NaN),land:new Uint8Array(rows*cols).fill(255)};
+  try{if(!await MBT.sondesIn(T,()=>prog&&prog(tr('Lecture des fonds de tes cartes…'))))return null}catch(e){try{rlog('routage','fonds des cartes : '+e.message)}catch(x){}return null}
+  let lu=0;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const q=i*cols+j;if(T.v[q]===T.v[q]||T.land[q]===1){lu++;continue}
+    if(!coarse)continue;const a=Math.round((bb.s+i*dLa-coarse.bb.s)/coarse.dLa),c=Math.round((bb.w+j*dLo-coarse.bb.w)/coarse.dLo);
+    if(a>=0&&c>=0&&a<coarse.rows&&c<coarse.cols){T.v[q]=coarse.v[a*coarse.cols+c];if(coarse.land)T.land[q]=coarse.land[a*coarse.cols+c]}}
+  return lu>rows*cols*0.2?T:null;
+}
 async function rtGetMask(pts,prog){
   const r={G:null,blocked:null,thr:rtThr(),on:cfg.rtAvoid!==false};
   if(!r.on){RTM.state='off';rtMaskUi();return r}
@@ -18435,13 +18560,23 @@ async function computePlan(force){
     }
     let blocked=null,depthNote='';
     const MK=await rtGetMask(pts,m=>{st.textContent=m});blocked=MK.blocked;
-    if(MK.G){const coupe=rtReach(rtMaskBuild(MK.G,{avoidLand:cfg.avoidLand!==false,minDepth:MK.thr}),pts);
+    let FIN=null;
+    if(MK.on&&cfg.avoidLand!==false){const T=await rtGrilleFine(pts,MK.G,m=>{st.textContent=m});
+      if(T){st.textContent=tr('Recherche des chenaux…');await new Promise(r=>setTimeout(r,30));
+        const M=rtMaskBuild(T,{avoidLand:true,minDepth:MK.thr}),E=rtEcart(M),guide=[];
+        for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i]);
+          if(!c){const msg='Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).';st.textContent=msg;rtEchec(msg);return}
+          guide.push(rtSections(M,E,c,pts[i-1],pts[i]));await new Promise(r=>setTimeout(r,0))}
+        FIN={G:T,guide,blocked:rtMaskBlocker(M,pts,0.2)};FIN.blocked.depthAt=(la,lo)=>depthAt(T,la,lo)}}
+    if(FIN)blocked=FIN.blocked;
+    if(!FIN&&MK.G){const coupe=rtReach(rtMaskBuild(MK.G,{avoidLand:cfg.avoidLand!==false,minDepth:MK.thr}),pts);
       if(coupe){const bout=coupe.ferme==='depart'?coupe.leg:coupe.leg+1;
         const msg=bout===0?'Aucun passage : le départ est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':bout===pts.length-1?'Aucun passage : l’arrivée est enfermée par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':'Aucun passage : un point « Via » est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs.';
         st.textContent=msg;rtEchec(msg);return}}
     if(MK.G&&MK.G.landSt!=='wms')common.push(tr(LAND_MSG)+(MK.G.landSt==='heur'?' · '+tr('Repli prudent actif : les zones négatives isolées de la mer ouverte sont traitées comme terre.'):'')+'.');
     if(MK.G)depthNote=`Terres ${cfg.avoidLand!==false?'évitées':'non évitées'} et fonds < ${MK.thr.toFixed(1)} m (tirant d'eau + marge) évités (EMODnet, maille ≈ ${MK.G.cellNM.toFixed(1)} NM${MK.G.fail?`, ${MK.G.fail} requêtes manquantes`:''}). Maille grossière, marée non prise en compte : ajoute des points « Via » près des côtes.`;
     else if(MK.on)common.push("Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.");
+    if(FIN)depthNote=`Fonds lus dans tes cartes (maille ≈ ${Math.round(FIN.G.cellNM*1852)} m) : fonds < ${MK.thr.toFixed(1)} m évités, chenaux suivis là où c’est étroit (moteur si le vent ne permet pas). Marée non prise en compte, écluses et ponts non gérés : contrôle le tracé avec les bouées et la carte officielle.`;
     const RS=await rtGetTss(pts,m=>{st.textContent=m}),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
     if(RS.off)common.push('Règles des rails désactivées : vérifie toi-même les traversées.');
     else if(!RS.T)common.push('Rails de navigation non vérifiés (hors ligne ou service indisponible) : contrôle la carte officielle.');
@@ -18459,7 +18594,7 @@ async function computePlan(force){
     const routes=[];
     /* avancement : un tiers par stratégie ; il ne recule pas quand un calcul est repris avec une règle de moins */
     let pct=0;const essais=[0,0,0];
-    const calc=async(i,o)=>{if(++essais[i]>1)st.textContent='Pas de passage avec toutes les règles : nouvel essai…';const g=routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
+    const calc=async(i,o)=>{if(++essais[i]>1)st.textContent='Pas de passage avec toutes les règles : nouvel essai…';const g=FIN?routeGuideG(pts,t0,V,smp,o,FIN.guide):routeAllG(pts,t0,V,smp,o);let r,vu=performance.now();
       while(!(r=g.next()).done){pct=Math.max(pct,Math.min(99,Math.floor((i+r.value)/defs.length*100)));
         if(performance.now()-vu>80){rtPct(pct);await new Promise(z=>setTimeout(z,0));vu=performance.now()}}
       return r.value};
@@ -18474,7 +18609,8 @@ async function computePlan(force){
       if(res.error&&tss){res=await calc(i,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
       if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
-      const shoals=MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
+      const shoals=FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
+      if(FIN&&shoals.length)w.push('Attention : le tracé passe encore sur des fonds trop faibles (en rouge), près d’un point placé en eau peu profonde ou faute de meilleur passage. Ne le suis pas là sans vérifier.');
       if(RS.T&&RS.T.n&&rtTssTouches(RS.T,res.path))w.push('La route traverse ou suit un rail : sous 20 m ou à la voile, tu ne dois pas gêner les navires du rail (règle 10). Veille AIS et VHF, vérifie la carte officielle.');
       if(res.relaxed)w.push(`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
       if(res.path[res.path.length-1].t>horizon)w.push("Une partie du trajet dépasse l'horizon des prévisions : dernières valeurs prolongées.");
