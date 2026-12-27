@@ -10,15 +10,14 @@ jobs:
     steps:
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q gdal-bin poppler-utils >/dev/null
-          curl -sSL -A "Mozilla/5.0" "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Karten/SKN/SKN_Nordsee.pdf?__blob=publicationFile&v=22" -o skn.pdf; file skn.pdf
-          pdftotext -layout skn.pdf - | grep -v '^ *$' | sed 's/^/SKN /'
-          curl -sSL "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json" | python3 -c "
+          set +e
+          curl -sSL --connect-timeout 30 "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json" | python3 -c "
           import json,sys
           for s in json.load(sys.stdin):
               if s.get('longitude') and 6<s['longitude']<10.5 and s.get('latitude',0)>53:print('PEGEL',s['longname'],'|',round(s['longitude'],4),round(s['latitude'],4),'|',s['water']['shortname'])"
           M=https://www.kuestendaten.de/media/zdm
           mkdir -p t && cd t
-          rec(){ curl -sSL --retry 4 --retry-all-errors -A "Mozilla/5.0" -o "$1" "$2"; ls -la "$1"; }
+          rec(){ curl -sSL --connect-timeout 40 --retry 1 --retry-all-errors -A "Mozilla/5.0" -o "$1" "$2"; ls -la "$1"; }
           rec elbe.zip $M/portaltideelbe/Allgemeine_Informationen/Archiv/GIS/DGM-W_Unterelbe_2022_1x1m/DGM-W_Unterelbe_2022_geotiff_2x2m.zip
           rec weser.zip $M/portaltideweser/Allgemeine_Informationen/Archiv/GIS/DGM-W_2021/DGM-W_2021_Weser_Nordsee_2x2m_GeoTiff.zip
           rec jade.zip $M/portaltideweser/Allgemeine_Informationen/Archiv/GIS/DGM-W_Jade_2018/DGM-W_2018_Jade_5x5m.zip
