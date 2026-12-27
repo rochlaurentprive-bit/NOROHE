@@ -1,0 +1,17 @@
+name: Fonds Shom (Licence ouverte)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['cartes/sondes/shom.py']
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/d && python3 cartes/sondes/shom.py /tmp/d; cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Fonds Shom : recensement"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom
