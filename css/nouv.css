@@ -1,0 +1,8 @@
+/* New in this version: a short list, each line leads to its page */
+.nlist{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.nlist li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1.3rem;padding:1rem;border:1px solid var(--line);border-radius:22px;background:#0f2f4b;align-items:start;scroll-margin-top:80px}
+.nlist .nim{display:block}.nlist img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%;border-radius:14px}
+.nlist h2{margin:0;font-size:1.25rem}.nlist p{margin:.35rem 0 0;color:#cfdde6;line-height:1.5}.nlist details{margin-top:.3rem}.nlist summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sky);font-weight:700}.nlist details p{margin:0}.nlist .npts{margin:.6rem 0 .3rem;padding-left:1.1rem;color:#cfdde6}.nlist .npts li{display:list-item;padding:0;border:0;border-radius:0;background:none;margin:.35rem 0}
+.nlist .ngo{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+@media(max-width:1100px){.nlist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.nlist li{grid-template-columns:104px minmax(0,1fr);gap:.9rem;padding:.8rem}.nlist img{aspect-ratio:1}.nlist h2{font-size:1.1rem}}
