@@ -1,0 +1,24 @@
+name: Licence des cartes
+# republie LICENCE-CARTES.md et le texte de présentation dans les deux publications de cartes ; ne touche à aucune carte
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['cartes/LICENCE-CARTES.md', '.github/workflows/licence-cartes.yml']
+permissions:
+  contents: write
+concurrency:
+  group: licence-cartes
+  cancel-in-progress: false
+jobs:
+  licence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for r in cartes-monde cartes-marines-v2; do
+            gh release upload "$r" cartes/LICENCE-CARTES.md --clobber
+            gh release edit "$r" --notes-file cartes/LICENCE-CARTES.md
+          done
