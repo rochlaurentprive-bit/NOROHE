@@ -1,0 +1,7 @@
+/* leaving the quay, in relief */
+.mnv3d .plate{aspect-ratio:1;transform:none;background:#0a2c48}
+.mnv3d .hud{position:absolute;left:3%;top:3%;max-width:94%;display:flex;gap:.75rem;align-items:center;padding:.55rem .95rem .55rem .6rem;border-radius:14px;background:linear-gradient(160deg,rgba(18,56,88,.95),rgba(5,22,38,.95));border:1px solid var(--line);box-shadow:0 16px 26px -12px rgba(0,0,0,.8)}
+.mnv3d .hud svg{width:86px;height:46px;flex:none}.mnv3d .hud b{font:800 1.05rem/1.25 var(--sans)}.mnv3d .hud em{font-style:normal}.mnv3d .hud b span{color:var(--amber);margin-right:.35rem}
+.mnvst{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+.mnvst button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#0f3150;color:var(--light);font:800 1.05rem var(--sans);cursor:pointer}.mnvst button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--marine)}
+@media (max-width:600px){.mnv3d .plate{aspect-ratio:5/6}.mnv3d .hud{padding:.4rem .7rem .4rem .45rem;gap:.5rem}.mnv3d .hud svg{width:64px;height:34px}.mnv3d .hud b{font-size:.86rem}}
