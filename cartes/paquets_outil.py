@@ -21,7 +21,7 @@ def ouvre(paquet_):
 
 # date des relevés, quand la source la donne (clé cherchée dans les crédits du fichier)
 DONNEES = [("Rijkswaterstaat Inland ENC", "Fonds Zélande et Wadden : Rijkswaterstaat, éditions de décembre 2026"),
-           ("Rijkswaterstaat 1 m", "bouches du Rhin : relevé 1 m, mai 2026")]
+           ("Rijkswaterstaat 1 m", "relevé 1 m (bouches du Rhin, IJmuiden, ports, canal de la mer du Nord) : mai 2026")]
 
 def numerote(fichiers, jour=None):
     """Version de la carte : un de plus que celle inscrite dans les fichiers, avec la date du jour. Les deux suivent la carte partout."""
