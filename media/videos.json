@@ -18,10 +18,10 @@
   "teaser-seabed.mp4",
   "teaser-day.mp4",
   "teaser-night.mp4",
-  "distress-call-4-1.mp4",
   "logbook-4-1.mp4",
   "night-watch-5.mp4",
-  "offline-5.mp4"
+  "offline-5.mp4",
+  "distress-call-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -42,13 +42,14 @@
   "teaser-seabed.webp",
   "teaser-day.webp",
   "teaser-night.webp",
-  "distress-call-4-1.webp",
   "logbook-4-1.webp",
   "night-watch-5.webp",
-  "offline-5.webp"
+  "offline-5.webp",
+  "distress-call-5.webp"
  ],
  "texts": {
   "night-watch-5": "1",
-  "offline-5": "1"
+  "offline-5": "1",
+  "distress-call-5": "1"
  }
 }
