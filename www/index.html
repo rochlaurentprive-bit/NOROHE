@@ -66075,7 +66075,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.9-k';
+const APP_VERSION='4.1',APP_BUILD='41.9-l';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -67061,7 +67061,7 @@ const MPT=window.MPT=(()=>{
     x.putImageData(I,0,0);S.img=c;S.ic=ic}
   function draw(g,z,ox,oy,W,H){if(!S.on)return;const V=viewBBox();V.z=z;V.W=W;V.H=H;
     const G=S.G,b=G&&G.T.bb,dans=G&&Math.abs(G.z-z)<.6&&V.w>=b.w&&V.e<=b.e&&V.s>=b.s&&V.n<=b.n;
-    if(!dans&&!S.calc){const cle=[z.toFixed(1),V.w.toFixed(3),V.s.toFixed(3)].join();if(z<9){S.msg='Rapproche-toi pour voir les profondeurs.';ui()}else if(cle!==S.cle){clearTimeout(S.att);S.att=setTimeout(()=>prepare(V,cle),260)}}
+    if(!dans&&!S.calc){const cle=[z.toFixed(1),V.w.toFixed(3),V.s.toFixed(3)].join();if(z<9){S.msg='Rapproche-toi pour voir les profondeurs.';ui()}else if(cle!==S.cle&&cle!==S.attC){S.attC=cle;clearTimeout(S.att);S.att=setTimeout(()=>{S.attC='';prepare(V,cle)},260)}}   // la carte se redessine sans cesse (démo, météo animée) : on ne relance l'attente que si la vue a changé
     if(!G)return;image();if(!S.img)return;const x0=wx1(b.w,z)-ox,x1=wx1(b.e,z)-ox,y0=wy1(b.n,z)-oy,y1=wy1(b.s,z)-oy;
     g.save();g.imageSmoothingEnabled=true;g.drawImage(S.img,x0,y0,x1-x0,y1-y0);
     /* profondeurs écrites, une tous les 86 points environ, toujours aux mêmes endroits de la carte */
