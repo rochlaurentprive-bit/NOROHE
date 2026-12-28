@@ -327,6 +327,7 @@ ol.hl{list-style:none;padding:0;margin:8px 0 0}ol.hl li{display:flex;gap:8px;ali
 .hcard.warn{border-color:var(--acc)}
 .hacc>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}.hacc>summary::-webkit-details-marker{display:none}.hacc>summary::after{content:'▾';margin-left:auto;color:var(--mut)}.hacc:not([open])>summary::after{content:'▸'}.hacc[open]>summary{margin-bottom:2px}
 .hcard ol,.hcard ul{padding-left:20px;margin:8px 0}
+@media(max-width:480px){table.wt th,table.wt td{padding-left:2px;padding-right:2px;font-size:13px}table.wt .wbar{min-width:0;width:44px}.wt td:last-child{min-width:22px!important}table.rcmp{width:100%}table.rcmp th,table.rcmp td{padding-left:2px;padding-right:2px;white-space:normal}table.rcmp th .b{padding:6px 7px!important;font-size:12.5px;white-space:normal;line-height:1.15}}
 table.rt{width:100%;border-collapse:collapse;font-size:14px}.rt td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35;text-align:left;white-space:normal}
 .rt td.k{font-weight:700;white-space:nowrap;padding-right:10px;color:var(--acc)}.rt td.snd{font-family:ui-monospace,monospace;letter-spacing:1px;width:34%}
 .otan{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}.otan b{color:var(--acc)}
@@ -71099,7 +71100,7 @@ function renderPlan(){
   if(!plan?.routes){$('#rRes').innerHTML='';return}
   const R=plan.routes,sel=plan.sel||0,cr=R[sel];
   const f=(r,fn)=>r.route?fn(r):'<td>-</td>';
-  const cmp=`<div class="scroll"><table><tr><th></th>${R.map((r,i)=>`<th><button class="b ${i===sel?'':'sec'}" data-sel="${i}" style="padding:6px 10px;${i===sel?'':'color:'+r.color}">${r.name}</button></th>`).join('')}</tr>
+  const cmp=`<div class="scroll"><table class="rcmp"><tr><th></th>${R.map((r,i)=>`<th><button class="b ${i===sel?'':'sec'}" data-sel="${i}" style="padding:6px 10px;${i===sel?'':'color:'+r.color}">${r.name}</button></th>`).join('')}</tr>
    <tr><td>Arrivée</td>${R.map(r=>f(r,r=>`<td>${new Date(r.stats.end).toLocaleString(LOC(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>`)).join('')}</tr>
    <tr><td>Durée</td>${R.map(r=>f(r,r=>`<td>${fmtDur(r.stats.hours*3600)}</td>`)).join('')}</tr>
    <tr><td>Distance</td>${R.map(r=>f(r,r=>`<td>${num(r.stats.dist)} NM</td>`)).join('')}</tr>
