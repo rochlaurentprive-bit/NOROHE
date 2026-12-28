@@ -31,11 +31,39 @@ def ajoute(db, i, g, tags, rings):
                       (i, p.y, p.x, tags["seamark:type"], tags.get("seamark:name", ""), json.dumps(tags, ensure_ascii=False),
                        json.dumps(rings) if rings else None)).rowcount
 
+def surface(g):
+    """Surface d'un objet [[anneau], …] ; None si illisible ou sans surface."""
+    try:
+        r = None
+        for a in json.loads(g):
+            if len(a) > 3:
+                p = shapely.make_valid(shapely.Polygon(a)); r = p if r is None else r.symmetric_difference(p)
+        return r if r is not None and r.area else None
+    except Exception:
+        return None
+
+def nettoie(db):
+    """Retire ce qui montre trop large : simples emprises « défense nationale » du plan maritime (elles couvrent îles et ports, sans
+    tir ni exercice décrit) et zones déjà dessinées d'après une autre source. Rend le nombre d'objets retirés."""
+    L = [(i, json.loads(t), surface(g)) for i, t, g in db.execute("SELECT id, tags, geometrie FROM objets WHERE geometrie IS NOT NULL AND (type='military_area' OR tags LIKE '%militar%')")]
+    autres = [g for i, t, g in L if g is not None and not i.startswith("emodnet-mil/")]; vus, n = list(autres), 0
+    for i, t, g in sorted((x for x in L if x[0].startswith("emodnet-mil/") and x[2] is not None), key=lambda x: -x[2].area):
+        plan = t.get("seamark:military_area:category") in ("defence_area", "") and "plan maritime" in t.get("seamark:information", "")
+        double = any(g.intersects(d) and g.intersection(d).area > .6 * max(g.area, d.area) for d in vus)
+        if plan or double:
+            db.execute("DELETE FROM objets WHERE id=?", (i,)); n += 1
+        else:
+            vus.append(g)
+    return n
+
 def main(chemin, bbox):
     db = sqlite3.connect(chemin)
     M = dict(db.execute("SELECT name, value FROM metadata"))
     if "militaire" in M:
-        print("zones militaires déjà présentes"); return 0
+        if M["militaire"].endswith("/2"):
+            print("zones militaires déjà revues"); return 0
+        n = nettoie(db); db.execute("UPDATE metadata SET value=? WHERE name='militaire'", (M["militaire"] + "/2",)); db.commit(); db.close()
+        print("zones militaires trop larges ou en double retirées :", n, flush=True); return -n
     zone = box(*bbox)
     deja = []
     for (g,) in db.execute("SELECT geometrie FROM objets WHERE type='military_area' AND geometrie IS NOT NULL"):
@@ -96,7 +124,7 @@ def main(chemin, bbox):
     for x in credits:
         if x not in a:
             db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (a + " · " + x,))
-    db.execute("INSERT INTO metadata(name, value) VALUES('militaire', ?)", (str(n),))
+    n -= nettoie(db); db.execute("INSERT INTO metadata(name, value) VALUES('militaire', ?)", (str(n) + "/2",))
     db.commit(); db.close()
     print("zones militaires ajoutées :", n, "; canal de Kiel :", k, flush=True)
     return n + k
