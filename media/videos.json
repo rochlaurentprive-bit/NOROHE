@@ -21,7 +21,8 @@
   "logbook-5.mp4",
   "manoeuvres-5.mp4",
   "solar-5.mp4",
-  "tides-5.mp4"
+  "tides-5.mp4",
+  "depth-tide-1.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -45,7 +46,8 @@
   "logbook-5.webp",
   "manoeuvres-5.webp",
   "solar-5.webp",
-  "tides-5.webp"
+  "tides-5.webp",
+  "depth-tide-1.webp"
  ],
  "texts": {
   "night-watch-5": "1",
@@ -54,6 +56,7 @@
   "logbook-5": "1",
   "manoeuvres-5": "1",
   "solar-5": "1",
-  "tides-5": "1"
+  "tides-5": "1",
+  "depth-tide-1": "2"
  }
 }
