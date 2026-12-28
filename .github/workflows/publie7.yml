@@ -1,0 +1,16 @@
+name: Publier la carte des eaux intérieures
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['cartes/publie7.py']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely requests pillow numpy pyshp tifffile imagecodecs scipy && mkdir "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c" && python3 "$GITHUB_WORKSPACE/cartes/publie7.py"
