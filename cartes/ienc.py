@@ -54,7 +54,7 @@ def main(carte):
     G = json.loads(M["grille"]); B = G["bloc"]
     lots = [np.load(f) for f in sorted(glob.glob(os.path.join(ICI, "ienc", "*.npz")))]
     nb = len(lots); lots += [np.load(f) for f in sorted(glob.glob(os.path.join(ICI, "ienc", "vides", "*.npz")))]
-    marque = ",".join(sorted({str(d["date"]) + ("/%d" % pas(d) if "n" in d else "") for d in lots}))
+    marque = ",".join(sorted({str(d["date"]) + ("/%d" % pas(d) if "n" in d else "") for d in lots})) + "/m2"      # m2 : anneaux dans le bon ordre, profondeur au centre des mailles
     if M.get("ienc") == marque: print("fonds Inland ENC déjà présents"); return 0
     N = round(1 / G["px"])
     if N < 3840 or abs(G["px"] * N - 1) > 1e-6: print("maille trop large pour les fonds Inland ENC"); return 0      # cartes de traversée
@@ -63,16 +63,21 @@ def main(carte):
         if pas(d) > N and G["o"] < x < G["o"] + G["w"] * G["px"] and G["n"] - G["h"] * G["py"] < y < G["n"]:
             G = affine(db, G, pas(d) // N); B = G["bloc"]; N = pas(d); print("carte affinée : 1/%d°" % N, flush=True)
     lots = [amene(d, N) for d in lots]
+    purge = "quais" not in M      # une première version à grosse maille avait débordé des quais sur les bassins non relevés
     J, I = round(G["o"] * N), round((90 - G["n"]) * N); assert abs(G["o"] * N - J) < 1e-3 and abs((90 - G["n"]) * N - I) < 1e-3
     ecarts, plus, pris, perdu, vides = [], 0, 0, 0, 0
     for l in range(-(-G["h"] // B)):
         for c in range(-(-G["w"] // B)):
-            neuf = np.full((B, B), np.nan, "f4"); bouche = np.zeros((B, B), bool); gi, gj = I + l * B, J + c * B
+            neuf = np.full((B, B), np.nan, "f4"); bouche = np.zeros((B, B), bool); quai = bouche.copy(); gi, gj = I + l * B, J + c * B
             for n_, (Q, i, j) in enumerate(lots):
                 h, w = Q.shape
                 a, b = gi - i, gj - j
                 i0, i1, j0, j1 = max(0, a), min(h, a + B), max(0, b), min(w, b + B)
                 if i0 >= i1 or j0 >= j1: continue
+                if purge and n_ < nb and N > 3840:
+                    P = Q[(i0 // 2) * 2:-(-i1 // 2) * 2, (j0 // 2) * 2:-(-j1 // 2) * 2] > -32768
+                    v2 = P.reshape(P.shape[0] // 2, 2, P.shape[1] // 2, 2).any((1, 3)).repeat(2, 0).repeat(2, 1)[i0 % 2:, j0 % 2:][:i1 - i0, :j1 - j0]
+                    quai[i0 - a:i1 - a, j0 - b:j1 - b] |= v2 & (Q[i0:i1, j0:j1] == -32768)
                 q = Q[i0:i1, j0:j1]; v = neuf[i0 - a:i1 - a, j0 - b:j1 - b]; k = q > -32768
                 if n_ >= nb: k &= ~np.isfinite(v); bouche[i0 - a:i1 - a, j0 - b:j1 - b] |= k
                 v[k] = q[k] / 10
@@ -80,6 +85,7 @@ def main(carte):
             if not k.any(): continue
             r = db.execute("SELECT data FROM grille WHERE col=? AND lig=?", (c, l)).fetchone()
             anc = np.frombuffer(zlib.decompress(r[0]), "<i4").reshape(B, B).copy() if r else np.full((B, B), VIDE, "<i4")
+            anc[quai & ~k] = VIDE
             sol = terre(db, c, l, B, G); vide = anc == VIDE; k &= ~(bouche & ~vide); vides += (k & bouche & vide & ~sol).sum()
             perdu += (k & sol & vide & (neuf > 0)).sum(); k &= ~(sol & vide)
             t = k & ~vide & ~bouche & (neuf > 2); ecarts.append((anc[t] / 10 - neuf[t])[::7])
@@ -93,6 +99,7 @@ def main(carte):
     for x in [CREDIT] + ([CREDIT1] if vides else []):
         if x not in a: a += " · " + x
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (a,))
+    db.execute("DELETE FROM metadata WHERE name IN ('ienc', 'quais')"); db.execute("INSERT INTO metadata(name, value) VALUES('quais', '1')")
     db.execute("DELETE FROM metadata WHERE name='ienc'"); db.execute("INSERT INTO metadata(name, value) VALUES('ienc', ?)", (marque,))
     db.commit(); db.execute("VACUUM"); db.close(); return int(pris)
 
