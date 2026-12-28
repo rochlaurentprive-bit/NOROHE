@@ -1051,3 +1051,16 @@ h1,h2{hyphens:manual}
 
 /* the film keeps its place before it loads, so that #download and the other anchors land where they should */
 .film .slot:empty{aspect-ratio:9/16;width:min(100%,380px);margin-inline:auto}
+
+/* films: text laid over the picture (js/film.js) */
+.filmbox{position:relative;container-type:inline-size;overflow:hidden;border-radius:24px}
+.filmbox .calque{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+.filmbox .fx{position:absolute;margin:0;animation:filmap .28s ease-out both}@keyframes filmap{from{opacity:0}}
+.filmbox .titre{left:5.55cqw;top:12.4cqw;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:700;line-height:9.26cqw;letter-spacing:-.02em;color:#eaf0ee;text-shadow:0 0 2cqw rgba(5,16,27,.7)}.filmbox .titre div{width:max-content}
+.filmbox .voix{left:4cqw;right:4cqw;bottom:7.6cqw;text-align:center;text-wrap:balance;line-height:7.4cqw}
+.filmbox.arret .voix{bottom:21cqw}/* the player's buttons are showing */
+.filmbox .voix span{background:rgba(4,14,24,.86);color:#fff;font-weight:700;font-size:4.35cqw;padding:1.1cqw 3cqw;border-radius:3cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.filmbox .note{left:0;right:0;bottom:2.1cqw;text-align:center;white-space:nowrap}.filmbox .note span{display:inline-block;font-size:2.5cqw;font-weight:600;color:rgba(234,240,238,.78)}
+.filmbox .etq{transform:translate(-50%,-50%);white-space:nowrap}.filmbox .etq span{display:inline-block;font-weight:800;line-height:1.9em;padding:0 1em;border-radius:1em;border:.06em solid}
+.filmbox .mot{white-space:nowrap;font-weight:700;line-height:1.1}
+@media(prefers-reduced-motion:reduce){.filmbox .fx{animation:none}}

@@ -274,6 +274,13 @@
     fetch('/media/videos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
       if (!list || !list.videos || !list.videos.length) return;
       var have = list.videos;
+      /* films without burnt-in text: their words are laid over the picture in the language of the page */
+      function withText(go) {
+        if (window.norFilm) return go();
+        var k = document.getElementById('film-js');
+        if (!k) { k = document.createElement('script'); k.id = 'film-js'; k.src = '/js/film.js?v=48ca5711'; document.head.appendChild(k); }
+        k.addEventListener('load', go);
+      }
       function place() {
         var l = document.documentElement.lang;
         slots.forEach(function (sec) {
@@ -281,7 +288,7 @@
           var file = have.indexOf(n + '-' + l + '.mp4') >= 0 ? n + '-' + l + '.mp4' : have.indexOf(n + '.mp4') >= 0 ? n + '.mp4' : null;
           var box = sec.querySelector('.slot');
           if (!file) { sec.hidden = true; box.textContent = ''; return; }
-          if (box.getAttribute('data-file') === file) { sec.hidden = false; return; }
+          if (box.getAttribute('data-file') === file) { sec.hidden = false; if (box.norFilm) box.norFilm.lang(l); return; }
           box.textContent = ''; box.setAttribute('data-file', file);
           var v = document.createElement('video');
           v.controls = true; v.preload = 'none'; v.playsInline = true;
@@ -290,6 +297,8 @@
           v.setAttribute('aria-label', 'NOROHE');
           var src = document.createElement('source'); src.src = '/media/' + file + '?v=20261227'; src.type = 'video/mp4'; v.appendChild(src);
           box.appendChild(v); sec.hidden = false;
+          box.norFilm = null;
+          if ((list.texts || {})[n]) withText(function () { box.norFilm = window.norFilm(box, v, n, list.texts[n]); box.norFilm.lang(document.documentElement.lang); });
         });
       }
       place();

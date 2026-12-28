@@ -14,14 +14,14 @@
   "energy-4-3.mp4",
   "charts-4-1.mp4",
   "manoeuvres-4-1.mp4",
-  "night-watch-4-1.mp4",
   "routing-4-1.mp4",
   "teaser-seabed.mp4",
   "teaser-day.mp4",
   "teaser-night.mp4",
   "distress-call-4-1.mp4",
   "logbook-4-1.mp4",
-  "offline-4-1.mp4"
+  "night-watch-5.mp4",
+  "offline-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -38,13 +38,17 @@
   "energy-4-3.webp",
   "charts-4-1.webp",
   "manoeuvres-4-1.webp",
-  "night-watch-4-1.webp",
   "routing-4-1.webp",
   "teaser-seabed.webp",
   "teaser-day.webp",
   "teaser-night.webp",
   "distress-call-4-1.webp",
   "logbook-4-1.webp",
-  "offline-4-1.webp"
- ]
+  "night-watch-5.webp",
+  "offline-5.webp"
+ ],
+ "texts": {
+  "night-watch-5": "1",
+  "offline-5": "1"
+ }
 }
