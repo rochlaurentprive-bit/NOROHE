@@ -1,0 +1,38 @@
+name: Fonds néerlandais 1 m (Rijkswaterstaat, CC0)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/fonds-nl-1m.yml']
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        z: ['4.5 52.25 5.25 53', '4.5 51.5 5.25 52.25', '5.25 51.5 6 52.25', '5.25 52.25 6 53', '6 51.5 6.75 52.25', '6 52.25 6.75 53', '5.25 50.75 6.25 51.5', '6 53 7.25 53.5', '4.75 53 6 53.5', '6.75 52.25 7.25 53']
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin >/dev/null; mkdir d; export GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif GDAL_CACHEMAX=2000 GDAL_HTTP_MAX_RETRY=8 GDAL_HTTP_RETRY_DELAY=15
+          U=/vsicurl/https://downloads.rijkswaterstaatdata.nl/bodemhoogte_1mtr_historie/bodemhoogte_1mtr_202605.tif
+          n=$(echo "${{ matrix.z }}" | tr ' ' _); gdalinfo $U | grep -E "Size is|Pixel Size|NoData"
+          # maille de 1/7680 de degré ; altitude NAP la plus haute et moyenne
+          for r in max average; do
+            gdalwarp -q -t_srs EPSG:4326 -te ${{ matrix.z }} -tr 0.00013020833333333333 0.00013020833333333333 -r $r -ovr NONE -ot Float32 -dstnodata -9999 -co COMPRESS=DEFLATE -co PREDICTOR=3 -co TILED=YES -wm 1500 -multi -wo NUM_THREADS=ALL_CPUS $U d/nl_${n}_$r.tif
+          done; ls -l d
+      - uses: actions/upload-artifact@v4
+        with: {name: 'nl-${{ strategy.job-index }}', path: d}
+  range:
+    needs: s
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'nl-*', path: d, merge-multiple: true}
+      - run: |
+          cd d; find . -size +95M -print -delete; ls -l; git init -q; git checkout -q -b donnees-nl1m; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Rijkswaterstaat 1 m (CC0), mai 2026, réduit"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-nl1m
