@@ -64382,8 +64382,10 @@ function mapNav(g,P,W,H){
       const poly=(pts,c)=>{g.save();g.fillStyle=c;g.globalAlpha=.14;g.beginPath();pts.forEach((q,i)=>{const[x,y]=P(q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fill();g.restore()};
       // depuis le bateau : les deux bords de l'allure en cours (près ou portant)
       /* étiquette toujours lisible : fond sombre, jamais hors de la carte */
-      const tag=(a,t,c,dy)=>{let[x,y]=P(a);y+=dy||0;g.save();g.font='600 11px '+FTXT;const w=g.measureText(t).width+12;x=Math.max(w/2+6,Math.min(W-w/2-6,x));y=Math.max(18,Math.min(H-28,y));
-        g.fillStyle='rgba(10,29,46,.82)';g.beginPath();if(g.roundRect)g.roundRect(x-w/2,y-10,w,19,9);else g.rect(x-w/2,y-10,w,19);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y);g.restore()};
+      const tag=(a,t,c,dy)=>{let[x,y]=P(a);y+=dy||0;g.save();g.font='600 11px '+FTXT;const mx=Math.max(150,Math.min(300,W-150)),l=[];   // trop long pour l'écran : sur plusieurs lignes, sans passer sous le choix du trajet (en haut) ni sous les boutons (à droite)
+        for(const m of t.split(' '))if(l.length&&g.measureText(l[l.length-1]+' '+m).width<=mx)l[l.length-1]+=' '+m;else l.push(m);
+        const w=Math.max(...l.map(m=>g.measureText(m).width))+14,h=4+15*l.length,bas=y>H-28-h/2;x=Math.max(w/2+20,Math.min(W-w/2-(y<190?62:6),x));y=bas?H-28-h/2:Math.max(46+h/2,y);
+        g.fillStyle='rgba(10,29,46,.82)';g.beginPath();if(g.roundRect)g.roundRect(x-w/2,y-h/2,w,h,9);else g.rect(x-w/2,y-h/2,w,h);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';l.forEach((m,i)=>g.fillText(m,x,y+(i-(l.length-1)/2)*15));g.restore()};
       /* point d'étiquette le long d'un segment : le plus loin possible du départ tout en restant dans la carte (sinon pas d'étiquette) */
       const inV=q=>{const[x,y]=P(q);return x>70&&x<W-70&&y>58&&y<H-46};
       const along=(o,u,len,sg)=>{for(let f=.62;f>=.08;f-=.06){const q=nm(o,u,sg*len*f);if(inV(q))return q}return null};
@@ -64556,6 +64558,18 @@ const SQLR=(()=>{
   return{open,tableInfo}
 })();
 
+/* vrai si plus d'un dixième de l'image est transparent */
+async function trouee(b){try{const i=await createImageBitmap(b),n=32,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,n,n);i.close();const d=g.getImageData(0,0,n,n).data;let v=0;for(let k=3;k<d.length;k+=4)if(d[k]<128)v++;return v>n*n/10}catch(e){return false}}
+/* images des vues larges : les étangs et fossés de quelques pixels n'y sont plus que des taches brunes. Tout petit îlot de couleur entouré de terre reprend la couleur de la terre. */
+async function sansTaches(b){try{
+  const i=await createImageBitmap(b),W=i.width,H=i.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);i.close();
+  const D=g.getImageData(0,0,W,H),d=D.data,N=W*H,terre=new Uint8Array(N);let nt=0;for(let k=0;k<N;k++)if(d[4*k+3]>250&&Math.abs(d[4*k]-246)<4&&Math.abs(d[4*k+1]-233)<4&&Math.abs(d[4*k+2]-186)<5){terre[k]=1;nt++}
+  if(!nt)return b;const vu=new Uint8Array(N),max=W*H/65536*70;let mod=false;
+  for(let k0=0;k0<N;k0++){if(terre[k0]||vu[k0])continue;const l=[k0];vu[k0]=1;let bord=false,trou=false;
+    for(let q=0;q<l.length;q++){const k=l[q],x=k%W,y=(k-x)/W;if(d[4*k+3]<250)trou=true;if(!x||!y||x===W-1||y===H-1)bord=true;
+      for(let a=-1;a<=1;a++)for(let e=-1;e<=1;e++){const u=x+a,v=y+e;if(u<0||v<0||u>=W||v>=H)continue;const m=v*W+u;if(!terre[m]&&!vu[m]){vu[m]=1;l.push(m)}}}
+    if(trou||l.length>(bord?max/4:max))continue;mod=true;for(const k of l){d[4*k]=246;d[4*k+1]=233;d[4*k+2]=186;d[4*k+3]=255}}
+  if(!mod)return b;g.putImageData(D,0,0);return await new Promise(ok=>c.toBlob(r=>ok(r||b),'image/png'))}catch(e){return b}}
 /* un fichier MBTiles ouvert : métadonnées et tuiles */
 async function mbtOpen(source){
   const db_=await SQLR.open(source),need=(t,c)=>c.every(x=>t.cols.includes(x));
@@ -64598,7 +64612,10 @@ async function mbtOpen(source){
   return{oublie:()=>{objs=null},name:plain(meta.name),version:+meta.carte_version||0,vdate:/^\d{4}-\d\d-\d\d$/.test(meta.carte_date||'')?meta.carte_date:'',donnees:plain(meta.donnees||''),attribution:plain(meta.attribution),bounds,minz,maxz:fonds||vec&&objects?19:maxz,size:source.size,stats:db_.stats,overlay:String(meta.type||'')==='overlay',objects,echantillon:fonds?fonds.echantillon:null,
     vector:vec&&!!objects&&!fonds,list:null,maille:fonds?JSON.parse(meta.grille).py:0,
     /* x, y au découpage habituel du web (y vers le sud) ; MBTiles compte les lignes depuis le sud (TMS) */
-    async tile(z,x,y,veut){if(fonds&&z>=10)return fonds.rendu(z,x,y,veut);const d=await get(z,x,xyz?y:2**z-1-y);if(!d||!d.length)return fonds&&z===9?fonds.rendu(z,x,y,veut):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);return type?new Blob([d],{type}):null}}
+    async tile(z,x,y,veut){if(fonds&&z>=10)return fonds.rendu(z,x,y,veut);const d=await get(z,x,xyz?y:2**z-1-y);const o1=unx(x*256,z),e1=unx((x+1)*256,z),n1=uny(y*256,z),s1=uny((y+1)*256,z),dedans=!!(fonds&&bounds)&&Math.max(0,Math.min(e1,bounds[2])-Math.max(o1,bounds[0]))*Math.max(0,Math.min(n1,bounds[3])-Math.max(s1,bounds[1]))>.9*(e1-o1)*(n1-s1);if(!d||!d.length)return fonds&&(z===9||z===8&&dedans)?fonds.rendu(z,x,y,veut):null;   /* cartes du large : images jusqu’au zoom 8 seulement */const type=kind(d);if(!type)return null;const im=new Blob([d],{type});
+      /* image trouée à l'intérieur du cadre de la carte (eaux intérieures : l'eau seule, sans la terre) : on dessine la tuile à partir des données, terre comprise ; sinon elle est signalée, pour ne pas masquer OpenStreetMap dessous */
+      if(dedans&&await trouee(im)){const r=z>=8?await fonds.rendu(z,x,y,veut):null;if(r)return r;im.creux=true;return im}
+      return fonds&&type==='image/png'?await sansTaches(im):im}}
 }
 
 /* ----- cartes NOROHE « vecteur » : fonds et objets dessinés à l'écran, nets à tous les zooms ----- */
@@ -64717,6 +64734,8 @@ const NMAP=(()=>{
       gt.strokeStyle='rgb(90,80,60)';gt.lineWidth=1;gt.beginPath();
       {let q=0;for(const poly of terres)for(const an of poly){const[xs,ys]=anneaux[q++];for(let i=1;i<an.length;i++){const[ax,ay]=an[i-1],[bx,by]=an[i];
         if(surBord(ax,bx,G.o,G.px*B,G.w/B)||surBord(ay,by,G.n,-G.py*B,G.h/B))continue;gt.moveTo(xs[i-1],ys[i-1]);gt.lineTo(xs[i],ys[i])}}}
+      /* de loin, les fossés des polders se touchent et leurs traits noircissent la terre : le trait passe sous la terre, à peine élargie. Les fossés se referment, canaux, rivières et côte restent soulignés. */
+      if(z<=10){gt.globalCompositeOperation='destination-over';gt.lineWidth=1.6;gt.stroke();gt.globalCompositeOperation='source-over';gt.strokeStyle=fh?'rgb(242,239,233)':SOL;gt.lineWidth=.4}
       gt.stroke();
       if(D.length)habiller(gt,D,z,W,tx,ty,solide);
       /* point à terre ? règle pair-impair sur tous les anneaux, comme isPointInPath(solide,…,'evenodd') mais sans repasser par le canevas ;
@@ -64847,7 +64866,7 @@ const NMAP=(()=>{
       await Promise.all(attente);
       const D=(await Promise.all(b.dalles.map(d=>habit(d[0],d[1],d[2])))).filter(Boolean);
       await tour();
-      return ICI().peindre({z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh,grid,terres,D})}
+      return ICI().peindre({z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh&&z>=10,grid,terres,D})}
     /* dessin dans l'atelier : le fil principal ne fait que lire les blocs encore inconnus de l'ouvrier choisi (octets compressés, tels que dans le fichier) */
     const brut=async(f,cle)=>{const o=await f.get(cle);return o&&o.data?o.data.slice().buffer:null};
     async function renduLa(w,z,tx,ty,b,veut){
@@ -64856,7 +64875,7 @@ const NMAP=(()=>{
       for(const[c,l]of b.blocs){piece('g',fid+'g'+c+','+l,c+l*nc,fg,[c,l]);piece('s',fid+'s'+c+','+l,0,fc,[c,l])}
       for(const d of b.dalles)piece('h',fid+'h'+d.join(','),0,fh,d);
       const avant=w.chaine;let fini;w.chaine=new Promise(ok=>fini=ok);   // les envois partent dans l'ordre des décisions : la mémoire de l'ouvrier reste connue ici sans lui demander
-      let r;try{await Promise.all(lire);await avant;r=w.demande({q:{z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh},B,pieces,blob:!!veut},envoi)}finally{fini()}
+      let r;try{await Promise.all(lire);await avant;r=w.demande({q:{z,tx,ty,G,R:R_(),seuil:OPT.seuil,fh:!!fh&&z>=10},B,pieces,blob:!!veut},envoi)}finally{fini()}
       r=await r;
       if(r.manque){w.oublie();return null}
       if(r.nul)return false;
@@ -65028,7 +65047,8 @@ const NMAP=(()=>{
     return{l,dans(w,s,e,n){const a=Math.floor((w-PAS)/PAS),b=Math.floor((e+PAS)/PAS),c=Math.floor((s-PAS)/PAS),d=Math.floor((n+PAS)/PAS);if((b-a+1)*(d-c+1)>m.size)return l;
       const r=gr.slice();for(let i=a;i<=b;i++)for(let j=c;j<=d;j++){const q=m.get(i+','+j);if(q)for(const o of q)r.push(o)}return r.sort((u,v)=>u.n-v.n)}}}
   /* carte vue de loin (zoom < 10) : seuls les grands feux, bouées d'atterrissage et rails se voient ; le reste n'est pas gardé en mémoire */
-  const deLoin=l=>l.filter(o=>{let t='';const m=/"seamark:type": ?"([^"]*)"/.exec(o.tags);if(m)t=m[1];else{prepare(o);t=o.t['seamark:type']||''}return GRAND.test(t)||/separation/.test(t)||SEP.test(t)});
+  const deLoin=l=>l.filter(o=>{let t='';if(/"seamark:type": ?"landmark"/.test(o.tags)&&!/seamark:light|lighthouse/.test(o.tags))return false;   /* moulins et cheminées sans feu : de trop en vue large */
+    const m=/"seamark:type": ?"([^"]*)"/.exec(o.tags);if(m)t=m[1];else{prepare(o);t=o.t['seamark:type']||''}return GRAND.test(t)||/separation/.test(t)||SEP.test(t)});
   const POSES={m:new Map(),l:new Map()};
   function objets(g,R_,z,ox,oy,W,H,pris,keep,cache){
     const zz=Math.floor(z+1e-6),r=({9:3,10:4,11:4,12:5,13:7}[zz]||(zz<9?3:zz>=16?10:8)),m=140,vus=[],aires=[];
@@ -65049,7 +65069,7 @@ const NMAP=(()=>{
 g.strokeStyle=c;g.lineWidth=1.4;
         for(const p of o.l){g.beginPath();p.forEach(([u,v],i)=>i?g.lineTo(wx(u,z)-ox,wy(v,z)-oy):g.moveTo(wx(u,z)-ox,wy(v,z)-oy));g.stroke()}g.setLineDash([]);continue}
       const amerTerre=t==='landmark'&&!!tags['seamark:landmark:function']&&tags['seamark:landmark:function']!=='lighthouse';   // clochers, châteaux d’eau… : à partir du zoom 12
-      if(visible(t,zz)&&!(amerTerre&&zz<12))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
+      if(visible(t,zz)&&!(amerTerre&&zz<12)&&!(zz<10&&t==='landmark'&&!/seamark:light|lighthouse/.test(JSON.stringify(tags))))vus.push([wx(o.lon,z)-ox,wy(o.lat,z)-oy,t,tags])}
     if(aires.length){
       /* place des sigles : un point géographique, gardé à tous les zooms. Chaque zone reçoit un premier sigle au zoom où elle devient lisible ; en zoomant, ceux déjà placés ne bougent pas
          et on n'en ajoute que dans les cases (découpées en quatre à chaque niveau) qui n'en ont pas, pour qu'il y en ait toujours un à l'écran. Coordonnées : fractions de la carte du monde. */
@@ -65224,14 +65244,16 @@ const MBT=(()=>{
     return v.filter(e=>!styleOf(e)||styleOf(e)===want||!have.has(baseOf(e))).sort((a,b)=>rankOf(a)-rankOf(b))};
   const inside=(e,w,s,x,n)=>!!e.bounds&&w>=e.bounds[0]&&x<=e.bounds[2]&&s>=e.bounds[1]&&n<=e.bounds[3];
   const meets=(e,w,s,x,n)=>!e.bounds||!(x<e.bounds[0]||w>e.bounds[2]||n<e.bounds[1]||s>e.bounds[3]);
+  /* de loin, les cartes NOROHE sont des images : celle-ci couvre-t-elle vraiment la tuile ? (certaines n'ont que l'eau, ou rien) */
+  const plein=(e,o,z,x,y)=>{if(!o.map.echantillon||z>=9)return true;const t=tiles.get(e.key+'/'+z+'/'+x+'/'+y);return z<e.minz?false:!!(t&&t.ok&&!t.creux)};
   /* « à la place d'OpenStreetMap » : inutile de demander une tuile OSM entièrement couverte */
   function covers(z,x,y){
     if(mode()!=='replace')return false;const w=unx(x*256,z),e_=unx((x+1)*256,z),n=uny(y*256,z),s=uny((y+1)*256,z);
-    return act().some(e=>{if(z<e.minz||!inside(e,w,s,e_,n))return false;const o=open.get(e.key);return o&&o.map&&!o.map.overlay})}
+    return act().some(e=>{if(z<e.minz||!inside(e,w,s,e_,n))return false;const o=open.get(e.key);return o&&o.map&&!o.map.overlay&&plein(e,o,z,x,y)})}
   /* le relief des fonds est un voile translucide pensé pour OpenStreetMap : posé sur une carte fournie, il la délave. On ne le dessine donc pas là où une carte fournie couvre toute la tuile (dans les deux modes d'affichage). */
   function hides(z,x,y){
     const w=unx(x*256,z),e_=unx((x+1)*256,z),n=uny(y*256,z),s=uny((y+1)*256,z);
-    return act().some(e=>{if(z<e.minz-2||!inside(e,w,s,e_,n))return false;const o=open.get(e.key);return o&&o.map&&!o.map.overlay})}
+    return act().some(e=>{if(z<e.minz-2||!inside(e,w,s,e_,n))return false;const o=open.get(e.key);return o&&o.map&&!o.map.overlay&&plein(e,o,z,x,y)})}
   /* mémoire bornée : une tuile dessinée pèse environ 1 Mo par image. On garde toujours celles des deux derniers dessins, puis les plus récentes jusqu'au budget. */
   const BUDGET=((navigator.deviceMemory||4)<=4?110:220)*1048576;let tour=0;
   const poids=t=>{let n=0;for(const c of[t.img,t.img&&t.img.terre,t.img&&t.img.inconnu])if(c&&c.width)n+=c.width*c.height*4;return n};
@@ -65243,7 +65265,7 @@ const MBT=(()=>{
     const max=Math.max(12,Math.ceil(vus.size*1.4));if(open.size>max)for(const[k,o]of[...open].sort((a,b)=>a[1].u-b[1].u)){if(open.size<=max)break;if(vus.has(k)||!o.map||Date.now()-o.u<20000)continue;forget(k)}}
   /* fonds déjà dessinés, gardés sur l'appareil (vues larges, zooms 9 à 11, les plus longues à calculer) : la fois suivante, l'image est relue au lieu d'être recalculée.
      Base à part, bornée à 1 500 tuiles ; tout ce qui change le dessin entre dans la clé. */
-  const TC=(()=>{const MAX=1500,VER='1';let db_=null,n=0,mort=false;
+  const TC=(()=>{const MAX=1500,VER='2';let db_=null,n=0,mort=false;
     const base=()=>db_||(db_=new Promise((ok,ko)=>{const r=indexedDB.open('norohe-tuiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('t',{keyPath:'k'}).createIndex('u','u');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}));
     const cle=(e,z,x,y)=>[VER,e.name,e.size,NMAP.opt.seuil.toFixed(1),Math.min(2,window.devicePixelRatio||1),z,x,y].join('|'),bon=(e,o,z)=>!mort&&z>=9&&z<=11&&!!(o.map&&o.map.echantillon);
     const lit=async k=>{const d=await base();return new Promise(ok=>{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})};
@@ -65267,7 +65289,7 @@ const MBT=(()=>{
     if(busy.size>=12)return null;
     t={img:null,ok:false,d:tour,vu:muet?-9:tour};tiles.set(k,t);busy.add(k);
     const done=()=>{busy.delete(k);if(t.img)t.p=poids(t);muet?muet(t):arrive()};
-    TC.tuile(e,o,z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}const u=URL.createObjectURL(b),img=new Image();
+    TC.tuile(e,o,z,x,y).then(b=>{if(!b){t.none=true;return done()}if(!(b instanceof Blob)){t.img=b;t.ok=true;return done()}t.creux=!!b.creux;const u=URL.createObjectURL(b),img=new Image();
       img.onload=()=>{t.img=img;t.ok=true;URL.revokeObjectURL(u);done()};img.onerror=()=>{URL.revokeObjectURL(u);done()};img.src=u})
       .catch(x_=>{tiles.delete(k);busy.delete(k);if(muet)return muet(null);o.err=x_&&x_.message||'lecture impossible';o.map=null;ui();scheduleDraw()});
     return t}
@@ -66053,7 +66075,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.9-j';
+const APP_VERSION='4.1',APP_BUILD='41.9-k';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
