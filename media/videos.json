@@ -4,7 +4,6 @@
   "clip-chart.mp4",
   "clip-safety.mp4",
   "clip-weather.mp4",
-  "ais-4-2.mp4",
   "anchor-4-2.mp4",
   "mob-4-1.mp4",
   "weather-4-2.mp4",
@@ -22,14 +21,14 @@
   "manoeuvres-5.mp4",
   "solar-5.mp4",
   "tides-5.mp4",
-  "depth-tide-1.mp4"
+  "depth-tide-1.mp4",
+  "ais-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
   "clip-chart.webp",
   "clip-safety.webp",
   "clip-weather.webp",
-  "ais-4-2.webp",
   "anchor-4-2.webp",
   "mob-4-1.webp",
   "weather-4-2.webp",
@@ -47,7 +46,8 @@
   "manoeuvres-5.webp",
   "solar-5.webp",
   "tides-5.webp",
-  "depth-tide-1.webp"
+  "depth-tide-1.webp",
+  "ais-5.webp"
  ],
  "texts": {
   "night-watch-5": "1",
@@ -57,6 +57,7 @@
   "manoeuvres-5": "1",
   "solar-5": "1",
   "tides-5": "1",
-  "depth-tide-1": "2"
+  "depth-tide-1": "2",
+  "ais-5": "1"
  }
 }
