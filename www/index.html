@@ -64644,7 +64644,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.9-e';
+const APP_VERSION='4.1',APP_BUILD='41.9-f';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -71355,6 +71355,9 @@ function safeSum(){
 }
 $('#rtDraft').onchange=e=>{cfg.draft=Math.max(0,+e.target.value||0)||1.8;cfg.draftUser=1;saveCfg();e.target.value=cfg.draft;const o=document.getElementById('sTdDraft');if(o)o.value=cfg.draft;safeSum()};
 $('#rtMargin').onchange=e=>{cfg.rtMargin=Math.max(0,+e.target.value||0);saveCfg();safeSum()};
+/* prise en compte pendant la saisie : baisser le clavier d'un téléphone ne fait pas quitter le champ, l'ancien total restait affiché et utilisé */
+{let t=0;const vif=(id,f)=>$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!(v>=0))return;clearTimeout(t);t=setTimeout(()=>{f(v);saveCfg();safeSum()},350)});
+vif('#rtMargin',v=>{cfg.rtMargin=v});vif('#rtDraft',v=>{if(v>0){cfg.draft=v;cfg.draftUser=1;const o=document.getElementById('sTdDraft');if(o)o.value=v}})}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.safeGo'))return;go('set');const d=document.querySelector('details[data-g="boat"]');d.open=true;setTimeout(()=>{$('#safeFs').scrollIntoView({block:'center'});$('#rtDraft').focus({preventScroll:true})},80)});
 $('#rtRecalc').onchange=e=>{cfg.rtRecalc=e.target.checked;saveCfg();if(!cfg.rtRecalc)rtBanHide()};
 function rtFill(){setTimeout(safeSum,0);$('#rtAvoid').checked=cfg.rtAvoid!==false;$('#rtTss').checked=cfg.rtTss!==false;$('#rtMarks').checked=cfg.rtMarks!==false;$('#rtItd').checked=cfg.rtItd!==false;$('#rtAnc').checked=cfg.rtAnc!==false;$('#rtMil').checked=cfg.rtMil===true;$('#rtDraft').value=cfg.draft!=null?cfg.draft:1.8;$('#rtMargin').value=cfg.rtMargin!=null?cfg.rtMargin:1;$('#rtRecalc').checked=cfg.rtRecalc!==false;if(RTM.state==='idle'&&cfg.rtAvoid===false)RTM.state='off';rtMaskUi()}
