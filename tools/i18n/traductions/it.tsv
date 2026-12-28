@@ -106,8 +106,44 @@ I__Eu8	mulino
 651_2Y	ciminiera
 _X4sDR	faro
 14qWYG	pala eolica
+1ufxLX	zona di tiro
+Aga0Cf	esercitazioni aeree
+O7DJ4H	esercitazioni di superficie
+5fh0MR	esercitazioni subacquee
+kYsB-L	caccia alle mine
+XzgXG4	zona di difesa nazionale
+ccRSHQ	Tocca per vedere tutte le fonti
+EWEVMQ	Profilo ufficiale: 11 m, fondo piatto di 90 m. Non è uno scandaglio: meno acqua vicino alle rive. Verifica gli avvisi in vigore.
+0ksfMq	Profilo ufficiale: 11 m, fondo piatto di 44 m. Non è uno scandaglio: meno acqua vicino alle rive. Verifica gli avvisi in vigore.
+lVB1P6	Consulta gli avvisi ai naviganti prima di attraversare.
 pqguVr	moschea
 W-oUcw	campanile
+4uzAGD	Zona di esercitazione militare
+UexOmT	Prateria marina
+XqrTlB	Alghe
+r3gKIR	Pesca con attrezzi fissi
+R4Kjih	Zona di pesca
+YJ-JpR	Zona di produzione
+bbAQ9Z	Zona di cavi
+i6LS3K	Zona di condotte
+vDHXVy	Zona di scarico
+nbMszW	Restrizione
+vN_s3Z	divieto di ancoraggio
+V9VHmb	divieto di pesca
+TyQaFM	divieto di pesca a strascico
+x_ZEUN	divieto d’ingresso
+NqAaFf	divieto di immersione
+z8vrpb	divieto di dragaggio
+dlDfWi	ancoraggio regolamentato
+cjr3HB	pesca regolamentata
+_oeN9d	ingresso regolamentato
+EJE1_U	velocità limitata
+YAIREI	ostriche e cozze
+S5GUOC	crostacei
+cVT3rd	pesci
+FFzHr4	parco eolico
+h6xZlb	riserva naturale
+F6n3zn	esplosivi
 Eo4YZt	Calcolo del routing in corso
 o56rgl	Lettura fondali delle tue carte…
 oUwTQq	Ricerca dei canali…
@@ -1781,6 +1817,15 @@ DEn3pW	Cartelli e cippi
 hwMqNE	Opere di banchina
 ob1MlN	Porti e servizi
 cZCsBH	Cavi e condotte sottomarine
+MaFecg	Zone di ancoraggio
+jbjC_a	Divieto di ancoraggio
+sJ-XPh	Pesca e divieto di pesca
+fx1AOp	Acquacoltura
+4XyegR	Zone militari
+WfQBVa	Praterie marine
+rhGZPs	Turbine e parchi eolici
+eLkmfj	Punti cospicui a terra (campanili, serbatoi d’acqua, mulini)
+urPafR	Nascondere una famiglia cambia solo la visualizzazione: il routing continua a evitare le turbine eoliche.
 RaZPB1	Zone e canali
 s8nPfV	Mede, fanali, pericoli, pali, ponti e cavi aerei restano sempre visibili.
 DvRJW7	Tratteggio: profondità sconosciuta vicino alla costa. Consideralo come acqua bassa.
@@ -2004,6 +2049,7 @@ Q4y62_	Profondità minima da rispettare (metri, 0 = ignora)
 LHQPU6	Pescaggio + margine di sicurezza. Dati EMODnet (mari europei, risoluzione secondo la dimensione della zona), altezza riferita allo zero idrografico: da verificare su una carta nautica ufficiale.
 0pKw9l	Terra {1} e fondali < {2} m {3}
 wOeFM4	Terra e fondali < {1} m evitati (EMODnet, maglia ≈ {2} NM). Maglia grossolana: aggiungi punti “Via” vicino alle coste.
+WyJoN7	Profondità minima sul tracciato ≈ {1} m (fondali delle tue carte, da verificare).
 VXkFKr	Profondità minima sul tracciato ≈ {1} m (EMODnet, da verificare).
 a4KPDN	Profondità EMODnet non disponibili (fuori Europa, offline o servizio bloccato): il routing ignora la terra e i bassi fondali.
 CgE5M9	Il routing ignora la terra e i bassi fondali: verifica il tracciato.
@@ -3251,6 +3297,7 @@ yG5S28	angolo vento reale
 hFBJzO	angolo vento apparente
 AnRVu1	prora
 Y5XQgH	Uomo in mare
+SCllUi	Uomo in mare: le manovre
 wde4RC	Posizione non disponibile
 tkTaqz	GPS telefono
 8eKjz0	ultima posizione nota
@@ -3341,6 +3388,148 @@ c7DBKL	Margine di sicurezza
 8mKXqv	Nessuno
 qFC1N5	Vento e onde +10 %
 1tXUBP	Vento e onde +20 %
+kkX_58	Confronto delle partenze in corso
+Y9hQok	Nessun passaggio tra questi punti sulla griglia delle profondità (circa 1 NM, troppo grossolana per i passaggi stretti). Installa la carta NOROHE della zona.
+yhn3F_	Fondali e canali letti nelle tue carte installate. Marea non considerata.
+n98Jjx	Nessuna carta NOROHE su questo tragitto: fondali letti a maglia larga (circa 1 NM), canali non seguiti.
+wNo3YZ	🔶 Partenza calcolata senza rispettare tutte le regole (segnalamento, schemi di separazione): controlla la rotta prima di seguirla.
+z6pPpY	Alcuni tragitti passano ancora su fondali troppo bassi, spesso vicino alla partenza o all’arrivo: calcola la rotta di questa partenza per vederli in rosso.
+XoF-Ig	Evita le zone vietate o regolamentate
+QHJzvw	Evita gli ancoraggi per navi
+thEM-E	Evita le zone di esercitazione militare
+CZBuuf	La rotta attraversa una zona vietata o regolamentata, perché non c’è altro passaggio o perché il canale segnalato passa di lì: verifica le condizioni d’accesso.
+9MOkyO	La rotta attraversa un ancoraggio per navi, perché non c’è altro passaggio o perché il canale segnalato passa di lì: vigilanza rafforzata.
+VrKedr	La rotta attraversa una zona di esercitazione militare, perché non c’è altro passaggio: consulta gli avvisi ai naviganti.
+C27Z3F	Zone vietate e ancoraggi non verificati: si leggono nelle carte NOROHE, e nessuna copre questo tragitto.
+PJ_P23	zona pericolosa di tiro
+_NXSSd	posa di mine
+HGiD69	militare
+5kz8bX	briccola
+i3q8AT	palo
+BFEIQF	palo
+pYsBO_	bitta
+SxUGd-	parabordo
+urjTp9	fisso
+zVCDZo	apribile
+_hXMND	ribaltabile
+DRCO8L	girevole
+QmWvJc	sollevabile
+vZfZfc	porto turistico
+CYcaiE	porto turistico senza servizi
+xMqZWW	riva destra della via d’acqua
+1Weqs1	riva sinistra della via d’acqua
+ZBNhBv	lato destro del canale
+3fluhH	lato sinistro del canale
+znCIF6	biforcazione del canale
+aIROyE	lato destro dell’entrata del porto
+ORwLf-	lato sinistro dell’entrata del porto
+SIy-z4	pericolo sulla riva destra
+rj6J4Z	pericolo sulla riva sinistra
+lmUixU	divieto
+l8dcBb	fine del divieto
+bKsztS	informazione
+jqRLKQ	obbligo
+6tu-Ai	raccomandazione
+WyYgLa	restrizione
+I4jrW_	avvertimento
+6pPoAj	avviso
+XjBHoy	nessun cartello sul posto
+tvCxB8	pannello
+0gMhhS	scivolo
+BArr0M	servizi
+qbUCrD	docce
+5cY6Fa	lavanderia
+MLvS8l	posto in banchina
+JdnBxi	posto per ospiti
+fcs6E6	carburante
+4PllNl	travel lift
+1_hR1f	cantiere nautico
+yfcWFq	resti sparsi
+P9rgMl	scafo visibile
+c4wxEZ	fondo insidioso
+1pCHLd	barriera galleggiante
+eZQdyW	allineamento
+Ut1UEu	segnali fissi
+5vT4sQ	zona ricreativa
+ymn_y0	diporto
+b-SQWi	ancoraggio
+29FRhk	registratore
+Tl2jye	registrazione remota
+AvxBQQ	boa per misure oceaniche
+_HpQ0f	cavo
+1gzQ0m	elettricità
+B5KA5e	trasmissione
+K4q2eh	fibra ottica
+SiEuFN	alimentazione
+XygcT5	container
+wxpvSi	chiusa
+BzBeJ8	barriera antinondazione
+NjED-5	altezza libera
+tkMD8Z	passaggio di ponte
+WjflPQ	a rotta libera
+zrmuXy	ufficio del porto
+1tozwG	battello di salvataggio
+IByN1x	battello di salvataggio al gavitello
+G3SKEk	prateria marina
+JeqS7D	canale a doppio senso
+D7Anni	canale a senso unico
+DKmevu	accosto vietato
+ztLU3I	ormeggio vietato
+MqNZ1f	ormeggio consentito
+ThXSYA	vietato produrre onde
+prmdhb	arresto obbligatorio
+RVrHah	altezza libera limitata
+S_ZKEx	contatto radio obbligatorio
+oIIQNk	informazioni via radio
+peIqsV	non passare a sinistra
+VOItv3	non passare a destra
+7eGw5N	passaggio consigliato a sinistra
+Pn3wXk	passaggio consigliato a destra
+LVwemg	unità da diporto ammesse
+hH_TZk	kitesurf
+he1ZpI	piccole barche
+IslgHM	zona di sicurezza
+AJT9Gl	produzione
+n-5u45	materiale di dragaggio
+DV8mO2	secca
+aci7AA	sorveglianza
+4uJl7n	traliccio
+iDghGb	frangiflutti galleggiante
+vwzjMd	luci
+jWIuAN	Prima di entrare nella zona pericolosa, contatta “Vliehors Range Control” su VHF 74 per sapere quali esercitazioni sono in corso.
+SmP9iO	Nella zona EHR 8 aerei e navi possono fare tiri d’artiglieria dal lunedì al giovedì dalle 07:00 alle 19:00 e il venerdì dalle 07:00 alle 15:00, ora locale.
+qA5G8j	Più settori che si sovrappongono. Il settore pericoloso dipende dalla direzione e dal luogo di tiro (5 postazioni possibili a Petten). Vedi gli avvisi ai naviganti.
+Wk_CHm	Zona di esercitazione dei cacciamine.
+QQpGPG	Zona pericolosa in mare del poligono di Fort Erfprins (Den Helder).
+EjZ2kY	Zona pericolosa in mare del poligono di Marnewaard. Limite segnato da dieci pali luminosi, vedi gli avvisi ai naviganti.
+ix0t0G	Area di esercitazione della marina reale olandese.
+kvGVia	Avvisi: VHF 25, 27 e 83. Batteria di tiro: VHF 1.
+1lVa3X	Poligono di tiro per siluri, navigazione permessa fuori dagli orari di esercitazione.
+4-AP9t	Zona di avvertimento, navigazione permessa fuori dagli orari di esercitazione.
+8xNlJH	Zona pericolosa, navigazione permessa fuori dagli orari di esercitazione.
+BiAeE7	Zona di tiro al bersaglio delle navi da guerra. La navigazione non è vietata: la nave sceglie un settore libero.
+Ngsgg6	Consulta gli avvisi ai naviganti prima di attraversare. Zona inserita nel piano marittimo nazionale.
+vhyHu0	Zone militari sulla rotta
+1tWr3u	Orari di passaggio stimati. Queste indicazioni vengono da OpenStreetMap e possono essere datate: verifica gli avvisi ai naviganti in vigore.
+jqVeyo	Orari
+z7F3lk	chiamare
+PcF_XN	Canali VHF (settori, porti, ponti, chiuse)
+QynGwh	Chiamate VHF sulla rotta
+I01D_s	Settore di traffico
+Tt6e7e	Porto di partenza
+uZUFWY	Porto di arrivo
+72b2fm	Punto di chiamata
+Hx1_Nf	Segnali di traffico
+Mc-ETQ	Piloti
+c-OReF	Mostra altro
+Pd3syj	Canale riservato da poco ai dati: da verificare.
+wViCdP	Per attraversare davanti a Rotterdam: annunciati alla boa MV venendo da sud, MN1 venendo da nord.
+m2FFe2	Orari stimati. Elenco incompleto fuori dai Paesi Bassi: se manca il canale non vuol dire che non ci sia nessuno da chiamare. Verifica nei documenti ufficiali e resta in ascolto sul 16.
+K8nVyu	Guardia costiera
+osdz0c	Fonti
+m312A2	Rapporto obbligatorio per le grandi navi. Per il diporto è consigliato l’ascolto: verifica le regole locali, soprattutto se percorri lo schema di separazione.
+4QlTwF	IMO
+DxHshz	Ascolto obbligatorio per ogni barca con VHF. L’annuncio dipende dalle dimensioni della barca: verifica le regole del settore.
 02A1Ek	🔎 Confronta le partenze
 hU7qJY	Calcola il routing con questa partenza
 _YGo4c	Durata
@@ -3470,6 +3659,7 @@ UktMyg	Evita la terra e le secche
 gq038f	Profondità caricate per la zona
 CgpRbl	Profondità non disponibili: routing senza evitamento
 ApW1AH	Evitamento disattivato
+lAaKtZ	Le profondità saranno lette nelle tue carte installate e completate online (EMODnet) se serve.
 bkcXRR	Le profondità saranno caricate al calcolo (EMODnet, o offline se scaricate).
 Cwgdt6	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i bassi fondali secondo le tue carte NOROHE o, in mancanza, i dati EMODnet (marea non considerata). Tiene conto dei canali, dei segnali cardinali, dei pericoli isolati e dei dispositivi di separazione noti, ma questi dati possono essere incompleti: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” se serve.
 y_vWU7	Margine di sicurezza sotto la chiglia (metri)

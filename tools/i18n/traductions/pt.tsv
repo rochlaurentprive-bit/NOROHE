@@ -106,8 +106,44 @@ I__Eu8	moinho
 651_2Y	chaminé
 _X4sDR	farol
 14qWYG	turbina eólica
+1ufxLX	zona de tiro
+Aga0Cf	exercícios aéreos
+O7DJ4H	exercícios de superfície
+5fh0MR	exercícios submarinos
+kYsB-L	caça às minas
+XzgXG4	zona de defesa nacional
+ccRSHQ	Toca para ver todas as fontes
+EWEVMQ	Perfil oficial: 11 m, fundo plano de 90 m. Não é uma sondagem: menos água junto às margens. Verifica os avisos em vigor.
+0ksfMq	Perfil oficial: 11 m, fundo plano de 44 m. Não é uma sondagem: menos água junto às margens. Verifica os avisos em vigor.
+lVB1P6	Consulta os avisos aos navegantes antes de atravessar.
 pqguVr	mesquita
 W-oUcw	campanário
+4uzAGD	Zona de exercício militar
+UexOmT	Pradaria marinha
+XqrTlB	Algas
+r3gKIR	Pesca com artes fixas
+R4Kjih	Zona de pesca
+YJ-JpR	Zona de produção
+bbAQ9Z	Zona de cabos
+i6LS3K	Zona de condutas
+vDHXVy	Zona de despejo
+nbMszW	Restrição
+vN_s3Z	proibido fundear
+V9VHmb	proibido pescar
+TyQaFM	proibido arrastar
+x_ZEUN	entrada proibida
+NqAaFf	proibido mergulhar
+z8vrpb	proibido dragar
+dlDfWi	fundeio regulamentado
+cjr3HB	pesca regulamentada
+_oeN9d	entrada regulamentada
+EJE1_U	velocidade limitada
+YAIREI	ostras e mexilhões
+S5GUOC	crustáceos
+cVT3rd	peixes
+FFzHr4	parque eólico
+h6xZlb	reserva natural
+F6n3zn	explosivos
 Eo4YZt	Cálculo do routing em curso
 o56rgl	A ler os fundos das tuas cartas…
 oUwTQq	A procurar canais…
@@ -1781,6 +1817,15 @@ DEn3pW	Painéis e marcos
 hwMqNE	Obras de cais
 ob1MlN	Portos e serviços
 cZCsBH	Cabos e condutas submarinos
+MaFecg	Zonas de fundeio
+jbjC_a	Proibido fundear
+sJ-XPh	Pesca e pesca proibida
+fx1AOp	Aquacultura
+4XyegR	Zonas militares
+WfQBVa	Pradarias marinhas
+rhGZPs	Turbinas e parques eólicos
+eLkmfj	Referências em terra (campanários, depósitos de água, moinhos)
+urPafR	Esconder uma família só muda a apresentação: o routing continua a evitar as turbinas eólicas.
 RaZPB1	Zonas e canais
 s8nPfV	Balizas, luzes, perigos, estacas, pontes e cabos aéreos ficam sempre visíveis.
 DvRJW7	Fundo tracejado: profundidade desconhecida junto à costa. Considera-o pouco profundo.
@@ -2004,6 +2049,7 @@ Q4y62_	Profundidade mínima a respeitar (metros, 0 = ignorar)
 LHQPU6	Calado + margem de segurança. Dados EMODnet (mares da Europa, resolução conforme o tamanho da zona), altura em relação ao zero hidrográfico: a verificar numa carta náutica oficial.
 0pKw9l	Terra {1} e fundos < {2} m {3}
 wOeFM4	Terra evitada e fundos < {1} m evitados (EMODnet, malha ≈ {2} NM). Malha grosseira: adiciona pontos “Via” junto às costas.
+WyJoN7	Profundidade mínima no traçado ≈ {1} m (fundos das tuas cartas, a verificar).
 VXkFKr	Profundidade mínima no traçado ≈ {1} m (EMODnet, a verificar).
 a4KPDN	Profundidades EMODnet indisponíveis (fora da Europa, sem ligação ou serviço bloqueado): o routing ignora a terra e os baixios.
 CgE5M9	O routing ignora a terra e os baixios: verifica o traçado.
@@ -3251,6 +3297,7 @@ yG5S28	ângulo vento real
 hFBJzO	ângulo vento aparente
 AnRVu1	proa
 Y5XQgH	Homem ao mar
+SCllUi	Homem ao mar: as manobras
 wde4RC	Posição indisponível
 tkTaqz	GPS do telemóvel
 8eKjz0	última posição conhecida
@@ -3341,6 +3388,148 @@ c7DBKL	Margem de segurança
 8mKXqv	Nenhuma
 qFC1N5	Vento e ondas +10 %
 1tXUBP	Vento e ondas +20 %
+kkX_58	A comparar as partidas
+Y9hQok	Sem passagem entre estes pontos na malha de profundidades (cerca de 1 NM, demasiado grosseira para passagens estreitas). Instala a carta NOROHE da zona.
+yhn3F_	Fundos e canais lidos nas tuas cartas instaladas. Maré não tida em conta.
+n98Jjx	Sem carta NOROHE neste trajeto: fundos lidos numa malha larga (cerca de 1 NM), canais não seguidos.
+wNo3YZ	🔶 Partida calculada sem respeitar todas as regras (balizagem, traffic separation schemes): verifica a rota antes de a seguir.
+z6pPpY	Alguns trajetos ainda passam por fundos demasiado baixos, muitas vezes perto da partida ou da chegada: calcula a rota desta partida para os ver a vermelho.
+XoF-Ig	Evitar zonas proibidas ou regulamentadas
+QHJzvw	Evitar fundeadouros de navios
+thEM-E	Evitar zonas de exercício militar
+CZBuuf	A rota atravessa uma zona proibida ou regulamentada, por não haver outra passagem ou porque o canal balizado passa por lá: verifica as condições de acesso.
+9MOkyO	A rota atravessa um fundeadouro de navios, por não haver outra passagem ou porque o canal balizado passa por lá: vigia reforçada.
+VrKedr	A rota atravessa uma zona de exercício militar, por não haver outra passagem: consulta os avisos aos navegantes.
+C27Z3F	Zonas proibidas e fundeadouros não verificados: são lidos nas cartas NOROHE, e nenhuma cobre este trajeto.
+PJ_P23	zona perigosa de tiro
+_NXSSd	colocação de minas
+HGiD69	militar
+5kz8bX	duque-d’alba
+i3q8AT	poste
+BFEIQF	estaca
+pYsBO_	cabeço
+SxUGd-	defensa
+urjTp9	fixo
+zVCDZo	móvel
+_hXMND	basculante
+DRCO8L	giratória
+QmWvJc	levadiça
+vZfZfc	marina
+CYcaiE	marina sem serviços
+xMqZWW	margem direita da via navegável
+1Weqs1	margem esquerda da via navegável
+ZBNhBv	lado direito do canal
+3fluhH	lado esquerdo do canal
+znCIF6	bifurcação do canal
+aIROyE	lado direito da entrada do porto
+ORwLf-	lado esquerdo da entrada do porto
+SIy-z4	perigo na margem direita
+rj6J4Z	perigo na margem esquerda
+lmUixU	proibição
+l8dcBb	fim de proibição
+bKsztS	informação
+jqRLKQ	obrigação
+6tu-Ai	recomendação
+WyYgLa	restrição
+I4jrW_	aviso
+6pPoAj	aviso
+XjBHoy	sem painel no local
+tvCxB8	painel
+0gMhhS	rampa de varagem
+BArr0M	sanitários
+qbUCrD	duches
+5cY6Fa	lavandaria
+MLvS8l	lugar no cais
+JdnBxi	lugar de visitantes
+fcs6E6	combustível
+4PllNl	elevador de barcos
+1_hR1f	estaleiro naval
+yfcWFq	destroços dispersos
+P9rgMl	casco visível
+c4wxEZ	fundo sujo
+1pCHLd	barreira flutuante
+eZQdyW	enfiamento
+Ut1UEu	marcas fixas
+5vT4sQ	zona de lazer
+ymn_y0	recreio
+b-SQWi	fundeadouro
+29FRhk	registador
+Tl2jye	registo remoto
+AvxBQQ	boia de medições oceânicas
+_HpQ0f	cabo
+1gzQ0m	eletricidade
+B5KA5e	transmissão
+K4q2eh	fibra ótica
+SiEuFN	alimentação
+XygcT5	contentores
+wxpvSi	eclusa
+BzBeJ8	barreira contra inundações
+NjED-5	altura livre
+tkMD8Z	passagem de ponte
+WjflPQ	em rota livre
+zrmuXy	capitania
+1tozwG	salva-vidas
+IByN1x	salva-vidas na amarração
+G3SKEk	pradaria marinha
+JeqS7D	canal de dois sentidos
+D7Anni	canal de sentido único
+DKmevu	proibido atracar
+ztLU3I	proibido amarrar
+MqNZ1f	amarração permitida
+ThXSYA	proibido fazer ondulação
+prmdhb	paragem obrigatória
+RVrHah	altura livre limitada
+S_ZKEx	contacto rádio obrigatório
+oIIQNk	informações por rádio
+peIqsV	não passar pela esquerda
+VOItv3	não passar pela direita
+7eGw5N	passagem aconselhada à esquerda
+Pn3wXk	passagem aconselhada à direita
+LVwemg	recreio autorizado
+hH_TZk	kitesurf
+he1ZpI	pequenos barcos
+IslgHM	zona de segurança
+AJT9Gl	produção
+n-5u45	dragados
+DV8mO2	baixio
+aci7AA	vigilância
+4uJl7n	mastro
+iDghGb	quebra-mar flutuante
+vwzjMd	luzes
+jWIuAN	Antes de entrar na zona perigosa, contacta “Vliehors Range Control” no VHF 74 para saber que exercícios estão em curso.
+SmP9iO	Na zona EHR 8, aviões e navios podem fazer tiros de artilharia de segunda a quinta-feira das 07:00 às 19:00 e à sexta-feira das 07:00 às 15:00, hora local.
+qA5G8j	Vários setores que se sobrepõem. O setor perigoso depende da direção e do local de tiro (5 posições possíveis em Petten). Vê os avisos aos navegantes.
+Wk_CHm	Zona de exercício dos caça-minas.
+QQpGPG	Zona perigosa no mar do campo de tiro de Fort Erfprins (Den Helder).
+EjZ2kY	Zona perigosa no mar do campo de tiro de Marnewaard. Limite marcado por dez postes luminosos, vê os avisos aos navegantes.
+ix0t0G	Área de exercício da marinha real neerlandesa.
+kvGVia	Avisos: VHF 25, 27 e 83. Bateria de tiro: VHF 1.
+1lVa3X	Campo de tiro de torpedos, navegação permitida fora das horas de exercício.
+4-AP9t	Zona de aviso, navegação permitida fora das horas de exercício.
+8xNlJH	Zona perigosa, navegação permitida fora das horas de exercício.
+BiAeE7	Zona de tiro ao alvo dos navios de guerra. A navegação não é proibida: o navio escolhe um setor livre.
+Ngsgg6	Consulta os avisos aos navegantes antes de atravessar. Zona inscrita no plano marítimo nacional.
+vhyHu0	Zonas militares na rota
+1tWr3u	Horas estimadas de passagem. Estas indicações vêm do OpenStreetMap e podem estar desatualizadas: verifica os avisos aos navegantes em vigor.
+jqVeyo	Horários
+z7F3lk	chamar
+PcF_XN	Canais VHF (setores, portos, pontes, eclusas)
+QynGwh	Chamadas VHF na rota
+I01D_s	Setor de tráfego
+Tt6e7e	Porto de partida
+uZUFWY	Porto de chegada
+72b2fm	Ponto de chamada
+Hx1_Nf	Sinais de tráfego
+Mc-ETQ	Pilotos
+c-OReF	Ver mais
+Pd3syj	Canal reservado há pouco aos dados: a verificar.
+wViCdP	Para atravessar em frente a Roterdão: anuncia-te na boia MV vindo do sul, MN1 vindo do norte.
+m2FFe2	Horas estimadas. Lista incompleta fora dos Países Baixos: a falta de canal não quer dizer que não haja ninguém a chamar. Verifica nos documentos oficiais e mantém a escuta no 16.
+K8nVyu	Guarda costeira
+osdz0c	Fontes
+m312A2	Comunicação obrigatória para os grandes navios. Para o recreio, aconselha-se a escuta: verifica as regras locais, sobretudo se seguires pelo traffic separation scheme.
+4QlTwF	IMO
+DxHshz	Escuta obrigatória para todos os barcos com VHF. O anúncio depende do tamanho do barco: verifica as regras do setor.
 02A1Ek	🔎 Comparar as partidas
 hU7qJY	Calcular o routing com esta partida
 _YGo4c	Duração
@@ -3470,6 +3659,7 @@ UktMyg	Evitar terra e baixios
 gq038f	Profundidades carregadas para a zona
 CgpRbl	Profundidades indisponíveis: routing sem evitar
 ApW1AH	Evitar desativado
+lAaKtZ	As profundidades serão lidas nas tuas cartas instaladas e completadas em linha (EMODnet) se for preciso.
 bkcXRR	As profundidades serão carregadas no cálculo (EMODnet, ou offline se descarregadas).
 Cwgdt6	⚠️ Apenas ajuda à decisão. O cálculo de rotas evita a terra e os baixios segundo as tuas cartas NOROHE ou, na sua falta, os dados EMODnet (maré não incluída). Tem em conta os canais, cardinais, perigos isolados e esquemas de separação conhecidos, mas esses dados podem estar incompletos: verifica sempre a rota na carta oficial e acrescenta pontos “Via” se necessário.
 y_vWU7	Margem de segurança abaixo da quilha (metros)

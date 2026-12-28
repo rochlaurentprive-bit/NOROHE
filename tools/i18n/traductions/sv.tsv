@@ -106,8 +106,44 @@ I__Eu8	väderkvarn
 651_2Y	skorsten
 _X4sDR	fyr
 14qWYG	vindkraftverk
+1ufxLX	skjutområde
+Aga0Cf	flygövningar
+O7DJ4H	ytövningar
+5fh0MR	ubåtsövningar
+kYsB-L	minjakt
+XzgXG4	nationellt försvarsområde
+ccRSHQ	Tryck för att se alla källor
+EWEVMQ	Officiell profil: 11 m, plan botten på 90 m. Ingen lodning: mindre vatten nära stränderna. Kontrollera gällande underrättelser.
+0ksfMq	Officiell profil: 11 m, plan botten på 44 m. Ingen lodning: mindre vatten nära stränderna. Kontrollera gällande underrättelser.
+lVB1P6	Läs underrättelser för sjöfarande innan du korsar.
 pqguVr	moské
 W-oUcw	tornspira
+4uzAGD	Militärt övningsområde
+UexOmT	Sjögräs
+XqrTlB	Alger
+r3gKIR	Fast fiskeredskap
+R4Kjih	Fiskeområde
+YJ-JpR	Produktionsområde
+bbAQ9Z	Kabelområde
+i6LS3K	Rörledningsområde
+vDHXVy	Dumpningsområde
+nbMszW	Restriktion
+vN_s3Z	ankring förbjuden
+V9VHmb	fiske förbjudet
+TyQaFM	trålning förbjuden
+x_ZEUN	tillträde förbjudet
+NqAaFf	dykning förbjuden
+z8vrpb	muddring förbjuden
+dlDfWi	ankring begränsad
+cjr3HB	fiske begränsat
+_oeN9d	tillträde begränsat
+EJE1_U	begränsad fart
+YAIREI	ostron och musslor
+S5GUOC	skaldjur
+cVT3rd	fisk
+FFzHr4	vindkraftspark
+h6xZlb	naturreservat
+F6n3zn	sprängämnen
 Eo4YZt	Rutten beräknas
 o56rgl	Läser djup i dina sjökort…
 oUwTQq	Söker farleder…
@@ -1781,6 +1817,15 @@ DEn3pW	Skyltar och distansmärken
 hwMqNE	Kajanläggningar
 ob1MlN	Hamnar och service
 cZCsBH	Undervattenskablar och rörledningar
+MaFecg	Ankringsområden
+jbjC_a	Ankring förbjuden
+sJ-XPh	Fiske och fiskeförbud
+fx1AOp	Havsodlingar
+4XyegR	Militära områden
+WfQBVa	Sjögräsängar
+rhGZPs	Vindkraftverk och vindkraftsparker
+eLkmfj	Landmärken (kyrktorn, vattentorn, kvarnar)
+urPafR	När du döljer en grupp ändras bara visningen: routingen undviker fortfarande vindkraftverken.
 RaZPB1	Områden och farleder
 s8nPfV	Sjömärken, fyrar, faror, pålar, broar och luftledningar visas alltid.
 DvRJW7	Streckad botten: okänt djup nära kusterna. Betrakta den som grund.
@@ -2004,6 +2049,7 @@ Q4y62_	Minsta djup att hålla (meter, 0 = ignorera)
 LHQPU6	Djupgående + säkerhetsmarginal. EMODnet-data (europeiska hav, upplösningen beror på områdets storlek), höjd mot sjökortets referensnivå: kontrollera i ett officiellt sjökort.
 0pKw9l	Land {1} och djup < {2} m {3}
 wOeFM4	Land och djup < {1} m undviks (EMODnet, rutnät ≈ {2} NM). Grovt rutnät: lägg till ”Via”-punkter nära kusterna.
+WyJoN7	Minsta djup längs rutten ≈ {1} m (djup från dina kort, ska kontrolleras).
 VXkFKr	Minsta djup längs rutten ≈ {1} m (EMODnet, kontrollera).
 a4KPDN	EMODnet-djup inte tillgängliga (utanför Europa, offline eller blockerad tjänst): routingen tar inte hänsyn till land och grund.
 CgE5M9	Routingen tar inte hänsyn till land och grund: kontrollera rutten.
@@ -3251,6 +3297,7 @@ yG5S28	sann vindvinkel
 hFBJzO	skenbar vindvinkel
 AnRVu1	kurs
 Y5XQgH	Man överbord
+SCllUi	Man överbord: manövrerna
 wde4RC	Position saknas
 tkTaqz	Telefonens GPS
 8eKjz0	senast kända position
@@ -3341,6 +3388,148 @@ c7DBKL	Säkerhetsmarginal
 8mKXqv	Ingen
 qFC1N5	Vind och vågor +10 %
 1tXUBP	Vind och vågor +20 %
+kkX_58	Jämför avgångar
+Y9hQok	Ingen passage mellan de här punkterna i djuprutnätet (cirka 1 NM, för grovt för trånga passager). Installera NOROHE-kortet för området.
+yhn3F_	Djup och farleder lästa i dina installerade kort. Tidvatten räknas inte med.
+n98Jjx	Inget NOROHE-kort på den här resan: djup lästa i ett grovt rutnät (cirka 1 NM), farleder följs inte.
+wNo3YZ	🔶 Avgång beräknad utan att följa alla regler (utmärkning, trafikseparering): kontrollera rutten innan du följer den.
+z6pPpY	Vissa resor går fortfarande över för grunt vatten, ofta nära start eller mål: beräkna rutten för den avgången för att se det i rött.
+XoF-Ig	Undvik förbjudna eller begränsade områden
+QHJzvw	Undvik ankarplatser för fartyg
+thEM-E	Undvik militära övningsområden
+CZBuuf	Rutten går genom ett förbjudet eller begränsat område, för att det inte finns någon annan väg eller för att den utmärkta farleden går där: kontrollera villkoren för tillträde.
+9MOkyO	Rutten går genom en ankarplats för fartyg, för att det inte finns någon annan väg eller för att den utmärkta farleden går där: håll extra god utkik.
+VrKedr	Rutten går genom ett militärt övningsområde, för att det inte finns någon annan väg: läs underrättelser för sjöfarande.
+C27Z3F	Förbjudna områden och ankarplatser är inte kontrollerade: de läses i NOROHE-korten, och inget av dem täcker den här resan.
+PJ_P23	riskområde för skjutning
+_NXSSd	minläggning
+HGiD69	militär
+5kz8bX	dykdalb
+i3q8AT	stolpe
+BFEIQF	påle
+pYsBO_	pollare
+SxUGd-	fender
+urjTp9	fast
+zVCDZo	öppningsbar
+_hXMND	klaffbro
+DRCO8L	svängbro
+QmWvJc	lyftbro
+vZfZfc	gästhamn
+CYcaiE	gästhamn utan service
+xMqZWW	vattenvägens högra sida
+1Weqs1	vattenvägens vänstra sida
+ZBNhBv	farledens högra sida
+3fluhH	farledens vänstra sida
+znCIF6	farleden delar sig
+aIROyE	hamninloppets högra sida
+ORwLf-	hamninloppets vänstra sida
+SIy-z4	fara vid höger strand
+rj6J4Z	fara vid vänster strand
+lmUixU	förbud
+l8dcBb	förbud upphör
+bKsztS	information
+jqRLKQ	påbud
+6tu-Ai	rekommendation
+WyYgLa	restriktion
+I4jrW_	varning
+6pPoAj	underrättelse
+XjBHoy	ingen skylt på platsen
+tvCxB8	tavla
+0gMhhS	sjösättningsramp
+BArr0M	toaletter
+qbUCrD	duschar
+5cY6Fa	tvättstuga
+MLvS8l	kajplats
+JdnBxi	gästplats
+fcs6E6	bränsle
+4PllNl	båtlyft
+1_hR1f	båtvarv
+yfcWFq	spridda rester
+P9rgMl	synligt skrov
+c4wxEZ	oren botten
+1pCHLd	länsa
+eZQdyW	enslinje
+Ut1UEu	fasta märken
+5vT4sQ	fritidsområde
+ymn_y0	fritidsbåtar
+b-SQWi	ankarplats
+29FRhk	registrering
+Tl2jye	fjärregistrering
+AvxBQQ	havsmätboj
+_HpQ0f	kabel
+1gzQ0m	el
+B5KA5e	överföring
+K4q2eh	optisk fiber
+SiEuFN	försörjning
+XygcT5	containrar
+wxpvSi	sluss
+BzBeJ8	översvämningsbarriär
+NjED-5	fri höjd
+tkMD8Z	bropassage
+WjflPQ	går fritt
+zrmuXy	hamnkontor
+1tozwG	räddningsbåt
+IByN1x	räddningsbåt vid boj
+G3SKEk	sjögräs
+JeqS7D	farled i båda riktningar
+D7Anni	enkelriktad farled
+DKmevu	tilläggning förbjuden
+ztLU3I	förtöjning förbjuden
+MqNZ1f	förtöjning tillåten
+ThXSYA	undvik svall
+prmdhb	obligatoriskt stopp
+RVrHah	begränsad fri höjd
+S_ZKEx	radiokontakt obligatorisk
+oIIQNk	information via radio
+peIqsV	passera inte till vänster
+VOItv3	passera inte till höger
+7eGw5N	passage till vänster rekommenderas
+Pn3wXk	passage till höger rekommenderas
+LVwemg	fritidsbåtar tillåtna
+hH_TZk	kitesurfing
+he1ZpI	små båtar
+IslgHM	säkerhetszon
+AJT9Gl	produktion
+n-5u45	muddermassor
+DV8mO2	grund
+aci7AA	övervakning
+4uJl7n	mast
+iDghGb	flytande vågbrytare
+vwzjMd	ljus
+jWIuAN	Innan du går in i riskområdet: kontakta ”Vliehors Range Control” på VHF 74 för att höra vilka övningar som pågår.
+SmP9iO	I område EHR 8 kan flygplan och fartyg skjuta artilleri måndag till torsdag 07:00 till 19:00 och fredag 07:00 till 15:00, lokal tid.
+qA5G8j	Flera sektorer som överlappar varandra. Riskområdet beror på skjutriktning och skjutplats (5 möjliga platser i Petten). Se underrättelser för sjöfarande.
+Wk_CHm	Övningsområde för minjaktfartyg.
+QQpGPG	Riskområde till sjöss för skjutfältet Fort Erfprins (Den Helder).
+EjZ2kY	Riskområde till sjöss för skjutfältet Marnewaard. Gränsen är märkt med tio stolpar med ljus, se underrättelser för sjöfarande.
+ix0t0G	Nederländska flottans övningsområde.
+kvGVia	Varningar: VHF 25, 27 och 83. Skjutbatteri: VHF 1.
+1lVa3X	Torpedskjutfält, sjöfart tillåten utanför övningstiderna.
+4-AP9t	Varningsområde, sjöfart tillåten utanför övningstiderna.
+8xNlJH	Riskområde, sjöfart tillåten utanför övningstiderna.
+BiAeE7	Område där örlogsfartyg skjuter mot mål. Sjöfart är inte förbjuden här: fartyget väljer en fri sektor.
+Ngsgg6	Läs underrättelser för sjöfarande innan du korsar. Området finns i den nationella havsplanen.
+vhyHu0	Militära områden längs rutten
+1tWr3u	Beräknade passagetider. Uppgifterna kommer från OpenStreetMap och kan vara gamla: kontrollera gällande underrättelser för sjöfarande.
+jqVeyo	Tider
+z7F3lk	anropa
+PcF_XN	VHF-kanaler (sektorer, hamnar, broar, slussar)
+QynGwh	VHF-anrop längs rutten
+I01D_s	Trafiksektor
+Tt6e7e	Avgångshamn
+uZUFWY	Ankomsthamn
+72b2fm	Rapporteringspunkt
+Hx1_Nf	Trafikljus
+Mc-ETQ	Lotsar
+c-OReF	Visa mer
+Pd3syj	Kanalen är sedan kort tid reserverad för data: kontrollera.
+wViCdP	För att korsa utanför Rotterdam: anmäl dig vid boj MV när du kommer söderifrån, MN1 norrifrån.
+m2FFe2	Beräknade tider. Listan är ofullständig utanför Nederländerna: att ingen kanal anges betyder inte att det inte finns någon att anropa. Kontrollera i officiella dokument och passa 16.
+K8nVyu	Kustbevakning
+osdz0c	Källor
+m312A2	Rapportering är obligatorisk för stora fartyg. För fritidsbåtar rekommenderas passning: kontrollera de lokala reglerna, särskilt om du använder trafiksepareringen.
+4QlTwF	IMO
+DxHshz	Passning är obligatorisk för alla båtar med VHF. Om du ska anmäla dig beror på båtens storlek: kontrollera sektorns regler.
 02A1Ek	🔎 Jämför avfärder
 hU7qJY	Beräkna rutten med den här avgången
 _YGo4c	Tid
@@ -3470,6 +3659,7 @@ UktMyg	Undvik land och grund
 gq038f	Djup laddade för området
 CgpRbl	Djup inte tillgängliga: routing utan undvikande
 ApW1AH	Undvikandet avstängt
+lAaKtZ	Djupen läses i dina installerade kort och kompletteras online (EMODnet) vid behov.
 bkcXRR	Djupen laddas vid beräkningen (EMODnet, eller offline om de laddats ner).
 Cwgdt6	⚠️ Endast beslutsstöd. Ruttberäkningen undviker land och grund utifrån dina NOROHE-sjökort eller annars EMODnet-data (tidvatten ingår inte). Den tar hänsyn till kända farleder, kardinalmärken, isolerade faror och trafiksepareringar, men uppgifterna kan vara ofullständiga: kontrollera alltid rutten på det officiella sjökortet och lägg till “Via”-punkter vid behov.
 y_vWU7	Säkerhetsmarginal under kölen (meter)

@@ -106,8 +106,44 @@ I__Eu8	vindmølle
 651_2Y	skorsten
 _X4sDR	fyr
 14qWYG	vindmølle
+1ufxLX	skydeområde
+Aga0Cf	luftøvelser
+O7DJ4H	overfladeøvelser
+5fh0MR	ubådsøvelser
+kYsB-L	minejagt
+XzgXG4	nationalt forsvarsområde
+ccRSHQ	Tryk for at se alle kilder
+EWEVMQ	Officiel profil: 11 m, flad bund på 90 m. Ikke en opmåling: mindre vand nær bredderne. Tjek de gældende efterretninger.
+0ksfMq	Officiel profil: 11 m, flad bund på 44 m. Ikke en opmåling: mindre vand nær bredderne. Tjek de gældende efterretninger.
+lVB1P6	Læs efterretninger for søfarende, før du krydser.
 pqguVr	moské
 W-oUcw	kirkespir
+4uzAGD	Militært øvelsesområde
+UexOmT	Havgræs
+XqrTlB	Tang
+r3gKIR	Faststående fiskeredskab
+R4Kjih	Fiskeområde
+YJ-JpR	Produktionsområde
+bbAQ9Z	Kabelområde
+i6LS3K	Rørledningsområde
+vDHXVy	Dumpningsområde
+nbMszW	Begrænsning
+vN_s3Z	ankring forbudt
+V9VHmb	fiskeri forbudt
+TyQaFM	trawling forbudt
+x_ZEUN	adgang forbudt
+NqAaFf	dykning forbudt
+z8vrpb	uddybning forbudt
+dlDfWi	ankring begrænset
+cjr3HB	fiskeri begrænset
+_oeN9d	adgang begrænset
+EJE1_U	begrænset hastighed
+YAIREI	østers og muslinger
+S5GUOC	skaldyr
+cVT3rd	fisk
+FFzHr4	vindmøllepark
+h6xZlb	naturreservat
+F6n3zn	sprængstoffer
 Eo4YZt	Beregner ruten
 o56rgl	Læser dybder i dine søkort…
 oUwTQq	Søger efter sejlrender…
@@ -1781,6 +1817,15 @@ DEn3pW	Skilte og afstandsmærker
 hwMqNE	Kajanlæg
 ob1MlN	Havne og faciliteter
 cZCsBH	Søkabler og rørledninger
+MaFecg	Ankringsområder
+jbjC_a	Ankring forbudt
+sJ-XPh	Fiskeri og fiskeforbud
+fx1AOp	Havbrug
+4XyegR	Militære områder
+WfQBVa	Havgræsbede
+rhGZPs	Vindmøller og vindmølleparker
+eLkmfj	Landkendinger (kirketårne, vandtårne, møller)
+urPafR	Når du skjuler en gruppe, ændres kun visningen: routingen undgår stadig vindmøllerne.
 RaZPB1	Områder og sejlløb
 s8nPfV	Sømærker, fyr, farer, pæle, broer og luftkabler vises altid.
 DvRJW7	Skraveret bund: ukendt dybde nær kysten. Regn med, at der er lavvandet.
@@ -2004,6 +2049,7 @@ Q4y62_	Mindste dybde, der skal overholdes (meter, 0 = ignorér)
 LHQPU6	Dybgang + sikkerhedsmargin. EMODnet-data (europæiske farvande, opløsningen afhænger af områdets størrelse), højde i forhold til kortdatum: kontrollér på et officielt søkort.
 0pKw9l	Land {1} og dybder < {2} m {3}
 wOeFM4	Land og dybder < {1} m undgået (EMODnet, gitter ≈ {2} NM). Groft gitter: tilføj “Via”-punkter nær kysten.
+WyJoN7	Mindste dybde på ruten ≈ {1} m (dybder fra dine kort, skal kontrolleres).
 VXkFKr	Mindste dybde langs ruten ≈ {1} m (EMODnet, skal kontrolleres).
 a4KPDN	EMODnet-dybder ikke tilgængelige (uden for Europa, offline eller tjenesten er blokeret): routingen ser bort fra land og grunde.
 CgE5M9	Routingen ser bort fra land og grunde: kontrollér ruten.
@@ -3251,6 +3297,7 @@ yG5S28	sand vindvinkel
 hFBJzO	relativ vindvinkel
 AnRVu1	kurs
 Y5XQgH	Mand over bord
+SCllUi	Mand over bord: manøvrerne
 wde4RC	Position ikke tilgængelig
 tkTaqz	Telefonens GPS
 8eKjz0	senest kendte position
@@ -3341,6 +3388,148 @@ c7DBKL	Sikkerhedsmargen
 8mKXqv	Ingen
 qFC1N5	Vind og bølger +10 %
 1tXUBP	Vind og bølger +20 %
+kkX_58	Sammenligner afgange
+Y9hQok	Ingen passage mellem disse punkter på dybdegitteret (ca. 1 NM, for groft til snævre passager). Installér NOROHE-kortet for området.
+yhn3F_	Dybder og sejlløb læst i dine installerede kort. Tidevand er ikke medregnet.
+n98Jjx	Intet NOROHE-kort på denne tur: dybder læst i et groft gitter (ca. 1 NM), sejlløb følges ikke.
+wNo3YZ	🔶 Afgang beregnet uden at overholde alle regler (afmærkning, trafikseparering): kontrollér ruten, før du følger den.
+z6pPpY	Nogle ture går stadig over for lave dybder, ofte nær start eller mål: beregn ruten for denne afgang for at se dem med rødt.
+XoF-Ig	Undgå forbudte eller begrænsede områder
+QHJzvw	Undgå ankerpladser for skibe
+thEM-E	Undgå militære øvelsesområder
+CZBuuf	Ruten går gennem et forbudt eller begrænset område, fordi der ikke er nogen anden vej, eller fordi det afmærkede sejlløb går der: tjek betingelserne for adgang.
+9MOkyO	Ruten går gennem en ankerplads for skibe, fordi der ikke er nogen anden vej, eller fordi det afmærkede sejlløb går der: hold ekstra godt udkig.
+VrKedr	Ruten går gennem et militært øvelsesområde, fordi der ikke er nogen anden vej: læs efterretninger for søfarende.
+C27Z3F	Forbudte områder og ankerpladser er ikke kontrolleret: de læses i NOROHE-kortene, og ingen af dem dækker denne tur.
+PJ_P23	fareområde for skydning
+_NXSSd	minelægning
+HGiD69	militær
+5kz8bX	duc d’albe
+i3q8AT	stolpe
+BFEIQF	pæl
+pYsBO_	pullert
+SxUGd-	fender
+urjTp9	fast
+zVCDZo	oplukkelig
+_hXMND	klapbro
+DRCO8L	svingbro
+QmWvJc	løftebro
+vZfZfc	lystbådehavn
+CYcaiE	lystbådehavn uden faciliteter
+xMqZWW	vandvejens højre side
+1Weqs1	vandvejens venstre side
+ZBNhBv	sejlløbets højre side
+3fluhH	sejlløbets venstre side
+znCIF6	sejlløbet deler sig
+aIROyE	højre side af havneindløbet
+ORwLf-	venstre side af havneindløbet
+SIy-z4	fare ved højre bred
+rj6J4Z	fare ved venstre bred
+lmUixU	forbud
+l8dcBb	forbud ophører
+bKsztS	information
+jqRLKQ	påbud
+6tu-Ai	anbefaling
+WyYgLa	begrænsning
+I4jrW_	advarsel
+6pPoAj	efterretning
+XjBHoy	intet skilt på stedet
+tvCxB8	tavle
+0gMhhS	ophalerplads
+BArr0M	toiletter
+qbUCrD	brusebad
+5cY6Fa	vaskeri
+MLvS8l	kajplads
+JdnBxi	gæsteplads
+fcs6E6	brændstof
+4PllNl	bådløfter
+1_hR1f	bådværft
+yfcWFq	spredte rester
+P9rgMl	synligt skrog
+c4wxEZ	uren bund
+1pCHLd	flydespærring
+eZQdyW	ledelinje
+Ut1UEu	faste mærker
+5vT4sQ	fritidsområde
+ymn_y0	lystsejlads
+b-SQWi	ankerplads
+29FRhk	registrering
+Tl2jye	fjernregistrering
+AvxBQQ	havmålebøje
+_HpQ0f	kabel
+1gzQ0m	elektricitet
+B5KA5e	transmission
+K4q2eh	lysleder
+SiEuFN	forsyning
+XygcT5	containere
+wxpvSi	sluse
+BzBeJ8	stormflodsspærring
+NjED-5	fri højde
+tkMD8Z	bropassage
+WjflPQ	sejler frit
+zrmuXy	havnekontor
+1tozwG	redningsbåd
+IByN1x	redningsbåd ved bøje
+G3SKEk	havgræs
+JeqS7D	sejlløb i begge retninger
+D7Anni	ensrettet sejlløb
+DKmevu	anløb forbudt
+ztLU3I	fortøjning forbudt
+MqNZ1f	fortøjning tilladt
+ThXSYA	undgå dønninger
+prmdhb	stop påbudt
+RVrHah	begrænset fri højde
+S_ZKEx	radiokontakt påbudt
+oIIQNk	oplysninger via radio
+peIqsV	sejl ikke til venstre
+VOItv3	sejl ikke til højre
+7eGw5N	passage anbefales til venstre
+Pn3wXk	passage anbefales til højre
+LVwemg	lystsejlads tilladt
+hH_TZk	kitesurfing
+he1ZpI	små både
+IslgHM	sikkerhedszone
+AJT9Gl	produktion
+n-5u45	opgravet materiale
+DV8mO2	grund
+aci7AA	overvågning
+4uJl7n	mast
+iDghGb	flydende bølgebryder
+vwzjMd	lys
+jWIuAN	Før du sejler ind i fareområdet: kontakt “Vliehors Range Control” på VHF 74 for at høre om igangværende øvelser.
+SmP9iO	I område EHR 8 kan fly og skibe skyde med artilleri mandag til torsdag fra 07:00 til 19:00 og fredag fra 07:00 til 15:00, lokal tid.
+qA5G8j	Flere sektorer, der overlapper. Fareområdet afhænger af skudretning og skydested (5 mulige steder ved Petten). Se efterretninger for søfarende.
+Wk_CHm	Øvelsesområde for minejagtfartøjer.
+QQpGPG	Fareområde til søs for skydeområdet Fort Erfprins (Den Helder).
+EjZ2kY	Fareområde til søs for skydeområdet Marnewaard. Grænsen er markeret med ti lyspæle, se efterretninger for søfarende.
+ix0t0G	Den nederlandske flådes øvelsesområde.
+kvGVia	Advarsler: VHF 25, 27 og 83. Skydebatteri: VHF 1.
+1lVa3X	Torpedoskydeområde, sejlads tilladt uden for øvelsestiderne.
+4-AP9t	Advarselsområde, sejlads tilladt uden for øvelsestiderne.
+8xNlJH	Fareområde, sejlads tilladt uden for øvelsestiderne.
+BiAeE7	Område, hvor krigsskibe skyder til måls. Sejlads er ikke forbudt her: skibet vælger en fri sektor.
+Ngsgg6	Læs efterretninger for søfarende, før du krydser. Området står i den nationale havplan.
+vhyHu0	Militære områder på ruten
+1tWr3u	Anslåede passagetider. Oplysningerne kommer fra OpenStreetMap og kan være forældede: tjek de gældende efterretninger for søfarende.
+jqVeyo	Tider
+z7F3lk	kald
+PcF_XN	VHF-kanaler (sektorer, havne, broer, sluser)
+QynGwh	VHF-opkald på ruten
+I01D_s	Trafiksektor
+Tt6e7e	Afgangshavn
+uZUFWY	Ankomsthavn
+72b2fm	Meldepunkt
+Hx1_Nf	Trafiklys
+Mc-ETQ	Lodser
+c-OReF	Vis mere
+Pd3syj	Kanalen er for nylig reserveret til data: skal kontrolleres.
+wViCdP	For at krydse ud for Rotterdam: meld dig ved bøje MV, når du kommer fra syd, MN1 fra nord.
+m2FFe2	Anslåede tider. Listen er ufuldstændig uden for Nederlandene: at der ingen kanal står, betyder ikke, at der ikke er nogen at kalde. Tjek de officielle dokumenter, og hold lyttevagt på 16.
+K8nVyu	Kystvagt
+osdz0c	Kilder
+m312A2	Melding er påbudt for store skibe. For lystbåde anbefales det at lytte med: tjek de lokale regler, især hvis du sejler i trafiksepareringen.
+4QlTwF	IMO
+DxHshz	Lyttevagt er påbudt for alle både med VHF. Om du skal melde dig, afhænger af bådens størrelse: tjek reglerne for sektoren.
 02A1Ek	🔎 Sammenlign afgange
 hU7qJY	Beregn ruten med denne afgang
 _YGo4c	Varighed
@@ -3470,6 +3659,7 @@ UktMyg	Undgå land og lavt vand
 gq038f	Dybder indlæst for området
 CgpRbl	Dybder ikke tilgængelige: routing uden undgåelse
 ApW1AH	Undgåelse slået fra
+lAaKtZ	Dybderne læses i dine installerede kort og suppleres online (EMODnet) efter behov.
 bkcXRR	Dybderne indlæses ved beregningen (EMODnet, eller offline, hvis de er hentet).
 Cwgdt6	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og grunde ud fra dine NOROHE-kort eller ellers EMODnet-data (tidevand ikke medregnet). Den tager hensyn til kendte sejlløb, kompasafmærkning, isolerede farer og trafiksepareringer, men dataene kan være ufuldstændige: tjek altid ruten på det officielle søkort, og tilføj “Via”-punkter efter behov.
 y_vWU7	Sikkerhedsmargin under kølen (meter)

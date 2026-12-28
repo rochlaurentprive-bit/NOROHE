@@ -106,8 +106,44 @@ I__Eu8	tuulimylly
 651_2Y	savupiippu
 _X4sDR	majakka
 14qWYG	tuulivoimala
+1ufxLX	ampuma-alue
+Aga0Cf	lentoharjoitukset
+O7DJ4H	pintaharjoitukset
+5fh0MR	sukellusveneharjoitukset
+kYsB-L	miinanetsintä
+XzgXG4	kansallinen puolustusalue
+ccRSHQ	Näytä kaikki lähteet painamalla
+EWEVMQ	Virallinen profiili: 11 m, tasainen pohja 90 m. Ei luotaus: rantojen lähellä vähemmän vettä. Tarkista voimassa olevat tiedonannot.
+0ksfMq	Virallinen profiili: 11 m, tasainen pohja 44 m. Ei luotaus: rantojen lähellä vähemmän vettä. Tarkista voimassa olevat tiedonannot.
+lVB1P6	Lue tiedonannot merenkulkijoille ennen ylitystä.
 pqguVr	moskeija
 W-oUcw	tornin huippu
+4uzAGD	Sotilasharjoitusalue
+UexOmT	Meriruoho
+XqrTlB	Levät
+r3gKIR	Kiinteä pyydys
+R4Kjih	Kalastusalue
+YJ-JpR	Tuotantoalue
+bbAQ9Z	Kaapelialue
+i6LS3K	Putkialue
+vDHXVy	Läjitysalue
+nbMszW	Rajoitus
+vN_s3Z	ankkurointi kielletty
+V9VHmb	kalastus kielletty
+TyQaFM	troolaus kielletty
+x_ZEUN	pääsy kielletty
+NqAaFf	sukellus kielletty
+z8vrpb	ruoppaus kielletty
+dlDfWi	ankkurointi rajoitettu
+cjr3HB	kalastus rajoitettu
+_oeN9d	pääsy rajoitettu
+EJE1_U	rajoitettu nopeus
+YAIREI	osterit ja simpukat
+S5GUOC	äyriäiset
+cVT3rd	kalat
+FFzHr4	tuulipuisto
+h6xZlb	luonnonsuojelualue
+F6n3zn	räjähteet
 Eo4YZt	Reittiä lasketaan
 o56rgl	Luetaan karttojesi syvyyksiä…
 oUwTQq	Etsitään väyliä…
@@ -1781,6 +1817,15 @@ DEn3pW	Kyltit ja etäisyysmerkit
 hwMqNE	Laiturirakenteet
 ob1MlN	Satamat ja palvelut
 cZCsBH	Merikaapelit ja -putket
+MaFecg	Ankkurointialueet
+jbjC_a	Ankkurointi kielletty
+sJ-XPh	Kalastus ja kalastuskiellot
+fx1AOp	Merifarmit
+4XyegR	Sotilasalueet
+WfQBVa	Meriruohoniityt
+rhGZPs	Tuulivoimalat ja tuulipuistot
+eLkmfj	Maamerkit (kirkontornit, vesitornit, myllyt)
+urPafR	Ryhmän piilottaminen muuttaa vain näyttöä: reititys väistää edelleen tuulivoimalat.
 RaZPB1	Alueet ja väylät
 s8nPfV	Merimerkit, loistot, vaarat, paalut, sillat ja ilmajohdot näkyvät aina.
 DvRJW7	Viivoitettu tausta: syvyys rannikon lähellä tuntematon. Pidä aluetta matalana.
@@ -2004,6 +2049,7 @@ Q4y62_	Noudatettava vähimmäissyvyys (metriä, 0 = ei huomioida)
 LHQPU6	Syväys + turvamarginaali. EMODnet-tiedot (Euroopan meret, tarkkuus alueen koon mukaan), korkeus suhteessa karttatasoon: tarkista viralliselta merikartalta.
 0pKw9l	Maa {1} ja syvyydet < {2} m {3}
 wOeFM4	Maa-alueet ja < {1} m syvyydet vältetty (EMODnet, ruutu ≈ {2} NM). Karkea ruudukko: lisää ”Via”-pisteitä rannikon lähelle.
+WyJoN7	Reitin pienin syvyys ≈ {1} m (karttojesi syvyydet, tarkistettava).
 VXkFKr	Pienin syvyys reitillä ≈ {1} m (EMODnet, tarkistettava).
 a4KPDN	EMODnet-syvyydet eivät saatavilla (Euroopan ulkopuolella, ei verkkoa tai palvelu estetty): reititys ei huomioi maata eikä matalikkoja.
 CgE5M9	Reititys ei huomioi maata eikä matalikkoja: tarkista reitti.
@@ -3251,6 +3297,7 @@ yG5S28	todellinen tuulikulma
 hFBJzO	näennäinen tuulikulma
 AnRVu1	suunta
 Y5XQgH	Mies yli laidan
+SCllUi	Mies yli laidan: liikkeet
 wde4RC	Sijainti ei saatavilla
 tkTaqz	Puhelimen GPS
 8eKjz0	viimeisin tunnettu sijainti
@@ -3341,6 +3388,148 @@ c7DBKL	Turvamarginaali
 8mKXqv	Ei mitään
 qFC1N5	Tuuli ja aallot +10 %
 1tXUBP	Tuuli ja aallot +20 %
+kkX_58	Lähtöjä vertaillaan
+Y9hQok	Näiden pisteiden välillä ei ole kulkureittiä syvyysruudukossa (noin 1 NM, liian karkea kapeisiin kohtiin). Asenna alueen NOROHE-kartta.
+yhn3F_	Syvyydet ja väylät luettu asennetuista kartoistasi. Vuorovettä ei oteta huomioon.
+n98Jjx	Matkalla ei ole NOROHE-karttaa: syvyydet luettu karkeasta ruudukosta (noin 1 NM), väyliä ei seurata.
+wNo3YZ	🔶 Lähtö laskettu noudattamatta kaikkia sääntöjä (merimerkit, reittijako): tarkista reitti ennen kuin seuraat sitä.
+z6pPpY	Jotkin matkat kulkevat yhä liian matalassa vedessä, usein lähdön tai määränpään lähellä: laske tämän lähdön reitti, niin näet kohdat punaisella.
+XoF-Ig	Vältä kiellettyjä tai rajoitettuja alueita
+QHJzvw	Vältä laivojen ankkuripaikkoja
+thEM-E	Vältä sotilasharjoitusalueita
+CZBuuf	Reitti kulkee kielletyn tai rajoitetun alueen läpi, koska muuta väylää ei ole tai merkitty väylä kulkee siitä: tarkista pääsyehdot.
+9MOkyO	Reitti kulkee laivojen ankkuripaikan läpi, koska muuta väylää ei ole tai merkitty väylä kulkee siitä: tähystä erityisen tarkasti.
+VrKedr	Reitti kulkee sotilasharjoitusalueen läpi, koska muuta väylää ei ole: lue tiedonannot merenkulkijoille.
+C27Z3F	Kiellettyjä alueita ja ankkuripaikkoja ei ole tarkistettu: ne luetaan NOROHE-kartoista, eikä mikään niistä kata tätä matkaa.
+PJ_P23	ammunnan vaara-alue
+_NXSSd	miinoitus
+HGiD69	sotilaallinen
+5kz8bX	tihtaali
+i3q8AT	tolppa
+BFEIQF	paalu
+pYsBO_	pollari
+SxUGd-	lepuuttaja
+urjTp9	kiinteä
+zVCDZo	avattava
+_hXMND	läppäsilta
+DRCO8L	kääntösilta
+QmWvJc	nostosilta
+vZfZfc	venesatama
+CYcaiE	venesatama ilman palveluja
+xMqZWW	vesiväylän oikea ranta
+1Weqs1	vesiväylän vasen ranta
+ZBNhBv	väylän oikea reuna
+3fluhH	väylän vasen reuna
+znCIF6	väylän haarautuma
+aIROyE	satamansuun oikea puoli
+ORwLf-	satamansuun vasen puoli
+SIy-z4	vaara oikealla rannalla
+rj6J4Z	vaara vasemmalla rannalla
+lmUixU	kielto
+l8dcBb	kielto päättyy
+bKsztS	tieto
+jqRLKQ	määräys
+6tu-Ai	suositus
+WyYgLa	rajoitus
+I4jrW_	varoitus
+6pPoAj	tiedonanto
+XjBHoy	ei kylttiä paikalla
+tvCxB8	taulu
+0gMhhS	veneenlaskuluiska
+BArr0M	vessat
+qbUCrD	suihkut
+5cY6Fa	pesula
+MLvS8l	laituripaikka
+JdnBxi	vieraspaikka
+fcs6E6	polttoaine
+4PllNl	venenostin
+1_hR1f	veneveistämö
+yfcWFq	hajallaan olevia osia
+P9rgMl	runko näkyvissä
+c4wxEZ	likainen pohja
+1pCHLd	puomi
+eZQdyW	linja
+Ut1UEu	kiinteät merkit
+5vT4sQ	virkistysalue
+ymn_y0	huviveneily
+b-SQWi	ankkuripaikka
+29FRhk	rekisteröinti
+Tl2jye	etärekisteröinti
+AvxBQQ	merimittauspoiju
+_HpQ0f	kaapeli
+1gzQ0m	sähkö
+B5KA5e	siirto
+K4q2eh	valokuitu
+SiEuFN	syöttö
+XygcT5	kontit
+wxpvSi	sulku
+BzBeJ8	tulvapato
+NjED-5	alikulkukorkeus
+tkMD8Z	sillan alitus
+WjflPQ	vapaasti kulkeva
+zrmuXy	satamakonttori
+1tozwG	pelastusvene
+IByN1x	pelastusvene poijussa
+G3SKEk	meriruoho
+JeqS7D	kaksisuuntainen väylä
+D7Anni	yksisuuntainen väylä
+DKmevu	kiinnittyminen kielletty
+ztLU3I	kiinnitys kielletty
+MqNZ1f	kiinnitys sallittu
+ThXSYA	aallonmuodostus kielletty
+prmdhb	pakollinen pysähdys
+RVrHah	rajoitettu alikulkukorkeus
+S_ZKEx	radioyhteys pakollinen
+oIIQNk	tietoja radiolla
+peIqsV	älä ohita vasemmalta
+VOItv3	älä ohita oikealta
+7eGw5N	suositus: ohita vasemmalta
+Pn3wXk	suositus: ohita oikealta
+LVwemg	huviveneily sallittu
+hH_TZk	leijalautailu
+he1ZpI	pienet veneet
+IslgHM	turvavyöhyke
+AJT9Gl	tuotanto
+n-5u45	ruoppausmassa
+DV8mO2	matalikko
+aci7AA	valvonta
+4uJl7n	masto
+iDghGb	kelluva aallonmurtaja
+vwzjMd	valot
+jWIuAN	Ennen vaara-alueelle menoa ota yhteys ”Vliehors Range Control” -asemaan VHF-kanavalla 74 ja kysy käynnissä olevista harjoituksista.
+SmP9iO	Alueella EHR 8 lentokoneet ja alukset voivat ampua tykistöllä maanantaista torstaihin 07:00–19:00 ja perjantaisin 07:00–15:00 paikallista aikaa.
+qA5G8j	Useita päällekkäisiä sektoreita. Vaara-alue riippuu ampumasuunnasta ja -paikasta (5 mahdollista paikkaa Pettenissä). Katso tiedonannot merenkulkijoille.
+Wk_CHm	Miinantorjunta-alusten harjoitusalue.
+QQpGPG	Fort Erfprinsin (Den Helder) ampuma-alueen vaara-alue merellä.
+EjZ2kY	Marnewaardin ampuma-alueen vaara-alue merellä. Raja on merkitty kymmenellä valopylväällä, katso tiedonannot merenkulkijoille.
+ix0t0G	Alankomaiden kuninkaallisen laivaston harjoitusalue.
+kvGVia	Varoitukset: VHF 25, 27 ja 83. Ampumapatteri: VHF 1.
+1lVa3X	Torpedojen ampuma-alue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+4-AP9t	Varoitusalue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+8xNlJH	Vaara-alue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+BiAeE7	Sota-alusten maaliinammunta-alue. Liikkuminen ei ole kielletty: alus valitsee vapaan sektorin.
+Ngsgg6	Lue tiedonannot merenkulkijoille ennen ylitystä. Alue on merkitty kansalliseen merisuunnitelmaan.
+vhyHu0	Sotilasalueet reitillä
+1tWr3u	Arvioidut ohitusajat. Tiedot tulevat OpenStreetMapista ja voivat olla vanhoja: tarkista voimassa olevat tiedonannot merenkulkijoille.
+jqVeyo	Ajat
+z7F3lk	kutsu
+PcF_XN	VHF-kanavat (sektorit, satamat, sillat, sulut)
+QynGwh	VHF-kutsut reitillä
+I01D_s	Liikennesektori
+Tt6e7e	Lähtösatama
+uZUFWY	Tulosatama
+72b2fm	Ilmoittautumispaikka
+Hx1_Nf	Liikennevalot
+Mc-ETQ	Luotsit
+c-OReF	Näytä lisää
+Pd3syj	Kanava on hiljattain varattu datalle: tarkista.
+wViCdP	Rotterdamin edustan ylitys: ilmoittaudu poijulla MV etelästä tullessa, MN1 pohjoisesta tullessa.
+m2FFe2	Arvioidut ajat. Luettelo on puutteellinen Alankomaiden ulkopuolella: kanavan puuttuminen ei tarkoita, ettei ole ketään kutsuttavaa. Tarkista virallisista asiakirjoista ja päivystä kanavalla 16.
+K8nVyu	Merivartiosto
+osdz0c	Lähteet
+m312A2	Ilmoittautuminen on pakollista suurille aluksille. Huviveneille suositellaan kuuntelua: tarkista paikalliset säännöt, varsinkin jos käytät reittijakojärjestelmää.
+4QlTwF	IMO
+DxHshz	Kuuntelu on pakollista kaikille veneille, joissa on VHF. Ilmoittautuminen riippuu veneen koosta: tarkista sektorin säännöt.
 02A1Ek	🔎 Vertaa lähtöjä
 hU7qJY	Laske reititys tällä lähtöajalla
 _YGo4c	Kesto
@@ -3470,6 +3659,7 @@ UktMyg	Vältä maata ja matalikkoja
 gq038f	Alueen syvyydet ladattu
 CgpRbl	Syvyydet eivät saatavilla: reititys ilman välttämistä
 ApW1AH	Välttäminen pois
+lAaKtZ	Syvyydet luetaan asennetuista kartoistasi ja täydennetään tarvittaessa verkosta (EMODnet).
 bkcXRR	Syvyydet ladataan laskennan yhteydessä (EMODnet tai offline, jos ne on ladattu).
 Cwgdt6	⚠️ Vain päätöksenteon apuna. Reititys välttää maata ja matalikkoja NOROHE-karttojesi tai muuten EMODnet-tietojen perusteella (vuorovettä ei huomioida). Se huomioi tunnetut väylät, kardinaalimerkit, yksittäiset vaarat ja reittijaot, mutta tiedot voivat olla puutteellisia: tarkista reitti aina viralliselta merikartalta ja lisää tarvittaessa “Via”-pisteitä.
 y_vWU7	Turvamarginaali kölin alla (metriä)
