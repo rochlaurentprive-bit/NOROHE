@@ -5,9 +5,7 @@
   "clip-safety.mp4",
   "clip-weather.mp4",
   "anchor-4-2.mp4",
-  "weather-4-2.mp4",
   "instruments-4-2.mp4",
-  "energy-4-3.mp4",
   "charts-4-1.mp4",
   "routing-4-1.mp4",
   "teaser-seabed.mp4",
@@ -22,7 +20,9 @@
   "tides-5.mp4",
   "depth-tide-1.mp4",
   "ais-5.mp4",
-  "mob-5.mp4"
+  "mob-5.mp4",
+  "energy-5.mp4",
+  "weather-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -30,9 +30,7 @@
   "clip-safety.webp",
   "clip-weather.webp",
   "anchor-4-2.webp",
-  "weather-4-2.webp",
   "instruments-4-2.webp",
-  "energy-4-3.webp",
   "charts-4-1.webp",
   "routing-4-1.webp",
   "teaser-seabed.webp",
@@ -47,7 +45,9 @@
   "tides-5.webp",
   "depth-tide-1.webp",
   "ais-5.webp",
-  "mob-5.webp"
+  "mob-5.webp",
+  "energy-5.webp",
+  "weather-5.webp"
  ],
  "texts": {
   "night-watch-5": "1",
@@ -59,6 +59,8 @@
   "tides-5": "1",
   "depth-tide-1": "2",
   "ais-5": "1",
-  "mob-5": "1"
+  "mob-5": "1",
+  "energy-5": "1",
+  "weather-5": "1"
  }
 }
