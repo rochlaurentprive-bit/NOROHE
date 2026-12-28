@@ -2545,7 +2545,7 @@ wU04gr	{1} ID-dokument(er) er knyttet til denne person. Hvad skal der ske med de
 2GK4x8	Slet personen, behold dokumenterne (uden tilknytning)
 vPv0OM	De beholdte dokumenter bliver i fanen Dokumenter, stadig krypteret, uden tilknyttet person.
 GzEBZC	ID-dokumenter
-Qp4Guv	Tilføj et dokument
+Qp4Guv	Tilføj et rum
 1IJb_b	Scannet eller importeret gemmes et ID-dokument altid krypteret. Det vises også i fanen Dokumenter (kategorien Besætning), uden dublet.
 SfHcI0	Gem først personen for at tilføje ID-dokumenter.
 PMZXG5	Intet ID-dokument for denne person.
@@ -7452,3 +7452,7 @@ _ZVmGH	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og vand
 fEQcQ7	“SEELONCE MAYDAY”: kun den nødstedte og den koordinerende station må tale. “SEELONCE FEENEE” (tavsheden ophører) eller “PRUDONCE” (delvis genoptagelse): nødsituationen er afsluttet.
 piqk6t	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
 uFtbQi	Routingen er beslutningsstøtte: den bygger på prognoser, der tager fejl, og kender ikke alle farer, forbudte områder, trafiksepareringssystemer, vindmølleparker, militære områder eller fiskeriområder. Kontrollér hver rute på et officielt søkort, og læs efterretningerne for søfarende (AVURNAV/NAVTEX).
+l49s02	{1} dag ud af {2} brugte mere, end der blev produceret (underskud, der skal dækkes af motoren eller landstrøm).
+NguFkk	Forbrug
+wNgj_l	Dybder læst i dine kort (net ≈ {1} m): dybder < {2} m undgået, afmærkede sejlløb følges nær afgang, mellempunkter og ankomst (motor, hvis vinden ikke tillader det). Tidevand er ikke medregnet, sluser og broer håndteres ikke: kontrollér ruten med bøjerne og det officielle søkort.
+hqxrC5	Tilføj et dokument

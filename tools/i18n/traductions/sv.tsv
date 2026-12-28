@@ -2545,7 +2545,7 @@ wU04gr	{1} ID-handling(ar) är kopplade till personen. Vad ska göras med dem?
 2GK4x8	Ta bort personen, behåll handlingarna (frikopplade)
 vPv0OM	Sparade handlingar ligger kvar i fliken Dokument, alltid krypterade, utan kopplad person.
 GzEBZC	ID-handlingar
-Qp4Guv	Lägg till handling
+Qp4Guv	Lägg till ett utrymme
 1IJb_b	Skannad eller importerad lagras en ID-handling alltid krypterad. Den syns även i fliken Dokument (kategori Besättning), utan dubblett.
 SfHcI0	Spara personen först för att lägga till ID-handlingar.
 PMZXG5	Ingen ID-handling för den här personen.
@@ -7452,3 +7452,7 @@ _ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare 
 fEQcQ7	”SEELONCE MAYDAY”: bara stationen i nöd och den som leder får tala. ”SEELONCE FEENEE” (tystnaden slut) eller ”PRUDONCE” (delvis återupptagen trafik): nödläget är över.
 piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
+l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
+NguFkk	Förbr.
+wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
+hqxrC5	Lägg till handling
