@@ -1,0 +1,33 @@
+name: Références altimétriques du Shom (Licence ouverte)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/shom-ram.yml']
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          mkdir d; cat > r.py <<'P'
+          import json,re,urllib.request as u
+          H={"User-Agent":"NOROHE-cartes/1.0 (github.com/rochlaurentprive-bit/Sailing-Live-Logbook)"}
+          def g(x): return u.urlopen(u.Request(x,headers=H),timeout=90).read()
+          for x in ("https://www.data.gouv.fr/api/1/datasets/references-altimetriques-maritimes/",):
+              j=json.loads(g(x)); print([ (r["title"],r["format"],r["url"]) for r in j["resources"]])
+              for k,r in enumerate(j["resources"]):
+                  if re.search(r"shom\.fr|data\.gouv\.fr",r["url"]) and re.search(r"csv|zip|7z|shp|pdf",(r["format"] or "")+r["url"],re.I):
+                      try: b=g(r["url"]); open("d/ram_%d_%s"%(k,re.sub(r"[^\w.]","_",r["url"].rsplit("/",1)[-1])[:60]),"wb").write(b); print("RECU",r["url"],len(b))
+                      except Exception as e: print("REFUS",r["url"],e)
+          R="https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/"
+          for n in ("RAM_PACK_DL","MAREE_COURANTS_RAM_PACK_DL"):
+              try:
+                  t=json.loads(g(R+n)); print(n,json.dumps(t)[:800])
+                  p=t["prepackageResources"][0]["prepackageName"]
+                  for f in json.loads(g(R+n+"/prepackage/"+p))["downloadFiles"]: b=g(R+n+"/prepackage/"+p+"/file/"+f["fileName"]); open("d/"+f["fileName"],"wb").write(b); print("RECU",f["fileName"],len(b))
+              except Exception as e: print("REFUS",n,e)
+          P
+          python3 r.py; cd d; for f in *.7z; do [ -e "$f" ] && 7z x -y "$f" >/dev/null; done; find . -size +50M -delete; ls -lR | head -40; git init -q; git checkout -q -b donnees-ram; git add .; git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Shom, Références altimétriques maritimes" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-ram
