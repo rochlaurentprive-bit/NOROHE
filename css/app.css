@@ -1,0 +1,9 @@
+/* the app itself, filmed in demo mode, beside each film and scene */
+.appv{margin:0;min-width:0}.appv video{display:block;width:100%;height:auto;aspect-ratio:440/952;border-radius:26px;border:5px solid #05101a;background:#0a1d2e;box-shadow:0 0 0 1px #4a677c,0 26px 50px -20px rgba(0,0,0,.85)}
+.appv figcaption{margin-top:.7rem;text-align:center;font-size:.86rem;line-height:1.35;color:var(--mut)}
+.clip.duo .wrap{grid-template-columns:minmax(0,1fr) 226px 300px;gap:clamp(1.2rem,2.6vw,2.4rem)}.clip.duo .slot{width:100%}
+.moment .mtxt .appv{width:190px;margin-top:1.5rem}
+.step .appv.big{width:min(100%,270px);margin-inline:auto}
+@media(max-width:1000px){.clip.duo .wrap{grid-template-columns:45fr 55fr;gap:1.4rem 12px;align-items:start}.clip.duo .wrap>div:first-child{grid-column:1/-1}.clip.duo .slot{align-self:start}.moment .mtxt .appv{margin-inline:auto}}
+@media(min-width:701px) and (max-width:1000px){.clip.duo .wrap{grid-template-columns:235px 290px;justify-content:center}}
+@media(max-width:700px){.appv video{border-width:3px;border-radius:18px}}
