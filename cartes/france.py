@@ -1,0 +1,73 @@
+"""Relevés français du Shom (Licence ouverte) dans une carte : modèles côtiers, puis levé laser Litto3D par-dessus.
+Usage : python3 france.py <profondeurs.mbtiles>. Données : cartes/france/*.npz (voir france_prepare.py). Carte affinée à 1/3840°."""
+import json, os, sqlite3, sys, zlib
+import numpy as np
+from estran import maree
+from fins_mer import terre, VIDE
+from ienc import affine
+
+ICI = os.path.dirname(os.path.abspath(__file__)); N, T, SURFACE = 3840, 256, -32767
+FRONTIERE = 2.53      # au-delà, les relevés belges déjà en place sont plus fins que le modèle français
+CREDIT = "Shom - ROLNHDF 2022, doi 10.17183/L3D_MAR_NHDF_2016_2018, MNT côtiers et RAM 2025 (Licence ouverte)"
+
+def lots():
+    r = []
+    for n in ("modele", "laser"):
+        d = np.load(os.path.join(ICI, "france", n + ".npz")); q = d["q"]
+        r.append((n, {(int(l), int(c)): q[i] for i, (l, c) in enumerate(zip(d["li"], d["co"]))}, len(d["parties"])))
+    return r
+
+def concerne(bbox):
+    o, s, e, n = bbox
+    return any(o < (c + 1) * T / N and e > c * T / N and s < 90 - l * T / N and n > 90 - (l + 1) * T / N for _, S, _ in lots() for l, c in S)
+
+def main(carte):
+    db = sqlite3.connect(carte); M = dict(db.execute("SELECT name, value FROM metadata")); LO = lots()
+    marque = "/".join("%s%d" % (n, p) for n, _, p in LO)
+    if M.get("france") == marque: print("relevés français déjà présents"); return 0
+    G = json.loads(M["grille"]); r = N * G["px"]; k = round(r) or 1
+    if min(abs(r - k), abs(1 / r - round(1 / r))) > 1e-6 or k > 4: print("maille trop large pour les relevés français"); return 0
+    if k > 1: G = affine(db, G, k); print("carte affinée : 1/%d°" % N, flush=True)
+    n = round(1 / G["px"]); f = n // N; assert f * N == n
+    B = G["bloc"]; J, I = round(G["o"] * n), round((90 - G["n"]) * n); km = G["px"] * G["py"] * 111.32 ** 2
+    ec = {"modele": [], "laser": []}; pris = plus = sec = bassins = 0
+    for l in range(-(-G["h"] // B)):
+        for c in range(-(-G["w"] // B)):
+            gi, gj = I + l * B, J + c * B; neuf = np.full((B, B), np.nan, "f4"); src = np.zeros((B, B), "u1"); eau = np.zeros((B, B), bool); t = T * f
+            for s, (nom, S, _) in enumerate(LO, 1):
+                for u in range(gi // t, (gi + B - 1) // t + 1):
+                    for v in range(gj // t, (gj + B - 1) // t + 1):
+                        q = S.get((u, v))
+                        if q is None or (nom == "modele" and v * T / N >= FRONTIERE): continue
+                        if f > 1: q = q.repeat(f, 0).repeat(f, 1)
+                        a, b = u * t - gi, v * t - gj; i0, i1, j0, j1 = max(0, a), min(B, a + t), max(0, b), min(B, b + t)
+                        p = q[i0 - a:i1 - a, j0 - b:j1 - b]; m = p > -32768
+                        su = p == SURFACE; m &= ~su; eau[i0:i1, j0:j1] |= su
+                        neuf[i0:i1, j0:j1][m] = p[m] / 10; src[i0:i1, j0:j1][m] = s
+            g = np.isfinite(neuf)
+            if not g.any() and not eau.any(): continue
+            r = db.execute("SELECT data FROM grille WHERE col=? AND lig=?", (c, l)).fetchone()
+            anc = np.frombuffer(zlib.decompress(r[0]), "<i4").reshape(B, B).copy() if r else np.full((B, B), VIDE, "<i4")
+            h = maree(G["o"] + (c + .5) * B * G["px"], G["n"] - (l + .5) * B * G["py"]); sol = terre(db, c, l, B, G); vide = anc == VIDE
+            haut = g & (neuf < -(h + .5)); terrain = haut & sol; sec += terrain.sum()
+            g &= ~(terrain | (sol & vide))
+            for s, (nom, _, _) in enumerate(LO, 1):
+                w = g & ~vide & (src == s) & (neuf > 2) & (anc > 0); ec[nom].append((anc[w] / 10 - neuf[w])[::11])
+            plus += (g & vide & (neuf > 0)).sum(); pris += g.sum()
+            anc[g] = np.floor(neuf[g] * 10 + 1e-3).astype("<i4"); anc[terrain] = VIDE
+            miroir = eau & (anc != VIDE) & (anc < 5); bassins += miroir.sum(); anc[miroir] = VIDE      # surface d'un bassin fermé : fond inconnu
+            db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(anc.tobytes(), 9)))
+    if not pris: print("hors de la zone des relevés français"); return 0
+    c_ = np.cos(np.radians(G["n"] - G["h"] * G["py"] / 2)) * km
+    print("relevés français : %.0f km², dont %.1f km² d'eau jusque-là sans fond ; %.1f km² de terrain retirés ; %.1f km² de bassins fermés sans fond connu" % (pris * c_, plus * c_, sec * c_, bassins * c_))
+    for nom, e in ec.items():
+        e = np.concatenate(e)
+        if len(e) < 200: continue
+        q = np.percentile(e, [5, 25, 50, 75, 95]); print(nom, "ancien - nouveau 5/25/50/75/95 % :", np.round(q, 2), flush=True)
+        assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
+    if "Shom - ROLNHDF" not in M["attribution"]: db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"] + " · " + CREDIT,))
+    db.execute("DELETE FROM metadata WHERE name IN ('france', 'estran')"); db.execute("INSERT INTO metadata(name, value) VALUES('france', ?)", (marque,))
+    db.commit(); db.execute("VACUUM"); db.close(); return int(pris)
+
+if __name__ == "__main__":
+    main(sys.argv[1])
