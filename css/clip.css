@@ -1,0 +1,7 @@
+/* texts beside the films */
+.clip .wrap>div:first-child{max-width:62ch}
+.clip h2+p{margin:.9rem 0 0;font-size:1.12rem}
+.clip .cl{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;gap:.75rem}
+.clip .cl li{position:relative;padding-left:1.5rem}
+.clip .cl li::before{content:'';position:absolute;left:0;top:.72em;width:.8rem;height:.22rem;border-radius:.11rem;background:var(--orange,#E8742A)}
+.clip .fine{margin:1.3rem 0 0}
