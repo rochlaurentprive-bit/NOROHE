@@ -5,9 +5,6 @@
   "clip-safety.mp4",
   "clip-weather.mp4",
   "routing-4-1.mp4",
-  "teaser-seabed.mp4",
-  "teaser-day.mp4",
-  "teaser-night.mp4",
   "night-watch-5.mp4",
   "offline-5.mp4",
   "distress-call-5.mp4",
@@ -22,7 +19,10 @@
   "weather-5.mp4",
   "anchor-5.mp4",
   "instruments-5.mp4",
-  "charts-5.mp4"
+  "charts-5.mp4",
+  "teaser-seabed-5.mp4",
+  "teaser-day-5.mp4",
+  "teaser-night-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -30,9 +30,6 @@
   "clip-safety.webp",
   "clip-weather.webp",
   "routing-4-1.webp",
-  "teaser-seabed.webp",
-  "teaser-day.webp",
-  "teaser-night.webp",
   "night-watch-5.webp",
   "offline-5.webp",
   "distress-call-5.webp",
@@ -47,7 +44,10 @@
   "weather-5.webp",
   "anchor-5.webp",
   "instruments-5.webp",
-  "charts-5.webp"
+  "charts-5.webp",
+  "teaser-seabed-5.webp",
+  "teaser-day-5.webp",
+  "teaser-night-5.webp"
  ],
  "texts": {
   "night-watch-5": "2",
@@ -64,6 +64,9 @@
   "weather-5": "2",
   "anchor-5": "2",
   "instruments-5": "2",
-  "charts-5": "2"
+  "charts-5": "2",
+  "teaser-seabed-5": "1",
+  "teaser-day-5": "1",
+  "teaser-night-5": "1"
  }
 }
