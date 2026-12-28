@@ -1063,4 +1063,5 @@ h1,h2{hyphens:manual}
 .filmbox .note{left:0;right:0;bottom:2.1cqw;text-align:center;white-space:nowrap}.filmbox .note span{display:inline-block;font-size:2.5cqw;font-weight:600;color:rgba(234,240,238,.78)}
 .filmbox .etq{transform:translate(-50%,-50%);white-space:nowrap}.filmbox .etq span{display:inline-block;font-weight:800;line-height:1.9em;padding:0 1em;border-radius:1em;border:.06em solid}
 .filmbox .mot{white-space:nowrap;font-weight:700;line-height:1}.filmbox .mot span{display:block}
+.filmbox .mot .pil{box-sizing:border-box;margin-left:-1.11cqw;padding:0 2.6cqw 0 1.11cqw;height:6.9cqw;line-height:6.4cqw;position:relative;top:-1cqw;background:#0a2136;border:.28cqw solid #44596b;border-left:0;border-radius:0 3.4cqw 3.4cqw 0}
 @media(prefers-reduced-motion:reduce){.filmbox .fx{animation:none}}

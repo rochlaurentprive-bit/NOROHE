@@ -278,7 +278,7 @@
       function withText(go) {
         if (window.norFilm) return go();
         var k = document.getElementById('film-js');
-        if (!k) { k = document.createElement('script'); k.id = 'film-js'; k.src = '/js/film.js?v=fbbd5d9d'; document.head.appendChild(k); }
+        if (!k) { k = document.createElement('script'); k.id = 'film-js'; k.src = '/js/film.js?v=aebe43c5'; document.head.appendChild(k); }
         k.addEventListener('load', go);
       }
       function place() {
