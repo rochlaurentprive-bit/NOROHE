@@ -7,21 +7,21 @@
   "ais-4-2.mp4",
   "tides-4-2.mp4",
   "anchor-4-2.mp4",
-  "solar-4-2.mp4",
   "mob-4-1.mp4",
   "weather-4-2.mp4",
   "instruments-4-2.mp4",
   "energy-4-3.mp4",
   "charts-4-1.mp4",
-  "manoeuvres-4-1.mp4",
   "routing-4-1.mp4",
   "teaser-seabed.mp4",
   "teaser-day.mp4",
   "teaser-night.mp4",
-  "logbook-4-1.mp4",
   "night-watch-5.mp4",
   "offline-5.mp4",
-  "distress-call-5.mp4"
+  "distress-call-5.mp4",
+  "logbook-5.mp4",
+  "manoeuvres-5.mp4",
+  "solar-5.mp4"
  ],
  "posters": [
   "film-4-1b.webp",
@@ -31,25 +31,28 @@
   "ais-4-2.webp",
   "tides-4-2.webp",
   "anchor-4-2.webp",
-  "solar-4-2.webp",
   "mob-4-1.webp",
   "weather-4-2.webp",
   "instruments-4-2.webp",
   "energy-4-3.webp",
   "charts-4-1.webp",
-  "manoeuvres-4-1.webp",
   "routing-4-1.webp",
   "teaser-seabed.webp",
   "teaser-day.webp",
   "teaser-night.webp",
-  "logbook-4-1.webp",
   "night-watch-5.webp",
   "offline-5.webp",
-  "distress-call-5.webp"
+  "distress-call-5.webp",
+  "logbook-5.webp",
+  "manoeuvres-5.webp",
+  "solar-5.webp"
  ],
  "texts": {
   "night-watch-5": "1",
   "offline-5": "1",
-  "distress-call-5": "1"
+  "distress-call-5": "1",
+  "logbook-5": "1",
+  "manoeuvres-5": "1",
+  "solar-5": "1"
  }
 }
