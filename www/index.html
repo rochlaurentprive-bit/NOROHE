@@ -80762,7 +80762,7 @@ const RP=(()=>{
     const now=performance.now();if(!force&&now-st.uiT<120)return;st.uiT=now;
     const o=st.pos,n=(v,d)=>v==null?'--':num(v,d),bat=o.soc!=null?n(o.soc,0)+' %':o.bat!=null?n(o.bat,1)+' V':'--';
     const hd=o.dir!=null?aT(o.dir):'--';
-    const v=[['Vitesse fond',n(o.sog)+' nds'],['Vitesse surface',n(o.stw)+' nds'],['Cap',hd],['Vent vrai',o.tws!=null?n(o.tws,0)+' nds'+(o.twa!=null?' · '+n(Math.abs(o.twa),0)+'°':''):'--'],['Profondeur',n(o.depth)+' m'],['Batterie',bat]];
+    const v=[['Vitesse fond',n(o.sog)+' '+tr('nds')],['Vitesse surface',n(o.stw)+' '+tr('nds')],['Cap',hd],['Vent vrai',o.tws!=null?n(o.tws,0)+' '+tr('nds')+(o.twa!=null?' · '+n(Math.abs(o.twa),0)+'°':''):'--'],['Profondeur',n(o.depth)+' m'],['Batterie',bat]];
     $('#rpVals').innerHTML=v.map(([a,b])=>`<span><small>${esc(tr(a))}</small><b>${esc(b)}</b></span>`).join('');
     const e=nearestLog(o.t);
     $('#rpLg').innerHTML=e?`${fmtT(e.t)} · <b>${esc(tr(KIND[e.kind]||e.kind||''))}</b>${e.sail?' · '+esc(tr('Voilure'))+' : '+esc(e.sail):''}${e.note?' · '+esc(e.note):''}`:'';
