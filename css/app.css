@@ -1,10 +1,20 @@
 /* the app itself, filmed in demo mode, beside each film and scene */
 .appv{margin:0;min-width:0}.appv video{display:block;width:100%;height:auto;aspect-ratio:440/952;object-fit:cover;border-radius:26px;border:5px solid #05101a;background:#0a1d2e;box-shadow:0 0 0 1px #4a677c,0 26px 50px -20px rgba(0,0,0,.85)}
 .appv figcaption{margin-top:.7rem;text-align:center;font-size:.86rem;line-height:1.35;color:var(--mut)}
-.clip.duo .wrap{grid-template-columns:240px minmax(0,1fr) 300px;gap:clamp(1.4rem,3.6vw,3.6rem)}/* wide screens: the app on the left, the text in the middle, the film on the right */
-@media(min-width:1001px){.clip.duo .appv{order:-1}}.clip.duo .slot{width:100%}
+/* one phone, two views: the film or the app, chosen with the switch under it */
+.clip.duo .wrap{grid-template-columns:minmax(0,1fr) 320px;gap:clamp(1.6rem,6vw,6rem)}
+.tel{min-width:0;width:100%;max-width:320px;justify-self:center}
+.tel .ecr{position:relative;aspect-ratio:440/952;border-radius:38px;border:7px solid #05101a;background:#05101a;box-shadow:0 0 0 1px #4a677c,0 30px 60px -22px rgba(0,0,0,.85);overflow:hidden}
+.tel .ecr>*{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;opacity:0;transition:opacity .3s}
+.tel[data-v=film] .slot,.tel[data-v=app] .appv{visibility:visible;opacity:1}
+.tel .appv video{height:100%;border:0;border-radius:0;box-shadow:none}
+.clip.duo .tel .slot{inset:0;margin:auto;height:max-content;width:100%;aspect-ratio:9/16}.tel .slot .filmbox,.tel .slot.filmbox{border-radius:0}.tel .slot video{border:0;border-radius:0}
+.tel .bsc{display:flex;gap:4px;margin:1rem auto 0;padding:4px;width:max-content;max-width:100%;border-radius:999px;background:#0b2438;box-shadow:inset 0 0 0 1px #2c4a60}
+.tel .bsc button{min-height:44px;padding:0 1.25rem;border:0;border-radius:999px;background:none;color:#cfe0ea;font:700 1rem/1 inherit;font-family:inherit;cursor:pointer}
+.tel .bsc button[aria-pressed=true]{background:#f2b134;color:#0a1d2e}.tel .bsc button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tel .leg{margin:.7rem 0 0;text-align:center;font-size:.86rem;line-height:1.35;color:var(--mut)}.tel[data-v=film] .leg{visibility:hidden}
 .moment .mtxt .appv{width:190px;margin-top:1.5rem}
 .step .appv.big{width:min(100%,270px);margin-inline:auto}
-@media(max-width:1000px){.clip.duo .wrap{grid-template-columns:45fr 55fr;gap:1.4rem 12px;align-items:start}.clip.duo .wrap>div:first-child{grid-column:1/-1}.clip.duo .slot{align-self:start}.moment .mtxt .appv{margin-inline:auto}}
-@media(min-width:701px) and (max-width:1000px){.clip.duo .wrap{grid-template-columns:235px 290px;justify-content:center}}
+@media(max-width:1000px){.clip.duo .wrap{grid-template-columns:1fr;gap:1.8rem}.tel{max-width:300px}.moment .mtxt .appv{margin-inline:auto}}
+@media(min-width:701px) and (max-width:1000px){.clip.duo .wrap{grid-template-columns:minmax(0,1fr) 290px;gap:2.2rem;align-items:center}}
 @media(max-width:700px){.appv video{border-width:3px;border-radius:18px}}
