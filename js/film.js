@@ -4,13 +4,16 @@ window.norFilm = function (box, video, name, version) {
   box.classList.add('filmbox'); layer.className = 'calque'; layer.setAttribute('aria-hidden', 'true'); box.appendChild(layer);
   var cq = function (x) { return (x / 10.8).toFixed(3) + 'cqw'; };
   function fit(e, max) { for (var i = 0; i < 3; i++) { var r = e.getBoundingClientRect().width / (layer.clientWidth * max / 1080); if (!(r > 1)) return; e.style.fontSize = ((parseFloat(e.style.fontSize) || 2.5) / r * .99).toFixed(3) + 'cqw'; } }
-  /* a label never sits on the subtitle: it moves up as much as needed */
+  /* a label stays inside the picture and never sits on the subtitle: it moves just as much as needed */
   function clear() {
-    var h = null, low = [], top = layer.getBoundingClientRect().top + layer.clientHeight * .68;
+    var h = null, box0 = layer.getBoundingClientRect(), L = [], moved = [];
     seen.forEach(function (e, c) { if (c.k === 'voix') h = e.getBoundingClientRect().top; });
-    seen.forEach(function (e, c) { if (c.k !== 'etq') return; e.style.marginTop = 0; var r = e.getBoundingClientRect(); if (h != null && r.top > top) low.push([e, r.bottom]); });
-    if (h == null || !low.length) return;
-    var d = Math.max.apply(null, low.map(function (q) { return q[1]; })) - (h - 4); if (d > 0) low.forEach(function (q) { q[0].style.marginTop = -d + 'px'; });
+    seen.forEach(function (e, c) { if (c.k !== 'etq') return; e.style.marginTop = e.style.marginLeft = 0; var r = e.getBoundingClientRect(), x = r.left < box0.left + 4 ? box0.left + 4 - r.left : r.right > box0.right - 4 ? box0.right - 4 - r.right : 0; if (x) e.style.marginLeft = x + 'px'; L.push([e, r.top, r.bottom, r.left + x, r.right + x]); });
+    if (h == null) return;
+    L.filter(function (q) { return q[1] > box0.top + layer.clientHeight * .6; }).sort(function (a, b) { return b[2] - a[2]; }).forEach(function (q) {
+      var lim = h - 4; moved.forEach(function (m) { if (m[3] < q[4] && m[4] > q[3]) lim = Math.min(lim, m[1] - 3); });
+      var d = q[2] - lim; if (d > 0) { q[0].style.marginTop = -d + 'px'; q[1] -= d; q[2] -= d; moved.push(q); }
+    });
   }
   function make(c) {
     var e = document.createElement('div'), l; e.className = 'fx ' + c.k;
