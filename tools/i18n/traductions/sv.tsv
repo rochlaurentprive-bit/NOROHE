@@ -996,6 +996,8 @@ VvARYa	⭐ rekommenderas
 HB5wOv	⚡ snabbast
 fu1HMf	Ruttberäkning ”Komfort”: max byvind (knop, 0 = ingen gräns)
 ErJN45	Tidsförlust per slag eller gipp (minuter)
+ll6R5_	Okänt djup på en del av resan, eftersom det inte finns någon annan passage: loda och kontrollera det officiella sjökortet innan du går in.
+9zvXj7	Sträckor med okänt djup
 XEwKnW	Max byvind
 S75Cxy	Slag och gippar
 02Gi9y	Den här prognosen innehåller inga byar: gränsen för byvind kunde inte tillämpas.
@@ -4980,7 +4982,9 @@ LCN7Oj	Välj avgång och ankomst (ett platsnamn, koordinater eller en punkt på 
 KRXGfS	Routingen undviker land och djup under djupgående plus marginal (1,8 m och 1 m som standard). Under 5 knops vind antas båten gå för motor i 75 % av marschfarten; i motsjö minskar farten med 8 % per meter vågor. Strömmen läggs till om rutan är ikryssad.
 bDByEE	När NOROHE-sjökort är installerade läser ruttberäkningen deras finare djup; på andra platser används EMODnet-data. Den följer de utprickade farlederna vid avgång, vid “Via”-punkter, vid ankomst och i trånga passager, går runt kardinalmärken, isolerade faror och vindkraftsparker och respekterar trafiksepareringssystemen (aldrig mot riktningen, korsning i rät vinkel). Du slår på eller av reglerna på ruttskärmen.
 6EKjc4	I läget ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår det bästa fönstret. En knapp för ruttväder (🌦) ritar vind, vågor, dyning och ström timme för timme längs rutten. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
-QDWQ8I	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
+hTbkuL	Varje slag eller gipp kostar tid i beräkningen (2 minuter som standard, kan ändras i ”Avancerat”): rutten undviker onödiga slag. ”Komfort” undviker, när det går, vind, byar och vågor över dina gränser.
+kll6r_	Ett okänt djup räknas aldrig som säkert: rutten går runt det. Finns ingen annan passage går den igenom, visar sträckan i orange på kartan och anger tider och längd. Kontrollera själv i en hamn eller bassäng utan djupsiffror.
+bM8F9-	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga. Den läser förbjudna områden, fartygsankarplatser och militära områden i de installerade NOROHE-korten: utan kort kontrolleras de inte. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
 DzQMgJ	Ruttkontroll och land/hav-mask
 yloTAM	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 maQWnS	Land/hav-masken hämtas från tjänsten EMODnet; är den inte tillgänglig behandlar ett försiktigt reservläge isolerade negativa områden i öppet hav som land, och skärmen säger det. Om du under en resa avviker mer än 2 NM från rutten eller den verkliga vinden länge skiljer sig från prognosen föreslår en banderoll ”Räkna om från min position”.
@@ -7460,6 +7464,7 @@ AFUvHB	Enkel: tre varianter (snabb, komfort, segling) utifrån start, mål och �
 HveoCG	Ange avgång, ankomst och ”Via”-punkter (tryck på kartan för att placera dem), avgångsdatum och marschfart; läget ”Enkel” eller ”Avancerad”. Appen beräknar tre varianter: ”Snabb”, ”Komfort” och ”Segling”, med Open-Meteos prognoser (gratis, utan nyckel) eller en importerad GRIB-fil, och din polar. Källa och modell väljs i ”Inställningar › Routing och väder”; resultatet anger källa, modell och nedladdningstid.
 OwGZQr	Routingen är ett beslutsstöd som bygger på prognoser som kan slå fel. Den känner varken till isolerade faror, farleder, förbjudna områden eller trafiksepareringssystem (traffic separation schemes). Kontrollera alltid rutten i det officiella sjökortet.
 PekKp8	Routingens resultat (3 rutter, passageplan) visas här.
+QDWQ8I	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
 _ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare än djupgående + marginal enligt vägledande EMODnet-data (grovt rutnät, tidvattnet inte medräknat); den känner inte till andra faror: kontrollera alltid rutten på det officiella sjökortet och lägg till ”Via”-punkter för att gå runt kusterna.
 fEQcQ7	”SEELONCE MAYDAY”: bara stationen i nöd och den som leder får tala. ”SEELONCE FEENEE” (tystnaden slut) eller ”PRUDONCE” (delvis återupptagen trafik): nödläget är över.
 piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.

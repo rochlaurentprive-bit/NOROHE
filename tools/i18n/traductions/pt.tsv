@@ -996,6 +996,8 @@ VvARYa	⭐ aconselhado
 HB5wOv	⚡ o mais rápido
 fu1HMf	Rota “Conforto”: rajadas máx. (nós, 0 = sem limite)
 ErJN45	Tempo perdido ao virar por davante ou ao cambar (minutos)
+ll6R5_	Profundidade desconhecida em parte da viagem, por falta de outra passagem: sonda e verifica na carta oficial antes de entrares.
+9zvXj7	Troços de profundidade desconhecida
 XEwKnW	Rajadas máx.
 S75Cxy	Mudanças de amura
 02Gi9y	Esta previsão não inclui rajadas: o limite de rajadas não pôde ser aplicado.
@@ -4980,7 +4982,9 @@ LCN7Oj	Escolhe a partida e a chegada (o nome de um lugar, coordenadas ou um pont
 KRXGfS	O routing evita a terra e os fundos inferiores ao calado mais a margem (1,8 m e 1 m por defeito). Abaixo de 5 nós de vento, supõe-se o barco a motor a 75 % da velocidade de cruzeiro; com mar de proa, a velocidade baixa 8 % por metro de ondas. A corrente é somada se a caixa estiver marcada.
 bDByEE	Com cartas NOROHE instaladas, o cálculo de rotas lê as suas profundidades, mais finas; no resto usa os dados EMODnet. Segue os canais balizados na partida, nos pontos “Via”, na chegada e nas passagens estreitas, contorna as cardinais, os perigos isolados e os parques eólicos, e respeita os esquemas de separação de tráfego (nunca em contramão, travessia em ângulo reto). Estas regras ativam-se ou desativam-se no ecrã de rotas.
 6EKjc4	Em “Avançado”, o planeador de partida compara várias horas de partida e propõe a melhor janela. Um botão de meteo do percurso (🌦) traça vento, ondas, ondulação e corrente hora a hora ao longo da tua rota. Três vistas: “Routing”, “O meu traçado” e “Daqui”.
-QDWQ8I	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos e não conhece as zonas proibidas. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
+hTbkuL	Cada mudança de amura custa tempo no cálculo (2 minutos por defeito, ajustável em “Avançado”): a rota evita bordos inúteis. “Conforto” evita, quando possível, o vento, as rajadas e as ondas acima dos teus limites.
+kll6r_	Uma profundidade desconhecida nunca é considerada segura: a rota contorna-a. Se não houver outra passagem, atravessa-a, mostra-a a laranja na carta e indica as horas e o comprimento. Num porto ou numa doca sem sondas, verifica tu mesmo.
+bM8F9-	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos. Lê as zonas proibidas, os fundeadouros de navios e as zonas militares nas cartas NOROHE instaladas: sem carta, não as verifica. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
 DzQMgJ	Verificação da rota e máscara terra / mar
 yloTAM	Cada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.
 maQWnS	A máscara terra / mar é pedida ao serviço EMODnet; se estiver indisponível, um recurso prudente trata as zonas negativas isoladas do mar aberto como terra, e o ecrã avisa. Durante uma viagem, se te afastares mais de 2 NM da rota ou se o vento real se afastar de forma duradoura da previsão, uma faixa propõe “Recalcular a partir da minha posição”.
@@ -7460,6 +7464,7 @@ AFUvHB	Simples: três variantes (rápido, conforto, veleiro) a partir de uma par
 HveoCG	Indica partida, chegada e pontos “Via” (toca no mapa para os colocar), a data de partida e a velocidade de cruzeiro; modo “Simples” ou “Avançado”. A app calcula três variantes: “Rápido”, “Conforto” e “Veleiro”, com as previsões Open-Meteo (gratuitas, sem chave) ou um ficheiro GRIB importado, e a tua polar. A fonte e o modelo escolhem-se em “Definições › Routing e meteo”; o resultado indica a fonte, o modelo e a hora do descarregamento.
 OwGZQr	O routing é uma ajuda à decisão, baseada em previsões que podem falhar. Não conhece nem os perigos isolados, nem os canais, nem as zonas interditas, nem os traffic separation schemes. Verifica sempre a rota na carta oficial.
 PekKp8	O resultado do routing (3 rotas, plano de navegação) aparecerá aqui.
+QDWQ8I	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos e não conhece as zonas proibidas. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
 _ZVmGH	⚠️ Apenas apoio à decisão. O routing evita terra e os fundos inferiores ao calado + margem segundo dados EMODnet indicativos (malha grosseira, maré não considerada); não conhece os outros perigos: verifica sempre a rota na carta oficial e acrescenta pontos “Via” para contornar as costas.
 fEQcQ7	“SEELONCE MAYDAY”: só falam a estação em distress e a que coordena. “SEELONCE FEENEE” (fim do silêncio) ou “PRUDONCE” (retoma parcial): o distress terminou.
 piqk6t	Cada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.

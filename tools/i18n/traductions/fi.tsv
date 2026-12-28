@@ -996,6 +996,8 @@ VvARYa	⭐ suositeltu
 HB5wOv	⚡ nopein
 fu1HMf	”Mukavuus”-reititys: suurin puuska (solmua, 0 = ei rajaa)
 ErJN45	Vendan tai jiipin aikahukka (minuuttia)
+ll6R5_	Syvyys tuntematon osalla matkaa, koska muuta reittiä ei ole: luotaa ja tarkista virallisesta merikartasta ennen kuin ajat sisään.
+9zvXj7	Osuudet, joilla syvyys on tuntematon
 XEwKnW	Suurin puuska
 S75Cxy	Vendat ja jiipit
 02Gi9y	Tässä ennusteessa ei ole puuskia: puuskarajaa ei voitu käyttää.
@@ -4980,7 +4982,9 @@ LCN7Oj	Valitse lähtö ja saapuminen (paikannimi, koordinaatit tai piste kartall
 KRXGfS	Reititys välttää maata ja vesiä, jotka ovat syväystä ja marginaalia matalampia (oletuksena 1,8 m ja 1 m). Alle 5 solmun tuulessa veneen oletetaan ajavan koneella 75 %:n nopeudella matkanopeudesta; vasta-aallokossa nopeus laskee 8 % aaltometriä kohti. Virta lisätään, jos ruutu on rastitettu.
 bDByEE	Kun NOROHE-kartat on asennettu, reititys lukee niiden tarkemmat syvyydet; muualla se käyttää EMODnet-tietoja. Se seuraa merkittyjä väyliä lähdössä, “Via”-pisteissä, saapuessa ja kapeissa kohdissa, kiertää kardinaalimerkit, yksittäiset vaarat ja tuulipuistot sekä noudattaa reittijakojärjestelmiä (ei koskaan vastasuuntaan, ylitys suorassa kulmassa). Säännöt voi ottaa käyttöön tai poistaa käytöstä reititysnäytössä.
 6EKjc4	”Edistynyt”-tilassa lähtösuunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. Reitin sääpainike (🌦) piirtää tuulen, aallot, mainingin ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
-QDWQ8I	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia, eikä se tunne kiellettyjä alueita. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
+hTbkuL	Jokainen venda tai jiippi maksaa aikaa laskennassa (oletuksena 2 minuuttia, säädettävissä kohdassa ”Edistynyt”): reitti välttää turhat vendat. ”Mukavuus” välttää mahdollisuuksien mukaan rajasi ylittävää tuulta, puuskia ja aaltoja.
+kll6r_	Tuntematonta syvyyttä ei koskaan pidetä turvallisena: reitti kiertää sen. Jos muuta reittiä ei ole, se kulkee läpi, näyttää osuuden oranssina kartalla ja kertoo ajat ja pituuden. Tarkista itse satamassa tai altaassa, josta ei ole syvyystietoja.
+bM8F9-	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia. Se lukee kielletyt alueet, laivojen ankkurointialueet ja sotilasalueet asennetuista NOROHE-kartoista: ilman karttaa niitä ei tarkisteta. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
 DzQMgJ	Reitin tarkistus ja maa-/merimaski
 yloTAM	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
 maQWnS	Maa-/merimaski pyydetään EMODnet-palvelusta; jos se ei ole saatavilla, varovainen varatapa tulkitsee avomerestä erilliset negatiiviset alueet maaksi, ja näyttö kertoo sen. Jos matkan aikana poikkeat yli 2 NM reitiltä tai todellinen tuuli poikkeaa pysyvästi ennusteesta, palkki ehdottaa ”Laske uudelleen omasta sijainnista”.
@@ -7460,6 +7464,7 @@ AFUvHB	Yksinkertainen: kolme vaihtoehtoa (nopea, mukava, purjehdus) lähdön, sa
 HveoCG	Anna lähtö, saapuminen ja ”Via”-pisteet (aseta ne napauttamalla karttaa), lähtöpäivä ja matkanopeus; tila ”Yksinkertainen” tai ”Edistynyt”. Sovellus laskee kolme vaihtoehtoa: ”Nopea”, ”Mukava” ja ”Purjehdus”, käyttäen Open-Meteo-ennusteita (ilmaisia, ei avainta) tai tuotua GRIB-tiedostoa sekä polaariasi. Lähde ja malli valitaan kohdassa ”Asetukset › Reititys ja sää”; tuloksessa kerrotaan lähde, malli ja latausaika.
 OwGZQr	Reititys on päätöksenteon apu, joka perustuu ennusteisiin, jotka voivat olla väärässä. Se ei tunne yksittäisiä vaaroja, väyliä, kieltoalueita eikä reittijakojärjestelmiä (traffic separation schemes). Tarkista reitti aina viralliselta merikartalta.
 PekKp8	Reitityksen tulos (3 reittiä, purjehdussuunnitelma) näkyy tässä.
+QDWQ8I	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia, eikä se tunne kiellettyjä alueita. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
 _ZVmGH	⚠️ Vain päätöksenteon apu. Reititys väistää maan ja alueet, jotka ovat matalampia kuin syväys + marginaali, suuntaa antavien EMODnet-tietojen mukaan (karkea ruutukoko, vuorovettä ei huomioida); se ei tunne muita vaaroja: tarkista reitti aina virallisesta kartasta ja lisää ”Via”-pisteitä rannikoiden kiertämiseksi.
 fEQcQ7	”SEELONCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SEELONCE FEENEE” (hiljaisuuden loppu) tai ”PRUDONCE” (osittainen palaaminen): hätätilanne on ohi.
 piqk6t	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.

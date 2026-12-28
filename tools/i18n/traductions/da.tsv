@@ -996,6 +996,8 @@ VvARYa	⭐ anbefalet
 HB5wOv	⚡ hurtigste
 fu1HMf	“Komfort”-routing: maks. vindstød (knob, 0 = ingen grænse)
 ErJN45	Tidstab pr. stagvending eller bomning (minutter)
+ll6R5_	Ukendt dybde på en del af turen, da der ikke er anden passage: lod, og tjek det officielle søkort, før du sejler ind.
+9zvXj7	Strækninger med ukendt dybde
 XEwKnW	Maks. vindstød
 S75Cxy	Stagvendinger og bomninger
 02Gi9y	Denne prognose indeholder ingen vindstød: grænsen for vindstød kunne ikke anvendes.
@@ -4980,7 +4982,9 @@ LCN7Oj	Vælg afgang og ankomst (et stednavn, koordinater eller et punkt på kort
 KRXGfS	Routingen undgår land og dybder under dybgang plus margin (1,8 m og 1 m som standard). Under 5 knobs vind antages båden at gå for motor med 75 % af marchfarten; med søen imod falder farten 8 % pr. meter bølger. Strømmen lægges til, hvis feltet er markeret.
 bDByEE	Når der er installeret NOROHE-kort, læser routingen deres finere dybder; andre steder bruger den EMODnet-data. Den følger de afmærkede sejlløb ved afgang, ved “Via”-punkter, ved ankomst og i snævre passager, går uden om kompasafmærkning, isolerede farer og vindmølleparker og respekterer trafiksepareringssystemerne (aldrig mod retningen, krydsning i ret vinkel). Du slår reglerne til eller fra på routingskærmen.
 6EKjc4	I “Avanceret” sammenligner afgangsplanlæggeren flere afgangstidspunkter og foreslår det bedste vindue. En knap for vejret langs ruten (🌦) tegner vind, bølger, dønning og strøm time for time langs din rute. Tre visninger: “Routing”, “Min rute” og “Herfra”.
-QDWQ8I	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige, og den kender ikke forbudte områder. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
+hTbkuL	Hver stagvending eller bomning koster tid i beregningen (2 minutter som standard, kan indstilles i “Avanceret”): ruten undgår unødvendige slag. “Komfort” undgår, når det er muligt, vind, vindstød og bølger over dine grænser.
+kll6r_	En ukendt dybde betragtes aldrig som sikker: ruten går uden om. Er der ingen anden passage, går den igennem, viser strækningen med orange på kortet og angiver tider og længde. Tjek selv i en havn eller et bassin uden dybdetal.
+bM8F9-	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige. Den læser forbudte områder, skibsankerpladser og militære områder i de installerede NOROHE-kort: uden kort kontrolleres de ikke. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
 DzQMgJ	Kontrol af ruten og land-/havmaske
 yloTAM	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
 maQWnS	Land-/havmasken hentes fra EMODnet-tjenesten; er den ikke tilgængelig, behandler en forsigtig reserveløsning negative områder, der er afskåret fra det åbne hav, som land, og skærmen siger det. Hvis du under en tur fjerner dig mere end 2 NM fra ruten, eller den sande vind vedvarende afviger fra prognosen, foreslår et banner “Genberegn fra min position”.
@@ -7460,6 +7464,7 @@ AFUvHB	Enkel: tre varianter (hurtig, komfort, sejl) ud fra en afgang, en ankomst
 HveoCG	Angiv afgang, ankomst og “Via”-punkter (tryk på kortet for at sætte dem), afgangsdato og marchfart; tilstanden “Enkel” eller “Avanceret”. Appen beregner tre varianter: “Hurtig”, “Komfort” og “Sejl”, med Open-Meteo-prognoser (gratis, uden nøgle) eller en importeret GRIB-fil og din polar. Kilden og modellen vælges i “Indstillinger › Routing og vejr”; resultatet viser kilde, model og hentningstidspunkt.
 OwGZQr	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Den kender hverken isolerede farer, sejlrender, forbudte områder eller trafiksepareringssystemer. Kontrollér altid ruten på det officielle søkort.
 PekKp8	Resultatet af routingen (3 ruter, sejlplan) vises her.
+QDWQ8I	Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige, og den kender ikke forbudte områder. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
 _ZVmGH	⚠️ Kun en hjælp til beslutningen. Vejrroutingen undgår land og vand, der er lavere end dybgang + margen, ud fra vejledende EMODnet-data (groft gitter, tidevand ikke medregnet); den kender ikke andre farer: tjek altid ruten på det officielle søkort, og tilføj “Via”-punkter for at gå uden om kysterne.
 fEQcQ7	“SEELONCE MAYDAY”: kun den nødstedte og den koordinerende station må tale. “SEELONCE FEENEE” (tavsheden ophører) eller “PRUDONCE” (delvis genoptagelse): nødsituationen er afsluttet.
 piqk6t	Hver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.

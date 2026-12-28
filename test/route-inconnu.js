@@ -1,0 +1,20 @@
+'use strict';
+/* Profondeur inconnue : évitée par le routage, traversée seulement faute d'autre passage, et toujours signalée. */
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8');
+const pre = eval(fs.readFileSync(path.join(__dirname, 'route-mask.js'), 'utf8').match(/const pre = ('.*?');\n/s)[1]);
+const F = new Function(pre + src.slice(src.indexOf('/*ROUTER-START*/'), src.indexOf('/*ROUTER-END*/')) + ';return{rtInconnu,rtTronconsInconnus,rtAStar,rtEcart,rtMaskBuild,rtSections,rtMaskBlocker,routeAll}')();
+let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
+const rows = 201, cols = 201, grille = () => ({ bb: { s: 51, n: 51.4, w: 3, e: 3.64 }, rows, cols, dLa: .002, dLo: .0032, cellNM: .12, v: new Float32Array(rows * cols).fill(-20), land: null });
+const A = { lat: 51.02, lon: 3.3, t: 0 }, B = { lat: 51.38, lon: 3.3, t: 36e5 }, vider = (G, i0, i1, j0, j1) => { for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) G.v[i * cols + j] = NaN; };
+const cherche = (G, evite) => { const M = F.rtMaskBuild(G, { avoidLand: true, minDepth: 2.8 }), E = F.rtEcart(M), u = F.rtInconnu(G), W = evite && u ? { ch: new Uint8Array(rows * cols), pen: Uint8Array.from(u, x => x ? 60 : 0), unk: u } : null; return { u, M, E, W, c: F.rtAStar(G, M, E, 2.8, A, B, W) }; };
+let G = grille(); assert.strictEqual(F.rtInconnu(G), null); ok('fonds tous connus : rien à éviter');
+vider(G, 80, 120, 60, 130); let r = cherche(G, true); assert(r.c && !r.c.some(q => r.u[q])); ok('un trou dans les sondes est contourné');
+G = grille(); vider(G, 97, 99, 10, 190); r = cherche(G, true); assert(!r.c.some(q => r.u[q])); assert(cherche(G, false).c.some(q => r.u[q])); ok('un détour assez long est accepté plutôt que trois mailles inconnues (sans la règle, la route les traversait)');
+G = grille(); vider(G, 95, 100, 0, 200); r = cherche(G, true); assert(r.c && r.c.some(q => r.u[q])); ok('bande inconnue sans contournement possible : la route existe quand même');
+assert(F.rtSections(r.M, r.E, r.c, A, B, r.W).some(s => s.chenal)); ok('elle y passe droit, sans tirer de bords');
+const T = F.rtTronconsInconnus(G, [A, B]); assert(T.length === 1 && Math.abs(T[0].nm - .72) < .15 && T[0].t0 > A.t && T[0].t1 < B.t); ok('le tronçon inconnu est signalé avec sa longueur (' + T[0].nm.toFixed(2) + ' NM) et ses heures');
+G.land = new Uint8Array(rows * cols); for (let j = 0; j < cols; j++) for (let i = 95; i <= 100; i++) G.land[i * cols + j] = 1; assert.strictEqual(F.rtInconnu(G), null); ok('une maille de terre sans sonde reste de la terre');
+G = grille(); vider(G, 80, 120, 60, 130); const u = F.rtInconnu(G), smp = () => ({ tws: 14, wdir: 90 }), blk = F.rtMaskBlocker({ ...G, bad: u }, [A, B]), res = F.routeAll([A, B], 0, 6, smp, { blocked: blk });
+assert(!res.error && !F.rtTronconsInconnus(G, res.path).length); ok('à la voile sur la grille à grande maille : contourné aussi');
+console.log(n + ' vérifications réussies');

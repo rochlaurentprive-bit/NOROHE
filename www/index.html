@@ -3613,7 +3613,7 @@ h2,h3,h4{font-weight:800!important}
 <button id="navShow" class="navfab" aria-label="Déployer le menu" hidden>☰ ›</button>
 
 <!-- @@I18N-BLOCS-DEBUT : langues ajoutées, blocs inertes générés par tools/i18n/i18n.js (ne pas modifier à la main) -->
-<script type="text/plain" id="i18n-da" data-n="7211">
+<script type="text/plain" id="i18n-da" data-n="7215">
 pp5e2XInstrumentbræt
 pEiZSxJævn visning
 cnGXklSparsom · instrumenter 1 gang i sekundet
@@ -4595,6 +4595,8 @@ VvARYa⭐ anbefalet
 HB5wOv⚡ hurtigste
 fu1HMf“Komfort”-routing: maks. vindstød (knob, 0 = ingen grænse)
 ErJN45Tidstab pr. stagvending eller bomning (minutter)
+ll6R5_Ukendt dybde på en del af turen, da der ikke er anden passage: lod, og tjek det officielle søkort, før du sejler ind.
+9zvXj7Strækninger med ukendt dybde
 XEwKnWMaks. vindstød
 S75CxyStagvendinger og bomninger
 02Gi9yDenne prognose indeholder ingen vindstød: grænsen for vindstød kunne ikke anvendes.
@@ -8440,7 +8442,9 @@ LCN7OjVælg afgang og ankomst (et stednavn, koordinater eller et punkt på korte
 KRXGfSRoutingen undgår land og dybder under dybgang plus margin (1,8 m og 1 m som standard). Under 5 knobs vind antages båden at gå for motor med 75 % af marchfarten; med søen imod falder farten 8 % pr. meter bølger. Strømmen lægges til, hvis feltet er markeret.
 bDByEENår der er installeret NOROHE-kort, læser routingen deres finere dybder; andre steder bruger den EMODnet-data. Den følger de afmærkede sejlløb ved afgang, ved “Via”-punkter, ved ankomst og i snævre passager, går uden om kompasafmærkning, isolerede farer og vindmølleparker og respekterer trafiksepareringssystemerne (aldrig mod retningen, krydsning i ret vinkel). Du slår reglerne til eller fra på routingskærmen.
 6EKjc4I “Avanceret” sammenligner afgangsplanlæggeren flere afgangstidspunkter og foreslår det bedste vindue. En knap for vejret langs ruten (🌦) tegner vind, bølger, dønning og strøm time for time langs din rute. Tre visninger: “Routing”, “Min rute” og “Herfra”.
-QDWQ8IRoutingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige, og den kender ikke forbudte områder. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
+hTbkuLHver stagvending eller bomning koster tid i beregningen (2 minutter som standard, kan indstilles i “Avanceret”): ruten undgår unødvendige slag. “Komfort” undgår, når det er muligt, vind, vindstød og bølger over dine grænser.
+kll6r_En ukendt dybde betragtes aldrig som sikker: ruten går uden om. Er der ingen anden passage, går den igennem, viser strækningen med orange på kortet og angiver tider og længde. Tjek selv i en havn eller et bassin uden dybdetal.
+bM8F9-Routingen er beslutningsstøtte baseret på prognoser, der kan tage fejl. Dens data om dybder og afmærkning kan være ufuldstændige. Den læser forbudte områder, skibsankerpladser og militære områder i de installerede NOROHE-kort: uden kort kontrolleres de ikke. Den er endnu ikke kontrolleret til søs. Kontrollér altid ruten på det officielle søkort.
 DzQMgJKontrol af ruten og land-/havmaske
 yloTAMHver beregnet rute kontrolleres mod de kendte dybder: ben, der er lavere end grænsen (dybgang plus margin), eller som krydser land, vises i “Resultat” med tidspunkter og tegnes med rødt på kortet. Uden tilgængelige dybder viser skærmen “dybder ikke kontrolleret”.
 maQWnSLand-/havmasken hentes fra EMODnet-tjenesten; er den ikke tilgængelig, behandler en forsigtig reserveløsning negative områder, der er afskåret fra det åbne hav, som land, og skærmen siger det. Hvis du under en tur fjerner dig mere end 2 NM fra ruten, eller den sande vind vedvarende afviger fra prognosen, foreslår et banner “Genberegn fra min position”.
@@ -10880,7 +10884,7 @@ mnPDg-C07
 8f98jrMenuen “Mere” › Manøvrer (klassisk udseende: øverst i Indstillinger): beskriv situationen med nogle få spørgsmål eller ved at tegne den, og vælg derefter en manøvre. Hver er animeret, med sine trin, opmærksomhedspunkter og “Og hvis det går galt?”.
 vwe7BIDet er en hjælp til beslutningen, ikke anvisninger: hver båd reagerer på sin måde. Tegningerne er lavet i hånden, og hver manøvre viser sin gennemlæsningsstatus. Alt bliver på enheden og i sikkerhedskopien.
 </script>
-<script type="text/plain" id="i18n-sv" data-n="7247">
+<script type="text/plain" id="i18n-sv" data-n="7251">
 pp5e2XInstrumentpanel
 pEiZSxSkärmens följsamhet
 cnGXklSnål · mätare 1 gång i sekunden
@@ -11866,6 +11870,8 @@ VvARYa⭐ rekommenderas
 HB5wOv⚡ snabbast
 fu1HMfRuttberäkning ”Komfort”: max byvind (knop, 0 = ingen gräns)
 ErJN45Tidsförlust per slag eller gipp (minuter)
+ll6R5_Okänt djup på en del av resan, eftersom det inte finns någon annan passage: loda och kontrollera det officiella sjökortet innan du går in.
+9zvXj7Sträckor med okänt djup
 XEwKnWMax byvind
 S75CxySlag och gippar
 02Gi9yDen här prognosen innehåller inga byar: gränsen för byvind kunde inte tillämpas.
@@ -15735,7 +15741,9 @@ LCN7OjVälj avgång och ankomst (ett platsnamn, koordinater eller en punkt på k
 KRXGfSRoutingen undviker land och djup under djupgående plus marginal (1,8 m och 1 m som standard). Under 5 knops vind antas båten gå för motor i 75 % av marschfarten; i motsjö minskar farten med 8 % per meter vågor. Strömmen läggs till om rutan är ikryssad.
 bDByEENär NOROHE-sjökort är installerade läser ruttberäkningen deras finare djup; på andra platser används EMODnet-data. Den följer de utprickade farlederna vid avgång, vid “Via”-punkter, vid ankomst och i trånga passager, går runt kardinalmärken, isolerade faror och vindkraftsparker och respekterar trafiksepareringssystemen (aldrig mot riktningen, korsning i rät vinkel). Du slår på eller av reglerna på ruttskärmen.
 6EKjc4I läget ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår det bästa fönstret. En knapp för ruttväder (🌦) ritar vind, vågor, dyning och ström timme för timme längs rutten. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
-QDWQ8IRuttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
+hTbkuLVarje slag eller gipp kostar tid i beräkningen (2 minuter som standard, kan ändras i ”Avancerat”): rutten undviker onödiga slag. ”Komfort” undviker, när det går, vind, byar och vågor över dina gränser.
+kll6r_Ett okänt djup räknas aldrig som säkert: rutten går runt det. Finns ingen annan passage går den igenom, visar sträckan i orange på kartan och anger tider och längd. Kontrollera själv i en hamn eller bassäng utan djupsiffror.
+bM8F9-Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga. Den läser förbjudna områden, fartygsankarplatser och militära områden i de installerade NOROHE-korten: utan kort kontrolleras de inte. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
 DzQMgJRuttkontroll och land/hav-mask
 yloTAMVarje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 maQWnSLand/hav-masken hämtas från tjänsten EMODnet; är den inte tillgänglig behandlar ett försiktigt reservläge isolerade negativa områden i öppet hav som land, och skärmen säger det. Om du under en resa avviker mer än 2 NM från rutten eller den verkliga vinden länge skiljer sig från prognosen föreslår en banderoll ”Räkna om från min position”.
@@ -18183,7 +18191,7 @@ mnPDg-C07
 8f98jrMenyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BIDet är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
 </script>
-<script type="text/plain" id="i18n-nb" data-n="7297">
+<script type="text/plain" id="i18n-nb" data-n="7301">
 e_u7vMDirekte
 pp5e2XInstrumentpanel
 pEiZSxFlyt i visningen
@@ -19178,6 +19186,8 @@ VvARYa⭐ anbefalt
 HB5wOv⚡ raskest
 fu1HMf«Komfort»-ruting: maks. vindkast (knop, 0 = ingen grense)
 ErJN45Tidstap per slag eller jibb (minutter)
+ll6R5_Ukjent dybde på en del av turen, siden det ikke finnes noen annen passasje: lodd og sjekk det offisielle sjøkartet før du går inn.
+9zvXj7Strekninger med ukjent dybde
 XEwKnWMaks. vindkast
 S75CxySlag og jibber
 02Gi9yDette varselet har ingen vindkast: grensen for vindkast kunne ikke brukes.
@@ -23086,7 +23096,9 @@ LCN7OjVelg avreise og ankomst (et stedsnavn, koordinater eller et punkt på kart
 KRXGfSRutingen unngår land og dybder mindre enn dypgående pluss margin (1,8 m og 1 m som standard). Under 5 knop vind antas båten å gå for motor med 75 % av marsjfarten; i motsjø synker farten med 8 % per meter bølgehøyde. Strømmen legges til hvis boksen er krysset av.
 bDByEENår NOROHE-kart er installert, leser rutingen de finere dybdene i dem; andre steder bruker den EMODnet-data. Den følger de merkede ledene ved avgang, ved “Via”-punkter, ved ankomst og i trange passasjer, går utenom kardinalmerker, frittliggende grunner og vindparker og respekterer trafikkseparasjonssystemene (aldri mot retningen, kryssing i rett vinkel). Du slår reglene av eller på på rutingskjermen.
 6EKjc4I “Avansert” sammenligner avgangsplanleggeren flere avgangstidspunkter og foreslår det beste vinduet. En knapp for været langs ruten (🌦) tegner vind, bølger, dønning og strøm time for time langs ruten din. Tre visninger: “Ruting”, “Min rute” og “Herfra”.
-QDWQ8IRutingen er beslutningsstøtte basert på varsler som kan ta feil. Dataene om dybder og merking kan være ufullstendige, og den kjenner ikke forbudte områder. Den er ennå ikke kontrollert til sjøs. Kontroller alltid ruten på det offisielle sjøkartet.
+hTbkuLHvert slag eller hver jibb koster tid i beregningen (2 minutter som standard, kan endres i «Avansert»): ruten unngår unødvendige slag. «Komfort» unngår, når det er mulig, vind, vindkast og bølger over grensene dine.
+kll6r_En ukjent dybde regnes aldri som trygg: ruten går utenom. Finnes det ingen annen passasje, går den gjennom, viser strekningen i oransje på kartet og oppgir tider og lengde. Sjekk selv i en havn eller et basseng uten dybdetall.
+bM8F9-Rutingen er beslutningsstøtte basert på varsler som kan ta feil. Dataene om dybder og merking kan være ufullstendige. Den leser forbudte områder, skipsankerplasser og militære områder i de installerte NOROHE-kartene: uten kart kontrolleres de ikke. Den er ennå ikke kontrollert til sjøs. Kontroller alltid ruten på det offisielle sjøkartet.
 DzQMgJRutekontroll og land/sjø-maske
 yloTAMHver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
 maQWnSLand/sjø-masken hentes fra EMODnet-tjenesten; er den utilgjengelig, behandler en forsiktig reserveløsning negative områder avskåret fra åpent hav som land, og skjermen sier det. Under en tur vil et banner foreslå “Beregn på nytt fra min posisjon” hvis du avviker mer enn 2 NM fra ruten, eller hvis den sanne vinden avviker vedvarende fra varselet.
@@ -25537,7 +25549,7 @@ mnPDg-C07
 8f98jrMenyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
 vwe7BIDette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.
 </script>
-<script type="text/plain" id="i18n-fi" data-n="7323">
+<script type="text/plain" id="i18n-fi" data-n="7327">
 e_u7vMSuora
 pp5e2XKojelauta
 pEiZSxNäytön sujuvuus
@@ -26542,6 +26554,8 @@ VvARYa⭐ suositeltu
 HB5wOv⚡ nopein
 fu1HMf”Mukavuus”-reititys: suurin puuska (solmua, 0 = ei rajaa)
 ErJN45Vendan tai jiipin aikahukka (minuuttia)
+ll6R5_Syvyys tuntematon osalla matkaa, koska muuta reittiä ei ole: luotaa ja tarkista virallisesta merikartasta ennen kuin ajat sisään.
+9zvXj7Osuudet, joilla syvyys on tuntematon
 XEwKnWSuurin puuska
 S75CxyVendat ja jiipit
 02Gi9yTässä ennusteessa ei ole puuskia: puuskarajaa ei voitu käyttää.
@@ -30477,7 +30491,9 @@ LCN7OjValitse lähtö ja saapuminen (paikannimi, koordinaatit tai piste kartalla
 KRXGfSReititys välttää maata ja vesiä, jotka ovat syväystä ja marginaalia matalampia (oletuksena 1,8 m ja 1 m). Alle 5 solmun tuulessa veneen oletetaan ajavan koneella 75 %:n nopeudella matkanopeudesta; vasta-aallokossa nopeus laskee 8 % aaltometriä kohti. Virta lisätään, jos ruutu on rastitettu.
 bDByEEKun NOROHE-kartat on asennettu, reititys lukee niiden tarkemmat syvyydet; muualla se käyttää EMODnet-tietoja. Se seuraa merkittyjä väyliä lähdössä, “Via”-pisteissä, saapuessa ja kapeissa kohdissa, kiertää kardinaalimerkit, yksittäiset vaarat ja tuulipuistot sekä noudattaa reittijakojärjestelmiä (ei koskaan vastasuuntaan, ylitys suorassa kulmassa). Säännöt voi ottaa käyttöön tai poistaa käytöstä reititysnäytössä.
 6EKjc4”Edistynyt”-tilassa lähtösuunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. Reitin sääpainike (🌦) piirtää tuulen, aallot, mainingin ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
-QDWQ8IReititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia, eikä se tunne kiellettyjä alueita. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
+hTbkuLJokainen venda tai jiippi maksaa aikaa laskennassa (oletuksena 2 minuuttia, säädettävissä kohdassa ”Edistynyt”): reitti välttää turhat vendat. ”Mukavuus” välttää mahdollisuuksien mukaan rajasi ylittävää tuulta, puuskia ja aaltoja.
+kll6r_Tuntematonta syvyyttä ei koskaan pidetä turvallisena: reitti kiertää sen. Jos muuta reittiä ei ole, se kulkee läpi, näyttää osuuden oranssina kartalla ja kertoo ajat ja pituuden. Tarkista itse satamassa tai altaassa, josta ei ole syvyystietoja.
+bM8F9-Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia. Se lukee kielletyt alueet, laivojen ankkurointialueet ja sotilasalueet asennetuista NOROHE-kartoista: ilman karttaa niitä ei tarkisteta. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
 DzQMgJReitin tarkistus ja maa-/merimaski
 yloTAMJokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
 maQWnSMaa-/merimaski pyydetään EMODnet-palvelusta; jos se ei ole saatavilla, varovainen varatapa tulkitsee avomerestä erilliset negatiiviset alueet maaksi, ja näyttö kertoo sen. Jos matkan aikana poikkeat yli 2 NM reitiltä tai todellinen tuuli poikkeaa pysyvästi ennusteesta, palkki ehdottaa ”Laske uudelleen omasta sijainnista”.
@@ -32916,7 +32932,7 @@ mnPDg-C07
 8f98jr”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BINe ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
 </script>
-<script type="text/plain" id="i18n-it" data-n="7314">
+<script type="text/plain" id="i18n-it" data-n="7318">
 pp5e2XPlancia
 pEiZSxFluidità dello schermo
 cnGXklRisparmio · quadranti 1 volta al secondo
@@ -33917,6 +33933,8 @@ VvARYa⭐ consigliato
 HB5wOv⚡ il più rapido
 fu1HMfRouting “Comfort”: raffiche max (nodi, 0 = nessun limite)
 ErJN45Tempo perso per virata o strambata (minuti)
+ll6R5_Profondità sconosciuta su una parte del viaggio, in mancanza di un altro passaggio: scandaglia e verifica sulla carta ufficiale prima di entrare.
+9zvXj7Tratti di profondità sconosciuta
 XEwKnWRaffiche max
 S75CxyVirate e strambate
 02Gi9yQueste previsioni non contengono le raffiche: il limite di raffica non è stato applicato.
@@ -37827,7 +37845,9 @@ LCN7OjScegli la partenza e l’arrivo (il nome di un luogo, delle coordinate o u
 KRXGfSIl routing evita la terra e i fondali inferiori al pescaggio più il margine (1,8 m e 1 m predefiniti). Sotto i 5 nodi di vento si ipotizza la barca a motore al 75 % della velocità di crociera; con mare di prua la velocità cala dell’8 % per metro d’onda. La corrente si aggiunge se la casella è selezionata.
 bDByEECon le carte NOROHE installate, il routing legge le loro profondità, più fini; altrove usa i dati EMODnet. Segue i canali segnalati alla partenza, ai punti “Via”, all’arrivo e nei passaggi stretti, aggira i segnali cardinali, i pericoli isolati e i parchi eolici, e rispetta i dispositivi di separazione del traffico (mai contromano, attraversamento ad angolo retto). Queste regole si attivano o si disattivano nella schermata del routing.
 6EKjc4In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
-QDWQ8IIl routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
+hTbkuLOgni virata o strambata costa tempo nel calcolo (2 minuti predefiniti, regolabile in “Avanzata”): la rotta evita i bordi inutili. “Comfort” evita, quando è possibile, vento, raffiche e onde oltre i tuoi limiti.
+kll6r_Una profondità sconosciuta non è mai considerata sicura: la rotta la aggira. Se non c’è un altro passaggio la attraversa, la mostra in arancione sulla carta e indica orari e lunghezza. In un porto o in un bacino senza batimetrie, verifica di persona.
+bM8F9-Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti. Legge le zone vietate, gli ancoraggi delle navi e le zone militari nelle carte NOROHE installate: senza carta non le verifica. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
 DzQMgJVerifica della rotta e maschera terra / mare
 yloTAMOgni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 maQWnSLa maschera terra / mare è chiesta al servizio EMODnet; se non è disponibile, un ripiego prudente tratta le zone negative isolate dal mare aperto come terra, e la schermata lo dice. Durante un viaggio, se ti scosti di oltre 2 NM dalla rotta o se il vento reale si scosta a lungo dalla previsione, un banner propone “Ricalcola dalla mia posizione”.
@@ -40286,7 +40306,7 @@ mnPDg-C07
 8f98jrMenu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BISono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
 </script>
-<script type="text/plain" id="i18n-el" data-n="7303">
+<script type="text/plain" id="i18n-el" data-n="7307">
 e_u7vMΖωντανά
 pp5e2XΠίνακας ελέγχου
 pEiZSxΟμαλότητα απεικόνισης
@@ -41288,6 +41308,8 @@ VvARYa⭐ προτείνεται
 HB5wOv⚡ η πιο γρήγορη
 fu1HMfΔιαδρομή «Άνεση»: μέγιστες ριπές (κόμβοι, 0 = χωρίς όριο)
 ErJN45Χαμένος χρόνος ανά αναστροφή ή υποστροφή (λεπτά)
+ll6R5_Άγνωστο βάθος σε μέρος του ταξιδιού, γιατί δεν υπάρχει άλλο πέρασμα: βυθομέτρησε και έλεγξε τον επίσημο χάρτη πριν μπεις.
+9zvXj7Τμήματα με άγνωστο βάθος
 XEwKnWΜέγ. ριπές
 S75CxyΑναστροφές και υποστροφές
 02Gi9yΑυτή η πρόγνωση δεν περιέχει ριπές: το όριο ριπών δεν μπόρεσε να εφαρμοστεί.
@@ -45215,7 +45237,9 @@ LCN7OjΔιάλεξε αναχώρηση και άφιξη (όνομα τόπου
 KRXGfSΤο routing αποφεύγει την ξηρά και βάθη μικρότερα από το βύθισμα συν το περιθώριο (1,8 m και 1 m από προεπιλογή). Κάτω από 5 κόμβους ανέμου, το σκάφος θεωρείται με μηχανή στο 75 % της ταχύτητας ταξιδιού· με κύμα από πλώρα, η ταχύτητα πέφτει 8 % ανά μέτρο κύματος. Το ρεύμα προστίθεται αν είναι τσεκαρισμένο το κουτί.
 bDByEEΌταν υπάρχουν εγκατεστημένοι χάρτες NOROHE, η δρομολόγηση διαβάζει τα πιο λεπτομερή βάθη τους· αλλού χρησιμοποιεί τα δεδομένα EMODnet. Ακολουθεί τους σημασμένους διαύλους στην αναχώρηση, στα σημεία “Via”, στην άφιξη και στα στενά περάσματα, παρακάμπτει τα τεταρτοκυκλικά σήματα, τους μεμονωμένους κινδύνους και τα αιολικά πάρκα και τηρεί τα συστήματα διαχωρισμού κυκλοφορίας (ποτέ αντίθετα στη ροή, διέλευση κάθετα). Οι κανόνες αυτοί ενεργοποιούνται ή απενεργοποιούνται στην οθόνη δρομολόγησης.
 6EKjc4Στο “Προχωρημένη”, ο σχεδιαστής αναχώρησης συγκρίνει πολλές ώρες αναχώρησης και προτείνει το καλύτερο παράθυρο. Ένα κουμπί καιρού διαδρομής (🌦) σχεδιάζει άνεμο, κύμα, αποθαλασσία και ρεύμα ώρα με ώρα κατά μήκος της διαδρομής σου. Τρεις όψεις: “Routing”, “Η χάραξή μου” και “Από εδώ”.
-QDWQ8IΗ δρομολόγηση είναι βοήθημα απόφασης, βασισμένο σε προγνώσεις που μπορεί να είναι λανθασμένες. Τα δεδομένα της για τα βάθη και τη σήμανση μπορεί να είναι ελλιπή και δεν γνωρίζει τις απαγορευμένες περιοχές. Δεν έχει ακόμη ελεγχθεί στη θάλασσα. Έλεγχε πάντα τη διαδρομή στον επίσημο χάρτη.
+hTbkuLΚάθε αναστροφή ή υποστροφή κοστίζει χρόνο στον υπολογισμό (2 λεπτά αρχικά, ρυθμίζεται στο «Για προχωρημένους»): η διαδρομή αποφεύγει τις άσκοπες αναστροφές. Η «Άνεση» αποφεύγει, όταν γίνεται, άνεμο, ριπές και κύματα πάνω από τα όριά σου.
+kll6r_Ένα άγνωστο βάθος δεν θεωρείται ποτέ ασφαλές: η διαδρομή το παρακάμπτει. Αν δεν υπάρχει άλλο πέρασμα, περνά από εκεί, το δείχνει με πορτοκαλί στον χάρτη και δίνει ώρες και μήκος. Σε λιμάνι ή λεκάνη χωρίς βάθη, έλεγξε ο ίδιος.
+bM8F9-Η δρομολόγηση είναι βοήθημα απόφασης, βασισμένο σε προγνώσεις που μπορεί να είναι λανθασμένες. Τα δεδομένα της για τα βάθη και τη σήμανση μπορεί να είναι ελλιπή. Διαβάζει τις απαγορευμένες περιοχές, τα αγκυροβόλια πλοίων και τις στρατιωτικές περιοχές από τους εγκατεστημένους χάρτες NOROHE: χωρίς χάρτη δεν τις ελέγχει. Δεν έχει ακόμη ελεγχθεί στη θάλασσα. Έλεγχε πάντα τη διαδρομή στον επίσημο χάρτη.
 DzQMgJΈλεγχος διαδρομής και μάσκα ξηράς / θάλασσας
 yloTAMΚάθε υπολογισμένη διαδρομή ελέγχεται με τα γνωστά βάθη: τα σκέλη πιο ρηχά από το όριο (βύθισμα συν περιθώριο) ή που διασχίζουν ξηρά αναφέρονται στο “Αποτέλεσμα” με τις ώρες τους και σχεδιάζονται με κόκκινο στον χάρτη. Χωρίς διαθέσιμα βάθη, η οθόνη γράφει “τα βάθη δεν ελέγχθηκαν”.
 maQWnSΗ μάσκα ξηράς / θάλασσας ζητείται από την υπηρεσία EMODnet· αν δεν είναι διαθέσιμη, μια συντηρητική εφεδρεία θεωρεί ξηρά τις αρνητικές ζώνες που είναι αποκομμένες από την ανοιχτή θάλασσα, και η οθόνη το λέει. Κατά το ταξίδι, αν απομακρυνθείς πάνω από 2 NM από τη διαδρομή ή αν ο πραγματικός άνεμος αποκλίνει διαρκώς από την πρόγνωση, μια λωρίδα προτείνει “Υπολογισμός από τη θέση μου”.
@@ -47646,7 +47670,7 @@ mnPDg-C07
 8f98jrΜενού “Άλλα” › Μανούβρες (κλασική εμφάνιση: στην αρχή των Ρυθμίσεων): περίγραψε την περίσταση με μερικές ερωτήσεις ή σχεδιάζοντας τη σκηνή, και μετά διάλεξε μια μανούβρα. Κάθε μία είναι κινούμενη, με τα βήματά της, τα σημεία προσοχής και το “Κι αν αποτύχει;”.
 vwe7BIΕίναι βοηθήματα απόφασης, όχι οδηγίες: κάθε σκάφος αντιδρά με τον τρόπο του. Τα σχήματα είναι σχεδιασμένα με το χέρι και κάθε μανούβρα δείχνει την κατάσταση ελέγχου της. Όλα μένουν στη συσκευή και στο αντίγραφο ασφαλείας.
 </script>
-<script type="text/plain" id="i18n-pt" data-n="7290">
+<script type="text/plain" id="i18n-pt" data-n="7294">
 e_u7vMDireto
 pp5e2XPainel
 pEiZSxFluidez do ecrã
@@ -48645,6 +48669,8 @@ VvARYa⭐ aconselhado
 HB5wOv⚡ o mais rápido
 fu1HMfRota “Conforto”: rajadas máx. (nós, 0 = sem limite)
 ErJN45Tempo perdido ao virar por davante ou ao cambar (minutos)
+ll6R5_Profundidade desconhecida em parte da viagem, por falta de outra passagem: sonda e verifica na carta oficial antes de entrares.
+9zvXj7Troços de profundidade desconhecida
 XEwKnWRajadas máx.
 S75CxyMudanças de amura
 02Gi9yEsta previsão não inclui rajadas: o limite de rajadas não pôde ser aplicado.
@@ -52563,7 +52589,9 @@ LCN7OjEscolhe a partida e a chegada (o nome de um lugar, coordenadas ou um ponto
 KRXGfSO routing evita a terra e os fundos inferiores ao calado mais a margem (1,8 m e 1 m por defeito). Abaixo de 5 nós de vento, supõe-se o barco a motor a 75 % da velocidade de cruzeiro; com mar de proa, a velocidade baixa 8 % por metro de ondas. A corrente é somada se a caixa estiver marcada.
 bDByEECom cartas NOROHE instaladas, o cálculo de rotas lê as suas profundidades, mais finas; no resto usa os dados EMODnet. Segue os canais balizados na partida, nos pontos “Via”, na chegada e nas passagens estreitas, contorna as cardinais, os perigos isolados e os parques eólicos, e respeita os esquemas de separação de tráfego (nunca em contramão, travessia em ângulo reto). Estas regras ativam-se ou desativam-se no ecrã de rotas.
 6EKjc4Em “Avançado”, o planeador de partida compara várias horas de partida e propõe a melhor janela. Um botão de meteo do percurso (🌦) traça vento, ondas, ondulação e corrente hora a hora ao longo da tua rota. Três vistas: “Routing”, “O meu traçado” e “Daqui”.
-QDWQ8IO cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos e não conhece as zonas proibidas. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
+hTbkuLCada mudança de amura custa tempo no cálculo (2 minutos por defeito, ajustável em “Avançado”): a rota evita bordos inúteis. “Conforto” evita, quando possível, o vento, as rajadas e as ondas acima dos teus limites.
+kll6r_Uma profundidade desconhecida nunca é considerada segura: a rota contorna-a. Se não houver outra passagem, atravessa-a, mostra-a a laranja na carta e indica as horas e o comprimento. Num porto ou numa doca sem sondas, verifica tu mesmo.
+bM8F9-O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos. Lê as zonas proibidas, os fundeadouros de navios e as zonas militares nas cartas NOROHE instaladas: sem carta, não as verifica. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
 DzQMgJVerificação da rota e máscara terra / mar
 yloTAMCada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.
 maQWnSA máscara terra / mar é pedida ao serviço EMODnet; se estiver indisponível, um recurso prudente trata as zonas negativas isoladas do mar aberto como terra, e o ecrã avisa. Durante uma viagem, se te afastares mais de 2 NM da rota ou se o vento real se afastar de forma duradoura da previsão, uma faixa propõe “Recalcular a partir da minha posição”.
@@ -56065,6 +56093,8 @@ prévisions majorées de {1} %|voorspellingen met {1} % verhoogd|forecasts incre
 ⚡ le plus rapide|⚡ snelste|⚡ fastest|⚡ schnellste|⚡ la más rápida
 Routage « Confort » : rafales max (nœuds, 0 = sans limite)|«Comfort»-routering: max. vlagen (knopen, 0 = geen limiet)|«Comfort» routing: max gusts (knots, 0 = no limit)|«Komfort»-Routing: max. Böen (Knoten, 0 = keine Grenze)|Ruta «Confort»: rachas máx. (nudos, 0 = sin límite)
 Temps perdu par virement ou empannage (minutes)|Tijdverlies per overstag of gijp (minuten)|Time lost per tack or gybe (minutes)|Zeitverlust je Wende oder Halse (Minuten)|Tiempo perdido por virada o trasluchada (minutos)
+Profondeur inconnue sur une partie du trajet, faute d’autre passage : sonde et vérifie sur la carte officielle avant de t’y engager.|Diepte onbekend op een deel van het traject, bij gebrek aan een andere doorgang: peil en controleer op de officiële kaart voordat je er doorheen vaart.|Depth unknown on part of the trip, as there is no other way through: sound and check the official chart before you go in.|Tiefe auf einem Teil der Strecke unbekannt, da es keine andere Durchfahrt gibt: loten und auf der amtlichen Karte prüfen, bevor du hineinfährst.|Profundidad desconocida en parte del trayecto, a falta de otro paso: sonda y comprueba en la carta oficial antes de entrar.
+Tronçons de profondeur inconnue|Trajectdelen met onbekende diepte|Legs with unknown depth|Abschnitte mit unbekannter Tiefe|Tramos de profundidad desconocida
 Rafales max|Max. vlagen|Max gusts|Max. Böen|Rachas máx.
 Changements d’amure|Overstag / gijpen|Tacks and gybes|Wenden / Halsen|Viradas y trasluchadas
 Ces prévisions ne donnent pas les rafales : la limite de rafales n’a pas pu être appliquée.|Deze voorspelling bevat geen windvlagen: de vlagenlimiet kon niet worden toegepast.|This forecast has no gusts: the gust limit could not be applied.|Diese Vorhersage enthält keine Böen: Die Böengrenze konnte nicht angewendet werden.|Esta previsión no incluye rachas: no se pudo aplicar el límite de rachas.
@@ -64711,7 +64741,7 @@ function fxOpenWind(){
 
 
 const MU=()=>{try{return I18N.lang==='fr'?'Mo':'MB'}catch(e){return 'Mo'}};   // unité affichée : « Mo » en français seulement
-const APP_VERSION='4.1',APP_BUILD='41.9-h';
+const APP_VERSION='4.1',APP_BUILD='41.9-i';
 /* Version Google Play : scripts/play.js met ce drapeau à true dans la copie de compilation, jamais dans le dépôt. Il retire le lien de soutien (règles de paiement du Store) et la carte Windy (code chargé depuis un autre site). */
 const PLAY_BUILD=false;
 /* Écran « Suggestions » : l'appli n'envoie rien elle-même, elle ouvre le formulaire du site.
@@ -69790,6 +69820,22 @@ function rtZonesTraversees(path,Z){
 /* natures de zones traversées par une route (bits) */
 function rtZonesVues(M,G,path){let v=0;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(hav(a,b)/M.cellNM));
     for(let k=0;k<=n;k++){const x=Math.round((a.lat+(b.lat-a.lat)*k/n-M.bb.s)/M.dLa),y=Math.round((a.lon+(b.lon-a.lon)*k/n-M.bb.w)/M.dLo);if(x>=0&&y>=0&&x<M.rows&&y<M.cols)v|=G[x*M.cols+y]}}return v}
+/* Profondeur inconnue : une maille d'eau sans sonde n'est pas une maille profonde. G : grille des fonds, inc (facultatif) : mailles hors carte, traitées ailleurs. Rend le masque (1 = inconnu) ou null. */
+function rtInconnu(G,inc){
+  const n=G.rows*G.cols,out=new Uint8Array(n);let c=0;
+  for(let k=0;k<n;k++)if(G.v[k]!==G.v[k]&&!(G.land&&G.land[k]===1)&&!(inc&&inc[k])){out[k]=1;c++}
+  return c?out:null;
+}
+/* tronçons d'une route sur des fonds inconnus : [{t0,t1,nm,pts}], à partir de 0,1 NM */
+function rtTronconsInconnus(G,path){
+  const out=[];let cur=null;
+  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],L=hav(a,b),n=Math.max(1,Math.ceil(L/(G.cellNM*0.5)));
+    for(let k=0;k<=n;k++){const u=k/n,la=a.lat+(b.lat-a.lat)*u,lo=a.lon+(b.lon-a.lon)*u,x=Math.round((la-G.bb.s)/G.dLa),y=Math.round((lo-G.bb.w)/G.dLo),t=a.t+(b.t-a.t)*u;
+      const q=x*G.cols+y,vide=x>=0&&y>=0&&x<G.rows&&y<G.cols?G.v[q]!==G.v[q]&&!(G.land&&G.land[q]===1):true;
+      if(vide){if(!cur){cur={t0:t,t1:t,nm:0,pts:[[la,lo]]};out.push(cur)}else if(k){cur.nm+=L/n;cur.t1=t;const p=cur.pts;if(k===n||p.length<2)p.push([la,lo]);else p[p.length-1]=[la,lo]}}
+      else cur=null}}
+  return out.filter(x=>x.nm>=0.1);
+}
 /* G : grille fine, M = rtMaskBuild(G,…), E = rtEcart(M), W = rtAttrait(…) ou null. Rend la liste des mailles de A à B, ou null. */
 function rtAStar(G,M,E,thr,A,B,W){
   const R=M.rows,C=M.cols,N=R*C,h=M.cellNM;
@@ -69821,7 +69867,7 @@ function rtSections(M,E,cells,A,B,W){
       if(haut===fin&&bon(i,haut))ok=haut;l.push(ok);i=ok}
     return l.map(x=>pt(cells[x]))};
   /* chaque maille du chemin : étroit si un danger est à moins de 0,3 NM */
-  const etroit=cells.map(k=>E[k]*h<0.3),dist=[0];for(let q=1;q<cells.length;q++)dist.push(dist[q-1]+hav(pt(cells[q-1]),pt(cells[q])));
+  const etroit=cells.map(k=>E[k]*h<0.3||!!(W&&W.unk&&W.unk[k])),dist=[0];for(let q=1;q<cells.length;q++)dist.push(dist[q-1]+hav(pt(cells[q-1]),pt(cells[q])));
   const bouche=(val,max)=>{for(let q=0;q<etroit.length;){let r=q;while(r<etroit.length&&etroit[r]===etroit[q])r++;if(etroit[q]!==val&&q>0&&r<etroit.length&&dist[r]-dist[q]<max)etroit.fill(val,q,r);q=r}};
   if(CH){let q=0;while(q<cells.length){if(!CH[cells[q]]){q++;continue}let r=q;while(r<cells.length&&CH[cells[r]])r++;if(dist[r-1]-dist[q]>0.7)etroit.fill(true,q,r);q=r}}   /* chenal balisé suivi (et pas seulement traversé) */
   bouche(true,4);   /* entre deux chenaux proches, on continue tout droit au lieu de tirer des bords */
@@ -71029,7 +71075,7 @@ function rtVhfHtml(r){
     <div class="mut" style="margin-top:8px">${esc(tr('Heures estimées. Liste incomplète hors des Pays-Bas : l’absence de canal ne veut pas dire qu’il n’y a personne à appeler. Vérifie dans les documents officiels et garde la veille sur le 16.'))} ${esc(tr('Sources'))} : Rijkswaterstaat, ${esc(tr('OMI'))}, WSV, © OpenStreetMap contributors (12/2026).</div></div>`;
 }
 const rtZonesVoulues=()=>(cfg.rtAnc!==false?1:0)|(cfg.rtItd!==false?2:0)|(cfg.rtMil===true?4:0);
-const rtZonesMsg=v=>[[2,'La route traverse une zone interdite ou réglementée, faute d’autre passage ou parce que le chenal balisé y passe : vérifie les conditions d’accès.'],[1,'La route traverse un mouillage de navires, faute d’autre passage ou parce que le chenal balisé y passe : veille accrue.'],[4,'La route traverse une zone d’exercice militaire, faute d’autre passage : consulte les avis aux navigateurs.']].filter(x=>v&x[0]).map(x=>x[1]);
+const rtZonesMsg=v=>[[2,'La route traverse une zone interdite ou réglementée, faute d’autre passage ou parce que le chenal balisé y passe : vérifie les conditions d’accès.'],[1,'La route traverse un mouillage de navires, faute d’autre passage ou parce que le chenal balisé y passe : veille accrue.'],[8,'Profondeur inconnue sur une partie du trajet, faute d’autre passage : sonde et vérifie sur la carte officielle avant de t’y engager.'],[4,'La route traverse une zone d’exercice militaire, faute d’autre passage : consulte les avis aux navigateurs.']].filter(x=>v&x[0]).map(x=>x[1]);
 /* Fonds fins des cartes installées, écart aux dangers et chenaux balisés : le même terrain pour « Calculer » et « Comparer les départs ».
    Rend {FIN, MF}, {saut:true} s'il faut reprendre avec les services en ligne, ou {msg} si aucun passage n'existe. */
 async function rtTerrain(pts,MK,seul,dire){
@@ -71045,7 +71091,10 @@ async function rtTerrain(pts,MK,seul,dire){
   /* zones à éviter : coût très fort hors des chenaux balisés (le chenal reste prioritaire), donc contournées sauf s'il n'y a pas d'autre passage */
   let ZG=null;const zv=rtZonesVoulues();
   if(zv)try{const b=T.bb,Z=[];for(const o of await MBT.objectsIn({s:b.s-1,n:b.n+1,w:b.w-1.5,e:b.e+1.5})){if(!o.geo)continue;let t=o._zt;if(t===undefined){try{t=rtZoneType(JSON.parse(o.tags))}catch(e){t=0}o._zt=t}if(!(t&zv))continue;try{Z.push({t,l:JSON.parse(o.geo)})}catch(e){}}
-    ZG=rtZonesGrille(M,Z,pts);if(ZG){W=W||{ch:new Uint8Array(T.v.length),pen:new Uint8Array(T.v.length)};for(let q=0;q<ZG.length;q++)if(ZG[q])W.pen[q]=Math.max(W.pen[q],ZG[q]&6?40:10)}}catch(e){ZG=null;try{rlog('routage','zones à éviter : '+e.message)}catch(x){}}
+    ZG=rtZonesGrille(M,Z,pts)}catch(e){ZG=null;try{rlog('routage','zones à éviter : '+e.message)}catch(x){}}
+  /* fonds inconnus : même règle, plus sévère ; on n'y passe que s'il n'y a pas d'autre passage, et c'est signalé */
+  const unk=rtInconnu(T,M.inc);if(unk){ZG=ZG||new Uint8Array(T.v.length);for(let q=0;q<unk.length;q++)if(unk[q])ZG[q]|=8}
+  try{if(ZG){W=W||{ch:new Uint8Array(T.v.length),pen:new Uint8Array(T.v.length)};for(let q=0;q<ZG.length;q++)if(ZG[q])W.pen[q]=Math.max(W.pen[q],ZG[q]&8?60:ZG[q]&6?40:10);W.unk=unk}}catch(e){ZG=null;try{rlog('routage','zones à éviter : '+e.message)}catch(x){}}
   const M2={...M,bad:Uint8Array.from(E,d=>d*M.cellNM<0.8?1:0),off:0.8/M.cellNM+1,D:E};
   for(let i=1;i<pts.length;i++){const c=rtAStar(T,M,E,MK.thr,pts[i-1],pts[i],W);
     if(!c)return{msg:'Aucun chenal assez profond trouvé entre ces points dans les fonds de tes cartes (écluse, barrage, ou profondeur minimale trop grande).'};
@@ -71093,6 +71142,7 @@ async function computePlan(force){
       if(coupe){const bout=coupe.ferme==='depart'?coupe.leg:coupe.leg+1;
         const msg=bout===0?'Aucun passage : le départ est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':bout===pts.length-1?'Aucun passage : l’arrivée est enfermée par la terre ou des fonds trop faibles sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites).':'Aucun passage : un point « Via » est enfermé par la terre ou des fonds trop faibles sur la grille des profondeurs.';
         st.textContent=msg;rtEchec(msg);return}}
+    const uG=!FIN&&MK.G?rtInconnu(MK.G):null,uB=uG?rtMaskBlocker({...MK.G,bad:uG},pts):null;   /* sans carte NOROHE : fonds inconnus évités, sauf s'il n'y a pas d'autre passage */
     if(MK.G&&MK.G.landSt!=='wms')common.push(tr(LAND_MSG)+(MK.G.landSt==='heur'?' · '+tr('Repli prudent actif : les zones négatives isolées de la mer ouverte sont traitées comme terre.'):'')+'.');
     if(MK.G)depthNote=`Terres ${rtSur('avoidLand')?'évitées':'non évitées'} et fonds < ${MK.thr.toFixed(1)} m (tirant d'eau + marge) évités (EMODnet, maille ≈ ${MK.G.cellNM.toFixed(1)} NM${MK.G.fail?`, ${MK.G.fail} requêtes manquantes`:''}). Maille grossière, marée non prise en compte : ajoute des points « Via » près des côtes.`;
     else if(MK.on&&!FIN)common.push("Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.");
@@ -71110,7 +71160,7 @@ async function computePlan(force){
     else if(RS.service==='cartes')common.push('Rails et balisage lus dans tes cartes installées : contrôle la carte officielle.');
     else if(RS.service===false)common.push('Service en ligne indisponible : rails et balisage vérifiés avec les seuls objets des cartes installées, contrôle la carte officielle.');
     else if(mk)common.push('Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.');
-    const avec=c=>mk?Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt}):c,both=avec(blk0),gros=blk0&&blk0.coarse&&(eol?Object.assign((a,b)=>blk0.coarse(a,b)||eol(a,b),{depthAt:blk0.coarse.depthAt}):blk0.coarse);
+    const avec=c=>mk?Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt}):c,both0=avec(blk0),both=uB?plus(both0,uB):both0,gros=blk0&&blk0.coarse&&(eol?Object.assign((a,b)=>blk0.coarse(a,b)||eol(a,b),{depthAt:blk0.coarse.depthAt}):blk0.coarse);
     if(MK.G&&rtSur('avoidLand')&&!gros)common.push(tr('Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.'));
     const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,virement,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,virement,maxTws:maxW,maxHs:maxH,maxGust:maxG,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,virement,blocked:both,tss}}].filter(d=>rtCalcQ()==='all'||d.id===rtCalcQ());
     routes=[];let ZM=[];try{ZM=await rtMilitaires(pts)}catch(e){}
@@ -71129,13 +71179,15 @@ async function computePlan(force){
       else{res=await calc(i,{...d.o,vu});if(d.id==='fast'&&!res.error)ref={res,vu}}
       if(seul&&FIN&&!res.error&&rtHorsCarte(MF,res.path))MF.touche=true;
       if(touche()||seul&&res.error)break;
+      if(res.error&&uB)res=await calc(i,{...d.o,blocked:both0});
       if(res.error&&gros){res=await calc(i,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
-      if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,virement,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
+      if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,virement,blocked:both0,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
       if(res.error&&mk){res=await calc(i,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
       if(res.error&&mkD){res=await calc(i,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
       if(res.error&&tss){res=await calc(i,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
       if(res.error){routes.push({id:d.id,name:d.name,color:d.color,error:res.error});continue}
       if(blocked&&blocked.depthAt){let mn=Infinity;for(const n of res.path){const d=blocked.depthAt(n.lat,n.lon);if(!isNaN(d)&&d<0)mn=Math.min(mn,-d)}if(mn<Infinity)w.push(FIN?`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (fonds de tes cartes, à vérifier).`:`Profondeur minimale sur le tracé ≈ ${mn.toFixed(1)} m (EMODnet, à vérifier).`)}
+      const inconnus=FIN?rtTronconsInconnus(FIN.G,res.path):MK.G?rtTronconsInconnus(MK.G,res.path):[];if(uB&&inconnus.length)w.push(...rtZonesMsg(8));
       const shoals=FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):null;
       if(res.force)w.push('Une partie du trajet au large n’a pas pu respecter toutes les règles (balisage, rails, éoliennes) : contrôle-la sur la carte avant de la suivre.');
       if(FIN&&FIN.ZG)w.push(...rtZonesMsg(rtZonesVues(FIN.G,FIN.ZG,res.path)));
@@ -71145,7 +71197,7 @@ async function computePlan(force){
       if(res.relaxed)w.push(maxG?`Impossible de rester sous ${maxW} nds de vent, ${maxG} nds de rafales et ${maxH} m de vagues sur tout le trajet : limites dépassées par endroits.`:`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
       if(d.id==='comfort'&&maxG&&res.maxG==null)w.push('Ces prévisions ne donnent pas les rafales : la limite de rafales n’a pas pu être appliquée.');
       if(res.path[res.path.length-1].t>horizon)w.push("Une partie du trajet dépasse l'horizon des prévisions : dernières valeurs prolongées.");
-      routes.push({id:d.id,name:d.name,color:d.color,warns:w,shoals,thr:MK.thr,mil:rtMilListe(res.path,ZM),vhf:vhfRoute(res.path,vhfPret()),
+      routes.push({id:d.id,name:d.name,color:d.color,warns:w,shoals,inconnus,thr:MK.thr,mil:rtMilListe(res.path,ZM),vhf:vhfRoute(res.path,vhfPret()),
         stats:{dist:res.dist,hours:res.hours,avg:res.avg,motorH:res.motorH,maxW:res.maxW,maxG:res.maxG,vir:res.vir,maxHs:res.maxHs,maxSw:res.maxSw,direct:res.direct,cruise:V,end:res.path[res.path.length-1].t},
         route:res.path.map(n=>({la:+n.lat.toFixed(4),lo:+n.lon.toFixed(4),t:n.t,h:Math.round(n.hdg||0),w:n.stw||0,g:n.sog||0,ws:n.tws||0,wa:n.twa||0,hs:n.hs||0,sh:n.sh||0,cu:n.cu||0,cv:n.cv||0,m:n.motor?1:0,wd:Math.round(n.wd||0)}))});
     }
@@ -71196,6 +71248,7 @@ function renderPlan(){
    <button class="b noprint" id="rMapTop" style="width:100%;min-height:48px;margin:6px 0">Voir sur la carte</button>
    ${warns.map(w=>`<div class="mut" style="margin-top:4px">⚠️ ${esc(tr(w))}</div>`).join('')}
    ${rtShoalHtml(cr)}
+   ${rtIncHtml(cr)}
    ${rtVhfHtml(cr)}
    ${rtMilHtml(cr)}
    <div class="mut" style="margin-top:10px"><b style="color:${cr.color}">${cr.name}</b> : ${tr('détail étape par étape')}</div>
@@ -71337,6 +71390,10 @@ $('#theme').onclick=()=>setTheme(THEMES[(THEMES.indexOf(document.documentElement
 setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'day':'night'));
 
 /* ---------- Routage : tronçons trop peu profonds (rouge), recalcul en route ---------- */
+function rtIncHtml(cr){
+  if(!cr||!cr.inconnus||!cr.inconnus.length)return'';
+  return`<div id="rInc" style="margin-top:8px;border-left:4px solid var(--warn);padding-left:8px"><b>${esc(tr('Tronçons de profondeur inconnue'))}</b>`+cr.inconnus.slice(0,8).map(x=>`<div class="mut" style="margin-top:3px">🟠 ${fmtT(x.t0)}–${fmtT(x.t1)} · ${num(x.nm)} NM · ${x.pts[0][0].toFixed(3)}, ${x.pts[0][1].toFixed(3)}</div>`).join('')+`</div>`;
+}
 function rtShoalHtml(cr){
   if(!cr||!cr.route)return'';
   if(!cr.shoals)return`<div class="mut" style="margin-top:6px">${esc(tr('Profondeurs non vérifiées pour cette route (données indisponibles).'))}</div>`;
@@ -71347,7 +71404,8 @@ function rtShoalHtml(cr){
 }
 MAPX.push((g,P,W,H)=>{
   const sel=$('#mapSel').value;if(sel!=='plan'&&sel!=='live')return;
-  const cr=plan&&plan.routes&&plan.routes[plan.sel||0];if(!cr||!cr.shoals||!cr.shoals.length)return;
+  const cr=plan&&plan.routes&&plan.routes[plan.sel||0];if(cr&&cr.inconnus&&cr.inconnus.length){g.save();g.strokeStyle='#f08a2c';g.lineWidth=7;g.lineCap='butt';g.setLineDash([9,6]);cr.inconnus.forEach(x=>{g.beginPath();x.pts.forEach((q,i)=>{const o=P({lat:q[0],lon:q[1]});i?g.lineTo(o[0],o[1]):g.moveTo(o[0],o[1])});g.stroke()});g.restore()}
+  if(!cr||!cr.shoals||!cr.shoals.length)return;
   g.save();g.strokeStyle='#ff3b30';g.lineWidth=7;g.lineCap='round';g.lineJoin='round';
   cr.shoals.forEach(x=>{g.beginPath();x.pts.forEach((q,i)=>{const o=P({lat:q[0],lon:q[1]});i?g.lineTo(o[0],o[1]):g.moveTo(o[0],o[1])});g.stroke()});
   g.restore();
@@ -74797,7 +74855,9 @@ const HELP=[
    ["Le routage évite la terre et les fonds inférieurs au tirant d'eau plus la marge (1,8 m et 1 m par défaut). Sous 5 nœuds de vent, le bateau est supposé au moteur à 75 % de la vitesse de croisière ; mer debout, la vitesse baisse de 8 % par mètre de vagues. Le courant s'ajoute si la case est cochée.","De routering vermijdt land en diepten kleiner dan diepgang plus marge (standaard 1,8 m en 1 m). Onder 5 knopen wind vaart de boot op de motor met 75 % van de kruissnelheid; tegen de golven daalt de snelheid met 8 % per meter golfhoogte. De stroom wordt opgeteld als het vakje is aangevinkt.","Routing avoids land and depths below draught plus margin (1.8 m and 1 m by default). Below 5 knots of wind the boat is assumed to motor at 75% of cruising speed; head to sea, speed drops 8% per metre of waves. Current is added if its box is ticked.","Das Routing meidet Land und Tiefen unter Tiefgang plus Reserve (Standard 1,8 m und 1 m). Unter 5 Knoten Wind fährt das Boot unter Motor mit 75 % der Reisegeschwindigkeit; gegen die See sinkt die Fahrt um 8 % je Meter Welle. Der Strom wird addiert, wenn das Kästchen angehakt ist.","La ruta evita tierra y fondos inferiores al calado más el margen (1,8 m y 1 m por defecto). Con menos de 5 nudos de viento se supone el barco a motor al 75 % de la velocidad de crucero; con mar de proa, la velocidad baja un 8 % por metro de olas. La corriente se suma si la casilla está marcada."],
    ["Quand des cartes NOROHE sont installées, le routage lit leurs profondeurs, plus fines ; ailleurs, il prend les données EMODnet. Il suit les chenaux balisés au départ, aux points « Via », à l'arrivée et dans les passes étroites, contourne les cardinales, les dangers isolés et les parcs éoliens, et respecte les rails de navigation (pas de contre-sens, traversée à angle droit). Ces règles se cochent ou se décochent sur l'écran de routage.","Als er NOROHE-kaarten zijn geïnstalleerd, leest de routering de fijnere dieptes daarvan; elders gebruikt ze de EMODnet-gegevens. Ze volgt de betonde vaargeulen bij het vertrek, bij de “Via”-punten, bij de aankomst en in nauwe doorgangen, vaart om kardinalen, losse gevaren en windparken heen en respecteert de verkeersscheidingsstelsels (niet tegen de richting in, haaks oversteken). Je zet deze regels aan of uit op het routeringsscherm.","When NOROHE charts are installed, routing reads their finer depths; elsewhere it uses EMODnet data. It follows buoyed channels at departure, at “Via” points, on arrival and in narrow passages, goes around cardinal marks, isolated dangers and wind farms, and respects traffic separation schemes (never against the flow, crossing at right angles). You switch these rules on or off on the routing screen.","Sind NOROHE-Karten installiert, liest das Routing deren feinere Tiefen; anderswo nutzt es die EMODnet-Daten. Es folgt den betonnten Fahrwassern bei der Abfahrt, an den „Via“-Punkten, bei der Ankunft und in engen Durchfahrten, umfährt Kardinalzeichen, Einzelgefahren und Windparks und beachtet Verkehrstrennungsgebiete (nie gegen die Fahrtrichtung, Queren im rechten Winkel). Diese Regeln schaltest du auf dem Routing-Bildschirm ein oder aus.","Con cartas NOROHE instaladas, la ruta lee sus profundidades, más finas; en el resto usa los datos EMODnet. Sigue los canales balizados en la salida, en los puntos «Via», en la llegada y en los pasos estrechos, rodea las cardinales, los peligros aislados y los parques eólicos, y respeta los dispositivos de separación de tráfico (nunca en sentido contrario, cruce en ángulo recto). Estas reglas se activan o desactivan en la pantalla de rutas."],
    ["En « Avancé », le planificateur de départ compare plusieurs heures de départ et propose la meilleure fenêtre. Un bouton de météo du parcours (🌦) trace vent, vagues, houle et courant heure par heure le long de ta route. Trois vues : « Routage », « Mon tracé » et « Depuis ici ».","In “Geavanceerd” vergelijkt de vertrekplanner meerdere vertrektijden en stelt het beste venster voor. Een knop voor het weer langs de route (🌦) toont wind, golven, deining en stroom uur voor uur langs je route. Drie weergaven: «Routage», «Mon tracé» en «Depuis ici».","In “Advanced” the departure planner compares several departure times and suggests the best window. A route-weather button (🌦) plots wind, waves, swell and current hour by hour along your route. Three views: \"Routage\", \"Mon tracé\" and \"Depuis ici\".","Im Modus „Erweitert“ vergleicht der Abfahrtsplaner mehrere Abfahrtszeiten und schlägt das beste Fenster vor. Eine Taste für das Wetter entlang der Route (🌦) zeigt Wind, Wellen, Dünung und Strom Stunde für Stunde. Drei Ansichten: „Routage“, „Mon tracé“ und „Depuis ici“.","En «Avanzado», el planificador de salida compara varias horas de salida y propone la mejor ventana. Un botón de meteo del recorrido (🌦) traza viento, olas, mar de fondo y corriente hora por hora a lo largo de tu ruta. Tres vistas: «Routage», «Mon tracé» y «Depuis ici»."],
-   ["Le routage est une aide à la décision, fondée sur des prévisions qui peuvent se tromper. Ses données de profondeur et de balisage peuvent être incomplètes, et il ne connaît pas les zones interdites. Il n'a pas encore été vérifié en mer. Vérifie toujours la route sur la carte officielle.","De routering is een beslissingshulp, gebaseerd op voorspellingen die fout kunnen zijn. Haar diepte- en betonningsgegevens kunnen onvolledig zijn en verboden gebieden kent ze niet. Ze is nog niet op zee gecontroleerd. Controleer de route altijd op de officiële kaart.","Routing is a decision aid based on forecasts that can be wrong. Its depth and buoyage data may be incomplete, and it does not know prohibited areas. It has not yet been verified at sea. Always check the route on the official chart.","Das Routing ist eine Entscheidungshilfe auf Basis von Vorhersagen, die falsch sein können. Seine Tiefen- und Betonnungsdaten können unvollständig sein, und Sperrgebiete kennt es nicht. Es wurde noch nicht auf See überprüft. Prüfe die Route immer auf der amtlichen Karte.","La ruta es una ayuda a la decisión, basada en previsiones que pueden fallar. Sus datos de profundidad y balizamiento pueden estar incompletos y no conoce las zonas prohibidas. Aún no se ha verificado en el mar. Comprueba siempre la ruta en la carta oficial."]]],
+   ["Chaque virement ou empannage coûte du temps dans le calcul (2 minutes par défaut, réglable en « Avancé ») : la route évite les bords inutiles. « Confort » évite, quand c’est possible, le vent, les rafales et les vagues au-dessus de tes limites.", "Elke overstag of gijp kost tijd in de berekening (standaard 2 minuten, instelbaar in “Geavanceerd”): de route vermijdt onnodige slagen. “Comfort” mijdt waar mogelijk wind, vlagen en golven boven je grenzen.", "Every tack or gybe costs time in the calculation (2 minutes by default, adjustable in “Advanced”): the route avoids needless tacks. “Comfort” avoids, where possible, wind, gusts and waves above your limits.", "Jede Wende oder Halse kostet in der Berechnung Zeit (standardmäßig 2 Minuten, unter „Erweitert“ einstellbar): Die Route vermeidet unnötige Schläge. „Komfort“ meidet nach Möglichkeit Wind, Böen und Wellen über deinen Grenzen.", "Cada virada o trasluchada cuesta tiempo en el cálculo (2 minutos por defecto, ajustable en «Avanzado»): la ruta evita bordos inútiles. «Confort» evita, cuando es posible, el viento, las rachas y las olas por encima de tus límites."],
+   ["Une profondeur inconnue n’est jamais considérée comme sûre : la route la contourne. S’il n’y a pas d’autre passage, elle la traverse, la montre en orange sur la carte et donne les heures et la longueur. Dans un port ou un bassin sans sondes, vérifie toi-même.", "Een onbekende diepte geldt nooit als veilig: de route gaat eromheen. Is er geen andere doorgang, dan loopt ze erdoor, staat ze in oranje op de kaart en krijg je de tijden en de lengte. Controleer zelf in een haven of dok zonder dieptecijfers.", "An unknown depth is never treated as safe: the route goes around it. If there is no other way, it goes through, shows it in orange on the chart and gives the times and the length. In a harbour or basin without soundings, check for yourself.", "Eine unbekannte Tiefe gilt nie als sicher: Die Route führt darum herum. Gibt es keine andere Durchfahrt, führt sie hindurch, zeigt den Abschnitt orange auf der Karte und nennt Zeiten und Länge. In einem Hafen oder Becken ohne Tiefenangaben selbst prüfen.", "Una profundidad desconocida nunca se considera segura: la ruta la rodea. Si no hay otro paso, la cruza, la muestra en naranja en la carta y da las horas y la longitud. En un puerto o una dársena sin sondas, compruébalo tú mismo."],
+   ["Le routage est une aide à la décision, fondée sur des prévisions qui peuvent se tromper. Ses données de profondeur et de balisage peuvent être incomplètes. Il lit les zones interdites, les mouillages de navires et les zones militaires dans les cartes NOROHE installées : sans carte, il ne les vérifie pas. Il n'a pas encore été vérifié en mer. Vérifie toujours la route sur la carte officielle.","De routering is een beslissingshulp, gebaseerd op voorspellingen die fout kunnen zijn. Haar diepte- en betonningsgegevens kunnen onvolledig zijn. Verboden gebieden, ankerplaatsen voor schepen en militaire zones leest ze uit de geïnstalleerde NOROHE-kaarten: zonder kaart worden ze niet gecontroleerd. Ze is nog niet op zee gecontroleerd. Controleer de route altijd op de officiële kaart.","Routing is a decision aid based on forecasts that can be wrong. Its depth and buoyage data may be incomplete. It reads prohibited areas, ship anchorages and military areas from the installed NOROHE charts: without a chart, it does not check them. It has not yet been verified at sea. Always check the route on the official chart.","Das Routing ist eine Entscheidungshilfe auf Basis von Vorhersagen, die falsch sein können. Seine Tiefen- und Betonnungsdaten können unvollständig sein. Sperrgebiete, Schiffsankerplätze und militärische Gebiete liest es aus den installierten NOROHE-Karten: Ohne Karte werden sie nicht geprüft. Es wurde noch nicht auf See überprüft. Prüfe die Route immer auf der amtlichen Karte.","La ruta es una ayuda a la decisión, basada en previsiones que pueden fallar. Sus datos de profundidad y balizamiento pueden estar incompletos. Lee las zonas prohibidas, los fondeaderos de buques y las zonas militares en las cartas NOROHE instaladas: sin carta, no las comprueba. Aún no se ha verificado en el mar. Comprueba siempre la ruta en la carta oficial."]]],
  [["Vérification de route et masque terre / mer","Routecontrole en land-/zeemasker","Route check and land / sea mask","Routenprüfung und Land-/Seemaske","Verificación de ruta y máscara tierra / mar"],
   [["Chaque route calculée est vérifiée contre les profondeurs connues : les tronçons moins profonds que le seuil (tirant d'eau plus marge) ou qui traversent de la terre sont listés dans « Résultat » avec leurs heures et tracés en rouge sur la carte. Sans profondeurs disponibles, l'écran affiche « profondeurs non vérifiées ».","Elke berekende route wordt getoetst aan de bekende diepten: stukken ondieper dan de drempel (diepgang plus marge) of die over land lopen, staan in “Resultaat” met hun tijden en zijn rood op de kaart getekend. Zonder beschikbare dieptes meldt het scherm «dieptes niet gecontroleerd».","Each computed route is checked against known depths: legs shallower than the threshold (draught plus margin) or crossing land are listed in “Result” with their times and drawn in red on the chart. With no depths available the screen says \"depths not checked\".","Jede berechnete Route wird gegen die bekannten Tiefen geprüft: Abschnitte flacher als der Schwellenwert (Tiefgang plus Reserve) oder über Land stehen in „Ergebnis“ mit ihren Zeiten und sind auf der Karte rot eingezeichnet. Ohne verfügbare Tiefen meldet der Bildschirm „Tiefen nicht geprüft“.","Cada ruta calculada se verifica con las profundidades conocidas: los tramos con menos fondo que el umbral (calado más margen) o que cruzan tierra se listan en «Resultado» con sus horas y se trazan en rojo en el mapa. Sin profundidades disponibles, la pantalla indica «profundidades no verificadas»."],
    ["Le masque terre / mer est demandé au service EMODnet ; s'il est indisponible, un repli prudent traite les zones négatives isolées de la mer ouverte comme de la terre, et l'écran le dit. Pendant un trajet, si tu t'écartes de plus de 2 NM de la route ou si le vent réel s'écarte durablement de la prévision, un bandeau propose « Recalculer depuis ma position ».","Het land-/zeemasker wordt bij de EMODnet-dienst opgevraagd; is die niet beschikbaar, dan behandelt een voorzichtige terugval geïsoleerde negatieve zones van open zee als land, en het scherm meldt dat. Wijk je tijdens een traject meer dan 2 NM van de route af, of wijkt de werkelijke wind blijvend af van de voorspelling, dan stelt een banner “Herberekenen vanaf mijn positie” voor.","The land / sea mask is requested from the EMODnet service; if it is unavailable, a cautious fallback treats isolated negative zones of open sea as land, and the screen says so. During a trip, if you stray more than 2 NM from the route or the real wind keeps differing from the forecast, a banner offers “Recalculate from my position”.","Die Land-/Seemaske wird beim EMODnet-Dienst abgefragt; ist er nicht erreichbar, behandelt ein vorsichtiger Ersatz isolierte negative Zonen der offenen See als Land, und der Bildschirm sagt das. Weichst du während einer Fahrt mehr als 2 NM von der Route ab oder weicht der echte Wind dauerhaft von der Vorhersage ab, schlägt ein Banner „Ab meiner Position neu berechnen“ vor.","La máscara tierra / mar se pide al servicio EMODnet; si no está disponible, un recurso prudente trata las zonas negativas aisladas de mar abierto como tierra, y la pantalla lo indica. Durante un trayecto, si te alejas más de 2 NM de la ruta o el viento real se aparta de forma duradera de la previsión, un banner propone «Recalcular desde mi posición»."],
@@ -79078,7 +79138,7 @@ async function computeWindow(){
       if(!FIN&&MK.G&&rtReach(rtMaskBuild(MK.G,{avoidLand:rtSur('avoidLand'),minDepth:MK.thr}),pts)){const m='Aucun passage entre ces points sur la grille des profondeurs (environ 1 NM, trop grossière pour les passes étroites). Installe la carte NOROHE de la zone.';st.textContent=m;rtEchec(m);return}
       const RS=await rtGetTss(pts,dire,seul),tss=RS.T&&RS.T.n?rtTssBlocker(RS.T,pts):null;
       const nu=joint(FIN?FIN.blocked:MK.blocked,RS.W&&RS.W.length?rtMarkBlocker(RS.W,pts):null),Z=RS.Z||[],sur=Z.filter(z=>z.why!=='chenal');
-      const surs=joint(nu,sur.length?rtMarkBlocker(sur,pts):null),tout=joint(surs,Z.length?rtMarkBlocker(Z,pts):null);
+      const surs=joint(nu,sur.length?rtMarkBlocker(sur,pts):null),tout0=joint(surs,Z.length?rtMarkBlocker(Z,pts):null),uG=!FIN&&MK.G?rtInconnu(MK.G):null,tout=joint(tout0,uG?rtMaskBlocker({...MK.G,bad:uG},pts):null);
       if(FIN)notes.push('Fonds et chenaux lus dans tes cartes installées. Marée non prise en compte.');
       else if(MK.G)notes.push('Pas de carte NOROHE sur ce trajet : fonds lus à grande maille (environ 1 NM), chenaux non suivis.');
       else if(MK.on)notes.push('Profondeurs indisponibles (hors Europe, hors ligne ou service bloqué) : routage sans évitement de la terre ni des hauts-fonds.');
@@ -79092,13 +79152,14 @@ async function computeWindow(){
         const t0=tStart+i*step*3600000;
         dire(TF('Départ {1}/{2}…',i+1,n));rtPct(pct=Math.max(pct,Math.floor(i/n*100)));await new Promise(r=>setTimeout(r,20));
         if(t0>horizon){rows.push({t0,out:true});continue}
-        const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,virement,maxTws:maxW,maxHs:maxH,maxGust:maxG,blocked:tout,tss};let res=await calc(i,t0,od),moins=false;
+        const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,virement,maxTws:maxW,maxHs:maxH,maxGust:maxG,blocked:tout,tss};let res=await calc(i,t0,od),moins=false,flou=false;
         if(seul&&(res.error||FIN&&rtHorsCarte(MF,res.path)||MF&&MF.touche)){reprise=true;break}
+        if(res.error&&tout!==tout0){res=await calc(i,t0,{...od,blocked:tout0});if(!res.error)flou=true}
         for(const[b,s2]of[[surs,tss],[nu,tss],[surs,null]]){if(!res.error)break;if(b===tout&&s2===tss)continue;res=await calc(i,t0,{...od,blocked:b,tss:s2});moins=!res.error}
         if(res.error){rows.push({t0,err:res.error});continue}
         const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH,maxG&&res.maxG?res.maxG/maxG:0);
         const fond=(FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):[]).length>0;
-        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxG:res.maxG,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond,zones:FIN&&FIN.ZG?rtZonesVues(FIN.G,FIN.ZG,res.path):0});
+        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxG:res.maxG,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond,zones:FIN&&FIN.ZG?rtZonesVues(FIN.G,FIN.ZG,res.path):flou?8:0});
       }
       if(!reprise)break;
     }

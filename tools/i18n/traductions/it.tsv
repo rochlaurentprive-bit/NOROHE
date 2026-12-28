@@ -996,6 +996,8 @@ VvARYa	⭐ consigliato
 HB5wOv	⚡ il più rapido
 fu1HMf	Routing “Comfort”: raffiche max (nodi, 0 = nessun limite)
 ErJN45	Tempo perso per virata o strambata (minuti)
+ll6R5_	Profondità sconosciuta su una parte del viaggio, in mancanza di un altro passaggio: scandaglia e verifica sulla carta ufficiale prima di entrare.
+9zvXj7	Tratti di profondità sconosciuta
 XEwKnW	Raffiche max
 S75Cxy	Virate e strambate
 02Gi9y	Queste previsioni non contengono le raffiche: il limite di raffica non è stato applicato.
@@ -4980,7 +4982,9 @@ LCN7Oj	Scegli la partenza e l’arrivo (il nome di un luogo, delle coordinate o 
 KRXGfS	Il routing evita la terra e i fondali inferiori al pescaggio più il margine (1,8 m e 1 m predefiniti). Sotto i 5 nodi di vento si ipotizza la barca a motore al 75 % della velocità di crociera; con mare di prua la velocità cala dell’8 % per metro d’onda. La corrente si aggiunge se la casella è selezionata.
 bDByEE	Con le carte NOROHE installate, il routing legge le loro profondità, più fini; altrove usa i dati EMODnet. Segue i canali segnalati alla partenza, ai punti “Via”, all’arrivo e nei passaggi stretti, aggira i segnali cardinali, i pericoli isolati e i parchi eolici, e rispetta i dispositivi di separazione del traffico (mai contromano, attraversamento ad angolo retto). Queste regole si attivano o si disattivano nella schermata del routing.
 6EKjc4	In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
-QDWQ8I	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
+hTbkuL	Ogni virata o strambata costa tempo nel calcolo (2 minuti predefiniti, regolabile in “Avanzata”): la rotta evita i bordi inutili. “Comfort” evita, quando è possibile, vento, raffiche e onde oltre i tuoi limiti.
+kll6r_	Una profondità sconosciuta non è mai considerata sicura: la rotta la aggira. Se non c’è un altro passaggio la attraversa, la mostra in arancione sulla carta e indica orari e lunghezza. In un porto o in un bacino senza batimetrie, verifica di persona.
+bM8F9-	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti. Legge le zone vietate, gli ancoraggi delle navi e le zone militari nelle carte NOROHE installate: senza carta non le verifica. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
 DzQMgJ	Verifica della rotta e maschera terra / mare
 yloTAM	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 maQWnS	La maschera terra / mare è chiesta al servizio EMODnet; se non è disponibile, un ripiego prudente tratta le zone negative isolate dal mare aperto come terra, e la schermata lo dice. Durante un viaggio, se ti scosti di oltre 2 NM dalla rotta o se il vento reale si scosta a lungo dalla previsione, un banner propone “Ricalcola dalla mia posizione”.
@@ -7460,6 +7464,7 @@ AFUvHB	Semplice: tre varianti (rapido, comfort, a vela) a partire da una partenz
 HveoCG	Indica partenza, arrivo e punti “Via” (tocca la carta per metterli), la data di partenza e la velocità di crociera; modalità “Semplice” o “Avanzata”. L’app calcola tre varianti: “Rapido”, “Comfort” e “A vela”, con le previsioni Open-Meteo (gratuite, senza chiave) o un file GRIB importato, e la tua polare. La fonte e il modello si scelgono in “Impostazioni › Routing e meteo”; il risultato indica la fonte, il modello e l’ora di download.
 OwGZQr	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. Non conosce né i pericoli isolati, né i canali, né le zone vietate, né i dispositivi di separazione del traffico. Verifica sempre la rotta sulla carta ufficiale.
 PekKp8	Il risultato del routing (3 rotte, piano di navigazione) comparirà qui.
+QDWQ8I	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
 _ZVmGH	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i fondali inferiori al pescaggio + margine secondo dati EMODnet indicativi (maglia grossolana, marea non considerata); non conosce gli altri pericoli: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” per aggirare le coste.
 fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che coordina. “SEELONCE FEENEE” (fine del silenzio) o “PRUDONCE” (ripresa parziale): il distress è terminato.
 knTZVP	Energia
