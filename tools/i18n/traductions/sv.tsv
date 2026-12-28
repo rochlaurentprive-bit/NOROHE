@@ -994,6 +994,14 @@ oXKsdt	Kriterium
 TmubkA	prognoserna höjda med {1} %
 VvARYa	⭐ rekommenderas
 HB5wOv	⚡ snabbast
+fu1HMf	Ruttberäkning ”Komfort”: max byvind (knop, 0 = ingen gräns)
+ErJN45	Tidsförlust per slag eller gipp (minuter)
+XEwKnW	Max byvind
+S75Cxy	Slag och gippar
+02Gi9y	Den här prognosen innehåller inga byar: gränsen för byvind kunde inte tillämpas.
+Cw3vxd	Det går inte att hålla sig under {1} kn vind, {2} kn i byarna och {3} m vågor hela resan: gränserna överskrids på vissa ställen.
+C5MB7h	Snabb: kortast tid. Komfort: undviker vind > {1} kn, byar > {2} kn och vågor > {3} m. Segling: så lite motor som möjligt.
+DvlqcI	⚠️ över dina gränser ({1} kn, byar {2} kn, {3} m)
 nm0F41	⚠️ över dina gränser ({1} kn / {2} m)
 BkIB-B	… ankommer efter prognosernas räckvidd. Tryck på en rad för att beräkna den avgången.
 baBFEc	bortom prognosen
@@ -2546,6 +2554,7 @@ wU04gr	{1} ID-handling(ar) är kopplade till personen. Vad ska göras med dem?
 vPv0OM	Sparade handlingar ligger kvar i fliken Dokument, alltid krypterade, utan kopplad person.
 GzEBZC	ID-handlingar
 Qp4Guv	Lägg till ett utrymme
+hqxrC5	Lägg till handling
 1IJb_b	Skannad eller importerad lagras en ID-handling alltid krypterad. Den syns även i fliken Dokument (kategori Besättning), utan dubblett.
 SfHcI0	Spara personen först för att lägga till ID-handlingar.
 PMZXG5	Ingen ID-handling för den här personen.
@@ -3812,6 +3821,9 @@ Rjk9s3	― Lägsta laddn.
 yU5oFo	skala max {1} kWh
 _X7njQ	Vad dina data visar
 WEQBqb	{1} dag av {2} förbrukade mer än vad som producerades.
+l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
+wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
+NguFkk	Förbr.
 Dl42qq	{1} dagar av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
 s07s6o	Klar dag: {1} Wh producerade; mulen dag: {2} Wh ({3} % mindre).
 EnXO39	Lägsta laddning: {1} % den {2}.
@@ -7452,7 +7464,3 @@ _ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare 
 fEQcQ7	”SEELONCE MAYDAY”: bara stationen i nöd och den som leder får tala. ”SEELONCE FEENEE” (tystnaden slut) eller ”PRUDONCE” (delvis återupptagen trafik): nödläget är över.
 piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
-l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
-NguFkk	Förbr.
-wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
-hqxrC5	Lägg till handling

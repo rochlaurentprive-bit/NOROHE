@@ -994,6 +994,14 @@ oXKsdt	Kriterium
 TmubkA	varslene økt med {1} %
 VvARYa	⭐ anbefalt
 HB5wOv	⚡ raskest
+fu1HMf	«Komfort»-ruting: maks. vindkast (knop, 0 = ingen grense)
+ErJN45	Tidstap per slag eller jibb (minutter)
+XEwKnW	Maks. vindkast
+S75Cxy	Slag og jibber
+02Gi9y	Dette varselet har ingen vindkast: grensen for vindkast kunne ikke brukes.
+Cw3vxd	Det er ikke mulig å holde seg under {1} kn vind, {2} kn vindkast og {3} m bølger på hele turen: grensene overskrides enkelte steder.
+C5MB7h	Rask: korteste tid. Komfort: unngår vind > {1} kn, vindkast > {2} kn og bølger > {3} m. Seil: minst mulig motor.
+DvlqcI	⚠️ over grensene dine ({1} kn, vindkast {2} kn, {3} m)
 nm0F41	⚠️ over grensene dine ({1} kn / {2} m)
 BkIB-B	… ankommer etter varselets horisont. Trykk på en linje for å beregne denne avgangen.
 baBFEc	utenfor varselet
@@ -2546,6 +2554,7 @@ wU04gr	{1} ID-dokument(er) er knyttet til denne personen. Hva skal skje med dem?
 vPv0OM	Dokumentene du beholder, blir liggende i fanen Dokumenter, fortsatt kryptert, uten tilknyttet person.
 GzEBZC	ID-dokumenter
 Qp4Guv	Legg til et rom
+hqxrC5	Legg til dokument
 1IJb_b	Skannet eller importert: et ID-dokument lagres alltid kryptert. Det vises også i fanen Dokumenter (kategorien Mannskap), uten dobbeltlagring.
 SfHcI0	Lagre personen først for å legge til ID-dokumentene.
 PMZXG5	Ingen ID-dokument for denne personen.
@@ -3812,6 +3821,9 @@ Rjk9s3	― Min. ladning
 yU5oFo	maks. skala {1} kWh
 _X7njQ	Hva dataene dine sier
 WEQBqb	{1} dag av {2} har brukt mer enn det som ble produsert.
+l49s02	{1} dag av {2} har brukt mer enn det som ble produsert (underskudd som må dekkes av motoren eller landstrøm).
+wNgj_l	Dybder lest fra kartene dine (rutenett ≈ {1} m): dybder < {2} m unngås, merkede leder følges nær avgang, delmål og ankomst (motor hvis vinden ikke tillater det). Tidevann er ikke tatt med, sluser og broer håndteres ikke: kontroller ruten mot bøyene og det offisielle kartet.
+NguFkk	Forbruk
 Dl42qq	{1} dager av {2} har brukt mer enn det som ble produsert (underskudd som må dekkes av motoren eller landstrøm).
 s07s6o	Klar dag: {1} Wh produsert; overskyet dag: {2} Wh ({3} % mindre).
 EnXO39	Laveste ladenivå: {1} % den {2}.
@@ -7452,7 +7464,3 @@ _ZVmGH	⚠️ Kun hjelp til beslutninger. Rutingen unngår land og dybder mindre
 fEQcQ7	“SEELONCE MAYDAY”: bare stasjonen i nød og den som koordinerer snakker. “SEELONCE FEENEE” (slutt på taushet) eller “PRUDONCE” (delvis gjenopptakelse): nødsituasjonen er over.
 piqk6t	Hver beregnet rute kontrolleres mot kjente dybder: etapper som går under terskelen (dypgående pluss margin) eller krysser land, listes i “Resultat” med klokkeslett og tegnes i rødt på kartet. Uten tilgjengelige dybder viser skjermen “dybder ikke sjekket”.
 uFtbQi	Rutingen er en beslutningsstøtte: den bygger på varsler som tar feil, og kjenner verken alle farer, forbudte områder, trafikkseparasjonssystemer, vindparker, militære områder eller fiskefelt. Sjekk hver rute i et offisielt kart og les navigasjonsvarslene (AVURNAV/NAVTEX).
-l49s02	{1} dag av {2} har brukt mer enn det som ble produsert (underskudd som må dekkes av motoren eller landstrøm).
-NguFkk	Forbruk
-wNgj_l	Dybder lest fra kartene dine (rutenett ≈ {1} m): dybder < {2} m unngås, merkede leder følges nær avgang, delmål og ankomst (motor hvis vinden ikke tillater det). Tidevann er ikke tatt med, sluser og broer håndteres ikke: kontroller ruten mot bøyene og det offisielle kartet.
-hqxrC5	Legg til dokument

@@ -994,6 +994,14 @@ oXKsdt	Criterio
 TmubkA	previsioni aumentate del {1} %
 VvARYa	⭐ consigliato
 HB5wOv	⚡ il più rapido
+fu1HMf	Routing “Comfort”: raffiche max (nodi, 0 = nessun limite)
+ErJN45	Tempo perso per virata o strambata (minuti)
+XEwKnW	Raffiche max
+S75Cxy	Virate e strambate
+02Gi9y	Queste previsioni non contengono le raffiche: il limite di raffica non è stato applicato.
+Cw3vxd	Impossibile restare sotto {1} kn di vento, {2} kn di raffica e {3} m di onda per tutto il viaggio: limiti superati in alcuni punti.
+C5MB7h	Rapida: la più breve in tempo. Comfort: evita vento > {1} kn, raffiche > {2} kn e onde > {3} m. Vela: motore al minimo.
+DvlqcI	⚠️ supera i tuoi limiti ({1} kn, raffiche {2} kn, {3} m)
 nm0F41	⚠️ supera i tuoi limiti ({1} kn / {2} m)
 BkIB-B	… arriva oltre l’orizzonte delle previsioni. Tocca una riga per calcolare quella partenza.
 baBFEc	oltre le previsioni
@@ -2546,6 +2554,7 @@ wU04gr	{1} documento/i d’identità sono collegati a questa persona. Cosa fare 
 vPv0OM	I documenti conservati restano nella scheda Documenti, sempre cifrati, senza persona associata.
 GzEBZC	Documenti d’identità
 Qp4Guv	Aggiungi un locale
+hqxrC5	Aggiungi un documento
 1IJb_b	Scansionato o importato, un documento d’identità è sempre conservato cifrato. Compare anche nella scheda Documenti (categoria Equipaggio), senza doppioni.
 SfHcI0	Salva prima la persona per aggiungere i suoi documenti d’identità.
 PMZXG5	Nessun documento d’identità per questa persona.
@@ -3812,6 +3821,9 @@ Rjk9s3	― Carica min
 yU5oFo	scala max {1} kWh
 _X7njQ	Cosa dicono i tuoi dati
 WEQBqb	{1} giorno su {2} ha consumato più di quanto prodotto.
+l49s02	{1} giorno su {2} ha consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
+wNgj_l	Fondali letti dalle tue carte (maglia ≈ {1} m): fondali < {2} m evitati, canali segnalati seguiti vicino a partenza, tappe e arrivo (motore se il vento non lo permette). Marea non considerata, chiuse e ponti non gestiti: controlla il tracciato con le boe e la carta ufficiale.
+NguFkk	Cons.
 Dl42qq	{1} giorni su {2} hanno consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
 s07s6o	Giornata serena: {1} Wh prodotti; giornata coperta: {2} Wh ({3} % in meno).
 EnXO39	Carica più bassa: {1} % il {2}.
@@ -7453,7 +7465,3 @@ fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che 
 knTZVP	Energia
 piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
-l49s02	{1} giorno su {2} ha consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
-NguFkk	Cons.
-wNgj_l	Fondali letti dalle tue carte (maglia ≈ {1} m): fondali < {2} m evitati, canali segnalati seguiti vicino a partenza, tappe e arrivo (motore se il vento non lo permette). Marea non considerata, chiuse e ponti non gestiti: controlla il tracciato con le boe e la carta ufficiale.
-hqxrC5	Aggiungi un documento

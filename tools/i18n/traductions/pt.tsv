@@ -994,6 +994,14 @@ oXKsdt	Critério
 TmubkA	previsões agravadas em {1} %
 VvARYa	⭐ aconselhado
 HB5wOv	⚡ o mais rápido
+fu1HMf	Rota “Conforto”: rajadas máx. (nós, 0 = sem limite)
+ErJN45	Tempo perdido ao virar por davante ou ao cambar (minutos)
+XEwKnW	Rajadas máx.
+S75Cxy	Mudanças de amura
+02Gi9y	Esta previsão não inclui rajadas: o limite de rajadas não pôde ser aplicado.
+Cw3vxd	Impossível ficar abaixo de {1} kn de vento, {2} kn de rajadas e {3} m de ondas em toda a viagem: limites ultrapassados em alguns pontos.
+C5MB7h	Rápida: a mais curta em tempo. Conforto: evita vento > {1} kn, rajadas > {2} kn e ondas > {3} m. Vela: motor no mínimo.
+DvlqcI	⚠️ ultrapassa os teus limites ({1} kn, rajadas {2} kn, {3} m)
 nm0F41	⚠️ ultrapassa os teus limites ({1} kn / {2} m)
 BkIB-B	… chega depois do horizonte das previsões. Toca numa linha para calcular essa partida.
 baBFEc	além das previsões
@@ -2546,6 +2554,7 @@ wU04gr	{1} documento(s) de identificação estão ligados a esta pessoa. O que f
 vPv0OM	Os documentos mantidos ficam no separador Documentos, sempre cifrados, sem pessoa associada.
 GzEBZC	Documentos de identificação
 Qp4Guv	Adicionar um espaço
+hqxrC5	Adicionar um documento
 1IJb_b	Digitalizado ou importado, um documento de identificação é sempre guardado cifrado. Aparece também no separador Documentos (categoria Tripulação), sem duplicados.
 SfHcI0	Guarda primeiro a pessoa para adicionar os documentos de identificação.
 PMZXG5	Nenhum documento de identificação para esta pessoa.
@@ -3812,6 +3821,9 @@ Rjk9s3	― Carga mín.
 yU5oFo	escala máx. {1} kWh
 _X7njQ	O que dizem os teus dados
 WEQBqb	{1} dia em {2} consumiu mais do que se produziu.
+l49s02	{1} dia em {2} consumiu mais do que se produziu (défice a compensar com o motor ou o cais).
+wNgj_l	Fundos lidos nas tuas cartas (malha ≈ {1} m): fundos < {2} m evitados, canais balizados seguidos perto da partida, das etapas e da chegada (motor se o vento não permitir). Maré não considerada, eclusas e pontes não geridas: verifica o traçado com as boias e a carta oficial.
+NguFkk	Cons.
 Dl42qq	{1} dias em {2} consumiram mais do que se produziu (défice a compensar com o motor ou o cais).
 s07s6o	Dia limpo: {1} Wh produzidos; dia encoberto: {2} Wh ({3} % menos).
 EnXO39	Carga mais baixa: {1} % em {2}.
@@ -7452,7 +7464,3 @@ _ZVmGH	⚠️ Apenas apoio à decisão. O routing evita terra e os fundos inferi
 fEQcQ7	“SEELONCE MAYDAY”: só falam a estação em distress e a que coordena. “SEELONCE FEENEE” (fim do silêncio) ou “PRUDONCE” (retoma parcial): o distress terminou.
 piqk6t	Cada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.
 uFtbQi	O routing é uma ajuda à decisão: apoia-se em previsões que falham e não conhece todos os perigos, nem as zonas interditas, traffic separation schemes, parques eólicos, zonas militares ou de pesca. Verifica cada rota numa carta oficial e lê os avisos à navegação (AVURNAV/NAVTEX).
-l49s02	{1} dia em {2} consumiu mais do que se produziu (défice a compensar com o motor ou o cais).
-NguFkk	Cons.
-wNgj_l	Fundos lidos nas tuas cartas (malha ≈ {1} m): fundos < {2} m evitados, canais balizados seguidos perto da partida, das etapas e da chegada (motor se o vento não permitir). Maré não considerada, eclusas e pontes não geridas: verifica o traçado com as boias e a carta oficial.
-hqxrC5	Adicionar um documento

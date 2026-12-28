@@ -994,6 +994,14 @@ oXKsdt	Kriteeri
 TmubkA	ennusteita korotettu {1} %
 VvARYa	⭐ suositeltu
 HB5wOv	⚡ nopein
+fu1HMf	”Mukavuus”-reititys: suurin puuska (solmua, 0 = ei rajaa)
+ErJN45	Vendan tai jiipin aikahukka (minuuttia)
+XEwKnW	Suurin puuska
+S75Cxy	Vendat ja jiipit
+02Gi9y	Tässä ennusteessa ei ole puuskia: puuskarajaa ei voitu käyttää.
+Cw3vxd	Koko matkalla ei voi pysyä alle {1} kn tuulen, {2} kn puuskien ja {3} m aaltojen: rajat ylittyvät paikoin.
+C5MB7h	Nopea: lyhin aika. Mukavuus: välttää tuulta > {1} kn, puuskia > {2} kn ja aaltoja > {3} m. Purjeet: mahdollisimman vähän moottoria.
+DvlqcI	⚠️ ylittää rajasi ({1} kn, puuskat {2} kn, {3} m)
 nm0F41	⚠️ ylittää rajasi ({1} kn / {2} m)
 BkIB-B	… saapuu ennustejakson jälkeen. Laske kyseinen lähtö napauttamalla riviä.
 baBFEc	ennusteiden ulkopuolella
@@ -2546,6 +2554,7 @@ wU04gr	Tähän henkilöön on liitetty {1} henkilöllisyystodistus(ta). Mitä ni
 vPv0OM	Säilytetyt todistukset jäävät Asiakirjat-välilehdelle, edelleen salattuina, ilman liitettyä henkilöä.
 GzEBZC	Henkilötodistukset
 Qp4Guv	Lisää tila
+hqxrC5	Lisää todistus
 1IJb_b	Skannattu tai tuotu henkilöllisyystodistus tallennetaan aina salattuna. Se näkyy myös Asiakirjat-välilehdellä (luokka Miehistö), ilman kaksoiskappaletta.
 SfHcI0	Tallenna ensin henkilö lisätäksesi hänen henkilötodistuksensa.
 PMZXG5	Tällä henkilöllä ei ole henkilötodistusta.
@@ -3812,6 +3821,9 @@ Rjk9s3	― Alin varaus
 yU5oFo	asteikon maks. {1} kWh
 _X7njQ	Mitä tietosi kertovat
 WEQBqb	{1} päivänä {2} päivästä kulutus ylitti tuotannon.
+l49s02	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
+wNgj_l	Syvyydet luettu kartoistasi (ruutu ≈ {1} m): alle {2} m:n syvyydet vältetään, merkittyjä väyliä seurataan lähdön, välipisteiden ja saapumisen lähellä (kone, jos tuuli ei salli). Vuorovettä ei huomioida, sulkuja ja siltoja ei käsitellä: tarkista reitti poijuista ja viralliselta merikartalta.
+NguFkk	Kulutus
 Dl42qq	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
 s07s6o	Selkeä päivä: tuotanto {1} Wh; pilvinen päivä: {2} Wh ({3} % vähemmän).
 EnXO39	Alin varaus: {1} % ({2}).
@@ -7452,7 +7464,3 @@ _ZVmGH	⚠️ Vain päätöksenteon apu. Reititys väistää maan ja alueet, jot
 fEQcQ7	”SEELONCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SEELONCE FEENEE” (hiljaisuuden loppu) tai ”PRUDONCE” (osittainen palaaminen): hätätilanne on ohi.
 piqk6t	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
 uFtbQi	Reititys on päätöksenteon apu: se perustuu ennusteisiin, jotka erehtyvät, eikä tunne kaikkia vaaroja, kieltoalueita, reittijakojärjestelmiä (traffic separation schemes), tuulipuistoja eikä sotilas- tai kalastusalueita. Tarkista jokainen reitti viralliselta kartalta ja lue tiedonannot merenkulkijoille (NAVTEX).
-l49s02	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
-NguFkk	Kulutus
-wNgj_l	Syvyydet luettu kartoistasi (ruutu ≈ {1} m): alle {2} m:n syvyydet vältetään, merkittyjä väyliä seurataan lähdön, välipisteiden ja saapumisen lähellä (kone, jos tuuli ei salli). Vuorovettä ei huomioida, sulkuja ja siltoja ei käsitellä: tarkista reitti poijuista ja viralliselta merikartalta.
-hqxrC5	Lisää todistus

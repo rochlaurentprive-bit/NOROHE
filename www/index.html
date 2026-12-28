@@ -3026,6 +3026,8 @@ h2,h3,h4{font-weight:800!important}
     <label class="rx" style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="rMotorUp" checked style="width:auto"> Moteur quand la voile n’avance pas (face au vent, petit temps)</label>
     <div class="f rx"><label for="rMaxW">Routage « Confort » : vent max (nœuds) / vagues max (m)</label>
     <div class="row nw pair"><input id="rMaxW" type="number" step="1" value="22" class="num"><span class="u">nd</span><input id="rMaxH" type="number" step="0.5" value="2" class="num"><span class="u">m</span></div></div>
+    <div class="f rx"><label for="rMaxG">Routage « Confort » : rafales max (nœuds, 0 = sans limite)</label><input id="rMaxG" type="number" min="0" step="1" value="30" class="num"></div>
+    <div class="f rx"><label for="rVir">Temps perdu par virement ou empannage (minutes)</label><input id="rVir" type="number" min="0" max="15" step="0.5" value="2" class="num"></div>
     <div class="f rx"><label for="rCalc">Routes à calculer</label><select id="rCalc"><option value="all">Les trois : Rapide, Confort, Voilier</option><option value="fast">Rapide seulement</option><option value="comfort">Confort seulement</option><option value="sail">Voilier seulement</option></select></div>
     <label class="tg rx"><span>Courants (inclus avec Open-Meteo ; avec Windy, si ta clé les comprend)</span><input type="checkbox" id="rCur" checked></label>
     <label class="tg rx"><span>Éviter la terre et les hauts-fonds</span><input type="checkbox" id="rtAvoid" checked></label>
@@ -3611,7 +3613,7 @@ h2,h3,h4{font-weight:800!important}
 <button id="navShow" class="navfab" aria-label="Déployer le menu" hidden>☰ ›</button>
 
 <!-- @@I18N-BLOCS-DEBUT : langues ajoutées, blocs inertes générés par tools/i18n/i18n.js (ne pas modifier à la main) -->
-<script type="text/plain" id="i18n-da" data-n="7203">
+<script type="text/plain" id="i18n-da" data-n="7211">
 pp5e2XInstrumentbræt
 pEiZSxJævn visning
 cnGXklSparsom · instrumenter 1 gang i sekundet
@@ -4591,6 +4593,14 @@ oXKsdtKriterium
 TmubkAprognoser forhøjet med {1} %
 VvARYa⭐ anbefalet
 HB5wOv⚡ hurtigste
+fu1HMf“Komfort”-routing: maks. vindstød (knob, 0 = ingen grænse)
+ErJN45Tidstab pr. stagvending eller bomning (minutter)
+XEwKnWMaks. vindstød
+S75CxyStagvendinger og bomninger
+02Gi9yDenne prognose indeholder ingen vindstød: grænsen for vindstød kunne ikke anvendes.
+Cw3vxdDet er ikke muligt at holde sig under {1} kn vind, {2} kn vindstød og {3} m bølger på hele turen: grænserne overskrides nogle steder.
+C5MB7hHurtig: korteste tid. Komfort: undgår vind > {1} kn, vindstød > {2} kn og bølger > {3} m. Sejl: mindst mulig motor.
+DvlqcI⚠️ over dine grænser ({1} kn, vindstød {2} kn, {3} m)
 nm0F41⚠️ overskrider dine grænser ({1} kn / {2} m)
 BkIB-B… ankommer efter prognosens rækkevidde. Tryk på en linje for at beregne den afgang.
 baBFEcud over prognosen
@@ -10870,7 +10880,7 @@ mnPDg-C07
 8f98jrMenuen “Mere” › Manøvrer (klassisk udseende: øverst i Indstillinger): beskriv situationen med nogle få spørgsmål eller ved at tegne den, og vælg derefter en manøvre. Hver er animeret, med sine trin, opmærksomhedspunkter og “Og hvis det går galt?”.
 vwe7BIDet er en hjælp til beslutningen, ikke anvisninger: hver båd reagerer på sin måde. Tegningerne er lavet i hånden, og hver manøvre viser sin gennemlæsningsstatus. Alt bliver på enheden og i sikkerhedskopien.
 </script>
-<script type="text/plain" id="i18n-sv" data-n="7239">
+<script type="text/plain" id="i18n-sv" data-n="7247">
 pp5e2XInstrumentpanel
 pEiZSxSkärmens följsamhet
 cnGXklSnål · mätare 1 gång i sekunden
@@ -11854,6 +11864,14 @@ oXKsdtKriterium
 TmubkAprognoserna höjda med {1} %
 VvARYa⭐ rekommenderas
 HB5wOv⚡ snabbast
+fu1HMfRuttberäkning ”Komfort”: max byvind (knop, 0 = ingen gräns)
+ErJN45Tidsförlust per slag eller gipp (minuter)
+XEwKnWMax byvind
+S75CxySlag och gippar
+02Gi9yDen här prognosen innehåller inga byar: gränsen för byvind kunde inte tillämpas.
+Cw3vxdDet går inte att hålla sig under {1} kn vind, {2} kn i byarna och {3} m vågor hela resan: gränserna överskrids på vissa ställen.
+C5MB7hSnabb: kortast tid. Komfort: undviker vind > {1} kn, byar > {2} kn och vågor > {3} m. Segling: så lite motor som möjligt.
+DvlqcI⚠️ över dina gränser ({1} kn, byar {2} kn, {3} m)
 nm0F41⚠️ över dina gränser ({1} kn / {2} m)
 BkIB-B… ankommer efter prognosernas räckvidd. Tryck på en rad för att beräkna den avgången.
 baBFEcbortom prognosen
@@ -18165,7 +18183,7 @@ mnPDg-C07
 8f98jrMenyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BIDet är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
 </script>
-<script type="text/plain" id="i18n-nb" data-n="7289">
+<script type="text/plain" id="i18n-nb" data-n="7297">
 e_u7vMDirekte
 pp5e2XInstrumentpanel
 pEiZSxFlyt i visningen
@@ -19158,6 +19176,14 @@ oXKsdtKriterium
 TmubkAvarslene økt med {1} %
 VvARYa⭐ anbefalt
 HB5wOv⚡ raskest
+fu1HMf«Komfort»-ruting: maks. vindkast (knop, 0 = ingen grense)
+ErJN45Tidstap per slag eller jibb (minutter)
+XEwKnWMaks. vindkast
+S75CxySlag og jibber
+02Gi9yDette varselet har ingen vindkast: grensen for vindkast kunne ikke brukes.
+Cw3vxdDet er ikke mulig å holde seg under {1} kn vind, {2} kn vindkast og {3} m bølger på hele turen: grensene overskrides enkelte steder.
+C5MB7hRask: korteste tid. Komfort: unngår vind > {1} kn, vindkast > {2} kn og bølger > {3} m. Seil: minst mulig motor.
+DvlqcI⚠️ over grensene dine ({1} kn, vindkast {2} kn, {3} m)
 nm0F41⚠️ over grensene dine ({1} kn / {2} m)
 BkIB-B… ankommer etter varselets horisont. Trykk på en linje for å beregne denne avgangen.
 baBFEcutenfor varselet
@@ -25511,7 +25537,7 @@ mnPDg-C07
 8f98jrMenyen “Mer” › Manøvrer (klassisk utseende: øverst i Innstillinger): beskriv situasjonen med noen spørsmål eller ved å tegne scenen, og velg så en manøver. Hver av dem er animert, med trinn, ting å passe på og “Og hvis det går galt?”.
 vwe7BIDette er beslutningsstøtte, ikke ordrer: hver båt reagerer på sin måte. Skissene er tegnet for hånd, og hver manøver viser status for gjennomlesingen. Alt blir på enheten og i sikkerhetskopien.
 </script>
-<script type="text/plain" id="i18n-fi" data-n="7315">
+<script type="text/plain" id="i18n-fi" data-n="7323">
 e_u7vMSuora
 pp5e2XKojelauta
 pEiZSxNäytön sujuvuus
@@ -26514,6 +26540,14 @@ oXKsdtKriteeri
 TmubkAennusteita korotettu {1} %
 VvARYa⭐ suositeltu
 HB5wOv⚡ nopein
+fu1HMf”Mukavuus”-reititys: suurin puuska (solmua, 0 = ei rajaa)
+ErJN45Vendan tai jiipin aikahukka (minuuttia)
+XEwKnWSuurin puuska
+S75CxyVendat ja jiipit
+02Gi9yTässä ennusteessa ei ole puuskia: puuskarajaa ei voitu käyttää.
+Cw3vxdKoko matkalla ei voi pysyä alle {1} kn tuulen, {2} kn puuskien ja {3} m aaltojen: rajat ylittyvät paikoin.
+C5MB7hNopea: lyhin aika. Mukavuus: välttää tuulta > {1} kn, puuskia > {2} kn ja aaltoja > {3} m. Purjeet: mahdollisimman vähän moottoria.
+DvlqcI⚠️ ylittää rajasi ({1} kn, puuskat {2} kn, {3} m)
 nm0F41⚠️ ylittää rajasi ({1} kn / {2} m)
 BkIB-B… saapuu ennustejakson jälkeen. Laske kyseinen lähtö napauttamalla riviä.
 baBFEcennusteiden ulkopuolella
@@ -32882,7 +32916,7 @@ mnPDg-C07
 8f98jr”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BINe ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
 </script>
-<script type="text/plain" id="i18n-it" data-n="7306">
+<script type="text/plain" id="i18n-it" data-n="7314">
 pp5e2XPlancia
 pEiZSxFluidità dello schermo
 cnGXklRisparmio · quadranti 1 volta al secondo
@@ -33881,6 +33915,14 @@ oXKsdtCriterio
 TmubkAprevisioni aumentate del {1} %
 VvARYa⭐ consigliato
 HB5wOv⚡ il più rapido
+fu1HMfRouting “Comfort”: raffiche max (nodi, 0 = nessun limite)
+ErJN45Tempo perso per virata o strambata (minuti)
+XEwKnWRaffiche max
+S75CxyVirate e strambate
+02Gi9yQueste previsioni non contengono le raffiche: il limite di raffica non è stato applicato.
+Cw3vxdImpossibile restare sotto {1} kn di vento, {2} kn di raffica e {3} m di onda per tutto il viaggio: limiti superati in alcuni punti.
+C5MB7hRapida: la più breve in tempo. Comfort: evita vento > {1} kn, raffiche > {2} kn e onde > {3} m. Vela: motore al minimo.
+DvlqcI⚠️ supera i tuoi limiti ({1} kn, raffiche {2} kn, {3} m)
 nm0F41⚠️ supera i tuoi limiti ({1} kn / {2} m)
 BkIB-B… arriva oltre l’orizzonte delle previsioni. Tocca una riga per calcolare quella partenza.
 baBFEcoltre le previsioni
@@ -40244,7 +40286,7 @@ mnPDg-C07
 8f98jrMenu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BISono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
 </script>
-<script type="text/plain" id="i18n-el" data-n="7295">
+<script type="text/plain" id="i18n-el" data-n="7303">
 e_u7vMΖωντανά
 pp5e2XΠίνακας ελέγχου
 pEiZSxΟμαλότητα απεικόνισης
@@ -41244,6 +41286,14 @@ oXKsdtΚριτήριο
 TmubkAπρογνώσεις αυξημένες κατά {1} %
 VvARYa⭐ προτείνεται
 HB5wOv⚡ η πιο γρήγορη
+fu1HMfΔιαδρομή «Άνεση»: μέγιστες ριπές (κόμβοι, 0 = χωρίς όριο)
+ErJN45Χαμένος χρόνος ανά αναστροφή ή υποστροφή (λεπτά)
+XEwKnWΜέγ. ριπές
+S75CxyΑναστροφές και υποστροφές
+02Gi9yΑυτή η πρόγνωση δεν περιέχει ριπές: το όριο ριπών δεν μπόρεσε να εφαρμοστεί.
+Cw3vxdΑδύνατο να μείνεις κάτω από {1} kn άνεμο, {2} kn ριπές και {3} m κύμα σε όλο το ταξίδι: τα όρια ξεπερνιούνται κατά τόπους.
+C5MB7hΓρήγορη: ο συντομότερος χρόνος. Άνεση: αποφεύγει άνεμο > {1} kn, ριπές > {2} kn και κύματα > {3} m. Πανιά: ελάχιστη μηχανή.
+DvlqcI⚠️ ξεπερνά τα όριά σου ({1} kn, ριπές {2} kn, {3} m)
 nm0F41⚠️ ξεπερνά τα όριά σου ({1} kn / {2} m)
 BkIB-B… φτάνει πέρα από τον ορίζοντα πρόγνωσης. Άγγιξε μια γραμμή για να υπολογίσεις αυτή την αναχώρηση.
 baBFEcπέρα από την πρόγνωση
@@ -47596,7 +47646,7 @@ mnPDg-C07
 8f98jrΜενού “Άλλα” › Μανούβρες (κλασική εμφάνιση: στην αρχή των Ρυθμίσεων): περίγραψε την περίσταση με μερικές ερωτήσεις ή σχεδιάζοντας τη σκηνή, και μετά διάλεξε μια μανούβρα. Κάθε μία είναι κινούμενη, με τα βήματά της, τα σημεία προσοχής και το “Κι αν αποτύχει;”.
 vwe7BIΕίναι βοηθήματα απόφασης, όχι οδηγίες: κάθε σκάφος αντιδρά με τον τρόπο του. Τα σχήματα είναι σχεδιασμένα με το χέρι και κάθε μανούβρα δείχνει την κατάσταση ελέγχου της. Όλα μένουν στη συσκευή και στο αντίγραφο ασφαλείας.
 </script>
-<script type="text/plain" id="i18n-pt" data-n="7282">
+<script type="text/plain" id="i18n-pt" data-n="7290">
 e_u7vMDireto
 pp5e2XPainel
 pEiZSxFluidez do ecrã
@@ -48593,6 +48643,14 @@ oXKsdtCritério
 TmubkAprevisões agravadas em {1} %
 VvARYa⭐ aconselhado
 HB5wOv⚡ o mais rápido
+fu1HMfRota “Conforto”: rajadas máx. (nós, 0 = sem limite)
+ErJN45Tempo perdido ao virar por davante ou ao cambar (minutos)
+XEwKnWRajadas máx.
+S75CxyMudanças de amura
+02Gi9yEsta previsão não inclui rajadas: o limite de rajadas não pôde ser aplicado.
+Cw3vxdImpossível ficar abaixo de {1} kn de vento, {2} kn de rajadas e {3} m de ondas em toda a viagem: limites ultrapassados em alguns pontos.
+C5MB7hRápida: a mais curta em tempo. Conforto: evita vento > {1} kn, rajadas > {2} kn e ondas > {3} m. Vela: motor no mínimo.
+DvlqcI⚠️ ultrapassa os teus limites ({1} kn, rajadas {2} kn, {3} m)
 nm0F41⚠️ ultrapassa os teus limites ({1} kn / {2} m)
 BkIB-B… chega depois do horizonte das previsões. Toca numa linha para calcular essa partida.
 baBFEcalém das previsões
@@ -56005,6 +56063,14 @@ Critère|Criterium|Criterion|Kriterium|Criterio
 prévisions majorées de {1} %|voorspellingen met {1} % verhoogd|forecasts increased by {1} %|Vorhersagen um {1} % erhöht|previsiones aumentadas un {1} %
 ⭐ conseillé|⭐ aanbevolen|⭐ recommended|⭐ empfohlen|⭐ recomendada
 ⚡ le plus rapide|⚡ snelste|⚡ fastest|⚡ schnellste|⚡ la más rápida
+Routage « Confort » : rafales max (nœuds, 0 = sans limite)|«Comfort»-routering: max. vlagen (knopen, 0 = geen limiet)|«Comfort» routing: max gusts (knots, 0 = no limit)|«Komfort»-Routing: max. Böen (Knoten, 0 = keine Grenze)|Ruta «Confort»: rachas máx. (nudos, 0 = sin límite)
+Temps perdu par virement ou empannage (minutes)|Tijdverlies per overstag of gijp (minuten)|Time lost per tack or gybe (minutes)|Zeitverlust je Wende oder Halse (Minuten)|Tiempo perdido por virada o trasluchada (minutos)
+Rafales max|Max. vlagen|Max gusts|Max. Böen|Rachas máx.
+Changements d’amure|Overstag / gijpen|Tacks and gybes|Wenden / Halsen|Viradas y trasluchadas
+Ces prévisions ne donnent pas les rafales : la limite de rafales n’a pas pu être appliquée.|Deze voorspelling bevat geen windvlagen: de vlagenlimiet kon niet worden toegepast.|This forecast has no gusts: the gust limit could not be applied.|Diese Vorhersage enthält keine Böen: Die Böengrenze konnte nicht angewendet werden.|Esta previsión no incluye rachas: no se pudo aplicar el límite de rachas.
+Impossible de rester sous {1} nds de vent, {2} nds de rafales et {3} m de vagues sur tout le trajet : limites dépassées par endroits.|Onmogelijk om het hele traject onder {1} kn wind, {2} kn vlagen en {3} m golven te blijven: grenzen plaatselijk overschreden.|Cannot stay under {1} kn of wind, {2} kn gusts and {3} m waves on the whole trip: limits exceeded in places.|Auf dem gesamten Törn nicht unter {1} kn Wind, {2} kn Böen und {3} m Wellen zu bleiben: Grenzen stellenweise überschritten.|Imposible mantenerse por debajo de {1} nd de viento, {2} nd de rachas y {3} m de olas en todo el trayecto: límites superados en algunos puntos.
+Rapide : le plus court en temps. Confort : évite vent > {1} nds, rafales > {2} nds et vagues > {3} m. Voilier : moteur au minimum.|Snel: kortste tijd. Comfort: mijdt wind > {1} kn, vlagen > {2} kn en golven > {3} m. Zeilen: motor tot een minimum.|Fast: shortest time. Comfort: avoids wind > {1} kn, gusts > {2} kn and waves > {3} m. Sailing: engine kept to a minimum.|Schnell: kürzeste Zeit. Komfort: meidet Wind > {1} kn, Böen > {2} kn und Wellen > {3} m. Segeln: Motor auf ein Minimum.|Rápida: la más corta en tiempo. Confort: evita viento > {1} nd, rachas > {2} nd y olas > {3} m. Vela: motor al mínimo.
+⚠️ dépasse tes limites ({1} nds, rafales {2} nds, {3} m)|⚠️ boven je grenzen ({1} kn, vlagen {2} kn, {3} m)|⚠️ exceeds your limits ({1} kn, gusts {2} kn, {3} m)|⚠️ über deinen Grenzen ({1} kn, Böen {2} kn, {3} m)|⚠️ supera tus límites ({1} nd, rachas {2} nd, {3} m)
 ⚠️ dépasse tes limites ({1} nds / {2} m)|⚠️ boven je grenzen ({1} kn / {2} m)|⚠️ exceeds your limits ({1} kn / {2} m)|⚠️ über deinen Grenzen ({1} kn / {2} m)|⚠️ supera tus límites ({1} nd / {2} m)
 … arrive après l'horizon des prévisions. Touche une ligne pour calculer ce départ.|… komt aan na de voorspellingshorizon. Tik op een regel om dit vertrek te berekenen.|… arrives beyond the forecast horizon. Tap a row to compute that departure.|… Ankunft hinter dem Vorhersagehorizont. Zeile antippen, um diese Abfahrt zu berechnen.|… llega después del horizonte de previsión. Toca una fila para calcular esa salida.
 au-delà des prévisions|buiten de voorspellingen|beyond the forecast|jenseits der Vorhersage|fuera de la previsión
@@ -69769,12 +69835,13 @@ function rtSections(M,E,cells,A,B,W){
 }
 /* suit une suite de points : vitesse à la voile ou au moteur selon le vent à cet endroit */
 function rtSuivre(P,t0,V,smp,o){
-  const path=[{lat:P[0].lat,lon:P[0].lon,t:t0,p:null}];let t=t0;
+  const path=[{lat:P[0].lat,lon:P[0].lon,t:t0,p:null}];let t=t0,am=rtAmure(o.avant);
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=hav(a,b),n=Math.max(1,Math.ceil(d/1.5));
     for(let k=1;k<=n;k++){const q={lat:a.lat+(b.lat-a.lat)*k/n,lon:a.lon+(b.lon-a.lon)*k/n},s=smp(q.lat,q.lon,t),hdg=bearing(a,b),v=boat(V,hdg,s,{motorBelow:o.motorBelow||3,motorUp:true});if(v.motor&&o.vu)o.vu.moteur=true;
       let sog=v.stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R),motor=v.motor,stw=v.stw;
       if(sog<0.45*V){stw=0.75*V;motor=true;sog=Math.max(1,stw+(s.cu||0)*Math.sin(hdg*D2R)+(s.cv||0)*Math.cos(hdg*D2R))}
-      t+=d/n/sog*3600000;path.push({...q,t,hdg,wd:s.wdir||0,stw,sog,tws:v.tws,twa:v.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor,chenal:true})}}
+      const am2=motor?0:rtAmure({hdg,wd:s.wdir||0});if(am&&am2===-am)t+=Math.max(0,o.virement||0)*60000;if(am2||motor)am=am2;
+      t+=d/n/sog*3600000;path.push({...q,t,hdg,wd:s.wdir||0,stw,sog,tws:v.tws,twa:v.twa,hs:s.hs||0,gust:s.gust,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor,chenal:true})}}
   return path;
 }
 /* retire les allers-retours inutiles (moins d'un quart du chemin parcouru est gagné) quand le raccourci est libre */
@@ -69795,10 +69862,10 @@ function* routeGuideG(pts,t0,V,smp,o,guide,M2){
     let part=null;
     if(!sec.chenal){const A=sec.pts[0],B=sec.pts[sec.pts.length-1],essais=[[A,B],[A,B]];if(sec.pts.length>2)essais.push(sec.pts);
       for(const e of essais){const morceau=[];let tt=t,ok=true;
-        for(let i=1;i<e.length&&ok;i++){const g=routeLegG(e[i-1],e[i],tt,V,smp,large(hav(e[i-1],e[i])<0.5?{...o,motorBelow:Math.max(3,o.motorBelow||0),motorUp:true}:o,e[i-1],e[i],e!==essais[0]));let r;while(!(r=g.next()).done)yield(fait+r.value*(i/e.length))/total;
+        for(let i=1;i<e.length&&ok;i++){const g=routeLegG(e[i-1],e[i],tt,V,smp,large(hav(e[i-1],e[i])<0.5?{...o,motorBelow:Math.max(3,o.motorBelow||0),motorUp:true}:{...o,avant:morceau[morceau.length-1]||path[path.length-1]},e[i-1],e[i],e!==essais[0]));let r;while(!(r=g.next()).done)yield(fait+r.value*(i/e.length))/total;
           if(!r.value)ok=false;else{relaxed+=r.value.relaxed||0;if(morceau.length)r.value.shift();morceau.push(...r.value);tt=morceau[morceau.length-1].t}}
         if(ok){part=rtSansBoucles(morceau,o.blocked,o.tss);break}}}
-    if(!part){if(!sec.chenal)force++;part=rtSuivre(sec.pts,t,V,smp,o)}
+    if(!part){if(!sec.chenal)force++;part=rtSuivre(sec.pts,t,V,smp,{...o,avant:path[path.length-1]})}
     if(path.length)part.shift();path=path.concat(part);if(part.length)t=part[part.length-1].t;fait++;yield fait/total;
   }
   return Object.assign(rtBilan(path,t,t0,pts),{relaxed,force});
@@ -69984,6 +70051,8 @@ function rtMarkBlocker(Z,free){
     return false;
   };
 }
+/* amure d'un nœud : 1 ou -1 à la voile, 0 au moteur ou au départ */
+const rtAmure=n=>!n||n.motor||n.hdg==null||n.wd==null?0:Math.sign(((n.hdg-n.wd+540)%360)-180);
 const rtDrain=g=>{let r;while(!(r=g.next()).done);return r.value};
 function routeLeg(A,B,t0,V,smp,o){return rtDrain(routeLegG(A,B,t0,V,smp,o))}
 /* comme routeLeg, en rendant après chaque pas de temps la part du chemin déjà couverte (0 à 1) */
@@ -69994,6 +70063,7 @@ function* routeLegG(A,B,t0,V,smp,o){
   const dt=est<10?0.5:est<40?1:est<100?2:3, nHd=est<40?72:36, binW=est<10?2:1.5;
   const brg0=bearing(A,B), maxIt=Math.ceil(400/dt);
   let front=[{lat:A.lat,lon:A.lon,t:t0,p:null}], best=null, relaxed=0;
+  const perte=Math.max(0,o.virement||0)/60,am0=rtAmure(o.avant);   /* heures perdues à chaque changement d'amure ; o.avant : dernier nœud du tronçon précédent */
   /* positions déjà atteintes plus tôt : on n'y revient pas, sinon devant une côte ou un balisage le calcul tourne en rond et rend un tracé en zigzags */
   const cell=Math.max(0.15,Math.min(1,V*dt*0.2)),kLo=Math.cos(A.lat*D2R),seen=new Set(),cle=p=>(Math.floor(p.lat*60/cell)+1e5)*1e6+Math.floor(p.lon*60*kLo/cell)+5e5;
   seen.add(cle(A));
@@ -70002,22 +70072,23 @@ function* routeLegG(A,B,t0,V,smp,o){
   for(let it=0;it<maxIt&&(front.length||attente.length)&&!best;it++){
     const bins=new Map(),fin=t0+(it+1)*dt*3600000;
     let items=front.map(n=>({n,s:smp(n.lat,n.lon,n.t)}));
-    if(o.maxTws||o.maxHs){ // confort : on écarte les positions où vent/mer dépassent les limites (si une alternative existe)
-      const ok=items.filter(x=>(!o.maxTws||(x.s.tws||0)<=o.maxTws)&&(!o.maxHs||(x.s.hs||0)<=o.maxHs));
+    if(o.maxTws||o.maxHs||o.maxGust){ // confort : on écarte les positions où vent/mer dépassent les limites (si une alternative existe)
+      const ok=items.filter(x=>(!o.maxTws||(x.s.tws||0)<=o.maxTws)&&(!o.maxHs||(x.s.hs||0)<=o.maxHs)&&(!o.maxGust||(x.s.gust||0)<=o.maxGust));
       if(ok.length)items=ok;else relaxed++;
     }
     for(const{n,s}of items){
-      if(o.vu&&((s.tws||0)>o.vu.w||(s.hs||0)>o.vu.h))o.vu.limite=true;
-      const dB=hav(n,B),toB=bearing(n,B),pas=(fin-n.t)/3600000;
+      if(o.vu&&((s.tws||0)>o.vu.w||(s.hs||0)>o.vu.h||o.vu.g&&(s.gust||0)>o.vu.g))o.vu.limite=true;
+      const dB=hav(n,B),toB=bearing(n,B),reste0=(fin-n.t)/3600000,am=n.p?rtAmure(n):am0;
       for(let k=0;k<=nHd;k++){
         const hdg=k<nHd?k*360/nHd:toB;
         const b=boat(V,hdg,s,o);if(b.motor&&o.vu)o.vu.moteur=true;
         const vx=b.stw*Math.sin(hdg*D2R)+(s.cu||0), vy=b.stw*Math.cos(hdg*D2R)+(s.cv||0);
         const sog=Math.hypot(vx,vy); if(sog<0.3)continue;
-        const info=()=>({hdg,wd:s.wdir||0,stw:b.stw,sog,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor});
+        const vire=perte&&am&&!b.motor&&rtAmure({hdg,wd:s.wdir||0})===-am?Math.min(perte,reste0*0.9):0,pas=reste0-vire;   /* virement ou empannage : le bateau perd ce temps */
+        const info=()=>({hdg,wd:s.wdir||0,stw:b.stw,sog,tws:b.tws,twa:b.twa,hs:s.hs||0,gust:s.gust,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor});
         if(k===nHd){
           const sp=vx*Math.sin(toB*D2R)+vy*Math.cos(toB*D2R);
-          if(sp>0.3&&dB<=sp*pas&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+dB/sp*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info(),hdg:toB};continue}
+          if(sp>0.3&&dB<=sp*pas&&!(blk&&blk(n,B))&&!(tss&&tss(n,B,hdg))){const t=n.t+(vire+dB/sp)*3600000;if(!best||t<best.t)best={lat:B.lat,lon:B.lon,t,p:n,...info(),hdg:toB};continue}
         }
         const np={lat:n.lat+vy*pas/60,lon:n.lon+vx*pas/(60*Math.cos(n.lat*D2R))};
         /* les essais rapides d'abord : la terre, le balisage et les rails (coûteux) ne sont vérifiés que pour un point qui serait retenu */
@@ -70026,7 +70097,7 @@ function* routeLegG(A,B,t0,V,smp,o){
         const key=Math.round(ang/binW),d=hav(A,np),c=bins.get(key);
         if(c&&d<=c.d)continue;
         if(tss&&tss(n,np,hdg)){
-          if(tss.autour){np.t0=fin;np.i=info();const x=rtTraverse(n,np,hdg,V,smp,o,blk,tss,(c,b,g,s)=>({hdg:c,wd:s.wdir||0,stw:b.stw,sog:g,tws:b.tws,twa:b.twa,hs:s.hs||0,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor}),deja);if(x)attente.push(x)}
+          if(tss.autour){np.t0=fin;np.i=info();const x=rtTraverse(n,np,hdg,V,smp,o,blk,tss,(c,b,g,s)=>({hdg:c,wd:s.wdir||0,stw:b.stw,sog:g,tws:b.tws,twa:b.twa,hs:s.hs||0,gust:s.gust,sh:s.sh||0,cu:s.cu||0,cv:s.cv||0,motor:b.motor}),deja);if(x)attente.push(x)}
           continue}
         if(blk&&blk(n,np))continue;
         np.t=fin;np.p=n;Object.assign(np,info());np.d=d;bins.set(key,np);
@@ -70049,7 +70120,7 @@ function* routeAllG(pts,t0,V,smp,o){
   let path=[],t=t0,relaxed=0,fait=0;
   const L=pts.slice(1).map((p,i)=>hav(pts[i],p)),tout=L.reduce((a,b)=>a+b,0)||1;
   for(let i=0;i<pts.length-1;i++){
-    const g=routeLegG(pts[i],pts[i+1],t,V,smp,o);let r;
+    const g=routeLegG(pts[i],pts[i+1],t,V,smp,{...o,avant:path[path.length-1]});let r;
     while(!(r=g.next()).done)yield(fait+r.value*L[i])/tout;
     const leg=r.value;fait+=L[i];
     if(!leg)return{error:`Destination non atteinte sur le tronçon ${i+1} (conditions défavorables, terre ou fonds trop faibles, ou trop loin) : ajoute des points « Via ».`};
@@ -70060,20 +70131,21 @@ function* routeAllG(pts,t0,V,smp,o){
   return Object.assign(rtBilan(path,t,t0,pts),{relaxed});
 }
 function rtBilan(path,t,t0,pts){
-  let dist=0,motorH=0,maxW=0,maxHs=0,maxSw=0;
+  let dist=0,motorH=0,maxW=0,maxHs=0,maxSw=0,maxG=null,vir=0,am=0;
   for(let i=1;i<path.length;i++){
     const n=path[i];dist+=hav(path[i-1],n);
     if(n.motor)motorH+=(n.t-path[i-1].t)/3600000;
+    const a=rtAmure(n);if(am&&a===-am)vir++;if(a||n.motor)am=a;if(n.gust!=null)maxG=Math.max(maxG||0,n.gust);
     maxW=Math.max(maxW,n.tws||0);maxHs=Math.max(maxHs,n.hs||0);maxSw=Math.max(maxSw,n.sh||0);
   }
   const hours=(t-t0)/3600000;
-  return{path,dist,hours,avg:hours>0?dist/hours:0,motorH,maxW,maxHs,maxSw,direct:hav(pts[0],pts[pts.length-1])};
+  return{path,dist,hours,avg:hours>0?dist/hours:0,motorH,maxW,maxG,vir,maxHs,maxSw,direct:hav(pts[0],pts[pts.length-1])};
 }
 function demoSampler(lat,lon,t){
   const h=t/3600000,ph=h*2*Math.PI/12.42;
   const tws=11+6*Math.sin(h/9+lat*0.7)+3*Math.cos(lon*0.9+h/5);
   const wdir=(250+40*Math.sin(h/14+lon*0.5)+360)%360;
-  return{tws,wdir,hs:Math.max(0.2,0.12*tws-0.3),hd:wdir,sh:0.8+0.4*Math.sin(h/20),sd:(wdir+30)%360,cu:0.8*Math.sin(ph),cv:0.5*Math.cos(ph)};
+  return{tws,wdir,gust:tws*1.3,hs:Math.max(0.2,0.12*tws-0.3),hd:wdir,sh:0.8+0.4*Math.sin(h/20),sd:(wdir+30)%360,cu:0.8*Math.sin(ph),cv:0.5*Math.cos(ph)};
 }
 /*ROUTER-END*/
 
@@ -70701,7 +70773,7 @@ function fillRoute(){
   const f=plan?.form||{};
   $('#rA').value=f.A||'';$('#rB').value=f.B||'';$('#rV').value=f.V||'';
   wxsrcRouteOpts(f);
-  if(f.cur)$('#rCur').checked=true;$('#rMotor').value=f.motor??5;$('#rMotorUp').checked=f.motorUp!==false;$('#rMaxW').value=f.maxW??22;$('#rMaxH').value=f.maxH??2;
+  if(f.cur)$('#rCur').checked=true;$('#rMotor').value=f.motor??5;$('#rMotorUp').checked=f.motorUp!==false;$('#rMaxW').value=f.maxW??22;$('#rMaxH').value=f.maxH??2;$('#rMaxG').value=f.maxG??30;$('#rVir').value=f.vir??2;
   $('#rT').value=toLocalInput(Math.max(NOW()+3600000,f.t0||0)>NOW()&&f.t0>NOW()?f.t0:NOW()+3600000);
   $('#rCruise').value=cfg.cruise;
   if(localStorage.getItem('wp')){try{WP=JSON.parse(localStorage.getItem('wp'))||[];wpToFields()}catch(e){WP=[]}}else wpFromFields();
@@ -70993,7 +71065,7 @@ async function computePlan(force){
   const V=+$('#rCruise').value;if(!(V>0)){st.textContent='Vitesse de croisière invalide.';return}
   cfg.cruise=V;localStorage.setItem('cfg',JSON.stringify(cfg));
   const wxM=$('#rWx').value,wave=$('#rWave').value,cur2=$('#rCur').checked,motor=+$('#rMotor').value||0,motorUp=$('#rMotorUp').checked;
-  const maxW=+$('#rMaxW').value||22,maxH=+$('#rMaxH').value||2;
+  const maxW=+$('#rMaxW').value||22,maxH=+$('#rMaxH').value||2,maxG=Math.max(0,+$('#rMaxG').value||0),virement=Math.max(0,Math.min(15,+$('#rVir').value||0));
   const pts=[A,...vias,B];
   let smp,horizon=Infinity,srcNote='';const common=[];
   $('#rGo').disabled=$('#rUpd').disabled=$('#wpGo').disabled=true;
@@ -71040,7 +71112,7 @@ async function computePlan(force){
     else if(mk)common.push('Balisage OpenStreetMap pris en compte (cardinales, chenaux, dangers isolés) : indicatif, vérifie la carte officielle.');
     const avec=c=>mk?Object.assign((a,b)=>(!!c&&c(a,b))||mk(a,b),{depthAt:c&&c.depthAt}):c,both=avec(blk0),gros=blk0&&blk0.coarse&&(eol?Object.assign((a,b)=>blk0.coarse(a,b)||eol(a,b),{depthAt:blk0.coarse.depthAt}):blk0.coarse);
     if(MK.G&&rtSur('avoidLand')&&!gros)common.push(tr('Côte vérifiée seulement à grande maille : le tracé peut couper une pointe ou un îlot, contrôle-le sur la carte officielle.'));
-    const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,maxTws:maxW,maxHs:maxH,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,blocked:both,tss}}].filter(d=>rtCalcQ()==='all'||d.id===rtCalcQ());
+    const defs=[{...STRATS[0],o:{motorBelow:motor,motorUp,virement,blocked:both,tss}},{...STRATS[1],o:{motorBelow:motor,motorUp,virement,maxTws:maxW,maxHs:maxH,maxGust:maxG,blocked:both,tss}},{...STRATS[2],o:{motorBelow:0,virement,blocked:both,tss}}].filter(d=>rtCalcQ()==='all'||d.id===rtCalcQ());
     routes=[];let ZM=[];try{ZM=await rtMilitaires(pts)}catch(e){}
     /* avancement : un tiers par stratégie ; il ne recule pas quand un calcul est repris avec une règle de moins */
     let pct=0;const essais=[0,0,0];
@@ -71052,13 +71124,13 @@ async function computePlan(force){
     for(const[i,d]of defs.entries()){
       rtPct(pct=Math.max(pct,Math.floor(i/defs.length*100)));
       st.textContent=`Calcul du routage « ${d.name} »…`;await new Promise(r=>setTimeout(r,30));
-      const vu={w:maxW,h:maxH};let res,w=[];
+      const vu={w:maxW,h:maxH,g:maxG};let res,w=[];
       if(ref&&(d.id==='comfort'?!ref.vu.limite:d.id==='sail'&&!ref.vu.moteur)){res={...ref.res};pct=Math.floor((i+1)/defs.length*100)}
       else{res=await calc(i,{...d.o,vu});if(d.id==='fast'&&!res.error)ref={res,vu}}
       if(seul&&FIN&&!res.error&&rtHorsCarte(MF,res.path))MF.touche=true;
       if(touche()||seul&&res.error)break;
       if(res.error&&gros){res=await calc(i,{...d.o,blocked:avec(gros)});if(!res.error)w.push(tr('Aucun tracé ne respecte le détail de la côte : ce tracé peut la couper, ne le suis pas sans le corriger (ajoute des points « Via »).'))}
-      if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
+      if(res.error&&d.id==='sail'){res=await calc(i,{motorBelow:3,virement,blocked:both,tss});w.push('Vent trop faible pour tout faire à la voile : moteur autorisé sous 3 nds.')}
       if(res.error&&mk){res=await calc(i,{...d.o,blocked:blk0});if(!res.error)w.push('Impossible de respecter les chenaux sur ce trajet : règle abandonnée, cardinales et dangers isolés toujours respectés. Contrôle chaque marque avant de suivre la route.')}
       if(res.error&&mkD){res=await calc(i,{...d.o,blocked:nu});if(!res.error)w.push('Impossible de respecter le balisage sur ce trajet : route calculée sans cette règle, contrôle chaque marque avant de la suivre.')}
       if(res.error&&tss){res=await calc(i,{...d.o,blocked:blk0,tss:null});if(!res.error)w.push('Impossible de respecter les rails sur ce trajet : route calculée sans cette règle, ne la suis pas sans la corriger.')}
@@ -71070,10 +71142,11 @@ async function computePlan(force){
       if(FIN&&shoals.length)w.push('Attention : le tracé passe encore sur des fonds trop faibles (en rouge), près d’un point placé en eau peu profonde ou faute de meilleur passage. Ne le suis pas là sans vérifier.');
       if(RS.T&&RS.T.n&&rtTssTouches(RS.T,res.path))w.push('La route traverse ou suit un rail : sous 20 m ou à la voile, tu ne dois pas gêner les navires du rail (règle 10). Veille AIS et VHF, vérifie la carte officielle.');
       if(res.path.some(n=>n.rail))w.push('Chaque rail est traversé d’une traite, cap à angle droit du trafic comme le demande la règle 10. Le courant peut coucher la trace : garde le cap, ne corrige pas la dérive.');
-      if(res.relaxed)w.push(`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
+      if(res.relaxed)w.push(maxG?`Impossible de rester sous ${maxW} nds de vent, ${maxG} nds de rafales et ${maxH} m de vagues sur tout le trajet : limites dépassées par endroits.`:`Impossible de rester sous ${maxW} nds / ${maxH} m sur tout le trajet : limites dépassées par endroits.`);
+      if(d.id==='comfort'&&maxG&&res.maxG==null)w.push('Ces prévisions ne donnent pas les rafales : la limite de rafales n’a pas pu être appliquée.');
       if(res.path[res.path.length-1].t>horizon)w.push("Une partie du trajet dépasse l'horizon des prévisions : dernières valeurs prolongées.");
       routes.push({id:d.id,name:d.name,color:d.color,warns:w,shoals,thr:MK.thr,mil:rtMilListe(res.path,ZM),vhf:vhfRoute(res.path,vhfPret()),
-        stats:{dist:res.dist,hours:res.hours,avg:res.avg,motorH:res.motorH,maxW:res.maxW,maxHs:res.maxHs,maxSw:res.maxSw,direct:res.direct,cruise:V,end:res.path[res.path.length-1].t},
+        stats:{dist:res.dist,hours:res.hours,avg:res.avg,motorH:res.motorH,maxW:res.maxW,maxG:res.maxG,vir:res.vir,maxHs:res.maxHs,maxSw:res.maxSw,direct:res.direct,cruise:V,end:res.path[res.path.length-1].t},
         route:res.path.map(n=>({la:+n.lat.toFixed(4),lo:+n.lon.toFixed(4),t:n.t,h:Math.round(n.hdg||0),w:n.stw||0,g:n.sog||0,ws:n.tws||0,wa:n.twa||0,hs:n.hs||0,sh:n.sh||0,cu:n.cu||0,cv:n.cv||0,m:n.motor?1:0,wd:Math.round(n.wd||0)}))});
     }
     if(!seul||!touche()&&routes.length===defs.length)break}
@@ -71081,7 +71154,7 @@ async function computePlan(force){
     if(srcNote)common.unshift(srcNote);
     common.unshift(USER_POLAR&&POLAR_ON?`Polaire « ${USER_POLAR.name} » à ${Math.round(POLAR_PERF*100)} %.`:USER_POLAR?'Polaire importée désactivée (Réglages) : polaire générique utilisée.':'Polaire générique (importe celle de ton bateau pour un routage plus fiable).');
     common.push(depthNote||(MK.on?'Le routage ignore ici la terre et les hauts-fonds : vérifie le tracé sur la carte officielle.':'Évitement désactivé : le routage ignore la terre et les hauts-fonds, vérifie le tracé sur la carte officielle.'));
-    plan={at:NOW(),form:{A:$('#rA').value,B:$('#rB').value,V:$('#rV').value,wx:wxM,wave,cur:cur2,motor,motorUp,maxW,maxH,t0},src:srcNote,warns:common,routes,sel:Math.max(0,routes.findIndex(r=>r.route))};
+    plan={at:NOW(),form:{A:$('#rA').value,B:$('#rB').value,V:$('#rV').value,wx:wxM,wave,cur:cur2,motor,motorUp,maxW,maxH,maxG,vir:virement,t0},src:srcNote,warns:common,routes,sel:Math.max(0,routes.findIndex(r=>r.route))};
     localStorage.setItem('plan',JSON.stringify(plan));
     st.textContent=plan.routes.length>1?'3 routages calculés.':'Routage calculé.';try{rtAfterPlan()}catch(e){}renderPlan();drawPlanOnWindy();FX.key='';updFxLbl();if(RW.open){if(RW.mode!=='here')RW.mode='route';rwBuild()}
   }catch(e){st.textContent='Erreur météo : '+e.message;rtEchec('Erreur météo : '+e.message)}
@@ -71105,8 +71178,10 @@ function renderPlan(){
    <tr><td>Durée</td>${R.map(r=>f(r,r=>`<td>${fmtDur(r.stats.hours*3600)}</td>`)).join('')}</tr>
    <tr><td>Distance</td>${R.map(r=>f(r,r=>`<td>${num(r.stats.dist)} NM</td>`)).join('')}</tr>
    <tr><td>Vent max</td>${R.map(r=>f(r,r=>`<td>${num(r.stats.maxW,0)} nds</td>`)).join('')}</tr>
+   ${R.some(r=>r.stats&&r.stats.maxG!=null)?`<tr><td>Rafales max</td>${R.map(r=>f(r,r=>`<td>${r.stats.maxG==null?'–':num(r.stats.maxG,0)+' nds'}</td>`)).join('')}</tr>`:''}
    <tr><td>Vagues max</td>${R.map(r=>f(r,r=>`<td>${num(r.stats.maxHs)} m</td>`)).join('')}</tr>
    <tr><td>Houle max</td>${R.map(r=>f(r,r=>`<td>${num(r.stats.maxSw)} m</td>`)).join('')}</tr>
+   ${R.some(r=>r.stats&&r.stats.vir!=null)?`<tr><td>Changements d’amure</td>${R.map(r=>f(r,r=>`<td>${r.stats.vir??'–'}</td>`)).join('')}</tr>`:''}
    <tr><td>Moteur</td>${R.map(r=>f(r,r=>`<td>${fmtDur(r.stats.motorH*3600)}</td>`)).join('')}</tr></table></div>`;
   const errs=R.filter(r=>r.error).map(r=>`${tr(r.name)} : ${tr(r.error)}`);
   if(!cr.route){$('#rRes').innerHTML=`<div class="card"><b>Routages</b>${cmp}<div class="mut">${errs.map(e=>'⚠️ '+esc(e)).join('<br>')}</div></div>`;return}
@@ -71116,7 +71191,7 @@ function renderPlan(){
   const warns=[...(plan.warns||[]),...(cr.warns||[]),...errs];
   $('#rRes').innerHTML=`
   <div class="card"><b>Routages prévus</b> <span class="mut">· ${TF('calculés à {1}',fmtT(plan.at))} · ${esc(((m=>m?m.lbl.replace(/ \(.*$/,''):plan.form.wx)(WXSRC.MODELS.find(m=>m.id===plan.form.wx))))}${plan.form.wave!=='none'?' + '+esc(plan.form.wave==='om'?'Open-Meteo Marine':plan.form.wave):''}</span>
-   <div class="mut" style="margin:6px 0">${plan.routes.length<2?'':esc(TF('Rapide : le plus court en temps. Confort : évite vent > {1} nds et vagues > {2} m. Voilier : moteur au minimum.',plan.form.maxW??22,plan.form.maxH??2))}</div>
+   <div class="mut" style="margin:6px 0">${plan.routes.length<2?'':esc(plan.form.maxG?TF('Rapide : le plus court en temps. Confort : évite vent > {1} nds, rafales > {2} nds et vagues > {3} m. Voilier : moteur au minimum.',plan.form.maxW??22,plan.form.maxG,plan.form.maxH??2):TF('Rapide : le plus court en temps. Confort : évite vent > {1} nds et vagues > {2} m. Voilier : moteur au minimum.',plan.form.maxW??22,plan.form.maxH??2))}</div>
    ${cmp}
    <button class="b noprint" id="rMapTop" style="width:100%;min-height:48px;margin:6px 0">Voir sur la carte</button>
    ${warns.map(w=>`<div class="mut" style="margin-top:4px">⚠️ ${esc(tr(w))}</div>`).join('')}
@@ -78979,7 +79054,7 @@ async function computeWindow(){
   if(vias.includes(null)){st.textContent='Un point « Via » est invalide.';return}
   const tStart=new Date($('#rT').value).getTime();if(isNaN(tStart)){st.textContent='Date de départ invalide.';return}
   const V=+$('#rCruise').value;if(!(V>0)){st.textContent='Vitesse de croisière invalide.';return}
-  const wxM=$('#rWx').value,wave=$('#rWave').value,cur2=$('#rCur').checked,motor=+$('#rMotor').value||0,maxW=+$('#rMaxW').value||22,maxH=+$('#rMaxH').value||2;
+  const wxM=$('#rWx').value,wave=$('#rWave').value,cur2=$('#rCur').checked,motor=+$('#rMotor').value||0,maxW=+$('#rMaxW').value||22,maxH=+$('#rMaxH').value||2,maxG=Math.max(0,+$('#rMaxG').value||0),virement=Math.max(0,Math.min(15,+$('#rVir').value||0));
   const range=+$('#wRange').value,step=+$('#wStep').value,marge=+$('#wMargin').value/100,goal=$('#wGoal').value;
   const pts=[A,...vias,B];$('#wGo').disabled=$('#rGo').disabled=$('#rUpd').disabled=true;$('#wRes').innerHTML='';rtBusy(true);{const b=$('#rtBusy b');if(b)b.textContent=tr('Comparaison des départs en cours')}
   try{
@@ -78991,7 +79066,7 @@ async function computeWindow(){
       if(!L||NOW()-L.at>3600000){L=await loadAll(bb,wxM,wave,cur2,m=>{st.textContent=m});L.at=NOW();gridCache[key]=L}
       smp=makeSampler(L);horizon=L.horizon;notes.push(...L.warns);
     }
-    const base=smp;if(marge>0)smp=(la,lo,t)=>{const o=base(la,lo,t);if(o&&o.tws!=null)o.tws*=1+marge;if(o&&o.hs!=null)o.hs*=1+marge;return o};
+    const base=smp;if(marge>0)smp=(la,lo,t)=>{const o=base(la,lo,t);if(o&&o.tws!=null)o.tws*=1+marge;if(o&&o.gust!=null)o.gust*=1+marge;if(o&&o.hs!=null)o.hs*=1+marge;return o};
     /* même terrain et mêmes règles que « Calculer » : fonds et chenaux des cartes installées d'abord, services en ligne si elles ne suffisent pas. Terrain et chenaux ne dépendent pas de l'heure : lus une seule fois pour tous les départs. */
     const dire=m=>{st.textContent=m;const e=$('#rtBusyTx');if(e)e.textContent=tr(m)},bases=notes.length,n=Math.floor(range/step)+1;let rows=[];
     const joint=(c,f)=>f?Object.assign((a,b)=>(!!c&&c(a,b))||f(a,b),{depthAt:c&&c.depthAt}):c;
@@ -79017,13 +79092,13 @@ async function computeWindow(){
         const t0=tStart+i*step*3600000;
         dire(TF('Départ {1}/{2}…',i+1,n));rtPct(pct=Math.max(pct,Math.floor(i/n*100)));await new Promise(r=>setTimeout(r,20));
         if(t0>horizon){rows.push({t0,out:true});continue}
-        const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,maxTws:maxW,maxHs:maxH,blocked:tout,tss};let res=await calc(i,t0,od),moins=false;
+        const od={motorBelow:motor,motorUp:$('#rMotorUp').checked,virement,maxTws:maxW,maxHs:maxH,maxGust:maxG,blocked:tout,tss};let res=await calc(i,t0,od),moins=false;
         if(seul&&(res.error||FIN&&rtHorsCarte(MF,res.path)||MF&&MF.touche)){reprise=true;break}
         for(const[b,s2]of[[surs,tss],[nu,tss],[surs,null]]){if(!res.error)break;if(b===tout&&s2===tss)continue;res=await calc(i,t0,{...od,blocked:b,tss:s2});moins=!res.error}
         if(res.error){rows.push({t0,err:res.error});continue}
-        const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH);
+        const end=res.path[res.path.length-1].t,night=nightHours(res.path),c=Math.max(res.maxW/maxW,res.maxHs/maxH,maxG&&res.maxG?res.maxG/maxG:0);
         const fond=(FIN?rtCheckRoute(FIN.G,res.path,MK.thr):MK.G?rtCheckRoute(MK.G,res.path,MK.thr):[]).length>0;
-        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond,zones:FIN&&FIN.ZG?rtZonesVues(FIN.G,FIN.ZG,res.path):0});
+        rows.push({t0,end,hours:res.hours,maxW:res.maxW,maxG:res.maxG,maxHs:res.maxHs,motorH:res.motorH,night,relaxed:!!res.relaxed,beyond:end>horizon,c,moins:moins||!!res.force,fond,zones:FIN&&FIN.ZG?rtZonesVues(FIN.G,FIN.ZG,res.path):0});
       }
       if(!reprise)break;
     }
@@ -79035,7 +79110,8 @@ async function computeWindow(){
     const sains=ok.some(r=>!r.moins)?ok.filter(r=>!r.moins):ok,pool=sains.some(r=>!r.relaxed)?sains.filter(r=>!r.relaxed):sains;
     const score=r=>goal==='fast'?r.hours:goal==='comfort'?r.c*100+r.hours*0.01:goal==='night'?r.night*100+r.hours:r.hours*(1+0.8*Math.max(0,r.c-0.6))+0.25*r.night;
     const best=pool.reduce((a,b)=>score(b)<score(a)?b:a),fast=pool.reduce((a,b)=>b.hours<a.hours?b:a);
-    WIN={rows,best,fast,goal,maxW,maxH,marge,at:NOW()};
+    if(maxG&&ok.every(r=>r.maxG==null))notes.push('Ces prévisions ne donnent pas les rafales : la limite de rafales n’a pas pu être appliquée.');
+    WIN={rows,best,fast,goal,maxW,maxH,maxG,marge,at:NOW()};
     st.textContent=TF(ok.length>1?'{1} départs comparés.':'{1} départ comparé.',ok.length);
     renderWindow(notes);
   }catch(e){st.textContent='Erreur : '+e.message}
@@ -79050,13 +79126,13 @@ function renderWindow(notes){
   const tag=r=>[r===W.best?'⭐':'',r===W.fast&&r!==W.best?'⚡':''].join('');
   $('#wRes').innerHTML=`
   <div class="card" style="border:1.5px solid var(--acc);margin-top:10px"><b>⭐ ${esc(TF('Départ conseillé : {1}',f(b.t0)))}</b>
-   <div style="margin-top:4px">${tr('Arrivée')} ${f(b.end)} · ${fmtDur(b.hours*3600)} · ${tr('vent max')} ${num(b.maxW,0)} ${tr('nds')} · ${tr('vagues max')} ${num(b.maxHs)} m${b.night>0.2?' · '+TF('{1} de nuit',fmtDur(b.night*3600)):''}</div>
+   <div style="margin-top:4px">${tr('Arrivée')} ${f(b.end)} · ${fmtDur(b.hours*3600)} · ${tr('vent max')} ${num(b.maxW,0)} ${tr('nds')}${b.maxG!=null?' · '+tr('rafale max')+' '+num(b.maxG,0)+' '+tr('nds'):''} · ${tr('vagues max')} ${num(b.maxHs)} m${b.night>0.2?' · '+TF('{1} de nuit',fmtDur(b.night*3600)):''}</div>
    <div class="mut" style="margin-top:4px">${tr('Critère')}${I18N.lang==='fr'?' : ':': '}${tr(why)}${W.marge>0?' · '+TF('prévisions majorées de {1} %',Math.round(W.marge*100)):''}</div>
    <button class="b" id="wUse" style="margin-top:8px;width:100%">Calculer le routage avec ce départ</button></div>
   <div class="scroll" style="margin-top:10px"><table class="wt"><tr><th>Départ</th><th>Durée</th><th>Vent</th><th>Vagues</th><th>Nuit</th><th></th></tr>
    ${W.rows.map((r,i)=>r.hours==null?`<tr class="mut"><td>${f(r.t0)}</td><td colspan="5">${r.out?'au-delà des prévisions':'non atteignable'}</td></tr>`
      :`<tr data-wi="${i}" class="${r===W.best?'wb':''}"><td>${f(r.t0)}</td><td><div class="wbar"><u style="width:${(30+70*(1-(r.hours-hmin)/Math.max(0.01,hmax-hmin))).toFixed(0)}%;background:${r.relaxed?'var(--bad)':r.c>0.8?'var(--acc)':'var(--ok)'}"></u></div>${fmtDur(r.hours*3600)}</td><td>${num(r.maxW,0)}</td><td>${num(r.maxHs)}</td><td>${r.night>0.2?fmtDur(r.night*3600):'–'}</td><td>${tag(r)}${r.relaxed?'⚠️':''}${r.moins?'🔶':''}${r.beyond?'…':''}</td></tr>`).join('')}</table></div>
-  <div class="mut" style="margin-top:6px">${[tr('⭐ conseillé'),tr('⚡ le plus rapide'),TF('⚠️ dépasse tes limites ({1} nds / {2} m)',W.maxW,W.maxH),tr("… arrive après l'horizon des prévisions. Touche une ligne pour calculer ce départ.")].map(esc).join(' · ')}</div>
+  <div class="mut" style="margin-top:6px">${[tr('⭐ conseillé'),tr('⚡ le plus rapide'),W.maxG?TF('⚠️ dépasse tes limites ({1} nds, rafales {2} nds, {3} m)',W.maxW,W.maxG,W.maxH):TF('⚠️ dépasse tes limites ({1} nds / {2} m)',W.maxW,W.maxH),tr("… arrive après l'horizon des prévisions. Touche une ligne pour calculer ce départ.")].map(esc).join(' · ')}</div>
   ${(notes||[]).map(w=>`<div class="mut">⚠️ ${esc(tr(w))}</div>`).join('')}`;
   const use=t=>{$('#rT').value=toLocalInput(t);computePlan(false)};
   $('#wUse').onclick=()=>use(b.t0);
