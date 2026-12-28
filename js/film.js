@@ -18,11 +18,11 @@ window.norFilm = function (box, video, name, version) {
   function make(c) {
     var e = document.createElement('div'), l; e.className = 'fx ' + c.k;
     if (c.k === 'titre') [[c.s, ''], [c.s2, c.col]].forEach(function (q) { if (!q[0]) return; l = document.createElement('div'); l.textContent = q[0]; l.style.fontSize = cq(84); if (q[1]) l.style.color = q[1]; e.appendChild(l); });
-    else { l = document.createElement('span'); l.textContent = c.s; if (c.px) { l.style.fontSize = cq(c.px); l.style.color = c.col; } if (c.k === 'etq') { l.style.background = c.bg; l.style.borderColor = c.bd || 'transparent'; } if (c.k === 'mot') e.style.transform = 'translate(' + (c.al === 'center' ? '-50%' : c.al === 'right' ? '-100%' : '0') + ',-50%)'; if (c.pill) { l.className = 'pil'; l.style.minWidth = cq(c.pill + 12); } e.appendChild(l); }
+    else { l = document.createElement('span'); l.textContent = c.s; if (c.px) { l.style.fontSize = cq(c.px); l.style.color = c.col; } if (c.k === 'etq') { l.style.background = c.bg; l.style.borderColor = c.bd || 'transparent'; } if (c.k === 'mot') e.style.transform = 'translate(' + (c.al === 'center' ? '-50%' : c.al === 'right' ? '-100%' : '0') + ',-50%)'; if (c.u) { e.style.fontFamily = 'Unbounded,sans-serif'; e.style.letterSpacing = '-.02em'; e.style.textShadow = '0 0 2cqw rgba(5,16,27,.7)'; } if (c.pill) { l.className = 'pil'; l.style.minWidth = cq(c.pill + 12); } e.appendChild(l); }
     layer.appendChild(e);
     if (c.pill) fit(l, 1056 - c.P[0][1]);
     if (c.k === 'titre') for (var i = 0; i < e.children.length; i++) fit(e.children[i], 960);
-    if (c.k === 'note') fit(e.firstChild, 1010); if (c.k === 'etq') fit(e.firstChild, 940);
+    if (c.k === 'etq' && c.b) e.style.transform = 'translate(' + (c.al === 'right' ? '-100%' : '0') + ',-50%)'; if (c.f) { l.style.background = 'rgba(4,14,24,.8)'; l.style.padding = '.5cqw 1.6cqw'; l.style.borderRadius = '2cqw'; } if (c.k === 'mot' && c.max) fit(l, c.max); if (c.k === 'note') fit(e.firstChild, 1010); if (c.k === 'etq') fit(e.firstChild, Math.min(940, c.max || 940));
     return e;
   }
   function paint() {
