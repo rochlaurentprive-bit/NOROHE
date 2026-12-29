@@ -1,5 +1,5 @@
 """Relevés français du Shom ramenés au zéro des cartes marines (zéro hydrographique).
-Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,modele}.npz
+Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,laser-bretagne,modele}.npz (seulement les groupes présents dans le dossier)
  - Litto3D : altitudes IGN69 ; le zéro hydrographique vient du tableau officiel du Shom (RAM 2025), port par port ;
  - modèles côtiers : hauteurs sous les plus basses mers (PBMA) ; même tableau pour repasser au zéro des cartes.
 Blocs de 256 mailles à 1/3840° (ligne depuis 90° N, colonne depuis Greenwich), profondeurs en décimètres."""
@@ -60,7 +60,7 @@ def miroirs(S):
     for i, w in enumerate(find_objects(L), 1):
         if i in mer or w is None: continue
         w = tuple(slice(max(0, x.start - 4), x.stop + 4) for x in w); m = L[w] == i
-        if m.sum() < 60: continue
+        if not 60 <= m.sum() <= 2700: continue      # au-delà de 1,5 km² : rivière à marée ou intérieur des terres, pas un bassin
         an = binary_dilation(m, iterations=3) & ~m
         if (terre_[w] & an).sum() < .5 * an.sum(): continue
         trouve[w] |= binary_dilation(m) & ~terre_[w]; nb += 1
@@ -69,9 +69,11 @@ def miroirs(S):
 
 def main(dossier):
     ZH, PB = stations("ZH_Ref"), stations("PBMA"); print(len(ZH), "ports rattachés,", len(PB), "ports avec PBMA")
-    for nom, motif in (("laser", "L3D_*.npz"), ("modele", "MNT_*.npz")):
+    for nom, motif in (("laser", "L3D_MAR_NHDF*.npz"), ("laser-bretagne", "LITTO3D_[BF]*.npz"), ("modele", "MNT_*.npz")):
         S = {}
-        F = sorted(glob.glob(os.path.join(dossier, motif)), key=lambda f: "PORT" in f)       # le modèle du port, plus fin, passe après
+        F = sorted(glob.glob(os.path.join(dossier, motif)), key=lambda f: "PORT" in f)
+        if not F: continue
+        laser = nom != "modele"       # le modèle du port, plus fin, passe après
         for f in F:
             d = np.load(f); n = int(d["n"]); k = n // N
             for l, c, q in zip(d["li"], d["co"], d["q"]):
@@ -82,7 +84,7 @@ def main(dossier):
                         t = a[u * B * k:(u + 1) * B * k, v * B * k:(v + 1) * B * k]; L, C = int(l) * h + u, int(c) * h + v
                         if not np.isfinite(t).any(): continue
                         lo, la = coord(L, C)
-                        z0 = np.repeat(np.repeat(interpole(ZH if nom == "laser" else PB, lo, la) * (1 if nom == "laser" else -1), B // 4, 0), B // 4, 1)
+                        z0 = np.repeat(np.repeat(interpole(ZH if laser else PB, lo, la) * (1 if laser else -1), B // 4, 0), B // 4, 1)
                         if k > 1:      # valeur au centre : moyenne des sous-mailles que la mer peut couvrir, jamais la plus haute seule
                             s = t.reshape(B, k, B, k).transpose(0, 2, 1, 3).reshape(B, B, k * k); haut = z0[..., None] + maree(lo.mean(), la.mean()) + .5
                             bas = np.where(s < haut, s, np.nan); m = np.isfinite(bas).sum(-1); s0 = np.isfinite(s).sum(-1)
@@ -90,11 +92,14 @@ def main(dossier):
                                 t = np.where(m * 2 >= s0, np.nansum(bas, -1) / np.maximum(m, 1), np.nanmax(np.where(np.isfinite(s), s, -999), -1)); t[s0 == 0] = np.nan
                         p = z0 - t
                         p = np.where(np.isfinite(p), np.floor(np.clip(np.nan_to_num(p), -100, 300) * 10), V).astype("<i2")
+                        if laser:       # la terre haute ne sert à rien : niveau constant, blocs sans mer écartés
+                            pl = -int((maree(lo.mean(), la.mean()) + 3) * 10); p = np.where((p != V) & (p < pl), pl, p).astype("<i2")
+                            if ((p == V) | (p == pl)).all() and "LITTO3D" in f: continue
                         o = S.get((L, C))
                         if o is not None: p = np.where(p == V, o, p if nom == "modele" else np.where(o == V, p, np.minimum(o, p)))
                         S[L, C] = p
             print(os.path.basename(f), len(S), flush=True)
-        if nom == "laser": miroirs(S)
+        if laser: miroirs(S)
         K = sorted(S); np.savez_compressed(os.path.join(ICI, "france", nom + ".npz"), n=N, li=[k[0] for k in K], co=[k[1] for k in K], q=np.stack([S[k] for k in K]), parties=[re.sub(r"\.npz$", "", os.path.basename(f)) for f in F])
         km = sum(((S[k] != V).sum() * np.cos(np.radians(90 - k[0] * B / N)) for k in K)) * (111.32 / N) ** 2
         print(nom, len(K), "blocs", round(km), "km²", os.path.getsize(os.path.join(ICI, "france", nom + ".npz")) // 10 ** 6, "Mo")

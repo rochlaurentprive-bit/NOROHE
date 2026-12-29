@@ -10,9 +10,12 @@ ICI = os.path.dirname(os.path.abspath(__file__)); N, T, SURFACE = 3840, 256, -32
 FRONTIERE = 2.53      # au-delà, les relevés belges déjà en place sont plus fins que le modèle français
 CREDIT = "Shom - ROLNHDF 2022, doi 10.17183/L3D_MAR_NHDF_2016_2018, MNT côtiers et RAM 2025 (Licence ouverte)"
 
+CREDIT_BZH = "Shom - IGN 2024, doi 10.17183/LITTO3D_BZH_2018_2021, Litto3D Finistère 2014 et RAM 2025 (Licence ouverte)"
+
 def lots():
     r = []
-    for n in ("modele", "laser"):
+    for n in ("modele", "laser", "laser-bretagne"):
+        if not os.path.exists(os.path.join(ICI, "france", n + ".npz")): continue
         d = np.load(os.path.join(ICI, "france", n + ".npz")); q = d["q"]
         r.append((n, {(int(l), int(c)): q[i] for i, (l, c) in enumerate(zip(d["li"], d["co"]))}, len(d["parties"])))
     return r
@@ -30,7 +33,7 @@ def main(carte):
     if k > 1: G = affine(db, G, k); print("carte affinée : 1/%d°" % N, flush=True)
     n = round(1 / G["px"]); f = n // N; assert f * N == n
     B = G["bloc"]; J, I = round(G["o"] * n), round((90 - G["n"]) * n); km = G["px"] * G["py"] * 111.32 ** 2
-    ec = {"modele": [], "laser": []}; pris = plus = sec = bassins = 0
+    ec = {n: [] for n, _, _ in LO}; pris = plus = sec = bassins = 0; vus = set()
     for l in range(-(-G["h"] // B)):
         for c in range(-(-G["w"] // B)):
             gi, gj = I + l * B, J + c * B; neuf = np.full((B, B), np.nan, "f4"); src = np.zeros((B, B), "u1"); eau = np.zeros((B, B), bool); t = T * f
@@ -44,6 +47,7 @@ def main(carte):
                         p = q[i0 - a:i1 - a, j0 - b:j1 - b]; m = p > -32768
                         su = p == SURFACE; m &= ~su; eau[i0:i1, j0:j1] |= su
                         neuf[i0:i1, j0:j1][m] = p[m] / 10; src[i0:i1, j0:j1][m] = s
+                        if m.any(): vus.add(nom)
             g = np.isfinite(neuf)
             if not g.any() and not eau.any(): continue
             r = db.execute("SELECT data FROM grille WHERE col=? AND lig=?", (c, l)).fetchone()
@@ -61,11 +65,13 @@ def main(carte):
     c_ = np.cos(np.radians(G["n"] - G["h"] * G["py"] / 2)) * km
     print("relevés français : %.0f km², dont %.1f km² d'eau jusque-là sans fond ; %.1f km² de terrain retirés ; %.1f km² de bassins fermés sans fond connu" % (pris * c_, plus * c_, sec * c_, bassins * c_))
     for nom, e in ec.items():
-        e = np.concatenate(e)
+        e = np.concatenate(e) if e else []
         if len(e) < 200: continue
         q = np.percentile(e, [5, 25, 50, 75, 95]); print(nom, "ancien - nouveau 5/25/50/75/95 % :", np.round(q, 2), flush=True)
         assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
-    if "Shom - ROLNHDF" not in M["attribution"]: db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"] + " · " + CREDIT,))
+    for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",))):
+        if cle not in M["attribution"] and vus & set(noms): M["attribution"] += " · " + texte
+    db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"],))
     db.execute("DELETE FROM metadata WHERE name IN ('france', 'estran')"); db.execute("INSERT INTO metadata(name, value) VALUES('france', ?)", (marque,))
     db.commit(); db.execute("VACUUM"); db.close(); return int(pris)
 
