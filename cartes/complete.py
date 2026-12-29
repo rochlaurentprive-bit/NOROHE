@@ -21,7 +21,7 @@ def main(zone, essai):
         fins += ienc.main(next(n for n in noms if "_profondeurs_" in n))
     if zone[:2] in ("4-", "7-"):
         fins += eaux_closes.main(next(n for n in noms if "_profondeurs" in n))
-    if zone[:2] in ("1-", "2-", "3-") and france.concerne(cfg[zone]["bbox"]):
+    if (zone[:2] in ("1-", "2-", "3-") or zone.startswith("atlantique-")) and france.concerne(cfg[zone]["bbox"]):
         nf = france.main(next(n for n in noms if "_profondeurs_" in n)); fins += nf
     else:
         nf = 0

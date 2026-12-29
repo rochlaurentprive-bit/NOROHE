@@ -12,9 +12,11 @@ CREDIT = "Shom - ROLNHDF 2022, doi 10.17183/L3D_MAR_NHDF_2016_2018"
 
 CREDIT_BZH = "Shom - IGN 2024, doi 10.17183/LITTO3D_BZH_2018_2021"
 
+CREDIT_NAQ = "Shom - IGN 2025, doi 10.17183/LITTO3D_NAQ_2020_2022"
+
 def lots():
     r = []
-    for n in ("modele", "laser", "laser-bretagne"):
+    for n in ("modele", "laser", "laser-bretagne", "laser-aquitaine"):
         if not os.path.exists(os.path.join(ICI, "france", n + ".npz")): continue
         d = np.load(os.path.join(ICI, "france", n + ".npz")); q = d["q"]
         r.append((n, {(int(l), int(c)): q[i] for i, (l, c) in enumerate(zip(d["li"], d["co"]))}, len(d["parties"])))
@@ -70,7 +72,7 @@ def main(carte):
         q = np.percentile(e, [5, 25, 50, 75, 95]); print(nom, "ancien - nouveau 5/25/50/75/95 % :", np.round(q, 2), flush=True)
         assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
     M["attribution"] = M["attribution"].replace(", MNT côtiers et RAM 2025 (Licence ouverte)", "")      # l'appli coupe à 200 caractères
-    for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",))):
+    for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",)), (CREDIT_NAQ, "LITTO3D_NAQ", ("laser-aquitaine",))):
         if cle not in M["attribution"] and vus & set(noms): M["attribution"] += " · " + texte
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"],))
     db.execute("DELETE FROM metadata WHERE name IN ('france', 'estran')"); db.execute("INSERT INTO metadata(name, value) VALUES('france', ?)", (marque,))

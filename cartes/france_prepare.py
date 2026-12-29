@@ -1,5 +1,5 @@
 """Relevés français du Shom ramenés au zéro des cartes marines (zéro hydrographique).
-Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,laser-bretagne,modele}.npz (seulement les groupes présents dans le dossier)
+Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,laser-bretagne,laser-aquitaine,modele}.npz (seulement les groupes présents dans le dossier)
  - Litto3D : altitudes IGN69 ; le zéro hydrographique vient du tableau officiel du Shom (RAM 2025), port par port ;
  - modèles côtiers : hauteurs sous les plus basses mers (PBMA) ; même tableau pour repasser au zéro des cartes.
 Blocs de 256 mailles à 1/3840° (ligne depuis 90° N, colonne depuis Greenwich), profondeurs en décimètres."""
@@ -69,7 +69,7 @@ def miroirs(S):
 
 def main(dossier):
     ZH, PB = stations("ZH_Ref"), stations("PBMA"); print(len(ZH), "ports rattachés,", len(PB), "ports avec PBMA")
-    for nom, motif in (("laser", "L3D_MAR_NHDF*.npz"), ("laser-bretagne", "LITTO3D_[BF]*.npz"), ("modele", "MNT_*.npz")):
+    for nom, motif in (("laser", "L3D_MAR_NHDF*.npz"), ("laser-bretagne", "LITTO3D_[BF]*.npz"), ("laser-aquitaine", "LITTO3D_N*.npz"), ("modele", "MNT_*.npz")):
         S = {}
         F = sorted(glob.glob(os.path.join(dossier, motif)), key=lambda f: "PORT" in f)
         if not F: continue
