@@ -8,9 +8,9 @@ from ienc import affine
 
 ICI = os.path.dirname(os.path.abspath(__file__)); N, T, SURFACE = 3840, 256, -32767
 FRONTIERE = 2.53      # au-delà, les relevés belges déjà en place sont plus fins que le modèle français
-CREDIT = "Shom - ROLNHDF 2022, doi 10.17183/L3D_MAR_NHDF_2016_2018, MNT côtiers et RAM 2025 (Licence ouverte)"
+CREDIT = "Shom - ROLNHDF 2022, doi 10.17183/L3D_MAR_NHDF_2016_2018"
 
-CREDIT_BZH = "Shom - IGN 2024, doi 10.17183/LITTO3D_BZH_2018_2021, Litto3D Finistère 2014 et RAM 2025 (Licence ouverte)"
+CREDIT_BZH = "Shom - IGN 2024, doi 10.17183/LITTO3D_BZH_2018_2021"
 
 def lots():
     r = []
