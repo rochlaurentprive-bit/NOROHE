@@ -1,0 +1,56 @@
+name: Fonds Shom, Méditerranée (Licence ouverte)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/fonds-shom-mediterranee.yml']
+permissions:
+  contents: write
+jobs:
+  languedoc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" lots LITTO3D_LR_2009_PACK_DL /tmp/d ${{ matrix.i }} 15
+      - uses: actions/upload-artifact@v4
+        with: {name: 'languedoc-${{ matrix.i }}', path: /tmp/d}
+  range-languedoc:
+    needs: [languedoc]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'languedoc-*', path: /tmp/d, merge-multiple: true}
+      - run: |
+          cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom-languedoc; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Litto3D réduit : languedoc"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom-languedoc
+  provence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" lots LITTO3D_PACA_2015_PACK_DL /tmp/d ${{ matrix.i }} 26
+      - uses: actions/upload-artifact@v4
+        with: {name: 'provence-${{ matrix.i }}', path: /tmp/d}
+  range-provence:
+    needs: [provence]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'provence-*', path: /tmp/d, merge-multiple: true}
+      - run: |
+          cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom-provence; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Litto3D réduit : provence"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom-provence
