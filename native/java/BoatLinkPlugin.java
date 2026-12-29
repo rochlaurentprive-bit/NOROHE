@@ -122,49 +122,83 @@ public class BoatLinkPlugin extends Plugin {
         return d;
     }
 
+    /** Taille et empreinte attendues, d'après norohe.com ; null si la liste ne répond pas ou ne connaît pas cette carte. */
+    private CartesEmpreintes empreinte(String name) {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(CartesEmpreintes.LISTE).openConnection();
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(15000);
+            c.setUseCaches(false);
+            if (c.getResponseCode() != 200) return null;
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            try (java.io.InputStream in = c.getInputStream()) {
+                byte[] b = new byte[16384];
+                for (int n; (n = in.read(b)) > 0; ) {
+                    o.write(b, 0, n);
+                    if (o.size() > 1048576) return null;
+                }
+            }
+            return CartesEmpreintes.lire(o.toString("UTF-8"), name);
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
     @PluginMethod
     public void mbtDownload(final PluginCall call) {
         final String name = call.getString("name", "");
         if (!name.matches("[a-z0-9_-]+\\.norohe\\.mbtiles")) { call.reject("nom refusé"); return; }
         mbtStop.remove(name);
         mbtNet.execute(() -> {
-            java.io.File part = new java.io.File(mbtDir(), name + ".part"), fin = new java.io.File(mbtDir(), name);
             java.net.HttpURLConnection c = null;
             try {
                 if (mbtStop.remove(name)) { call.reject("annulé"); return; }
+                final CartesEmpreintes attendu = empreinte(name);
+                if (attendu == null) { call.reject(CartesEmpreintes.INDISPONIBLE); return; }
+                // le début déjà reçu porte l'empreinte dans son nom : on ne recolle jamais deux versions d'une carte
+                java.io.File fin = new java.io.File(mbtDir(), name), part = new java.io.File(mbtDir(), name + "." + attendu.sha256.substring(0, 12) + ".part");
+                java.io.File[] restes = mbtDir().listFiles((d, n) -> n.startsWith(name + ".") && n.endsWith(".part") && !n.equals(part.getName()));
+                if (restes != null) for (java.io.File x : restes) x.delete();
+                if (part.length() == attendu.taille && !attendu.conforme(part)) part.delete();
                 long deja = part.exists() ? part.length() : 0;
-                c = (java.net.HttpURLConnection) new java.net.URL(MBT_SRC + name).openConnection();
-                c.setConnectTimeout(20000);
-                c.setReadTimeout(30000);
-                c.setRequestProperty("Accept-Encoding", "identity");
-                if (deja > 0) c.setRequestProperty("Range", "bytes=" + deja + "-");
-                int code = c.getResponseCode();
-                if (code == 416) { part.delete(); call.reject("reprise impossible, relance le téléchargement"); return; }
-                if (code != 200 && code != 206) { call.reject("HTTP " + code); return; }
-                if (code == 200) deja = 0;
-                long total = deja + c.getContentLengthLong();
-                if (total <= deja) total = 0;
-                if (total > 0 && mbtDir().getUsableSpace() < total - deja + 50L * 1048576) { call.reject("place insuffisante sur l'appareil"); return; }
-                long fait = deja, vu = 0;
-                try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream out = new java.io.FileOutputStream(part, deja > 0)) {
-                    byte[] b = new byte[131072];
-                    int n;
-                    while ((n = in.read(b)) > 0) {
-                        if (mbtStop.remove(name)) { call.reject("annulé"); return; }
-                        out.write(b, 0, n);
-                        fait += n;
-                        long t = System.currentTimeMillis();
-                        if (t - vu > 400) {
-                            vu = t;
-                            JSObject o = new JSObject();
-                            o.put("name", name);
-                            o.put("done", fait);
-                            o.put("total", total);
-                            notifyListeners("mbtProgress", o);
+                if (deja < attendu.taille) {
+                    c = (java.net.HttpURLConnection) new java.net.URL(MBT_SRC + name).openConnection();
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(30000);
+                    c.setRequestProperty("Accept-Encoding", "identity");
+                    if (deja > 0) c.setRequestProperty("Range", "bytes=" + deja + "-");
+                    int code = c.getResponseCode();
+                    if (code == 416) { part.delete(); call.reject("reprise impossible, relance le téléchargement"); return; }
+                    if (code != 200 && code != 206) { call.reject("HTTP " + code); return; }
+                    if (code == 200) deja = 0;
+                    long total = deja + c.getContentLengthLong();
+                    if (total <= deja) total = 0;
+                    if (total > 0 && mbtDir().getUsableSpace() < total - deja + 50L * 1048576) { call.reject("place insuffisante sur l'appareil"); return; }
+                    long fait = deja, vu = 0;
+                    try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream out = new java.io.FileOutputStream(part, deja > 0)) {
+                        byte[] b = new byte[131072];
+                        int n;
+                        while ((n = in.read(b)) > 0) {
+                            if (mbtStop.remove(name)) { call.reject("annulé"); return; }
+                            out.write(b, 0, n);
+                            fait += n;
+                            long t = System.currentTimeMillis();
+                            if (t - vu > 400) {
+                                vu = t;
+                                JSObject o = new JSObject();
+                                o.put("name", name);
+                                o.put("done", fait);
+                                o.put("total", total);
+                                notifyListeners("mbtProgress", o);
+                            }
                         }
                     }
+                    if (total > 0 && fait != total) { call.reject("téléchargement interrompu"); return; }
                 }
-                if (total > 0 && fait != total) { call.reject("téléchargement interrompu"); return; }
+                if (!attendu.conforme(part)) { part.delete(); call.reject(CartesEmpreintes.REFUSEE); return; }
                 fin.delete();
                 if (!part.renameTo(fin)) { call.reject("écriture impossible"); return; }
                 JSObject o = new JSObject();
