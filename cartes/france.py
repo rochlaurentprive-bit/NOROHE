@@ -69,6 +69,7 @@ def main(carte):
         if len(e) < 200: continue
         q = np.percentile(e, [5, 25, 50, 75, 95]); print(nom, "ancien - nouveau 5/25/50/75/95 % :", np.round(q, 2), flush=True)
         assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
+    M["attribution"] = M["attribution"].replace(", MNT côtiers et RAM 2025 (Licence ouverte)", "")      # l'appli coupe à 200 caractères
     for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",))):
         if cle not in M["attribution"] and vus & set(noms): M["attribution"] += " · " + texte
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"],))
