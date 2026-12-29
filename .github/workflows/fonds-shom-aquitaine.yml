@@ -1,0 +1,32 @@
+name: Fonds Shom, Nouvelle-Aquitaine (Licence ouverte)
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['.github/workflows/fonds-shom-aquitaine.yml']
+permissions:
+  contents: write
+jobs:
+  aquitaine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" lots LITTO3D_NAQ_2020_2022_PACK_DL /tmp/d ${{ matrix.i }} 46
+      - uses: actions/upload-artifact@v4
+        with: {name: 'aquitaine-${{ matrix.i }}', path: /tmp/d}
+  range-aquitaine:
+    needs: [aquitaine]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'aquitaine-*', path: /tmp/d, merge-multiple: true}
+      - run: |
+          cd /tmp/d; ls -l; git init -q; git checkout -q -b donnees-shom-aquitaine; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Litto3D réduit : aquitaine"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom-aquitaine
