@@ -8,7 +8,7 @@ Tu peux les utiliser et les partager, à condition de conserver ce fichier et le
 
 ## Images des cartes (tuiles)
 Licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Crédit à afficher :
-> Cartes NOROHE · Profondeurs : EMODnet Bathymetry Consortium (CC BY 4.0) · © OpenStreetMap contributors · Rijkswaterstaat · NSGI NLLAT2018 (CC BY 4.0) · Vlaamse Hydrografie (CC BY 4.0) via EMODnet · WSV, kuestendaten.de (dl-de/zero-2-0) · EMODnet Human Activities (CC BY 4.0)
+> Cartes NOROHE · Profondeurs : EMODnet Bathymetry Consortium (CC BY 4.0) · © OpenStreetMap contributors · Shom et IGN (Licence Ouverte 2.0) · Rijkswaterstaat · NSGI NLLAT2018 (CC BY 4.0) · Vlaamse Hydrografie (CC BY 4.0) via EMODnet · WSV, kuestendaten.de (dl-de/zero-2-0) · EMODnet Human Activities (CC BY 4.0)
 
 ## Fiches des objets (table `objets` dans les fichiers balises, dangers, zones)
 Sauf les zones militaires d'EMODnet (voir Sources), extraites d'OpenStreetMap / OpenSeaMap : base de données sous licence
@@ -21,6 +21,19 @@ Sauf les zones militaires d'EMODnet (voir Sources), extraites d'OpenStreetMap / 
   Référence des profondeurs : LAT.
 - Source complémentaire des fonds marins : GEBCO (GEBCO Compilation Group), domaine public, non destinée à la
   navigation. Ni GEBCO, ni l'OHI, ni la COI n'approuvent ces cartes.
+- Côtes françaises de la frontière belge à la Bretagne : données du Shom, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+  Ne pas utiliser pour la navigation. Mentions demandées :
+  - « Shom - ROLNHDF, 2022. https://doi.org/10.17183/L3D_MAR_NHDF_2016_2018 » (relevé laser, Normandie et Hauts-de-France) ;
+  - « Shom - IGN, 2024. https://doi.org/10.17183/L3D_BZH_2018_2021 » (relevé laser, Bretagne) ;
+  - « Shom. LITTO3D Finistère 2014 » (relevé laser, Finistère) ;
+  - « Shom, 2016. MNT topo-bathymétrique côtier à 20 m du détroit du Pas-de-Calais (projet TANDEM). https://doi.org/10.17183/MNT_COTIER_DETROIT_PDC_TANDEM_20m_WGS84 » ;
+  - « Shom, 2015. MNT topo-bathymétrique côtier du port de Boulogne-sur-Mer et de ses abords à 10 m (projet TANDEM). https://doi.org/10.17183/MNT_COTIER_PORT_BSM_TANDEM_10m_WGS84 » ;
+  - « Shom. MNT topo-bathymétrique côtier d'une partie du golfe normand-breton (PAPI Saint-Malo). https://doi.org/10.17183/MNT_COTIER_GNB_PAPI_SM_20m_WGS84 » ;
+  - « Shom, 2020. MNT topo-bathymétrique côtier du port de Saint-Malo et de ses abords (PAPI Saint-Malo). https://doi.org/10.17183/MNT_COTIER_PORT_SM_PAPI_SM_5M_WGS84 ».
+
+  Passage au zéro des cartes : références altimétriques maritimes (RAM 2025) du Shom, port par port.
+  Modifications : réduction à la maille des cartes, changement de référence verticale, terrain retiré,
+  bassins fermés laissés sans fond connu.
 - Fonds des eaux néerlandaises : Rijkswaterstaat, CC0. Référence d'origine : NAP (différente du LAT).
 - Passage du NAP au LAT en mer, en mer des Wadden et dans l'Escaut néerlandais : grille NLLAT2018 du service
   hydrographique néerlandais (Dienst der Hydrografie), diffusée par NSGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
