@@ -1,0 +1,438 @@
+{
+ "Saint-Malo": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Saint-Malo",
+  "ecart_plus_basse_mer_cm": 6,
+  "ecart_plus_haute_mer_cm": -19
+ },
+ "Saint-Hélier (Jersey)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Diélette": {
+  "source": "TICON-4",
+  "annees_de_mesures": 17.4,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Diélette",
+  "ecart_plus_basse_mer_cm": -1,
+  "ecart_plus_haute_mer_cm": -8
+ },
+ "Cherbourg": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Cherbourg",
+  "ecart_plus_basse_mer_cm": -2,
+  "ecart_plus_haute_mer_cm": -3
+ },
+ "Ouistreham": {
+  "source": "TICON-4",
+  "annees_de_mesures": 15.1,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Ouistreham",
+  "ecart_plus_basse_mer_cm": -8,
+  "ecart_plus_haute_mer_cm": 16
+ },
+ "Le Havre": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Le Havre",
+  "ecart_plus_basse_mer_cm": -7,
+  "ecart_plus_haute_mer_cm": 10
+ },
+ "Dieppe": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Dieppe",
+  "ecart_plus_basse_mer_cm": -9,
+  "ecart_plus_haute_mer_cm": -16
+ },
+ "Boulogne-sur-Mer": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Boulogne-sur-Mer",
+  "ecart_plus_basse_mer_cm": -20,
+  "ecart_plus_haute_mer_cm": 14
+ },
+ "Calais": {
+  "source": "TICON-4",
+  "annees_de_mesures": 18.9,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Calais",
+  "ecart_plus_basse_mer_cm": -9,
+  "ecart_plus_haute_mer_cm": 4
+ },
+ "Weymouth": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Swanage": {
+  "source": "TICON-4",
+  "annees_de_mesures": 17.4,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Bournemouth": {
+  "source": "TICON-4",
+  "annees_de_mesures": 17.4,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Lymington": {
+  "source": "TICON-4",
+  "annees_de_mesures": 17.8,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Southampton": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Portsmouth": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Sandown (île de Wight)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Arun Platform": {
+  "source": "TICON-4",
+  "annees_de_mesures": 15.1,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Brighton": {
+  "source": "TICON-4",
+  "annees_de_mesures": 6.8,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Newhaven": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Hastings": {
+  "source": "TICON-4",
+  "annees_de_mesures": 8.3,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Douvres": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ }
+}

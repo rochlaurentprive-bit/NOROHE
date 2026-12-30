@@ -68,3 +68,9 @@ Sauf les zones militaires d'EMODnet (voir Sources), extraites d'OpenStreetMap / 
 - Bouches du Rhin et de la Meuse : relevé 1 m de Rijkswaterstaat (mai 2026), CC0, ramené à peu près aux basses eaux.
 - Balisage, dangers, zones, plans d'eau et trait de côte : © OpenStreetMap contributors, ODbL 1.0
   (trait de côte préparé par osmdata.openstreetmap.de).
+
+## Courants et marées (ajoutés aux cartes à partir du 31/12/2026)
+
+- Courants de marée : calculés par NOROHE à partir des modèles de Copernicus Marine Service. Generated using E.U. Copernicus Marine Service Information.
+- Marées : TICON-4, SEANOE https://doi.org/10.17882/109129 (CC BY 4.0, modifié) ; Rijkswaterstaat (CC0) ; Shom RAM 2025 (Licence Ouverte) ; Kartverket (CC BY 4.0) et Marine Institute (CC BY 4.0), constantes calées par NOROHE ; MDK - afdeling Kust - Vlaamse Hydrografie (Getijtafels 2026 et 2027, reprise avec mention), constantes calées par NOROHE.
+- Hauteurs et courants calculés par NOROHE : estimations, à ne pas utiliser pour la navigation. Les organismes cités n'approuvent pas NOROHE.

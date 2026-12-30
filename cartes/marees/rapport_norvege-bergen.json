@@ -1,0 +1,21 @@
+{
+ "Bergen": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.4,
+   "hauteur_p95_cm": 1.0
+  },
+  "bm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.4,
+   "hauteur_p95_cm": 1.1
+  },
+  "force_du_rappel": 3.0,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ }
+}

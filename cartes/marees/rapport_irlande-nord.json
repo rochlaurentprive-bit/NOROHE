@@ -1,0 +1,137 @@
+{
+ "Ballyglass": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.6
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.8,
+   "heure_p95_min": 6,
+   "hauteur_mediane_cm": 1.0,
+   "hauteur_p95_cm": 2.8
+  },
+  "force_du_rappel": 10.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Sligo": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 1.0,
+   "hauteur_p95_cm": 2.9
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.8,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.1,
+   "hauteur_p95_cm": 3.2
+  },
+  "force_du_rappel": 100.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Killybegs": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.7,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.0,
+   "hauteur_p95_cm": 2.9
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.7,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.1,
+   "hauteur_p95_cm": 3.0
+  },
+  "force_du_rappel": 100.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Aranmore (Leabgarrow)": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.5,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.0,
+   "hauteur_p95_cm": 2.9
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.8,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.0,
+   "hauteur_p95_cm": 3.0
+  },
+  "force_du_rappel": 100.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Portrush": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Malin Head": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.8
+  },
+  "bm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.8,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.6
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Port Ellen (Islay)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ }
+}

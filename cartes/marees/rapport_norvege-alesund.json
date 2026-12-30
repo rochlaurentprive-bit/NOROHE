@@ -1,0 +1,59 @@
+{
+ "Måløy": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.1,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.5,
+   "hauteur_p95_cm": 1.4
+  },
+  "bm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.2,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.5,
+   "hauteur_p95_cm": 1.5
+  },
+  "force_du_rappel": 10.0,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Ålesund": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.2,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.6,
+   "hauteur_p95_cm": 1.6
+  },
+  "bm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.1,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.6,
+   "hauteur_p95_cm": 1.6
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Kristiansund": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.2,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.6,
+   "hauteur_p95_cm": 1.8
+  },
+  "bm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.1,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.6,
+   "hauteur_p95_cm": 1.7
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ }
+}

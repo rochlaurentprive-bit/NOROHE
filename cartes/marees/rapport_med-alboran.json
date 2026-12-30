@@ -1,0 +1,82 @@
+{
+ "Ceuta": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Algésiras": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Gibraltar": {
+  "source": "TICON-4",
+  "annees_de_mesures": 7.6,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Malaga": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ }
+}

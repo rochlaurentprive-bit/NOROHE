@@ -1,0 +1,62 @@
+name: Courants dans les cartes
+# 1. ajoute les courants (cartes/courants/atlas/) aux cartes déjà publiées listées dans cartes/courants/publier.json
+#    ("essai": true publie sous un nom « -essai » ; liste vide : aucune carte touchée) ;
+# 2. refait les deux listes de norohe.com (versions et empreintes) en artefact : leur mise en ligne reste à faire avec le site.
+on:
+  push:
+    branches: [cartes-marines]
+    paths: ['cartes/courants/publier.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: courants-cartes
+  cancel-in-progress: false
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      zones: ${{ steps.z.outputs.zones }}
+      essai: ${{ steps.z.outputs.essai }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: z
+        run: |
+          echo "zones=$(jq -c .zones cartes/courants/publier.json)" >> "$GITHUB_OUTPUT"
+          echo "essai=$(jq -r 'if .essai then "essai" else "" end' cartes/courants/publier.json)" >> "$GITHUB_OUTPUT"
+  zone:
+    needs: liste
+    if: needs.liste.outputs.zones != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        zone: ${{ fromJSON(needs.liste.outputs.zones) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely requests pillow numpy pyshp tifffile imagecodecs
+      - run: |
+          mkdir "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c"
+          python3 "$GITHUB_WORKSPACE/cartes/courants_zone.py" ${{ matrix.zone }} ${{ needs.liste.outputs.essai }}
+  listes:
+    needs: [liste, zone]
+    if: always() && needs.liste.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir listes-sortie
+          python3 cartes/listes/versions.py listes-sortie/cartes-versions.json
+          python3 cartes/listes/empreintes.py listes-sortie/cartes-empreintes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: listes-cartes
+          path: listes-sortie/
+          retention-days: 14

@@ -1,0 +1,216 @@
+{
+ "Saint-Jean-de-Luz (Socoa)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Saint-Jean-de-Luz",
+  "ecart_plus_basse_mer_cm": 3,
+  "ecart_plus_haute_mer_cm": -8
+ },
+ "Bayonne (Boucau)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Boucau-Bayonne",
+  "ecart_plus_basse_mer_cm": 13,
+  "ecart_plus_haute_mer_cm": -7
+ },
+ "Arcachon (Eyrac)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Arcachon",
+  "ecart_plus_basse_mer_cm": 16,
+  "ecart_plus_haute_mer_cm": -8
+ },
+ "Ambès": {
+  "source": "TICON-4",
+  "annees_de_mesures": 9.9,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Fort-Médoc": {
+  "source": "TICON-4",
+  "annees_de_mesures": 9.6,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Fort Médoc",
+  "ecart_plus_haute_mer_cm": -4
+ },
+ "Pauillac": {
+  "source": "TICON-4",
+  "annees_de_mesures": 15.1,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "non_compare": "aucune prévision ni hauteur officielle librement réutilisable obtenue"
+ },
+ "Pauillac (Trompeloup)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 9.7,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Pauillac - Trompeloup",
+  "ecart_plus_haute_mer_cm": -1
+ },
+ "Lamena": {
+  "source": "TICON-4",
+  "annees_de_mesures": 9.7,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Lamena",
+  "ecart_plus_basse_mer_cm": 15,
+  "ecart_plus_haute_mer_cm": -2
+ },
+ "Richard": {
+  "source": "TICON-4",
+  "annees_de_mesures": 9.6,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Richard",
+  "ecart_plus_basse_mer_cm": 9,
+  "ecart_plus_haute_mer_cm": -3
+ },
+ "Port-Bloc (Le Verdon)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Pointe de Grave",
+  "ecart_plus_basse_mer_cm": 8,
+  "ecart_plus_haute_mer_cm": -4
+ }
+}

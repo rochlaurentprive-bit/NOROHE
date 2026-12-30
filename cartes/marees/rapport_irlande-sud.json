@@ -1,0 +1,97 @@
+{
+ "Union Hall": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.3,
+   "hauteur_p95_cm": 2.9
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 2.3,
+   "heure_p95_min": 7,
+   "hauteur_mediane_cm": 1.2,
+   "hauteur_p95_cm": 2.8
+  },
+  "force_du_rappel": 10.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Castletownbere": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.5,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.2
+  },
+  "bm": {
+   "nombre": 701,
+   "heure_mediane_min": 1.7,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.2
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Ballycotton": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 1.8,
+   "hauteur_p95_cm": 3.7
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.7,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 1.9,
+   "hauteur_p95_cm": 3.7
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Dingle": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.4,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 2.3
+  },
+  "bm": {
+   "nombre": 701,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.9,
+   "hauteur_p95_cm": 2.4
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ },
+ "Dunmore East": {
+  "pm": {
+   "nombre": 699,
+   "heure_mediane_min": 1.8,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 2.0,
+   "hauteur_p95_cm": 3.7
+  },
+  "bm": {
+   "nombre": 700,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 2.0,
+   "hauteur_p95_cm": 3.8
+  },
+  "force_du_rappel": 30.0,
+  "source": "ajusté sur Marine Institute, contrôle 2028",
+  "fiabilite": "A"
+ }
+}

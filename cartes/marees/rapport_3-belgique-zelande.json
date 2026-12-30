@@ -1,0 +1,634 @@
+{
+ "Cadzand": {
+  "hauteur_rms_cm": 7.3,
+  "hauteur_max_cm": 26,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.0,
+   "heure_p95_min": 9,
+   "hauteur_mediane_cm": 4.6,
+   "hauteur_p95_cm": 11.4
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.3,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 5.1,
+   "hauteur_p95_cm": 14.6
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.553
+ },
+ "Breskens": {
+  "hauteur_rms_cm": 8.5,
+  "hauteur_max_cm": 29,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.3,
+   "heure_p95_min": 8,
+   "hauteur_mediane_cm": 5.5,
+   "hauteur_p95_cm": 13.5
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.7,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 5.6,
+   "hauteur_p95_cm": 14.5
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.591
+ },
+ "Vlissingen": {
+  "hauteur_rms_cm": 7.1,
+  "hauteur_max_cm": 26,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.6,
+   "heure_p95_min": 9,
+   "hauteur_mediane_cm": 4.3,
+   "hauteur_p95_cm": 11.0
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.6,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 4.4,
+   "hauteur_p95_cm": 10.9
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.581
+ },
+ "Terneuzen": {
+  "hauteur_rms_cm": 8.3,
+  "hauteur_max_cm": 29,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.0,
+   "heure_p95_min": 9,
+   "hauteur_mediane_cm": 5.4,
+   "hauteur_p95_cm": 13.9
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.8,
+   "heure_p95_min": 13,
+   "hauteur_mediane_cm": 5.1,
+   "hauteur_p95_cm": 12.2
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.708
+ },
+ "Hansweert": {
+  "hauteur_rms_cm": 9.4,
+  "hauteur_max_cm": 34,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.7,
+   "heure_p95_min": 11,
+   "hauteur_mediane_cm": 6.5,
+   "hauteur_p95_cm": 15.8
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.8,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 6.0,
+   "hauteur_p95_cm": 13.8
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.852
+ },
+ "Walsoorden": {
+  "hauteur_rms_cm": 10.5,
+  "hauteur_max_cm": 35,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.8,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 7.7,
+   "hauteur_p95_cm": 18.5
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.0,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 6.5,
+   "hauteur_p95_cm": 14.9
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.911
+ },
+ "Bath": {
+  "hauteur_rms_cm": 9.9,
+  "hauteur_max_cm": 35,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.3,
+   "heure_p95_min": 8,
+   "hauteur_mediane_cm": 6.8,
+   "hauteur_p95_cm": 16.7
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.2,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 6.5,
+   "hauteur_p95_cm": 15.0
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 3.067
+ },
+ "Westkapelle": {
+  "hauteur_rms_cm": 6.2,
+  "hauteur_max_cm": 23,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.8,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 3.5,
+   "hauteur_p95_cm": 9.2
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.5,
+   "heure_p95_min": 14,
+   "hauteur_mediane_cm": 4.0,
+   "hauteur_p95_cm": 10.0
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.241
+ },
+ "Vlakte van de Raan": {
+  "hauteur_rms_cm": 8.5,
+  "hauteur_max_cm": 31,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 5.0,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 4.4,
+   "hauteur_p95_cm": 10.9
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.8,
+   "heure_p95_min": 14,
+   "hauteur_mediane_cm": 5.8,
+   "hauteur_p95_cm": 13.5
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.278
+ },
+ "Roompot buiten": {
+  "hauteur_rms_cm": 6.2,
+  "hauteur_max_cm": 23,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.5,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 3.8,
+   "hauteur_p95_cm": 9.9
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.8,
+   "heure_p95_min": 17,
+   "hauteur_mediane_cm": 4.2,
+   "hauteur_p95_cm": 10.8
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.866
+ },
+ "Roompot binnen": {
+  "hauteur_rms_cm": 6.2,
+  "hauteur_max_cm": 20,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.1,
+   "heure_p95_min": 15,
+   "hauteur_mediane_cm": 4.1,
+   "hauteur_p95_cm": 11.3
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 7.5,
+   "heure_p95_min": 22,
+   "hauteur_mediane_cm": 4.0,
+   "hauteur_p95_cm": 10.2
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.633
+ },
+ "Stavenisse": {
+  "hauteur_rms_cm": 6.6,
+  "hauteur_max_cm": 20,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.3,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 4.7,
+   "hauteur_p95_cm": 12.0
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 5.0,
+   "heure_p95_min": 15,
+   "hauteur_mediane_cm": 4.7,
+   "hauteur_p95_cm": 10.7
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.861
+ },
+ "Yerseke": {
+  "hauteur_rms_cm": 7.2,
+  "hauteur_max_cm": 22,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.2,
+   "heure_p95_min": 9,
+   "hauteur_mediane_cm": 5.1,
+   "hauteur_p95_cm": 13.0
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.7,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 5.2,
+   "hauteur_p95_cm": 11.8
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.053
+ },
+ "Kats": {
+  "hauteur_rms_cm": 6.7,
+  "hauteur_max_cm": 22,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 2.9,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 4.9,
+   "hauteur_p95_cm": 12.2
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.8,
+   "heure_p95_min": 14,
+   "hauteur_mediane_cm": 4.6,
+   "hauteur_p95_cm": 12.0
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.925
+ },
+ "Sint Annaland": {
+  "hauteur_rms_cm": 6.9,
+  "hauteur_max_cm": 22,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 5.6,
+   "heure_p95_min": 20,
+   "hauteur_mediane_cm": 4.9,
+   "hauteur_p95_cm": 12.0
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.8,
+   "heure_p95_min": 16,
+   "hauteur_mediane_cm": 4.9,
+   "hauteur_p95_cm": 11.1
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.884
+ },
+ "Krammersluizen": {
+  "hauteur_rms_cm": 7.1,
+  "hauteur_max_cm": 23,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 5.1,
+   "heure_p95_min": 28,
+   "hauteur_mediane_cm": 5.3,
+   "hauteur_p95_cm": 13.7
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 4.8,
+   "heure_p95_min": 16,
+   "hauteur_mediane_cm": 4.8,
+   "hauteur_p95_cm": 11.5
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.88
+ },
+ "Brouwershavense Gat": {
+  "hauteur_rms_cm": 5.7,
+  "hauteur_max_cm": 22,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 5.4,
+   "heure_p95_min": 11,
+   "hauteur_mediane_cm": 4.9,
+   "hauteur_p95_cm": 10.8
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 5.2,
+   "heure_p95_min": 19,
+   "hauteur_mediane_cm": 3.2,
+   "hauteur_p95_cm": 8.9
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.534
+ },
+ "Oosterschelde 11": {
+  "hauteur_rms_cm": 6.4,
+  "hauteur_max_cm": 24,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.9,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 3.5,
+   "hauteur_p95_cm": 9.0
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.9,
+   "heure_p95_min": 14,
+   "hauteur_mediane_cm": 4.8,
+   "hauteur_p95_cm": 11.6
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.932
+ },
+ "Europlatform": {
+  "hauteur_rms_cm": 4.3,
+  "hauteur_max_cm": 15,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.1,
+   "heure_p95_min": 13,
+   "hauteur_mediane_cm": 2.8,
+   "hauteur_p95_cm": 7.3
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 5.5,
+   "heure_p95_min": 19,
+   "hauteur_mediane_cm": 2.9,
+   "hauteur_p95_cm": 7.6
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.168
+ },
+ "Stellendam buiten": {
+  "hauteur_rms_cm": 5.7,
+  "hauteur_max_cm": 21,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.0,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 3.6,
+   "hauteur_p95_cm": 9.9
+  },
+  "bm": {
+   "nombre": 712,
+   "heure_mediane_min": 6.9,
+   "heure_p95_min": 68,
+   "hauteur_mediane_cm": 4.1,
+   "hauteur_p95_cm": 10.3
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 1.21
+ },
+ "Hoek van Holland": {
+  "hauteur_rms_cm": 4.8,
+  "hauteur_max_cm": 19,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 4.4,
+   "heure_p95_min": 12,
+   "hauteur_mediane_cm": 3.9,
+   "hauteur_p95_cm": 9.3
+  },
+  "bm": {
+   "nombre": 713,
+   "heure_mediane_min": 10.3,
+   "heure_p95_min": 178,
+   "hauteur_mediane_cm": 2.5,
+   "hauteur_p95_cm": 7.2
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 0.942
+ },
+ "Bergse Diepsluis": {
+  "hauteur_rms_cm": 7.1,
+  "hauteur_max_cm": 23,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 3.0,
+   "heure_p95_min": 8,
+   "hauteur_mediane_cm": 5.6,
+   "hauteur_p95_cm": 13.7
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 3.4,
+   "heure_p95_min": 10,
+   "hauteur_mediane_cm": 5.1,
+   "hauteur_p95_cm": 11.5
+  },
+  "source": "constantes ajustées sur RWS 2025-2026, contrôle 2027",
+  "zero_calcule_m_sous_reference_rws": 2.114
+ },
+ "Dunkerque": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Dunkerque",
+  "ecart_plus_basse_mer_cm": -3,
+  "ecart_plus_haute_mer_cm": 17
+ },
+ "Calais": {
+  "source": "TICON-4",
+  "annees_de_mesures": 18.9,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Calais",
+  "ecart_plus_basse_mer_cm": -9,
+  "ecart_plus_haute_mer_cm": 4
+ },
+ "Nieuwpoort": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.9,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 2.0
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.2,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur les Getijtafels 2026, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Oostende": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.9,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 1.9
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.2,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur les Getijtafels 2026, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Blankenberge": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.6,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.3,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur les Getijtafels 2026, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Zeebrugge": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.5,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 1.9
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.3,
+   "heure_p95_min": 5,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 1.9
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur les Getijtafels 2026, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "TICON seul, Vlissingen": {
+  "hauteur_rms_cm": 27.1,
+  "hauteur_max_cm": 102,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 15.1,
+   "heure_p95_min": 30,
+   "hauteur_mediane_cm": 22.5,
+   "hauteur_p95_cm": 57.7
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 7.5,
+   "heure_p95_min": 29,
+   "hauteur_mediane_cm": 17.2,
+   "hauteur_p95_cm": 38.4
+  }
+ },
+ "TICON seul, Cadzand": {
+  "hauteur_rms_cm": 11.4,
+  "hauteur_max_cm": 48,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 16.3,
+   "heure_p95_min": 32,
+   "hauteur_mediane_cm": 7.6,
+   "hauteur_p95_cm": 17.9
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 7.0,
+   "heure_p95_min": 29,
+   "hauteur_mediane_cm": 5.0,
+   "hauteur_p95_cm": 18.6
+  }
+ },
+ "TICON seul, Terneuzen": {
+  "hauteur_rms_cm": 12.6,
+  "hauteur_max_cm": 52,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 15.5,
+   "heure_p95_min": 31,
+   "hauteur_mediane_cm": 10.0,
+   "hauteur_p95_cm": 22.2
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 6.5,
+   "heure_p95_min": 22,
+   "hauteur_mediane_cm": 6.7,
+   "hauteur_p95_cm": 25.2
+  }
+ },
+ "TICON seul, Westkapelle": {
+  "hauteur_rms_cm": 10.7,
+  "hauteur_max_cm": 45,
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 16.3,
+   "heure_p95_min": 31,
+   "hauteur_mediane_cm": 7.0,
+   "hauteur_p95_cm": 16.8
+  },
+  "bm": {
+   "nombre": 704,
+   "heure_mediane_min": 8.2,
+   "heure_p95_min": 30,
+   "hauteur_mediane_cm": 4.9,
+   "hauteur_p95_cm": 18.1
+  }
+ }
+}

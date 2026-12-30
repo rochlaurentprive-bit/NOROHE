@@ -1,0 +1,222 @@
+{
+ "L’Herbaudière": {
+  "source": "TICON-4",
+  "annees_de_mesures": 10.8,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "L'Herbaudière (Île de Noirmoutier)",
+  "ecart_plus_basse_mer_cm": 3,
+  "ecart_plus_haute_mer_cm": -10
+ },
+ "Pointe de Saint-Gildas": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Pointe de Saint-Gildas",
+  "ecart_plus_basse_mer_cm": 1,
+  "ecart_plus_haute_mer_cm": -10
+ },
+ "Port-Bloc (Le Verdon)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Pointe de Grave",
+  "ecart_plus_basse_mer_cm": 8,
+  "ecart_plus_haute_mer_cm": -4
+ },
+ "Royan": {
+  "source": "TICON-4",
+  "annees_de_mesures": 13.3,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Royan",
+  "ecart_plus_basse_mer_cm": 3,
+  "ecart_plus_haute_mer_cm": -9
+ },
+ "Le Chapus": {
+  "source": "TICON-4",
+  "annees_de_mesures": 15.5,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Le Chapus",
+  "ecart_plus_basse_mer_cm": 0,
+  "ecart_plus_haute_mer_cm": 7
+ },
+ "La Cotinière": {
+  "source": "TICON-4",
+  "annees_de_mesures": 4.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "La Cotinière",
+  "ecart_plus_basse_mer_cm": 3,
+  "ecart_plus_haute_mer_cm": 1
+ },
+ "Rochefort": {
+  "source": "TICON-4",
+  "annees_de_mesures": 14.7,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Rochefort",
+  "ecart_plus_basse_mer_cm": -5,
+  "ecart_plus_haute_mer_cm": -16
+ },
+ "Île d’Aix": {
+  "source": "TICON-4",
+  "annees_de_mesures": 13.6,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Île d'Aix",
+  "ecart_plus_basse_mer_cm": 11,
+  "ecart_plus_haute_mer_cm": -12
+ },
+ "La Rochelle (La Pallice)": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "La Rochelle - La Pallice",
+  "ecart_plus_basse_mer_cm": 5,
+  "ecart_plus_haute_mer_cm": -14
+ },
+ "Les Sables-d’Olonne": {
+  "source": "TICON-4",
+  "annees_de_mesures": 19.0,
+  "constituantes_non_reprises": [
+   "S1",
+   "M1",
+   "2Q1",
+   "MSQM",
+   "MTM",
+   "N4",
+   "S3",
+   "T3",
+   "R3",
+   "RHO1",
+   "SGM",
+   "3L2",
+   "3N2"
+  ],
+  "reference_shom": "Les Sables d'Olonne",
+  "ecart_plus_basse_mer_cm": 5,
+  "ecart_plus_haute_mer_cm": -11
+ }
+}

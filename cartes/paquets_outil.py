@@ -23,9 +23,9 @@ def ouvre(paquet_):
 DONNEES = [("Rijkswaterstaat Inland ENC", "Fonds Zélande et Wadden : Rijkswaterstaat, éditions de décembre 2026"),
            ("Rijkswaterstaat 1 m", "relevé 1 m (bouches du Rhin, IJmuiden, ports, canal de la mer du Nord) : mai 2026")]
 
-def numerote(fichiers, jour=None):
+def numerote(fichiers, jour=None, plancher=0):
     """Version de la carte : un de plus que celle inscrite dans les fichiers, avec la date du jour. Les deux suivent la carte partout."""
-    n = 0
+    n = plancher
     for f in fichiers:
         db = sqlite3.connect(f); r = db.execute("SELECT value FROM metadata WHERE name='carte_version'").fetchone(); db.close(); n = max(n, int(r[0]) if r else 0)
     n += 1; jour = jour or datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Brussels")).date().isoformat()
@@ -37,8 +37,16 @@ def numerote(fichiers, jour=None):
         db.commit(); db.close()
     print("version", n, "du", jour, flush=True); return n
 
+def preparer(fichiers, sortie):
+    """Avant d'écrire un paquet : courants de marée repris, version au-dessus de la carte en ligne, contrôle."""
+    import courants_carte
+    zone = courants_carte.zone_de(sortie)
+    courants_carte.integrer(fichiers, zone)
+    courants_carte.controler(fichiers, zone)
+    numerote(fichiers, plancher=courants_carte.version_publiee(zone))
+
 def paquet(fichiers, sortie):
-    numerote(fichiers)
+    preparer(fichiers, sortie)
     index, o = [], 0
     for f in fichiers:
         s = os.path.getsize(f)

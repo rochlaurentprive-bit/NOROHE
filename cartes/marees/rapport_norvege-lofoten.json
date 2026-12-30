@@ -1,0 +1,78 @@
+{
+ "Bodø": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 1.9
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 2.0
+  },
+  "force_du_rappel": 1.0,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Kabelvåg": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.1,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.7,
+   "hauteur_p95_cm": 2.1
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Narvik": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 0.9,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.0
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.8,
+   "hauteur_p95_cm": 2.2
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ },
+ "Harstad": {
+  "pm": {
+   "nombre": 705,
+   "heure_mediane_min": 1.1,
+   "heure_p95_min": 4,
+   "hauteur_mediane_cm": 0.6,
+   "hauteur_p95_cm": 1.5
+  },
+  "bm": {
+   "nombre": 706,
+   "heure_mediane_min": 1.0,
+   "heure_p95_min": 3,
+   "hauteur_mediane_cm": 0.5,
+   "hauteur_p95_cm": 1.8
+  },
+  "force_du_rappel": 0.3,
+  "source": "ajusté sur Kartverket, contrôle 2027",
+  "fiabilite": "A"
+ }
+}
