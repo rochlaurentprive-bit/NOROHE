@@ -34,6 +34,13 @@ Sauf les zones militaires d'EMODnet (voir Sources), extraites d'OpenStreetMap / 
   Passage au zéro des cartes : références altimétriques maritimes (RAM 2025) du Shom, port par port.
   Modifications : réduction à la maille des cartes, changement de référence verticale, terrain retiré,
   bassins fermés laissés sans fond connu.
+- Côtes françaises de Méditerranée, golfe du Lion : relevés laser du Shom, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+  Ne pas utiliser pour la navigation. Mentions :
+  - « Shom - IGN. Litto3D Languedoc-Roussillon 2009. https://services.data.shom.fr/geonetwork/srv/api/records/BATHYMETRIE_LITTO3D_LR_2009.xml » ; « Shom. Litto3D Partie maritime Languedoc-Roussillon 2014-2015 » ;
+  - « Shom - IGN. Litto3D PACA 2015. https://services.data.shom.fr/geonetwork/srv/api/records/BATHYMETRIE_LITTO3D_PACA_2015.xml ».
+
+  Modifications : réduction à la maille des cartes, terrain retiré, étangs, salins et bassins fermés laissés sans fond
+  connu ; là où les deux relevés se recouvrent, et à l'ouest de 4,6° E face à l'ancien fond, la profondeur la plus faible est gardée.
 - Fonds des eaux néerlandaises : Rijkswaterstaat, CC0. Référence d'origine : NAP (différente du LAT).
 - Passage du NAP au LAT en mer, en mer des Wadden et dans l'Escaut néerlandais : grille NLLAT2018 du service
   hydrographique néerlandais (Dienst der Hydrografie), diffusée par NSGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
