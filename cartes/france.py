@@ -52,6 +52,21 @@ def bassins_clos(db, G, boite):
             a[part] = A[vue]; db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(a.tobytes(), 9)))
     return clos.sum() * G["px"] * G["py"] * 111.32 ** 2 * np.cos(np.radians((s + n) / 2))
 
+def salins(db, G, boites):
+    """Salins à l'intérieur des terres (boîtes tracées sur la carte) : le relevé y mesure un bassin, pas la mer (30/12/2026)."""
+    B = G["bloc"]; n = 0
+    for c, l, d in db.execute("SELECT col, lig, data FROM grille").fetchall():
+        x = G["o"] + (c * B + np.arange(B) + .5) * G["px"]; y = G["n"] - (l * B + np.arange(B) + .5) * G["py"]; m = np.zeros((B, B), bool)
+        for o, s, e, nn in boites: m |= ((x > o) & (x < e))[None, :] & ((y > s) & (y < nn))[:, None]
+        if not m.any(): continue
+        a = np.frombuffer(zlib.decompress(d), "<i4").reshape(B, B).copy(); q = m & (a != VIDE) & (a < 20)
+        if q.any():
+            a[q] = VIDE; n += q.sum(); db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(a.tobytes(), 9)))
+    return n * G["px"] * G["py"] * 111.32 ** 2 * np.cos(np.radians(boites[0][1]))
+
+# Pesquiers (Giens), salins d'Hyères (La Londe)
+SALINS_AZUR = [(6.132, 43.031, 6.149, 43.072), (6.185, 43.1195, 6.200, 43.135), (6.200, 43.1155, 6.235, 43.135)]
+
 def main(carte):
     db = sqlite3.connect(carte); M = dict(db.execute("SELECT name, value FROM metadata")); LO = lots()
     marque = "/".join("%s%d" % (n, p) for n, _, p in LO)
@@ -101,6 +116,7 @@ def main(carte):
             db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(anc.tobytes(), 9)))
     if not pris: print("hors de la zone des relevés français"); return 0
     if garde: print("salins et fleuve à l'écart de la mer : %.1f km² rendus inconnus" % bassins_clos(db, G, (4.45, 43.30, 4.85, 43.52)))
+    if "med-cote-d-azur" in M.get("name", ""): print("salins de Giens et d'Hyères : %.1f km² rendus inconnus" % salins(db, G, SALINS_AZUR))
     c_ = np.cos(np.radians(G["n"] - G["h"] * G["py"] / 2)) * km
     print("relevés français : %.0f km², dont %.1f km² d'eau jusque-là sans fond ; %.1f km² de terrain retirés ; %.1f km² de bassins fermés sans fond connu" % (pris * c_, plus * c_, sec * c_, bassins * c_))
     for nom, e in ec.items():
