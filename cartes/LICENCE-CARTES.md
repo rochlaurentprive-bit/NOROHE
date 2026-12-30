@@ -37,7 +37,7 @@ Sauf les zones militaires d'EMODnet (voir Sources), extraites d'OpenStreetMap / 
 - Côte atlantique française, de la Vendée à l'Espagne : relevé laser du Shom et de l'IGN, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   Ne pas utiliser pour la navigation. Mention : « Shom - IGN, 2025. https://doi.org/10.17183/LITTO3D_NAQ_2020_2022 » (Nouvelle-Aquitaine).
   Modifications : réduction à la maille des cartes, passage au zéro des cartes, terrain retiré.
-- Côtes françaises de Méditerranée, golfe du Lion : relevés laser du Shom, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+- Côtes françaises de Méditerranée, golfe du Lion et Côte d'Azur : relevés laser du Shom, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   Ne pas utiliser pour la navigation. Mentions :
   - « Shom - IGN. Litto3D Languedoc-Roussillon 2009. https://services.data.shom.fr/geonetwork/srv/api/records/BATHYMETRIE_LITTO3D_LR_2009.xml » ; « Shom. Litto3D Partie maritime Languedoc-Roussillon 2014-2015 » ;
   - « Shom - IGN. Litto3D PACA 2015. https://services.data.shom.fr/geonetwork/srv/api/records/BATHYMETRIE_LITTO3D_PACA_2015.xml ».
