@@ -1,4 +1,4 @@
-{"maj":"2026-12-30T18:41Z","cartes":{
+{"maj":"2026-12-30T19:08Z","cartes":{
 "1-bretagne_standard.norohe.mbtiles":[120439097, "17a16c5f2958353d752f9782da7b1ec92d2dd4109eeccc9c7594c509c784546c"],
 "2-manche_standard.norohe.mbtiles":[127058224, "021a5f9196bc0603e566112cedff99bc91c84d647541248206083cd8aa886630"],
 "3-belgique-zelande_standard.norohe.mbtiles":[112083287, "cd688738d16d188bc89ab49cf7cb5387e39a040569bca5d161e1d4c97015560c"],
@@ -60,7 +60,7 @@
 "med-baleares_standard.norohe.mbtiles":[23073083, "056d4a68025fe2380caaf7a2507eb0765a6d0952743e00ff631b5ec5b4a53b4e"],
 "med-chypre-turquie-sud_standard.norohe.mbtiles":[49111394, "200da75d7864c3c94083c24313cf856ac3a14b519d264dcbfc40f0d1774417da"],
 "med-corse_standard.norohe.mbtiles":[22745390, "b6ffe5788d55e50a3b3707e5efdcda4a08d406e8143e8479b3f49740c226bbdd"],
-"med-cote-d-azur_standard.norohe.mbtiles":[38990152, "17c3d3913d175249774ec43d6ce10e4ff68d288331f2aa9ca9d99966cd220c19"],
+"med-cote-d-azur_standard.norohe.mbtiles":[67313992, "ba9636b6c3b3e7cf01d77e01ee59ba666a34fa8db0c657047f3f4619fbb17ef3"],
 "med-egypte_standard.norohe.mbtiles":[30900529, "c4146a94d2c5824e62ef9dd6b2a5ae5cb8913ffa9b6ac30f5181be7e31bd8e26"],
 "med-espagne-est_standard.norohe.mbtiles":[74731847, "d7f71b49e30341c8078a2b88bf8e9b3de7a102d78135b8d93e57d7507ce08356"],
 "med-espagne-sud_standard.norohe.mbtiles":[28000581, "668e2d0d66a3accdad2b589fc13b6619c471c696c3aeb2907e24ef056daed241"],
