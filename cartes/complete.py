@@ -15,13 +15,13 @@ def main(zone, essai):
     a = amers_zone.etat("avant.pkg")
     noms = ouvre("avant.pkg")
     z = next(n for n in noms if "_zones_" in n)
-    plus = militaire.main(z, cfg[zone]["bbox"])
+    plus = 0 if zone == "med-golfe-du-lion" else militaire.main(z, cfg[zone]["bbox"])      # 30/12/2026 : zones militaires laissées telles que contrôlées
     fins = fins_mer.main(next(n for n in noms if "_profondeurs_" in n), zone) if zone in fins_mer.ZONES else 0
     if not zone.startswith("7-") and ienc.concerne(cfg[zone]["bbox"]):
         fins += ienc.main(next(n for n in noms if "_profondeurs_" in n))
     if zone[:2] in ("4-", "7-"):
         fins += eaux_closes.main(next(n for n in noms if "_profondeurs" in n))
-    if (zone[:2] in ("1-", "2-", "3-") or zone.startswith("atlantique-")) and france.concerne(cfg[zone]["bbox"]):
+    if (zone[:2] in ("1-", "2-", "3-") or zone.startswith("atlantique-") or zone in ("med-golfe-du-lion", "med-cote-d-azur")) and france.concerne(cfg[zone]["bbox"]):
         nf = france.main(next(n for n in noms if "_profondeurs_" in n)); fins += nf
     else:
         nf = 0

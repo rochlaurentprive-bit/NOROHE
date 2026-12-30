@@ -14,9 +14,13 @@ CREDIT_BZH = "Shom - IGN 2024, doi 10.17183/LITTO3D_BZH_2018_2021"
 
 CREDIT_NAQ = "Shom - IGN 2025, doi 10.17183/LITTO3D_NAQ_2020_2022"
 
+CREDIT_LR = "Shom - IGN, Litto3D Languedoc-Roussillon 2009 et 2014-2015"
+
+CREDIT_PACA = "Shom - IGN, Litto3D PACA 2015"
+
 def lots():
     r = []
-    for n in ("modele", "laser", "laser-bretagne", "laser-aquitaine"):
+    for n in ("modele", "laser", "laser-bretagne", "laser-aquitaine", "laser-languedoc", "laser-provence"):
         if not os.path.exists(os.path.join(ICI, "france", n + ".npz")): continue
         d = np.load(os.path.join(ICI, "france", n + ".npz")); q = d["q"]
         r.append((n, {(int(l), int(c)): q[i] for i, (l, c) in enumerate(zip(d["li"], d["co"]))}, len(d["parties"])))
@@ -25,6 +29,28 @@ def lots():
 def concerne(bbox):
     o, s, e, n = bbox
     return any(o < (c + 1) * T / N and e > c * T / N and s < 90 - l * T / N and n > 90 - (l + 1) * T / N for _, S, _ in lots() for l, c in S)
+
+def bassins_clos(db, G, boite):
+    """Salins de Beauduc et de Giraud, Rhône : à plus de 400 m de la mer, un « fond » de moins de 0,5 m est le niveau d'un plan d'eau, pas un fond (30/12/2026)."""
+    from scipy import ndimage
+    o, s, e, n = boite; B = G["bloc"]
+    i0, i1 = max(0, int((G["n"] - n) / G["py"])), min(G["h"], int((G["n"] - s) / G["py"])); j0, j1 = max(0, int((o - G["o"]) / G["px"])), min(G["w"], int((e - G["o"]) / G["px"]))
+    A = np.full((i1 - i0, j1 - j0), VIDE, "<i4"); blocs = []
+    for l in range(i0 // B, (i1 - 1) // B + 1):
+        for c in range(j0 // B, (j1 - 1) // B + 1):
+            r = db.execute("SELECT data FROM grille WHERE col=? AND lig=?", (c, l)).fetchone()
+            if not r: continue
+            a = np.frombuffer(zlib.decompress(r[0]), "<i4").reshape(B, B).copy()
+            y, x = l * B - i0, c * B - j0; vue = (slice(max(y, 0), min(y + B, A.shape[0])), slice(max(x, 0), min(x + B, A.shape[1])))
+            part = (slice(vue[0].start - y, vue[0].stop - y), slice(vue[1].start - x, vue[1].stop - x))
+            A[vue] = a[part]; blocs.append((c, l, a, vue, part))
+    lab, _ = ndimage.label(A >= 20); taille = np.bincount(lab.ravel()); taille[0] = 0      # la vraie mer : 2 m et plus, d'un seul tenant
+    bord = ndimage.binary_dilation(lab == taille.argmax(), np.ones((3, 3), bool), iterations=16)      # et sa frange d'environ 400 m (plages, bancs)
+    clos = (A != VIDE) & (A < 5) & ~bord; A[clos] = VIDE
+    for c, l, a, vue, part in blocs:
+        if clos[vue].any():
+            a[part] = A[vue]; db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(a.tobytes(), 9)))
+    return clos.sum() * G["px"] * G["py"] * 111.32 ** 2 * np.cos(np.radians((s + n) / 2))
 
 def main(carte):
     db = sqlite3.connect(carte); M = dict(db.execute("SELECT name, value FROM metadata")); LO = lots()
@@ -35,6 +61,7 @@ def main(carte):
     if k > 1: G = affine(db, G, k); print("carte affinée : 1/%d°" % N, flush=True)
     n = round(1 / G["px"]); f = n // N; assert f * N == n
     B = G["bloc"]; J, I = round(G["o"] * n), round((90 - G["n"]) * n); km = G["px"] * G["py"] * 111.32 ** 2
+    noms_lots = [x for x, _, _ in LO]; garde = "med-golfe-du-lion" in M.get("name", "")
     ec = {n: [] for n, _, _ in LO}; pris = plus = sec = bassins = 0; vus = set()
     for l in range(-(-G["h"] // B)):
         for c in range(-(-G["w"] // B)):
@@ -48,7 +75,11 @@ def main(carte):
                         a, b = u * t - gi, v * t - gj; i0, i1, j0, j1 = max(0, a), min(B, a + t), max(0, b), min(B, b + t)
                         p = q[i0 - a:i1 - a, j0 - b:j1 - b]; m = p > -32768
                         su = p == SURFACE; m &= ~su; eau[i0:i1, j0:j1] |= su
-                        neuf[i0:i1, j0:j1][m] = p[m] / 10; src[i0:i1, j0:j1][m] = s
+                        val = p / 10
+                        if nom == "laser-provence":      # recouvrement avec le Languedoc : la profondeur la plus faible l'emporte (décision du 30/12/2026)
+                            nl = neuf[i0:i1, j0:j1]; deja = (src[i0:i1, j0:j1] == 1 + [x for x, _, _ in LO].index("laser-languedoc")) & (nl > -.5) if any(x == "laser-languedoc" for x, _, _ in LO) else np.zeros(p.shape, bool)
+                            val = np.where(deja, np.minimum(val, nl), val)
+                        neuf[i0:i1, j0:j1][m] = val[m]; src[i0:i1, j0:j1][m] = s
                         if m.any(): vus.add(nom)
             g = np.isfinite(neuf)
             if not g.any() and not eau.any(): continue
@@ -60,10 +91,16 @@ def main(carte):
             for s, (nom, _, _) in enumerate(LO, 1):
                 w = g & ~vide & (src == s) & (neuf > 2) & (anc > 0); ec[nom].append((anc[w] / 10 - neuf[w])[::11])
             plus += (g & vide & (neuf > 0)).sum(); pris += g.sum()
-            anc[g] = np.floor(neuf[g] * 10 + 1e-3).astype("<i4"); anc[terrain] = VIDE
+            val_dm = np.floor(neuf[g] * 10 + 1e-3).astype("<i4")
+            if garde and "laser-provence" in noms_lots:      # golfe du Lion, zone PACA à l'ouest de 4,6° E : entre le relevé et la carte en place, la moins profonde (décision du 30/12/2026)
+                ouest = np.broadcast_to(G["o"] + (c * B + np.arange(B) + .5) * G["px"] < 4.6, (B, B))      # à l'est de 4,6° E le relevé s'accorde avec la carte
+                paca = ((src == 1 + noms_lots.index("laser-provence")) & ouest)[g] & (anc[g] != VIDE)
+                val_dm = np.where(paca, np.minimum(val_dm, anc[g]), val_dm)
+            anc[g] = val_dm; anc[terrain] = VIDE
             miroir = eau & (anc != VIDE) & (anc < 5); bassins += miroir.sum(); anc[miroir] = VIDE      # surface d'un bassin fermé : fond inconnu
             db.execute("DELETE FROM grille WHERE col=? AND lig=?", (c, l)); db.execute("INSERT INTO grille VALUES(?,?,?)", (c, l, zlib.compress(anc.tobytes(), 9)))
     if not pris: print("hors de la zone des relevés français"); return 0
+    if garde: print("salins et fleuve à l'écart de la mer : %.1f km² rendus inconnus" % bassins_clos(db, G, (4.45, 43.30, 4.85, 43.52)))
     c_ = np.cos(np.radians(G["n"] - G["h"] * G["py"] / 2)) * km
     print("relevés français : %.0f km², dont %.1f km² d'eau jusque-là sans fond ; %.1f km² de terrain retirés ; %.1f km² de bassins fermés sans fond connu" % (pris * c_, plus * c_, sec * c_, bassins * c_))
     for nom, e in ec.items():
@@ -72,7 +109,8 @@ def main(carte):
         q = np.percentile(e, [5, 25, 50, 75, 95]); print(nom, "ancien - nouveau 5/25/50/75/95 % :", np.round(q, 2), flush=True)
         assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
     M["attribution"] = M["attribution"].replace(", MNT côtiers et RAM 2025 (Licence ouverte)", "")      # l'appli coupe à 200 caractères
-    for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",)), (CREDIT_NAQ, "LITTO3D_NAQ", ("laser-aquitaine",))):
+    for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",)), (CREDIT_NAQ, "LITTO3D_NAQ", ("laser-aquitaine",)),
+                              (CREDIT_LR, "Languedoc", ("laser-languedoc",)), (CREDIT_PACA, "PACA", ("laser-provence",))):
         if cle not in M["attribution"] and vus & set(noms): M["attribution"] += " · " + texte
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"],))
     db.execute("DELETE FROM metadata WHERE name IN ('france', 'estran')"); db.execute("INSERT INTO metadata(name, value) VALUES('france', ?)", (marque,))
