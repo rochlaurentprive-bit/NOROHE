@@ -1,0 +1,32 @@
+name: Fonds Shom, Corse (Licence ouverte)
+# Relevé Litto3D partie maritime 2017-2018 (Shom - Collectivité de Corse - DREAL Corse), réduit à la maille des cartes. Ne publie aucune carte.
+on:
+  push:
+    branches: [calcul-corse]
+permissions:
+  contents: write
+jobs:
+  lots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyproj && mkdir /tmp/d && cd "$RUNNER_TEMP" && python3 "$GITHUB_WORKSPACE/cartes/sondes/shom.py" lots L3D_MAR_CORSE_2017_2018_PACK_DL /tmp/d ${{ matrix.i }} 40
+      - uses: actions/upload-artifact@v4
+        with: {name: 'corse-${{ matrix.i }}', path: /tmp/d, retention-days: 7}
+  range:
+    needs: [lots]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'corse-*', path: /tmp/d, merge-multiple: true}
+      - run: |
+          cd /tmp/d; ls -l; test $(ls *.npz | wc -l) -eq 40; git init -q; git checkout -q -b donnees-shom-corse; git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Litto3D réduit : Corse 2017-2018 (Shom - Collectivité de Corse - DREAL Corse, Licence ouverte 2.0)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" donnees-shom-corse
