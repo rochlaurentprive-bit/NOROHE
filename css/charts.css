@@ -46,3 +46,23 @@
 .ch-panel h2{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .ch-flag{width:26px;height:19px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 .ch-prev{margin:1.1rem 0 0}.ch-prev img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #1d4463}.ch-prev figcaption{font-size:.78rem;color:#9db6c8;margin-top:.4rem}
+
+/* page Cartes de la maquette « La passerelle » */
+.p-charts .ch-hero{background:linear-gradient(180deg,rgba(6,20,34,.55),rgba(6,20,34,.35) 220px,rgba(10,29,46,.92) 460px,#0c2135),url(../img/p/m_lagon.webp) center top/100% auto no-repeat,#0c2135}
+.p-charts .ch-hero .mtxt{padding-top:2.4rem;margin-bottom:1.6rem}
+.p-charts .ch-hero h1{font-size:clamp(2rem,4.6vw,3.4rem)}
+.p-charts .ch-grid{grid-template-columns:minmax(0,1fr) 23rem;gap:1.75rem;align-items:start}
+@media (max-width:900px){.p-charts .ch-grid{grid-template-columns:1fr}}
+.p-charts .ch-panel{max-height:none!important;overflow:hidden;padding:1.6rem;border-radius:28px}
+.p-charts .ch-panel .ch-mini{margin:-1.6rem -1.6rem 1.4rem;max-width:none;width:auto;padding:0;border:0;border-radius:0;background:none}
+.p-charts .ch-panel .ch-mini img{display:block;width:100%!important;max-width:none!important;border-radius:0!important;height:auto;aspect-ratio:4/3;object-fit:cover}
+.p-charts .ch-panel .ch-mini figcaption{font-size:.72rem;color:#8fa8ba;padding:.4rem 1.6rem 0}
+.p-charts .ch-dl a.ch-main{border-radius:999px;padding:.95rem 1.4rem}
+.p-charts .ch-dl a[aria-disabled]{opacity:.55}
+.p-charts .ch-src summary{cursor:pointer;margin-top:1.1rem;font-weight:700;color:#9fd6f5;min-height:44px;display:flex;align-items:center;gap:.5rem}
+.p-charts .ch-src summary::before{content:"+"}
+.p-charts .ch-src[open] summary::before{content:"–"}
+.p-charts .ch-zone:not(.on) text{display:none}
+.p-charts .ch-zone rect{stroke:#EAF3FA;stroke-opacity:.85}
+.p-charts .ch-key{display:none}
+.p-charts .ch-warn{margin:0 auto}
