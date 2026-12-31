@@ -1,0 +1,17 @@
+/* 5.0: moving from version 4 (home), routing safety (New, Routing), version 4.1 folded (New) */
+.up5box,.secu5{border:1px solid var(--amber);border-radius:18px;background:rgba(242,177,52,.08);padding:1.2rem 1.3rem;margin:1.4rem 0;scroll-margin-top:90px}
+.up5box h3,.secu5 h2{margin:0 0 .5rem;font-size:1.25rem}.up5box p,.secu5 p{margin:0 0 .6rem;color:#dbe8ef}
+.up5box ol{margin:0 0 .8rem;padding-left:1.4rem;color:#fff}.up5box li{margin:.4rem 0;padding-left:.2rem}
+.up5box .up5no{margin:0;font-weight:650;color:#fff}
+.hero .hfine.up5{color:inherit;margin:0 0 1rem}
+.secu5 summary,.old41>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sky);font-weight:700}
+.secu5 .npts,.old41 .npts{margin:.6rem 0 .3rem;padding-left:1.1rem;color:#cfdde6}.secu5 .npts li{margin:.35rem 0}
+.old41{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:1.4rem 0}.old41>summary{min-height:54px;font-size:1.08rem}.old41 .nlist{margin-top:.8rem}
+.old41 .nlist h3{margin:0;font-family:var(--display);font-size:1.25rem}
+.note5{display:block;margin:1.1rem auto 0;max-width:62ch;padding:.7rem 1rem;border:1px solid var(--amber);border-radius:12px;font-size:1rem;font-weight:600}
+@media(max-width:560px){.up5box,.secu5{padding:1rem}.old41 .nlist h3{font-size:1.1rem}}
+:lang(el) .old41 .nlist h3{font-family:var(--sans)}
+.old41>summary{justify-content:space-between;gap:1rem;list-style:none}.old41>summary::-webkit-details-marker{display:none}.old41>summary::after{content:'';flex:none;width:.6rem;height:.6rem;border:solid var(--sky);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.old41[open]>summary::after{transform:rotate(225deg)}
+
+.newv{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .8rem;padding:.3rem .85rem .3rem .35rem;border-radius:999px;border:1px solid rgba(242,177,52,.55);background:rgba(242,177,52,.12);color:#f2b134;font-weight:800;font-size:.9rem;text-decoration:none}.newv b{background:#E8742A;color:#0A1D2E;border-radius:999px;padding:.12rem .55rem;font-size:.78rem;letter-spacing:.06em}
+.newvp{margin:0}

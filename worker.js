@@ -18,6 +18,8 @@ const NOT_FOUND = () => new Response('Not found', { status: 404, headers: { 'Cac
 
 const TRANSLATED = new Set(['fr', 'nl', 'de', 'es', 'da', 'sv', 'nb', 'fi', 'it', 'el', 'pt']);
 
+const DOC5 = new Set(['fr', 'nl', 'en', 'de', 'es']);
+
 const DEMO_HOST = 'demo.norohe.com';
 const DEMO_FILES = new Set(['/app/', '/app/index.html', '/app/manifest.webmanifest', '/app/icon-512.png']);
 const GO = location => new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': 'no-store' } });
@@ -65,6 +67,14 @@ export default {
       catch (e) { return new Response('Server error', { status: 500, headers: { 'Cache-Control': 'no-store' } }); }
     }
     if (path.startsWith('/api/')) return NOT_FOUND();
+    // Documents 5.0 : le manuel dépasse la taille permise ici, il est servi par le dépôt public ;
+    // les langues sans documents 5.0 reçoivent la version anglaise (un fichier ajouté ici passe devant).
+    const doc = /^\/docs\/v5\.0\.0\/([a-z]{2})\/([a-z-]+)\.pdf$/.exec(url.pathname);
+    if (doc) {
+      const own = DOC5.has(doc[1]), lg = own ? doc[1] : 'en';
+      if (doc[2] === 'manual') return GO('https://raw.githubusercontent.com/rochlaurentprive-bit/NOROHE/main/docs/v5.0.0/' + lg + '/2-Manuel.pdf');
+      if (!own) return GO('/docs/v5.0.0/en/' + doc[2] + '.pdf');
+    }
     return env.ASSETS ? env.ASSETS.fetch(request) : NOT_FOUND();
   }
 };

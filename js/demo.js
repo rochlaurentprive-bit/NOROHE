@@ -13,6 +13,7 @@
   var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|; wv\)/.test(navigator.userAgent);
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function lang() { var l = document.documentElement.lang; return /^(en|fr|nl|de|es)$/.test(l) ? l : 'en'; }
+  function appLang() { var l = document.documentElement.lang; return /^(en|fr|nl|de|es|da|sv|nb|fi|it|el|pt)$/.test(l) ? l : 'en'; }   /* the app speaks the twelve languages; the poster pictures exist in five */
   function isFull() { return stage.classList.contains('full'); }
 
   function send(msg) { if (frame && ready) { msg.norohe = 1; frame.contentWindow.postMessage(msg, APP); } }
@@ -35,14 +36,14 @@
   function load() {
     if (frame) return;
     /* navigateur intégré d'une autre appli (Messenger, Instagram, WebView Android) : il refuse le cadre, on ouvre la démo en pleine page */
-    if (inApp) { location.href = APP + '/app/?lang=' + lang() + (LOCAL ? '&sitedemo=1' : ''); return; }
+    if (inApp) { location.href = APP + '/app/?lang=' + appLang() + (LOCAL ? '&sitedemo=1' : ''); return; }
     done.hidden = true;
     frame = document.createElement('iframe');
     frame.title = screen.getAttribute('data-frametitle');
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals');
     frame.referrerPolicy = 'origin';
     frame.addEventListener('load', function () { if (frame) screen.classList.add('loaded'); });
-    frame.src = APP + '/app/?lang=' + lang() + (LOCAL ? '&sitedemo=1' : '');
+    frame.src = APP + '/app/?lang=' + appLang() + (LOCAL ? '&sitedemo=1' : '');
     screen.appendChild(frame);
     screen.classList.add('running'); full.disabled = false;
     layout();
@@ -75,7 +76,7 @@
     if (wipe === 2) { window.clearTimeout(wiper); wipe = 0; unload(); done.hidden = false; return; }
     ready = true;
     if (wipe === 1) { wipe = 2; send({ cmd: 'reset' }); enable(false); return; }
-    enable(true); send({ cmd: 'lang', lang: lang() });
+    enable(true); send({ cmd: 'lang', lang: appLang() });
   });
 
   /* full screen: a fixed layer (works everywhere), plus the browser's own full screen where it exists */
@@ -124,7 +125,7 @@
   document.addEventListener('norohe:lang', function () {
     if (frame) {
       frame.title = screen.getAttribute('data-frametitle');
-      send({ cmd: 'lang', lang: lang() });
+      send({ cmd: 'lang', lang: appLang() });
     }
     layout();
   });

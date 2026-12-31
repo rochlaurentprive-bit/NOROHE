@@ -284,7 +284,8 @@
       function place() {
         var l = document.documentElement.lang;
         slots.forEach(function (sec) {
-          var n = sec.getAttribute('data-video');
+          var n = sec.getAttribute('data-video'), wide = sec.getAttribute('data-video-wide'), big = wide && window.matchMedia && matchMedia('(min-width: 700px)').matches;
+          if (big) n = wide;
           var file = have.indexOf(n + '-' + l + '.mp4') >= 0 ? n + '-' + l + '.mp4' : have.indexOf(n + '.mp4') >= 0 ? n + '.mp4' : null;
           var box = sec.querySelector('.slot');
           if (!file) { sec.hidden = true; box.textContent = ''; return; }
@@ -303,6 +304,7 @@
       }
       place();
       document.addEventListener('norohe:lang', place);
+      if (window.matchMedia) { var mq = matchMedia('(min-width: 700px)'); if (mq.addEventListener) mq.addEventListener('change', place); }
     }).catch(function () { /* no list: the video places stay hidden */ });
   }
 })();

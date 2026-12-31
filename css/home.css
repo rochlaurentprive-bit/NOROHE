@@ -55,3 +55,6 @@
 @media(max-width:1100px){.hw .tmnotes,.plats .rest .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hw .brands{gap:.9rem 1.2rem}.hw .brands .plate{height:46px;padding:0 14px}.hw .brands img{width:128px}.hw .brands img.ru{--w:118px}.hw .brands a{font-size:1.35rem}.hw .intteaser .btn{width:100%;justify-content:center}}
 .i-low{object-position:4% 50%}.i-ais{object-position:0% 100%}.i-mnv{object-position:60% 95%}.i-mob{object-position:18% 50%}.i-energy{object-position:68% 50%}.i-log{object-position:92% 40%}
+/* film d'introduction : paysage sur tablette et ordinateur, portrait sur téléphone */
+.cine.intro .wrap{grid-template-columns:minmax(0,1fr);max-width:1180px;gap:clamp(1.2rem,2.6vw,2rem);text-align:center}.cine.intro .ct{order:-1}.cine.intro .slot{width:min(100%,340px);margin-inline:auto}
+@media(min-width:700px){.cine.intro .slot{width:100%}.cine.intro .slot video,.cine.intro .slot:empty{aspect-ratio:16/9}}

@@ -20,10 +20,10 @@
   "send_email": [{ "name": "EMAIL", "destination_address": "contact@norohe.com" }],
   // Fichiers servis par les boutons Android, Mac et Windows (le compteur redirige vers ces adresses).
   "vars": {
-    "DL_ANDROID_URL": "https://norohe.com/download/norohe-4.1.0-41.5-b.apk",
-    "DL_MAC_ARM64_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v4.1.0/NOROHE_Mac_arm64_v4.1.0.dmg",
-    "DL_MAC_INTEL_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v4.1.0/NOROHE_Mac_intel_v4.1.0.dmg",
-    "DL_WINDOWS_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v4.1.0/NOROHE_Windows_x64_v4.1.0_Installation.exe"
+    "DL_ANDROID_URL": "https://norohe.com/download/norohe-5.0.0-50.0.apk",
+    "DL_MAC_ARM64_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v5.0.0/NOROHE_Mac_arm64_v5.0.0.dmg",
+    "DL_MAC_INTEL_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v5.0.0/NOROHE_Mac_intel_v5.0.0.dmg",
+    "DL_WINDOWS_URL": "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/v5.0.0/NOROHE_Windows_x64_v5.0.0_Installation.exe"
   },
   // Les variables et secrets saisis dans le tableau de bord Cloudflare sont conservés à chaque déploiement.
   "keep_vars": true

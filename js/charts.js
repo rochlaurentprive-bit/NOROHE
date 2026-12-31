@@ -6,7 +6,10 @@ function el(n,t,c,p){var e=document.createElement(n);if(t)e.textContent=t;if(c)e
 var defs=S('defs',{},svg);defs.innerHTML='<radialGradient id="ch-sea" cx=".45" cy=".55" r=".75"><stop offset="0" stop-color="#16486e"/><stop offset=".6" stop-color="#0b2a45"/><stop offset="1" stop-color="#06182a"/></radialGradient><linearGradient id="ch-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6547"/><stop offset="1" stop-color="#3b3d2e"/></linearGradient><linearGradient id="ch-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4FB3E8" stop-opacity="0"/><stop offset="1" stop-color="#4FB3E8" stop-opacity=".16"/></linearGradient>';
 S('rect',{x:-500,y:-500,width:C.w+1000,height:C.h+1000,fill:'url(#ch-sea)'},svg);
 var gr=S('g',{'class':'ch-grat'},svg),i;for(i=0;i<=C.w;i+=200)S('path',{d:'M'+i+' -200V'+(C.h+200)},gr);for(i=0;i<=C.h;i+=160)S('path',{d:'M-200 '+i+'H'+(C.w+200)},gr);
-S('path',{d:C.land,'class':'ch-side',transform:'translate(0 5)'},svg);[['ch-iso3',0],['ch-iso2',0],['ch-iso1',0],['ch-land',0]].forEach(function(c){S('path',{d:C.land,'class':c[0]},svg)});
+/* fond en relief (Natural Earth, NOAA ETOPO1, côtes du site) : une image d'ensemble, et par-dessus celle de la vue choisie */
+var BOX={"all":[317.5,1035.1,2585.0,1938.7],"north":[1491.0,1872.2,318.0,238.5],"isles":[1221.8,1639.3,596.4,447.3],"atl":[1246.8,2065.1,466.4,349.8],"med":[1433.6,2017.7,932.8,699.6],"baltic":[1632.5,1411.4,734.9,551.2],"nordic":[1392.4,1066.3,1115.1,836.3],"islands":[783.3,2282.5,873.4,655.1]};
+function fond(k){var b=BOX[k];return S('image',{href:'/img/relief/'+k+'.webp',x:b[0],y:b[1],width:b[2],height:b[3],preserveAspectRatio:'none'},svg)}
+fond('all');var zoom=fond('north');
 C.soon.forEach(function(r){S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:5,'class':'ch-soon'},svg)});
 var zg=S('g',{},svg),Z={};
 C.z.slice().sort(function(a,b){return b.r[2]*b.r[3]-a.r[2]*a.r[3]}).forEach(function(z,n){var g=S('g',{'class':z.o?'ch-zone ch-large':'ch-zone',tabindex:0,role:'button','aria-label':z[l]},zg),r=z.r;
@@ -15,8 +18,8 @@ C.z.slice().sort(function(a,b){return b.r[2]*b.r[3]-a.r[2]*a.r[3]}).forEach(func
  g.onpointermove=function(e){if(e.pointerType==='touch')return;var b=svg.parentNode.getBoundingClientRect();tip.hidden=false;tip.textContent=z[l];tip.style.left=(e.clientX-b.left+14)+'px';tip.style.top=(e.clientY-b.top+10)+'px'};
  g.onpointerleave=function(){tip.hidden=true}});
 var views=C.views;
-var vb=views.all.slice(),raf;
-function view(t,fast){cancelAnimationFrame(raf);var f=vb.slice(),t0=performance.now();(function step(now){var k=fast||still?1:Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);vb=f.map(function(v,i){return v+(t[i]-v)*e});svg.setAttribute('viewBox',vb.join(' '));var sc=Math.max(vb[2]/(svg.clientWidth||800),vb[3]/(svg.clientHeight||600));svg.style.setProperty('--fs',(12*sc)+'px');C.z.forEach(function(z){var t=Z[z.id]&&Z[z.id].querySelector('text');if(t)t.style.display=(z.r[2]/sc<t.textContent.length*6.6&&!Z[z.id].classList.contains('on'))?'none':''});if(k<1)raf=requestAnimationFrame(step)})(t0)}
+var vb=BOX.all.slice(),raf;
+function view(t,fast){for(var q in C.views)if(C.views[q]===t){var b=BOX[q];zoom.setAttribute('href','/img/relief/'+q+'.webp');['x','y','width','height'].forEach(function(n,j){zoom.setAttribute(n,b[j])});t=b;}cancelAnimationFrame(raf);var f=vb.slice(),t0=performance.now();(function step(now){var k=fast||still?1:Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);vb=f.map(function(v,i){return v+(t[i]-v)*e});svg.setAttribute('viewBox',vb.join(' '));var sc=Math.max(vb[2]/(svg.clientWidth||800),vb[3]/(svg.clientHeight||600));svg.style.setProperty('--fs',(12*sc)+'px');C.z.forEach(function(z){var t=Z[z.id]&&Z[z.id].querySelector('text');if(t)t.style.display=(z.r[2]/sc<t.textContent.length*6.6&&!Z[z.id].classList.contains('on'))?'none':''});if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function frame(z){var r=z.r,w=Math.max(r[2]*2.4,360),h=Math.max(r[3]*2,300);return[r[0]+r[2]/2-w/2,r[1]+r[3]/2-h/2,w,h]}
 function files(z,style,title){var f=z.st[style];if(!f)return;var box=el('div','','ch-dl',panel);if(title)el('h3',title,'',box);
  if(f.pack)link(box,f.pack,u.pack,'ch-main')}
