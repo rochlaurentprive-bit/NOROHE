@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test de l'onglet Notes (journal illustré, check-lists, entretien) — Playwright.
    Usage : NODE_PATH=$(npm root -g) node test/notes.js [--shots dossier]
    Chrome : /usr/bin/google-chrome. Hors ligne, sans Raspberry : source « ydwg » sans réponse, données injectées à la main. */

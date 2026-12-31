@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Fiche de départ : démarrage manuel (hors démo) avec fiche, « sans la fiche », départ automatique, pré-remplissage, niveaux automatiques,
    MOB et alarmes fiche ouverte, détail + CSV / Excel / PDF, météo consignée depuis l'onglet Météo. Captures dans $SHOTS (défaut /tmp/depw/shots). */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
@@ -87,8 +88,8 @@ const pause = ms => new Promise(r => setTimeout(r, ms)); let n = 0; const ok = m
   await click(P, '[data-act="cancel"]'); await P.evaluate(() => { document.querySelector('#btnRec').click(); }); await pause(300);
 
   console.log('Mode démo : tests existants inchangés');
-  P = await mk({ src: 'demo', demoSpeed: 20, lang: 'fr' });
-  await click(P, '#btnRec'); await pause(500);
+  P = await mk({ src: 'demo', demoSpeed: 20, startSec: 1e9 /* pas de départ automatique : le contrôle « sans trajet » en dépend */, lang: 'fr' });
+  await click(P, '#btnRec'); await P.waitForFunction(() => !!cur && !document.querySelector('#depBar').classList.contains('hide'), null, { timeout: 8000 }).catch(() => {});
   assert(await P.evaluate(() => !document.querySelector('#depDlg') && !!cur && cur.open && !document.querySelector('#depBar').classList.contains('hide'))); ok('démo : démarrage manuel direct (pas de fiche), bandeau seulement');
   await click(P, '#btnRec'); await pause(300);
 

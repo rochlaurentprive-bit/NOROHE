@@ -3,6 +3,13 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
+
+// Garde-fou : build-apk.yml compile « main » à chaque envoi, sous l'ancien identifiant (com.carnetdebord.app). Son ancienne clé a été retirée :
+// un APK fait par lui serait signé au hasard, refusé en mise à jour par Android, et pris pour l'APK du site. Il s'arrête donc ici, avant de compiler.
+if (/\/build-apk\.yml@/.test(process.env.GITHUB_WORKFLOW_REF || '') || process.env.GITHUB_WORKFLOW === "Compiler l'APK") {
+  console.error("::error::Workflow retiré depuis la version 5.0 : aucun APK n'est produit ici. L'APK du site se construit avec « Compiler l'APK du site (com.norohe.app) ». Désactive celui-ci : Actions > Compiler l'APK > ... > Disable workflow.");
+  process.exit(1);
+}
 const appDir = path.join(root, 'android', 'app', 'src', 'main');
 const javaDir = path.join(appDir, 'java', 'com', 'carnetdebord', 'app');
 
@@ -87,20 +94,19 @@ if (fs.existsSync(resSrc)) {
   console.log('icônes copiées');
 }
 
-// 4) Signature stable + versionCode croissant : permet les mises à jour par-dessus l'ancienne version
+// 4) Version. Aucune clé de signature n'est dans le dépôt (depuis la 5.0) :
+//    - APK du site : scripts/play.js site, workflow build-apk-site.yml ; Google Play : scripts/play.js android, workflow build-aab.yml ;
+//      les deux lisent la clé dans les secrets GitHub ;
+//    - version de test et essais : clé de développement créée par la machine de compilation.
 {
   const gp = path.join(root, 'android', 'app', 'build.gradle');
   let g = fs.readFileSync(gp, 'utf8');
-  const ks = path.join(root, 'signing', 'carnet.keystore').replace(/\\/g, '/');
-  // versionCode = minutes écoulées depuis 1970 : toujours croissant, même si le dépôt change de nom ou si le compteur
-  // d'exécutions GitHub repart de zéro (un versionCode plus bas que celui installé fait refuser la mise à jour).
+  // versionCode = minutes écoulées depuis 1970 : toujours croissant (remplacé par scripts/play.js pour le site et Google Play)
   const run = parseInt(process.env.VERSION_CODE || String(Math.floor(Date.now() / 60000)), 10);
-  const VER = require(path.join(root, 'package.json')).version;   // numérotation x.y : à changer dans package.json à chaque version
+  const VER = require(path.join(root, 'package.json')).version;
   g = g.replace(/versionCode\s+\d+/, `versionCode ${run}`).replace(/versionName\s+"[^"]*"/, `versionName "${VER}"`);
-  if (!g.includes('signingConfigs')) {
-    g = g.replace(/android\s*\{/, `android {\n    signingConfigs {\n        carnet {\n            storeFile file("${ks}")\n            storePassword "carnet2026"\n            keyAlias "carnet"\n            keyPassword "carnet2026"\n        }\n    }`);
-    g = g.replace(/buildTypes\s*\{\s*\n?\s*debug\s*\{|buildTypes\s*\{/, (s) => s + `\n        debug { signingConfig signingConfigs.carnet }`);
-  }
+  // bloc vide : scripts/play.js y ajoute la clé
+  if (!g.includes('signingConfigs')) g = g.replace(/android\s*\{/, 'android {\n    signingConfigs {\n    }');
   fs.writeFileSync(gp, g);
-  console.log('signature stable + versionCode', run);
+  console.log('versionCode', run);
 }

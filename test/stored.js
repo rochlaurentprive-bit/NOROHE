@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Démarrage avec des réglages déjà enregistrés (batteries / réservoirs par élément, anciens réglages) : aucune erreur, cadrans présents. */
 const { chromium } = require('playwright'), assert = require('assert'), path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'www', 'index.html');

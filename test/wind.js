@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Cadran de vent : coque entière visible, valeurs dans des fenêtres gravées, aiguilles (−180…180°) jamais sur une fenêtre ni sur la coque. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'); let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };

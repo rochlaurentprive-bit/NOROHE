@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Veille rouge : aucune surface claire. Le thème rouge sert à garder la vision de nuit ; une plage blanche, grise, bleue ou verte la détruit.
    Le contrôle se fait sur l'image réellement affichée (capture d'écran, pixel par pixel), pas sur les styles : il voit aussi les canvas, les dégradés et les images.
    Pixel « clair hors rouge » : vert ou bleu au-dessus de 90 sans que le rouge domine nettement (R < 1,6 × max(V, B)). Le texte rouge clair du thème (#FF7A6A) n'en fait donc pas partie.
@@ -13,7 +14,6 @@ const CONNUES = [   // relevé du 25/12/2026 sur origin/next 40.3-t ; aucune ne 
   [/direct cadran 5$/, .2, .4, .8, .8, 'bateau 3D et météo : coque du voilier 3D, claire'],
   [/énergie$/, 0, .2, 1, 1, 'schéma d’énergie : barre de production rose clair, batterie verte, pictogrammes gris-bleu et violets'],
   [/direct cadran 6$/, .2, .4, .8, .9, 'profondeur : tracé blanc de la sonde et son point'],
-  [/classic 390 plus$/, .6, .4, .9, .56, 'feuille « Plus » : pictogramme clair'],
   [/1280 réglages/, .6, .6, .75, .8, 'bouton d’une bascule, presque blanc'],
   [/1280 météo$/, .8, .75, .95, .9, 'pastille bleue de la prévision'],
 ];

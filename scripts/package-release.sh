@@ -25,8 +25,9 @@ build() {  # $1 = android|pi, $2 = nom du dossier, $3 = fichier principal
     cat > "$dir/LISEZ-MOI.txt" <<T
 NOROHE - version $VER - Android
 1. Ouvrez Documentation/<langue>/3-Deploiement-Android.pdf
-2. Installez le fichier $(basename "$main") sur le telephone (par-dessus l'ancienne version).
-3. Choisissez la source des donnees dans Reglages, puis suivez la recette du document.
+2. Vous avez la version 4 ? Gardez-la. Reglages, Identite du bateau et equipage : cochez "Inclure", puis Sauvegarde, Exporter tout.
+3. Installez le fichier $(basename "$main") : la version 5 est une nouvelle application, a cote de l'ancienne.
+4. Au premier lancement, restaurez cette sauvegarde. Verifiez la source des donnees et les alarmes, puis desinstallez l'ancienne.
 Les autres documents : notes de version, manuel, note detaillee des evolutions.
 T
   else

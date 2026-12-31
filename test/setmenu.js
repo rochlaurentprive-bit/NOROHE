@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Réglages : menu regroupé avec pictogrammes. Chaque sujet présent une fois, avec un pictogramme et dans un groupe ;
    navigation vers chaque section ; 5 langues ; pas de débordement ; ajout dynamique d'une section (groupe par défaut) ;
    Mac / tablette (liste à gauche) et téléphone (même regroupement dans la liste). Captures dans /tmp/fill/setmenu. */
@@ -45,7 +46,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms)); let n = 0; const ok = m
   await P.evaluate(() => document.querySelector('#v-set>details[data-g=zzTest]').remove()); await P.close(); await c.close();
   /* ---- 1024 x 768 : défilement dans le cadre, pied visible ---- */
   ({ c, P } = await mk(1024, 768, 'night', 'fr'));
-  const sm = await P.evaluate(() => { const l = document.querySelector('#setList'), v = document.querySelector('#appVer').getBoundingClientRect(); return { sc: l.scrollHeight > l.clientHeight, page: document.documentElement.scrollHeight <= innerHeight + 1, foot: v.bottom <= innerHeight && v.height > 0 && /v4/.test(document.querySelector('#appVer').textContent) }; });
+  const sm = await P.evaluate(() => { const l = document.querySelector('#setList'), v = document.querySelector('#appVer').getBoundingClientRect(); return { sc: l.scrollHeight > l.clientHeight, page: document.documentElement.scrollHeight <= innerHeight + 1, foot: v.bottom <= innerHeight && v.height > 0 && /v\d/.test(document.querySelector("#appVer").textContent) }; });
   assert(sm.page && sm.foot); ok('1024 × 768 : pas de défilement de page' + (sm.sc ? ', liste qui défile dans son cadre' : '') + ', pied de version visible');
   await P.screenshot({ path: OUT + '/menu-1024x768-nuit.png' }); await c.close();
   /* ---- 1440 x 900, jour et nuit ; classique ---- */

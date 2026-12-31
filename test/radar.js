@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+const { montre, range } = require('./_ui');   // UI=2 : même test dans la nouvelle interface
 /* Radar : simulateur, décodage du flux contre un FAUX serveur Signal K (protobuf documenté), commandes, perte de liaison, zone de garde, couche carte, EBL/VRM, mise en page. */
 const { chromium } = require('playwright'), http = require('http'), crypto = require('crypto'), path = require('path');
 const URL_APP = 'file://' + path.join(__dirname, '..', 'www', 'index.html');
@@ -177,7 +179,7 @@ function fakeServer() {
     // réglages dynamiques : contrôle inconnu du code
     const dyn = await p.evaluate(() => ({ sel: !!document.querySelector('#rdCtl select[data-k=fancyMode]'), auto: !!document.querySelector('#rdCtl input[data-a=gain]'), opts: [...document.querySelectorAll('#rdCtl select[data-k=fancyMode] option')].map(o => o.textContent) }));
     T('contrôle inventé par le serveur (« Mode fantaisie ») affiché sans code dédié : ' + dyn.opts, dyn.sel && dyn.auto && dyn.opts.join() === 'Calme,Agité', dyn);
-    await p.evaluate(() => { document.querySelector('#rdCtl details').open = true }); await p.selectOption('#rdCtl select[data-k=fancyMode]', '1'); await pause(600); T('réglage envoyé (PUT fancyMode value 1) et relu', S.puts.some(x => x.k === 'fancyMode' && x.body.value === 1) && await p.evaluate(() => +RDR.R.ctl.fancyMode.value === 1), S.puts);
+    await p.evaluate(() => { document.querySelector('#rdCtl details').open = true }); await montre(p, '#rdCtl'); await p.selectOption('#rdCtl select[data-k=fancyMode]', '1'); await range(p); await pause(600); T('réglage envoyé (PUT fancyMode value 1) et relu', S.puts.some(x => x.k === 'fancyMode' && x.body.value === 1) && await p.evaluate(() => +RDR.R.ctl.fancyMode.value === 1), S.puts);
     await p.click('#rdRngP'); await pause(700); T('portée + : PUT range 3704 (liste annoncée), relue', S.puts.some(x => x.k === 'range' && x.body.value === 3704) && await p.evaluate(() => RDR.R.rangeM === 3704), S.puts);
     // perte de liaison réelle
     S.down = true; S.dropSockets();

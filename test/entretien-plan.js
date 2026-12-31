@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test du « Plan du constructeur » (Notes › Entretien) — Playwright.
    Usage : NODE_PATH=$(npm root -g) node test/entretien-plan.js. Chrome : /usr/bin/google-chrome. Hors ligne. */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');

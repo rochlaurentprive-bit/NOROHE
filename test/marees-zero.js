@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Module MARÉES-ZÉRO, version « estimation seule » : les 25 ports au zéro calculé, aucune fenêtre de passage, aucune valeur d'une
    administration ; valeurs comparées aux prévisions Rijkswaterstaat ; hors couverture, péremption, 5 langues, 390 et 360 px, hors ligne.
    La réactivation (port marqué officiel par simple ajout de données) est éprouvée avec des valeurs FICTIVES injectées par le serveur du test. */

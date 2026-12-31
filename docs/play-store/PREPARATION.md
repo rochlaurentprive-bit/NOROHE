@@ -10,11 +10,11 @@ Workflow `.github/workflows/build-aab.yml` (« Compiler l'AAB (Google Play) »),
 
 | | APK du site | AAB Google Play |
 |---|---|---|
-| Identifiant | `com.carnetdebord.app` | `com.norohe.app` |
+| Identifiant | `com.norohe.app` depuis la 5.0 (avant : `com.carnetdebord.app`) | `com.norohe.app` |
 | Capacitor | 7 | 8 |
 | API compilée et visée | 35 | 36 |
 | Android minimum | 6 (API 23) | 7 (API 24) |
-| Signature | clé du dépôt (`signing/`) | clé de téléversement (secrets GitHub) |
+| Signature | la même clé de téléversement (secrets GitHub), `build-apk-site.yml` ; l'ancienne clé du dépôt est retirée depuis la 5.0 | clé de téléversement (secrets GitHub) |
 
 - **Pourquoi Capacitor 8** : Google Play exige l'API 36 pour les nouvelles applis depuis le 31 août 2026 ([règle](https://developer.android.com/google/play/requirements/target-sdk)). Capacitor 7 vise l'API 35 ; Capacitor 8 vise l'API 36 ([guide](https://capacitorjs.com/docs/updating/8-0)). Forcer le 36 dans Capacitor 7 serait un bricolage. Capacitor 9 (API 37, Node 24) est un saut plus grand, inutile aujourd'hui.
 - Le passage à Capacitor 8 est fait par `scripts/play.js` dans la seule copie de travail du serveur. Les versions y sont fixées une par une.

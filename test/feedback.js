@@ -1,9 +1,11 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Écran « Suggestions » : lien vers le formulaire du site, sans aucune donnée personnelle ; et lien « Soutenir le projet ». */
 // nom de la plateforme « navigateur » dans la langue de l'interface
 const PF = { fr: 'navigateur', nl: 'browser', en: 'browser', de: 'Browser', es: 'navegador' };
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'), pause = ms => new Promise(r => setTimeout(r, ms));
+const HTML = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8'), VER = /APP_VERSION='([^']+)'/.exec(HTML)[1], BUILD = /APP_BUILD='([^']+)'/.exec(HTML)[1];   // numéros lus dans l'appli testée
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
 const LABEL = { fr: 'Signaler un problème ou proposer une idée', nl: 'Een probleem melden of een idee voorstellen', en: 'Report a problem or suggest an idea', de: 'Ein Problem melden oder eine Idee vorschlagen', es: 'Informar de un problema o proponer una idea' };
 const SUPPORT = { fr: 'Soutenir le projet', nl: 'Het project steunen', en: 'Support the project', de: 'Das Projekt unterstützen', es: 'Apoyar el proyecto' };
@@ -20,7 +22,7 @@ const SUPPORT = { fr: 'Soutenir le projet', nl: 'Het project steunen', en: 'Supp
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(U); await pause(2000);
     await p.evaluate(() => go('sugg')); await pause(500); return { c, p, asked };
   };
-  const want = (lang, pf, w) => `https://norohe.com/feedback?kind=bug&lang=${lang}&ctx=` + encodeURIComponent(`NOROHE 4.1 build 41.0 · ${pf} · ${w} px`);
+  const want = (lang, pf, w) => `https://norohe.com/feedback?kind=bug&lang=${lang}&ctx=` + encodeURIComponent(`NOROHE ${VER} build ${BUILD} · ${pf} · ${w} px`);
   for (const lang of Object.keys(LABEL)) {
     const { c, p, asked } = await mk(lang, 412);
     const a = p.locator('#sgSend');

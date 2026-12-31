@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Victron en Bluetooth : annonces « Instant Readout » chiffrées (fabricant 0x02E1).
    Vecteurs RÉELS de la bibliothèque victron-ble (https://github.com/keshavdv/victron-ble, dossier tests/ : annonce chiffrée + clé + valeurs attendues) et vecteurs
    AES officiels (FIPS-197 annexe C.1, NIST SP 800-38A F.5.1). Les enregistrements sans vecteur réel (convertisseur) sont fabriqués ici à partir du découpage en bits du

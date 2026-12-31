@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Source des prévisions météo : Open-Meteo par défaut (réponses construites AU FORMAT DOCUMENTÉ, test/fixtures/om-mock.js, aucun appel réseau), Windy en option.
    Vérifie : analyse des réponses (unités, sens des directions, null, fuseau, pas horaire, multi-points), URL, choix du modèle et repli annoncé, cache, péremption, hors ligne, 429,
    migration avec / sans clé Windy, structure de l'écran Météo, attribution, mention d'usage, calculs en heures, deuxième modèle, coût du routage, équivalence des sources de routage. */

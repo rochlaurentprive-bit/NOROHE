@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface par défaut, UI=2 pour la nouvelle
+require('./_hors-ligne'); const { UI } = require('./_ui');
 /* Occupation de l'écran : pour chaque écran / sous-écran et chaque taille Mac-tablette, mesure la part de la zone disponible
    (fenêtre moins barre latérale et en-tête) réellement occupée par du contenu visible (texte, canvas, svg, champs, boutons ; un
    conteneur étiré mais vide ne compte pas), le défilement de page, les débordements et les chevauchements de textes.
@@ -25,7 +27,7 @@ const SCENES = [
   ['trip-dep', 'Logbook : trajet avec fiche de départ', async () => { go('trips'); await showTrip('synth2'); }, 1],
   ['dep-dlg', 'Fiche de départ (dialogue)', () => { go('live'); depOpen('start', null); }, 1],
   ['route', 'Routage', () => { go('route'); }, 1],
-  ['route-res', 'Routage : résultat calculé', async () => { go('route'); document.querySelector('#rA').value = '47.52, -3.05'; document.querySelector('#rB').value = '46.15, -1.17'; document.querySelector('#rWx').value = 'demo'; /* météo de démo : le test n'a pas de réseau */ document.querySelector('#rGo').click(); await new Promise(r => setTimeout(r, 6000)); }, 1],
+  ['route-res', 'Routage : résultat calculé', async () => { go('route'); document.querySelector('#rA').value = '47.52, -3.05'; document.querySelector('#rB').value = '46.15, -1.17'; document.querySelector('#rWx').value = 'demo'; /* météo de démo : le test n'a pas de réseau */ document.querySelector('#rGo').click(); /* mesurer le résultat, pas le calcul en cours */ for (let i = 0; i < 300 && (document.querySelector('#rGo').disabled || !document.querySelector('#rRes').childElementCount); i++) await new Promise(r => setTimeout(r, 300)); if (!document.querySelector('#rRes').childElementCount) throw new Error('aucun résultat de routage'); }, 1],
   ['en-live', 'Énergie : synoptique', () => { EN.sub = 'live'; go('energy'); }, 1],
   ['en-ana', 'Énergie : analyse', () => { EN.sub = 'ana'; go('energy'); }, 1],
   ['en-pas', 'Énergie : passage', () => { EN.sub = 'pas'; go('energy'); }, 1],
@@ -47,16 +49,16 @@ const SCENES = [
 /* ---- mesure, exécutée dans la page ---- */
 const MEASURE = () => {
   const W = innerWidth, H = innerHeight;
-  const nav = document.querySelector('nav'), hd = document.querySelector('header');
+  const u2 = !!(window.U2 && U2.on), nav = document.querySelector(u2 ? '#u2nav' : 'nav'), hd = document.querySelector(u2 ? '#u2bar' : 'header'), act = u2 && document.querySelector('#u2act'), ba = act && act.checkVisibility() && getComputedStyle(act).position === 'fixed' ? act.getBoundingClientRect() : null;   // nouvelle interface : rail, barre de titre et zone d'action ne sont pas à remplir
   const nr = nav ? nav.getBoundingClientRect() : { right: 0 }, hr = hd ? hd.getBoundingClientRect() : { bottom: 0 };
   const bs = getComputedStyle(document.body), pl = parseFloat(bs.paddingLeft) || 0, pb = parseFloat(bs.paddingBottom) || 0; const side = nr.right > 0 && nr.right < W / 2;
-  const zone = { x: Math.round(side ? Math.max(nr.right, pl) : 0), y: Math.round(hr.bottom), w: 0, h: 0 }; zone.w = W - zone.x; zone.h = H - zone.y - (side ? Math.min(pb, 28) : 0);
-  const over = document.querySelector('#ancScr:not(.hide), #depDlg'); const sec = document.querySelector('section.on');
+  const zone = { x: Math.round(side ? Math.max(nr.right, pl) : 0), y: Math.round(hr.bottom), w: 0, h: 0 }; const al = u2 && document.querySelector('#u2alert'), ar = al && al.checkVisibility() && al.getBoundingClientRect(); if (ar && ar.width > W / 2 && ar.top < H / 3) zone.y = Math.max(zone.y, Math.round(ar.bottom));/* la bande d'alerte occupe sa place */ zone.w = W - zone.x; zone.h = (ba && ba.height && ba.top > H / 2 ? Math.min(H, ba.top) : H) - zone.y - (side ? Math.min(pb, 28) : 0);
+  const over = document.querySelector('#ancScr:not(.hide), #depDlg'); const sec = u2 && document.querySelector('#v-' + U2.view + '.on') || document.querySelector('section.on');
   const root = over || sec; const full = !!over;
   const Z = full ? { x: 0, y: 0, w: W, h: H } : zone;
   const vis = e => { for (let n = e; n && n !== document.body; n = n.parentElement) { if (n.parentElement && n.parentElement.tagName === 'DETAILS' && !n.parentElement.open && n.tagName !== 'SUMMARY') return false; const s = getComputedStyle(n); if (s.contentVisibility === 'hidden') return false; if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0 || n.hidden) return false; } return true; };
   const clip = (r, e, self) => { let x1 = r.left, y1 = r.top, x2 = r.right, y2 = r.bottom;
-    for (let n = self ? e : e.parentElement; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (/(hidden|auto|scroll|clip)/.test(s.overflowX + s.overflowY)) { const b = n.getBoundingClientRect(); if (/(hidden|auto|scroll|clip)/.test(s.overflowX)) { x1 = Math.max(x1, b.left); x2 = Math.min(x2, b.right); } if (/(hidden|auto|scroll|clip)/.test(s.overflowY)) { y1 = Math.max(y1, b.top); y2 = Math.min(y2, b.bottom); } } }
+    for (let n = self ? e : e.parentElement; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (/(hidden|auto|scroll|clip)/.test(s.overflowX + s.overflowY)) { const b = n.getBoundingClientRect(); if (/(hidden|auto|scroll|clip)/.test(s.overflowX)) { x1 = Math.max(x1, b.left); x2 = Math.min(x2, b.right); } if (/(hidden|auto|scroll|clip)/.test(s.overflowY)) { y1 = Math.max(y1, b.top); y2 = Math.min(y2, b.bottom); } } if (s.position === 'fixed') break; /* un bloc fixe échappe au cadre de ses parents */ }
     x1 = Math.max(x1, Z.x); y1 = Math.max(y1, Z.y); x2 = Math.min(x2, Z.x + Z.w); y2 = Math.min(y2, Z.y + Z.h); return x2 - x1 > 1 && y2 - y1 > 1 ? { x1, y1, x2, y2 } : null; };
   root.querySelectorAll('*').forEach(e => { const p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') e.setAttribute('data-stk', '1'); });
   const rects = [], texts = [];
@@ -84,7 +86,7 @@ const MEASURE = () => {
   for (let i = 0; i < texts.length && i < 1500; i++) for (let j = i + 1; j < texts.length && j < 1500; j++) { const a = texts[i], b = texts[j]; if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || a.el.closest('[data-stk]') || b.el.closest('[data-stk]')) continue;
     const w = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1), h = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1); if (w > 3 && h > 4 && w * h > 40) { ov++; if (ovl.length < 3) ovl.push((a.el.textContent || '').trim().slice(0, 20) + ' / ' + (b.el.textContent || '').trim().slice(0, 20)); } }
   const de = document.documentElement;
-  const pageScroll = de.scrollHeight > H + 1 || de.scrollWidth > W + 1 || document.body.scrollHeight > H + 1;
+  const pageScroll = u2 ? de.scrollWidth > W + 1 : de.scrollHeight > H + 1 || de.scrollWidth > W + 1 || document.body.scrollHeight > H + 1;   // nouvelle interface : une longue liste défile avec la page, par conception ; jamais en largeur
   let outc = 0; for (const t of texts) { if (t.x2 > W + 1 || t.y2 > H + 1) outc++; }
   const sc = []; for (const e of root.querySelectorAll('*')) { if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 40 && /(hidden|clip)/.test(getComputedStyle(e).overflowX) && vis(e) && !/(A|SPAN|B|SMALL|LABEL|BUTTON|SUMMARY|H\d|OPTION|SELECT|I|EM|P|TD|TH|OUTPUT)/.test(e.tagName) && e.getBoundingClientRect().height > 20) sc.push(e.id || e.className.toString().slice(0, 20)); if (sc.length > 3) break; }
   return { zone: Z, bb: { x: Math.round(bb.x), y: Math.round(bb.y), w: Math.round(bb.w), h: Math.round(bb.h) }, pw: Math.round(100 * bb.w / Z.w), ph: Math.round(100 * bb.h / Z.h),

@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Consommation moteur : calculs chiffrés (compteur d'heures + jauge, plein en route, résolution, indisponible, saisie, pleins, moyenne pondérée,
    capacité réelle ≠ affichée, autonomie), exports, interface (390 × 844 et 1440 × 900, deux thèmes), aucune erreur JS. Captures dans $SHOTS (défaut /tmp/fuel/shots). */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');

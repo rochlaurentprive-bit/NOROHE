@@ -1,8 +1,9 @@
 'use strict';
 /* Audit de propreté des écrans — périmètre L2 : Routage, Météo, Notes, Stats, Aide, Réglages (chaque groupe).
    Copie fiabilisée de test/audit.js. Usage : node test/audit-l2.js [--shots dossier] [--size 1440x900] [--theme day|night]
-   Rapport (code de sortie 0). Une page qui défile sur grand écran, un contenu masqué ou un champ trop étroit est un défaut. */
+   Code de sortie 1 dès qu'un défaut est relevé. Une page qui défile sur grand écran, un contenu masqué ou un champ trop étroit est un défaut. */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+require('./_ui1');   // ancienne interface
 const URL = 'file://' + path.join(__dirname, '..', 'www', 'index.html');
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null;
 const SHOTS = arg('--shots'), ONLY = arg('--size'), THEME = arg('--theme');
@@ -19,6 +20,8 @@ const probe = () => {
   const inClosed = e => { for (let q = e.parentElement; q && q !== sec; q = q.parentElement) if (q.tagName === 'DETAILS' && !q.open) { const sm = e.closest('summary'); if (!(sm && sm.parentElement === q)) return true; } return false; };
   const all = [...sec.querySelectorAll('*')].filter(vis).filter(e => !inClosed(e)).filter(e => !e.closest('svg') && !e.closest('canvas') && !e.closest('.hide'));
   const D = document.documentElement;
+  /* rectangle réellement affiché : ce qui a défilé hors d'une liste n'est pas à l'écran, donc ne recouvre rien */
+  const vu = e => { const r = e.getBoundingClientRect(), v = { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p); if (o.overflowX === 'visible' && o.overflowY === 'visible') continue; const q = p.getBoundingClientRect(); v.left = Math.max(v.left, q.left); v.top = Math.max(v.top, q.top); v.right = Math.min(v.right, q.right); v.bottom = Math.min(v.bottom, q.bottom); } return v; };
   if (D.scrollWidth > vw + 1) out.push('PAGE déborde en largeur : ' + D.scrollWidth + ' > ' + vw);
   if (wide && D.scrollHeight > vh + 1) out.push('PAGE défile en hauteur sur grand écran : ' + D.scrollHeight + ' > ' + vh);
   for (const e of all) {
@@ -44,7 +47,7 @@ const probe = () => {
   const inter = all.filter(e => /^(BUTTON|SELECT|TEXTAREA|A)$/.test(e.tagName) || (e.tagName === 'INPUT' && !/checkbox|radio|range|file/.test(e.type)));
   for (let i = 0; i < inter.length; i++) for (let j = i + 1; j < inter.length; j++) {
     const a = inter[i], b = inter[j]; if (a.contains(b) || b.contains(a)) continue;
-    const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(), ox = Math.min(x.right, y.right) - Math.max(x.left, y.left), oy = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
+    const x = vu(a), y = vu(b), ox = Math.min(x.right, y.right) - Math.max(x.left, y.left), oy = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
     if (ox > 4 && oy > 4 && getComputedStyle(a).position !== 'fixed' && getComputedStyle(b).position !== 'fixed') out.push('SUPERPOSITION ' + name(a) + ' ↔ ' + name(b) + ' (' + Math.round(ox) + '×' + Math.round(oy) + ' px)');
   }
   for (const row of sec.querySelectorAll('.row,.btns,.r2')) { if (!vis(row)) continue; const f = [...row.querySelectorAll(':scope > input,:scope > select,:scope > button,:scope > div > input,:scope > div > select')].filter(vis).filter(e => !/checkbox|radio/.test(e.type)); const rs = f.map(e => e.getBoundingClientRect()); if (rs.length < 2) continue; const same = rs.every(r => Math.abs(r.top - rs[0].top) < 4); if (!same) continue; const hs = [...new Set(rs.map(r => Math.round(r.height)))]; if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 3) out.push('RANGÉE MAL ALIGNÉE (hauteurs ' + hs.join('/') + ' px) : ' + name(f[0])); }
@@ -83,5 +86,5 @@ const probe = () => {
     }
     await c.close();
   }
-  await b.close(); console.log('\n' + total + ' défauts relevés');
+  await b.close(); console.log('\n' + total + ' défauts relevés'); process.exit(total ? 1 : 0);
 })().catch(e => { console.error('✗ ' + e.message); process.exit(1); });

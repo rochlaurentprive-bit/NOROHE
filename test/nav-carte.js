@@ -188,6 +188,7 @@ const near = (a, b, e = 0.01) => Math.abs(a - b) <= e;
   P.on('dialog', d => d.accept());
   const ask = await P.evaluate(() => { NAVMAP.set({ dr: null }); NAVMAP.open(false); go('map'); const keep = T.lat; T.lat = NOW() - 185000; NAVMAP.tick(); const a = document.querySelector('#ncAsk'), r = { t: a ? a.textContent : '', open: NAVMAP.ui().open, dr: !!NAVMAP.state().dr, w: a ? a.getBoundingClientRect().width : 0 }; T.lat = keep; return r; });
   ok(/Plus de position GPS depuis 3 min/.test(ask.t) && !ask.open && !ask.dr && ask.w <= 360, 'GPS muet depuis 3 min : proposition discrète, le mode ne s’ouvre pas tout seul');
+  if (await P.locator('#svFin').count()) await P.click('#svFin');   /* 5.0 : fenêtre « Sauvegarde restaurée » */
   await P.click('#ncAsk [data-ask="open"]'); await pause(400);
   ok(await P.evaluate(() => NAVMAP.ui().open && NAVMAP.ui().tab === 'e' && !NAVMAP.state().dr && /GPS/.test(document.querySelector('#ncPan').textContent)), 'acceptée : le volet Estime s’ouvre, départ proposé au dernier point GPS, rien ne démarre sans l’utilisateur');
   await P.evaluate(() => { NAVMAP.open(false); NAVMAP.set({ fixes: [], dr: null, lops: [] }); });

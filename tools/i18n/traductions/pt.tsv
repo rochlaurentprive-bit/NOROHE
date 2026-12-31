@@ -1,3 +1,45 @@
+Iv1lpp	Orientação da carta
+6NYeZZ	Rumo de avanço em cima
+J5ASCZ	Posição do barco no ecrã
+4uWmy8	A dois terços para baixo
+G-BkLn	Regresso ao barco depois de mover a carta
+fqPmgl	Não regressar automaticamente
+FWkSYH	O botão “Centrar no barco” inicia o seguimento: o barco fica no seu lugar e a carta desloca-se.
+l6cuTg	Regresso ao barco em {1} s
+oq_AE4	Regresso automático ao barco
+x4Vizz	Ficar aqui
+gFY03l	Carta: norte em cima
+RuUKLk	Carta: rumo de avanço em cima
+fQ5gxz	Barra
+HEIKnA	Ajustar a barra de instrumentos
+B3MSVH	Barra de instrumentos
+6ZaDK-	Toca numa informação para a adicionar ou retirar. Toca numa casa da barra para a substituir.
+yeXISs	Toca numa informação para substituir «{1}», ou arrasta-a para a barra.
+kicRfu	Mantém pelo menos uma informação.
+JqQr_-	Já não há espaço. Toca primeiro, na barra, na casa a substituir.
+X50lO6	Medidor
+S_u-qU	Duodécimos
+ApWSvf	Curva
+VQP817	Maré: nível da água
+RAzFPc	Maré: duodécimos
+-i8ouL	Maré: curva do dia
+ug7tR5	A maré está a subir.
+98m76u	A maré está a descer.
+m9UOU5	Porto: {1}, a {2} M do barco.
+2fWfXS	Alturas acima do zero das cartas.
+spHOUG	Alturas acima da baixa-mar astronómica mínima, calculada pela NOROHE (não é o zero oficial).
+dympyv	Não substitui as tabelas oficiais.
+e04HOP	Sem dados de maré aqui: as cartas instaladas não têm um porto suficientemente perto.
+8BSXce	Retirar da barra
+xjo7GB	Repor a barra original
+mTZGr7	Modelos
+l58vJl	Mostrador de vento
+hUooO3	Vento, 10 min
+o7FhQX	Sonda, 10 min
+4pfkBA	Fita de rumo
+pQUQeS	Mar e barco
+dkNOnL	Superfície
+8Dhd4b	Próximo
 e_u7vM	Direto
 pp5e2X	Painel
 pEiZSx	Fluidez do ecrã
@@ -106,8 +148,44 @@ I__Eu8	moinho
 651_2Y	chaminé
 _X4sDR	farol
 14qWYG	turbina eólica
+1ufxLX	zona de tiro
+Aga0Cf	exercícios aéreos
+O7DJ4H	exercícios de superfície
+5fh0MR	exercícios submarinos
+kYsB-L	caça às minas
+XzgXG4	zona de defesa nacional
+ccRSHQ	Toca para ver todas as fontes
+EWEVMQ	Perfil oficial: 11 m, fundo plano de 90 m. Não é uma sondagem: menos água junto às margens. Verifica os avisos em vigor.
+0ksfMq	Perfil oficial: 11 m, fundo plano de 44 m. Não é uma sondagem: menos água junto às margens. Verifica os avisos em vigor.
+lVB1P6	Consulta os avisos aos navegantes antes de atravessar.
 pqguVr	mesquita
 W-oUcw	campanário
+4uzAGD	Zona de exercício militar
+UexOmT	Pradaria marinha
+XqrTlB	Algas
+r3gKIR	Pesca com artes fixas
+R4Kjih	Zona de pesca
+YJ-JpR	Zona de produção
+bbAQ9Z	Zona de cabos
+i6LS3K	Zona de condutas
+vDHXVy	Zona de despejo
+nbMszW	Restrição
+vN_s3Z	proibido fundear
+V9VHmb	proibido pescar
+TyQaFM	proibido arrastar
+x_ZEUN	entrada proibida
+NqAaFf	proibido mergulhar
+z8vrpb	proibido dragar
+dlDfWi	fundeio regulamentado
+cjr3HB	pesca regulamentada
+_oeN9d	entrada regulamentada
+EJE1_U	velocidade limitada
+YAIREI	ostras e mexilhões
+S5GUOC	crustáceos
+cVT3rd	peixes
+FFzHr4	parque eólico
+h6xZlb	reserva natural
+F6n3zn	explosivos
 Eo4YZt	Cálculo do routing em curso
 o56rgl	A ler os fundos das tuas cartas…
 oUwTQq	A procurar canais…
@@ -815,8 +893,7 @@ juV0e0	Temperatura do motor
 35oXWe	Temp. motor
 9ARPX-	Pressão do óleo
 fCuJFy	Horas de motor
-boFhW5	Energia
-iSzZtP	Energia
+knTZVP	Energia
 m5x5yA	Máscara terra / mar…
 1iGmQV	Máscara terra / mar indisponível: as zonas situadas abaixo do nível do mar (polders) podem ser tomadas por água
 5kYGkV	Recurso prudente ativo: as zonas negativas isoladas do mar aberto são tratadas como terra.
@@ -970,6 +1047,49 @@ yl9nFN	Respeito da balizagem desativado: verifica de que lado passar cada marca.
 ajEmLA	Balizagem não verificada (offline ou serviço indisponível): verifica a carta oficial.
 XebN0H	Balizagem OpenStreetMap tida em conta (cardinal marks, canais, isolated danger marks): indicativa, verifica a carta oficial.
 jrFafV	Não é possível respeitar a balizagem nesta viagem: rota calculada sem esta regra, verifica cada marca antes de a seguir.
+edhfHe	Balizagem lida no OpenStreetMap e nas tuas cartas instaladas: indicativa, verifica a carta oficial.
+9Xsft3	Serviço online indisponível: corredores de tráfego e balizagem lidos apenas nas cartas instaladas, controla a carta oficial.
+9Wnxbd	Rota mais rápida, velocidade de cruzeiro {1} kn. Terra, baixios e corredores de tráfego considerados. A balizagem é controlada depois do cálculo: lê o resultado.
+vW93sU	🔶 Alguns percursos passam uma marca pelo lado errado ou demasiado perto: calcula a rota dessa partida para veres quais.
+Hyf2GV	Balizagem verificada apenas em parte: calcula a rota da partida escolhida para veres as marcas a controlar.
+ipVB7X	cardinal North
+E172ZN	cardinal South
+xbUx9K	cardinal East
+gvXjvI	cardinal West
+BU44qs	cardinal, quadrante desconhecido
+NX4tHA	isolated danger
+h8Xw-G	port-hand lateral
+Satpb5	starboard-hand lateral
+uKCh3R	lateral, lado desconhecido
+FftN0v	special mark
+2oGn-A	a norte
+wvHkWa	a nordeste
+D1ZXht	a leste
+-F_Xhi	a sudeste
+0aL2R2	a sul
+OPMgAn	a sudoeste
+HQ2gAu	a oeste
+cp8WGW	a noroeste
+5sywaj	deixada a bombordo
+lT_Quf	deixada a estibordo
+XE4-K_	Marca passada pelo lado errado: {1}. A rota passa a {2}, {3} da marca, {4}.
+-nZDIA	Marca passada demasiado perto: {1}. A rota passa a {2}, {3} da marca.
+sB8s_K	Lado a verificar: {1}, {4}. A rota passa a {2}, {3} da marca.
+L05fGq	Balizagem não controlada nesta rota, calculada por uma versão anterior: volta a calcular antes de a seguir.
+QSMCS0	E mais {1} marcas a controlar: estão assinaladas com um círculo na carta.
+dAarHF	Balizagem não verificada nesta rota: sem dados de balizagem. Controla cada marca na carta oficial.
+MqzA4q	Nenhuma marca conhecida a menos de 1 NM desta rota: balizagem não verificada.
+YoeTS3	Balizagem não verificada em {1} NM, fora das tuas cartas instaladas.
+Na91Un	Balizagem verificada nesta rota: {1} marcas conhecidas a menos de 1 NM, todas respeitadas. Dados: {2}, a confirmar na carta oficial.
+ghMr9H	das tuas cartas
+y31NEp	do OpenStreetMap e das tuas cartas
+nCfqmH	Ver o resultado
+znGjJ4	Recalcular o routing
+Ooc2NR	Routing calculado
+7rPSyL	Balizagem: {1} a rever, lê o resultado
+7Uz1IF	Balizagem a verificar, lê o resultado
+lI1XaD	Pontos alterados: os routings mostrados estão desatualizados
+j4tcUf	Rotas mostradas sem controlo da balizagem: recalcula
 VBM0_Z	Traffic separation schemes…
 WpI6Ec	Regras dos traffic separation schemes desativadas: verifica tu os cruzamentos.
 fpD_3R	Traffic separation schemes não verificados (offline ou serviço indisponível): verifica a carta oficial.
@@ -994,6 +1114,16 @@ oXKsdt	Critério
 TmubkA	previsões agravadas em {1} %
 VvARYa	⭐ aconselhado
 HB5wOv	⚡ o mais rápido
+fu1HMf	Rota “Conforto”: rajadas máx. (nós, 0 = sem limite)
+ErJN45	Tempo perdido ao virar por davante ou ao cambar (minutos)
+ll6R5_	Profundidade desconhecida em parte da viagem, por falta de outra passagem: sonda e verifica na carta oficial antes de entrares.
+9zvXj7	Troços de profundidade desconhecida
+XEwKnW	Rajadas máx.
+S75Cxy	Mudanças de amura
+02Gi9y	Esta previsão não inclui rajadas: o limite de rajadas não pôde ser aplicado.
+Cw3vxd	Impossível ficar abaixo de {1} kn de vento, {2} kn de rajadas e {3} m de ondas em toda a viagem: limites ultrapassados em alguns pontos.
+C5MB7h	Rápida: a mais curta em tempo. Conforto: evita vento > {1} kn, rajadas > {2} kn e ondas > {3} m. Vela: motor no mínimo.
+DvlqcI	⚠️ ultrapassa os teus limites ({1} kn, rajadas {2} kn, {3} m)
 nm0F41	⚠️ ultrapassa os teus limites ({1} kn / {2} m)
 BkIB-B	… chega depois do horizonte das previsões. Toca numa linha para calcular essa partida.
 baBFEc	além das previsões
@@ -1771,6 +1901,15 @@ DEn3pW	Painéis e marcos
 hwMqNE	Obras de cais
 ob1MlN	Portos e serviços
 cZCsBH	Cabos e condutas submarinos
+MaFecg	Zonas de fundeio
+jbjC_a	Proibido fundear
+sJ-XPh	Pesca e pesca proibida
+fx1AOp	Aquacultura
+4XyegR	Zonas militares
+WfQBVa	Pradarias marinhas
+rhGZPs	Turbinas e parques eólicos
+eLkmfj	Referências em terra (campanários, depósitos de água, moinhos)
+urPafR	Esconder uma família só muda a apresentação: o routing continua a evitar as turbinas eólicas.
 RaZPB1	Zonas e canais
 s8nPfV	Balizas, luzes, perigos, estacas, pontes e cabos aéreos ficam sempre visíveis.
 DvRJW7	Fundo tracejado: profundidade desconhecida junto à costa. Considera-o pouco profundo.
@@ -1994,6 +2133,7 @@ Q4y62_	Profundidade mínima a respeitar (metros, 0 = ignorar)
 LHQPU6	Calado + margem de segurança. Dados EMODnet (mares da Europa, resolução conforme o tamanho da zona), altura em relação ao zero hidrográfico: a verificar numa carta náutica oficial.
 0pKw9l	Terra {1} e fundos < {2} m {3}
 wOeFM4	Terra evitada e fundos < {1} m evitados (EMODnet, malha ≈ {2} NM). Malha grosseira: adiciona pontos “Via” junto às costas.
+WyJoN7	Profundidade mínima no traçado ≈ {1} m (fundos das tuas cartas, a verificar).
 VXkFKr	Profundidade mínima no traçado ≈ {1} m (EMODnet, a verificar).
 a4KPDN	Profundidades EMODnet indisponíveis (fora da Europa, sem ligação ou serviço bloqueado): o routing ignora a terra e os baixios.
 CgE5M9	O routing ignora a terra e os baixios: verifica o traçado.
@@ -2142,7 +2282,8 @@ _Iu8Ve	posição rápida falhou:
 dRy06C	Manter o ecrã ligado (Android)
 2ijZmx	Resposta tátil (vibração ligeira ao toque)
 EZP9_w	Idioma
-0IkZw0	Navegação
+wgt67K	Navegação
+6XTJjX	Marinharia
 dqW-hs	Cópia de segurança
 HuIguX	Exportar tudo (JSON)
 zDwYYb	Apagar tudo
@@ -2546,6 +2687,7 @@ wU04gr	{1} documento(s) de identificação estão ligados a esta pessoa. O que f
 vPv0OM	Os documentos mantidos ficam no separador Documentos, sempre cifrados, sem pessoa associada.
 GzEBZC	Documentos de identificação
 Qp4Guv	Adicionar um espaço
+hqxrC5	Adicionar um documento
 1IJb_b	Digitalizado ou importado, um documento de identificação é sempre guardado cifrado. Aparece também no separador Documentos (categoria Tripulação), sem duplicados.
 SfHcI0	Guarda primeiro a pessoa para adicionar os documentos de identificação.
 PMZXG5	Nenhum documento de identificação para esta pessoa.
@@ -2629,7 +2771,7 @@ RU7CEo	Chamada DSC de segurança (opcional)
 eNtRDE	Mensagem de segurança (canal 16)
 J3uhFO	Antes de retransmitir
 urGuT6	Retransmite apenas um socorro que tenhas OUVIDO e que não tenha recebido resposta, ou se o navio em perigo não puder emitir.
-HWFsgk	Anota o nome, a posição, a natureza e a hora UTC do que ouviste: preenche os campos abaixo.
+DU2p9T	Anota o nome, a posição, a natureza e a hora UTC do que ouviste: preenche os campos.
 j3aW2N	Retransmissão de socorro (canal 16)
 VWZUvu	Anular o alerta DSC
 rPqRKp	Se o teu rádio o permitir, anula o alerta DSC por DSC (ver o manual). Em todos os casos, anula também por voz.
@@ -3240,6 +3382,7 @@ yG5S28	ângulo vento real
 hFBJzO	ângulo vento aparente
 AnRVu1	proa
 Y5XQgH	Homem ao mar
+SCllUi	Homem ao mar: as manobras
 wde4RC	Posição indisponível
 tkTaqz	GPS do telemóvel
 8eKjz0	última posição conhecida
@@ -3330,6 +3473,148 @@ c7DBKL	Margem de segurança
 8mKXqv	Nenhuma
 qFC1N5	Vento e ondas +10 %
 1tXUBP	Vento e ondas +20 %
+kkX_58	A comparar as partidas
+Y9hQok	Sem passagem entre estes pontos na malha de profundidades (cerca de 1 NM, demasiado grosseira para passagens estreitas). Instala a carta NOROHE da zona.
+yhn3F_	Fundos e canais lidos nas tuas cartas instaladas. Maré não tida em conta.
+n98Jjx	Sem carta NOROHE neste trajeto: fundos lidos numa malha larga (cerca de 1 NM), canais não seguidos.
+wNo3YZ	🔶 Partida calculada sem respeitar todas as regras (balizagem, traffic separation schemes): verifica a rota antes de a seguir.
+z6pPpY	Alguns trajetos ainda passam por fundos demasiado baixos, muitas vezes perto da partida ou da chegada: calcula a rota desta partida para os ver a vermelho.
+XoF-Ig	Evitar zonas proibidas ou regulamentadas
+QHJzvw	Evitar fundeadouros de navios
+thEM-E	Evitar zonas de exercício militar
+CZBuuf	A rota atravessa uma zona proibida ou regulamentada, por não haver outra passagem ou porque o canal balizado passa por lá: verifica as condições de acesso.
+9MOkyO	A rota atravessa um fundeadouro de navios, por não haver outra passagem ou porque o canal balizado passa por lá: vigia reforçada.
+VrKedr	A rota atravessa uma zona de exercício militar, por não haver outra passagem: consulta os avisos aos navegantes.
+C27Z3F	Zonas proibidas e fundeadouros não verificados: são lidos nas cartas NOROHE, e nenhuma cobre este trajeto.
+PJ_P23	zona perigosa de tiro
+_NXSSd	colocação de minas
+HGiD69	militar
+5kz8bX	duque-d’alba
+i3q8AT	poste
+BFEIQF	estaca
+pYsBO_	cabeço
+SxUGd-	defensa
+urjTp9	fixo
+zVCDZo	móvel
+_hXMND	basculante
+DRCO8L	giratória
+QmWvJc	levadiça
+vZfZfc	marina
+CYcaiE	marina sem serviços
+xMqZWW	margem direita da via navegável
+1Weqs1	margem esquerda da via navegável
+ZBNhBv	lado direito do canal
+3fluhH	lado esquerdo do canal
+znCIF6	bifurcação do canal
+aIROyE	lado direito da entrada do porto
+ORwLf-	lado esquerdo da entrada do porto
+SIy-z4	perigo na margem direita
+rj6J4Z	perigo na margem esquerda
+lmUixU	proibição
+l8dcBb	fim de proibição
+bKsztS	informação
+jqRLKQ	obrigação
+6tu-Ai	recomendação
+WyYgLa	restrição
+I4jrW_	aviso
+6pPoAj	aviso
+XjBHoy	sem painel no local
+tvCxB8	painel
+0gMhhS	rampa de varagem
+BArr0M	sanitários
+qbUCrD	duches
+5cY6Fa	lavandaria
+MLvS8l	lugar no cais
+JdnBxi	lugar de visitantes
+fcs6E6	combustível
+4PllNl	elevador de barcos
+1_hR1f	estaleiro naval
+yfcWFq	destroços dispersos
+P9rgMl	casco visível
+c4wxEZ	fundo sujo
+1pCHLd	barreira flutuante
+eZQdyW	enfiamento
+Ut1UEu	marcas fixas
+5vT4sQ	zona de lazer
+ymn_y0	recreio
+b-SQWi	fundeadouro
+29FRhk	registador
+Tl2jye	registo remoto
+AvxBQQ	boia de medições oceânicas
+_HpQ0f	cabo
+1gzQ0m	eletricidade
+B5KA5e	transmissão
+K4q2eh	fibra ótica
+SiEuFN	alimentação
+XygcT5	contentores
+wxpvSi	eclusa
+BzBeJ8	barreira contra inundações
+NjED-5	altura livre
+tkMD8Z	passagem de ponte
+WjflPQ	em rota livre
+zrmuXy	capitania
+1tozwG	salva-vidas
+IByN1x	salva-vidas na amarração
+G3SKEk	pradaria marinha
+JeqS7D	canal de dois sentidos
+D7Anni	canal de sentido único
+DKmevu	proibido atracar
+ztLU3I	proibido amarrar
+MqNZ1f	amarração permitida
+ThXSYA	proibido fazer ondulação
+prmdhb	paragem obrigatória
+RVrHah	altura livre limitada
+S_ZKEx	contacto rádio obrigatório
+oIIQNk	informações por rádio
+peIqsV	não passar pela esquerda
+VOItv3	não passar pela direita
+7eGw5N	passagem aconselhada à esquerda
+Pn3wXk	passagem aconselhada à direita
+LVwemg	recreio autorizado
+hH_TZk	kitesurf
+he1ZpI	pequenos barcos
+IslgHM	zona de segurança
+AJT9Gl	produção
+n-5u45	dragados
+DV8mO2	baixio
+aci7AA	vigilância
+4uJl7n	mastro
+iDghGb	quebra-mar flutuante
+vwzjMd	luzes
+jWIuAN	Antes de entrar na zona perigosa, contacta “Vliehors Range Control” no VHF 74 para saber que exercícios estão em curso.
+SmP9iO	Na zona EHR 8, aviões e navios podem fazer tiros de artilharia de segunda a quinta-feira das 07:00 às 19:00 e à sexta-feira das 07:00 às 15:00, hora local.
+qA5G8j	Vários setores que se sobrepõem. O setor perigoso depende da direção e do local de tiro (5 posições possíveis em Petten). Vê os avisos aos navegantes.
+Wk_CHm	Zona de exercício dos caça-minas.
+QQpGPG	Zona perigosa no mar do campo de tiro de Fort Erfprins (Den Helder).
+EjZ2kY	Zona perigosa no mar do campo de tiro de Marnewaard. Limite marcado por dez postes luminosos, vê os avisos aos navegantes.
+ix0t0G	Área de exercício da marinha real neerlandesa.
+kvGVia	Avisos: VHF 25, 27 e 83. Bateria de tiro: VHF 1.
+1lVa3X	Campo de tiro de torpedos, navegação permitida fora das horas de exercício.
+4-AP9t	Zona de aviso, navegação permitida fora das horas de exercício.
+8xNlJH	Zona perigosa, navegação permitida fora das horas de exercício.
+BiAeE7	Zona de tiro ao alvo dos navios de guerra. A navegação não é proibida: o navio escolhe um setor livre.
+Ngsgg6	Consulta os avisos aos navegantes antes de atravessar. Zona inscrita no plano marítimo nacional.
+vhyHu0	Zonas militares na rota
+1tWr3u	Horas estimadas de passagem. Estas indicações vêm do OpenStreetMap e podem estar desatualizadas: verifica os avisos aos navegantes em vigor.
+jqVeyo	Horários
+z7F3lk	chamar
+PcF_XN	Canais VHF (setores, portos, pontes, eclusas)
+QynGwh	Chamadas VHF na rota
+I01D_s	Setor de tráfego
+Tt6e7e	Porto de partida
+uZUFWY	Porto de chegada
+72b2fm	Ponto de chamada
+Hx1_Nf	Sinais de tráfego
+Mc-ETQ	Pilotos
+c-OReF	Ver mais
+Pd3syj	Canal reservado há pouco aos dados: a verificar.
+wViCdP	Para atravessar em frente a Roterdão: anuncia-te na boia MV vindo do sul, MN1 vindo do norte.
+m2FFe2	Horas estimadas. Lista incompleta fora dos Países Baixos: a falta de canal não quer dizer que não haja ninguém a chamar. Verifica nos documentos oficiais e mantém a escuta no 16.
+K8nVyu	Guarda costeira
+osdz0c	Fontes
+m312A2	Comunicação obrigatória para os grandes navios. Para o recreio, aconselha-se a escuta: verifica as regras locais, sobretudo se seguires pelo traffic separation scheme.
+4QlTwF	IMO
+DxHshz	Escuta obrigatória para todos os barcos com VHF. O anúncio depende do tamanho do barco: verifica as regras do setor.
 02A1Ek	🔎 Comparar as partidas
 hU7qJY	Calcular o routing com esta partida
 _YGo4c	Duração
@@ -3459,6 +3744,7 @@ UktMyg	Evitar terra e baixios
 gq038f	Profundidades carregadas para a zona
 CgpRbl	Profundidades indisponíveis: routing sem evitar
 ApW1AH	Evitar desativado
+lAaKtZ	As profundidades serão lidas nas tuas cartas instaladas e completadas em linha (EMODnet) se for preciso.
 bkcXRR	As profundidades serão carregadas no cálculo (EMODnet, ou offline se descarregadas).
 Cwgdt6	⚠️ Apenas ajuda à decisão. O cálculo de rotas evita a terra e os baixios segundo as tuas cartas NOROHE ou, na sua falta, os dados EMODnet (maré não incluída). Tem em conta os canais, cardinais, perigos isolados e esquemas de separação conhecidos, mas esses dados podem estar incompletos: verifica sempre a rota na carta oficial e acrescenta pontos “Via” se necessário.
 y_vWU7	Margem de segurança abaixo da quilha (metros)
@@ -3812,6 +4098,9 @@ Rjk9s3	― Carga mín.
 yU5oFo	escala máx. {1} kWh
 _X7njQ	O que dizem os teus dados
 WEQBqb	{1} dia em {2} consumiu mais do que se produziu.
+l49s02	{1} dia em {2} consumiu mais do que se produziu (défice a compensar com o motor ou o cais).
+wNgj_l	Fundos lidos nas tuas cartas (malha ≈ {1} m): fundos < {2} m evitados, canais balizados seguidos perto da partida, das etapas e da chegada (motor se o vento não permitir). Maré não considerada, eclusas e pontes não geridas: verifica o traçado com as boias e a carta oficial.
+NguFkk	Cons.
 Dl42qq	{1} dias em {2} consumiram mais do que se produziu (défice a compensar com o motor ou o cais).
 s07s6o	Dia limpo: {1} Wh produzidos; dia encoberto: {2} Wh ({3} % menos).
 EnXO39	Carga mais baixa: {1} % em {2}.
@@ -4853,6 +5142,838 @@ DwrvSF	A NOROHE utiliza dois tipos de letra livres, integrados na aplicação: f
 6W3535	Escolher o idioma
 UOSTI5	idioma do aparelho
 DzhXmk	Tradução automática, ainda não revista por uma pessoa que tenha este idioma como língua materna. São possíveis erros, incluindo no vocabulário náutico.
+49RPJI	Calado recuperado da cópia de segurança: {1} m. A profundidade de segurança tem-no em conta.
+5pF4zt	Mantido o calado deste aparelho: {1} m (cópia: {2} m). A profundidade de segurança usa o maior valor.
+DCEt_d	Calado recuperado da cópia de segurança: {1} m (este aparelho indicava {2} m). A profundidade de segurança usa o maior valor.
+tX6CW-	O cálculo sai das profundidades das tuas cartas perto de {1}: completado com EMODnet.
+wRmQ8h	Nenhuma rota encontrada só com as profundidades das tuas cartas: completado com EMODnet.
+GYDk7R	As tuas cartas cobrem pouco deste percurso: completado com EMODnet.
+oR-iur	Correntes (atlas das tuas cartas quando existe; senão Open-Meteo, ou Windy se a tua chave as incluir)
+jrPTv8	Otimizar pela corrente: passar onde e quando a corrente contrária é mais fraca
+prAfGS	corrente contrária: {1} nós no máximo
+h79Ocd	Corrente contrária máxima (nós, 0 = sem limite)
+urZSbX	Vento contra corrente: avisar a partir desta corrente (nós, 0 = não)
+zgjdiM	Vento contra corrente: e a partir deste vento (nós)
+ipLwyC	Velocidade mínima sobre o fundo (nós, 0 = sem limite)
+YsHJk5	Corrente contrária até {1} nós perto de {2} às {3}: acima do teu limite de {4} nós.
+ok1sXs	Vento contra corrente em {1} NM a partir de {2}, perto de {3}: corrente até {4} nós, vento até {5} nós. Espera mar curto e cavado.
+rWcs39	Velocidade sobre o fundo abaixo de {1} nós em {2} NM a partir de {3}, perto de {4}.
+9gQaxE	Sem corrente nestas previsões neste percurso: os teus limites de corrente não foram verificados.
+Q3ujNz	Nenhuma partida respeita todos os teus limites de corrente: a aconselhada é a que menos os excede.
+PbfEzQ	Corrente contrária
+hB7JOh	🌊 excede os teus limites de corrente
+TnHi9c	De {1} a {2}
+cLAdfU	Etapas sem carta instalada, logo sem extrato: {1}.
+1mrfGl	Procurar a polar do meu barco ↗
+xMTM4v	Abre outro site (precisa de internet), que pede uma conta para descarregar o ficheiro.
+FFQIFj	Cartas no PDF
+mjf5bP	Cartas da rota
+xjQare	Vista geral
+Q3xF4y	Etapa {1}
+lVmlq0	Pontos de atenção na carta
+sTeCkj	Não usar para navegação
+gejkpn	Nenhuma carta instalada aqui: fundo simplificado
+CYUucp	A preparar as cartas…
+agcVQY	E mais {1} locais: ver a lista de pontos de atenção.
+kRbqXo	Assinalar corrente contrária a partir de
+MpNoCi	Versão {1} disponível ({2}) · {3}
+9QVghj	atualização disponível
+XqKPTy	Há uma carta mais recente disponível
+dl_x1G	Nova interface
+mwf6hP	Sonda
+aDXNOV	Sonda
+n_BEmL	Memorando
+gvo-ew	Formalidades
+-gcqkM	Os teus painéis de instrumentos
+vlaFB0	A rota mais rápida
+y5MkuK	Imagem de radar e alvos AIS
+2-RafT	Comando do piloto
+M_KwIJ	Vento, maré, corrente, previsão
+_j_0bJ	Temperatura e humidade a bordo
+SNE1s9	Milhas, horas, épocas
+igJZHV	Preparar uma manobra de porto
+M0oF58	Auxiliar de memória do velejador
+bXmfQr	Documentos do barco e da tripulação
+mF1Emy	Mensagens rádio prontas a ler
+h80TZQ	Fichas e primeiros passos
+DlpZDh	Escrever ao autor
+GxzYTU	Barco, ligações, alertas
+WZqI4B	toca outra vez para abrir “Mais”
+4TnOat	Homem ao mar, manter um segundo
+fDdSHa	Tema: dia, noite, vermelho
+I9nhPt	Nenhuma viagem em curso
+-Ik3QY	Velocidade da demo
+n0giF0	Alerta seguinte
+5bLWXa	Expandir o painel
+-Q5MEm	Reduzir o painel
+5l-1BJ	Ações
+QUWeGa	Instrumentos
+97FFK6	Ir para
+ZBdKt8	Ângulo vento
+GclZM7	Toque longo: toda a viagem
+-z5VF7	Toque longo ou Shift + C: toda a viagem
+TF1VH4	Parar a medição
+MTULjC	Balizagem
+K20d6e	Balizagem e faróis
+dn6W0S	Camadas
+u0JDpL	Camadas e ferramentas
+KOH8Xy	Carta e vista
+0owd91	Cartas
+47Oaak	Escolhe primeiro a viagem a rever.
+hNqy3a	Comandos da carta
+z3i5Xg	Reduzir
+FIt-19	Mapa OpenStreetMap
+XO3549	Fundos marinhos
+T4eoNp	Grelha de latitude e longitude
+ar3t2B	Medir
+53gdOw	Ferramentas
+FpIAij	Percurso
+B1_qQk	Posição do barco desconhecida
+3Veg2k	Profundidades a cores
+QUb3Q6	Rever a viagem mostrada
+BQdaTh	Sem GPS
+ak5-_M	Toda a viagem
+EY4zB8	Ver tudo
+23tGfh	Ver toda a viagem
+va9KZ4	Zoom +
+xIAbbJ	Zoom −
+Zh28pf	Ampliar
+KAKiAC	Como em Definições ({1})
+c_9nyj	Como em Definições ({1} kn · {2} m)
+uhglTu	Outros limites, só para o roteamento
+Ydr8qf	Outros limites, só para a meteorologia
+O3BqWu	Limites de conforto
+9qjELK	Limite de conforto: vento máx. (nós)
+n7sXHu	Limite de conforto: ondas máx. (m)
+hZDfst	Servem para a rota “Conforto” e as janelas meteo favoráveis.
+zv2zoG	Guardar as chaves
+05WQSu	Chaves guardadas
+X9det5	Ligações guardadas
+lnfb8T	Guardado
+ECFdkm	Alteração anulada
+OfCoxZ	Valor recusado ({1}): mantém-se o anterior
+6MTS4R	número incompleto
+Z9czvi	campo vazio
+w0P0TZ	entre {1} e {2}
+G28iqI	pelo menos {1}
+utWXkl	no máximo {1}
+hPGKZo	um MMSI tem 9 algarismos
+ymkknr	O Windy pede uma chave: a fonte continua a ser o Open-Meteo até ser guardada
+KjkTJ3	Menos
+ECVrXg	Ângulo de bolina
+RRKkCY	Ângulo segundo
+6uVdpW	Corrigir a corrente
+Q7Ql66	Ângulo de popa
+BAfHqr	Bordos possíveis a partir do barco
+n_xrgO	Mostrar laylines
+6f10bd	Linha de proa
+Ub8ddv	Linha de rumo sobre o fundo
+zLoab9	Todas as definições das laylines
+S1C3MN	Laylines ocultas
+z7Vpxs	Visíveis na viagem em curso
+vXiy73	Sem vento ou posição
+PaUux7	Para o próximo ponto da rota
+Vb47yL	A partir do barco, sem marca escolhida
+4YBl1K	Isóbatas mostradas (metros)
+IU8zX8	Mostrar isóbatas
+d3zjU5	Isóbatas calculadas com dados EMODnet: indicativas, sem correção de maré.
+v565Me	Todas as definições da carta
+gf7LOU	Isóbatas ocultas
+_AuEOJ	As isóbatas mudam na carta
+jsxT-F	Distância de segurança (CPA)
+QqW5nY	Tempo até à passagem (TCPA)
+sVlGyf	Alarme de colisão
+9KYxMY	Mostrar o círculo de segurança
+e5ODzE	Ignorar alvos lentos
+pETp6F	Alvos AIS na carta
+_eGR8c	Todas as definições AIS
+aAxhmI	O círculo e os alvos em alarme mudam na carta durante o ajuste. Cada alteração é logo guardada.
+LXjkqO	Apenas um auxílio ao quarto: não substitui a vigia.
+1JK7-B	Alvos AIS ocultos
+aVRX8k	alvos em alarme
+ewr6Qs	Em alarme
+DsJGfu	Nenhum alvo em alarme
+bkO6GG	Toca na carta para pôr pontos, arrasta um ponto para o mover.
+dYOnRd	Arrasta um ponto para ajustar
+tvlPL2	Distância e rumo verdadeiro
+fPbkKa	Toca na carta para acrescentar
+U1q4xK	Vigilância ativa
+ffhsii	Fora do círculo
+caVRBM	Âncora a
+38pXQP	dentro do círculo
+dWDH6G	O círculo mostra onde a âncora será vigiada
+56bqDC	A garrar: limite ultrapassado
+nY6509	Margem
+zQIf6t	Borneio
+LJSjob	As linhas movem-se durante o ajuste
+gNkcvo	Todas as definições
+rLdWMT	Ver os passos e os comandos
+9Q6yxR	Aviso e som
+2DuwNi	Também com o painel fechado
+xVzi_A	Laylines
+z8HBPe	Alarmes AIS
+_xfT3Q	Real
+Ouayx5	Fixo
+CoJR1b	Ajustar a ver a carta
+RFjKPR	Ajustar a ver a carta
+U1Egty	Ganho, mar, chuva
+WQynmt	Imagem
+wTTNe4	A imagem muda durante o ajuste.
+ELc7No	AIS desligado
+5xzYPx	Passa a
+_SIpqM	Rumo desconhecido: passagem mais próxima não calculada
+JN-jma	Outros alvos
+iNpjcd	Reduzir a lista
+hT_FGA	{1} aparelhos Victron Energy recebidos
+NaY2zg	{1} aparelho Victron Energy recebido
+-oN8Tg	Aparelhos Victron Energy: {1} de {2} recebidos
+3ywH9X	fictícios
+Kv_9fq	Define a capacidade das baterias nas Definições
+DWa-MM	{1} sensores ·
+GXqgeT	{1} sensor ·
+wfmczc	Motor abaixo de
+wZ93Bb	Menos vento
+MuWNE-	Mais vento
+00dcYp	Nunca
+OdZJNB	Parar o cálculo
+272z73	Cálculo interrompido.
+DGp2jy	Sem rede: não foi possível carregar a meteorologia. Os teus pontos ficam guardados; volta a calcular quando houver ligação.
+CwXZZu	Calado e margem
+ZF4-7v	Terra e baixios
+mAkx3-	Evitados
+RNnA0t	Não evitados
+GblORf	Velocidade de cruzeiro
+MKHtwM	Ver toda a rota
+ECGvaW	Acrescentar etapa pelo nome
+A90Eyq	Apoio à decisão: lê os limites
+ZoniST	Avançar
+UQy235	Recuar
+iS1I9X	Rota alterada: volta a calcular
+z8TlNt	Alterar a rota
+aQ1-fo	Nenhum roteamento calculado. Define a partida e a chegada e inicia o cálculo.
+tRORCl	Vento encontrado
+AniF3l	Corredores de tráfego
+mtogEw	Balizagem
+XXlifF	Zonas
+EM8h8q	Dados em falta
+ZnKLt1	A verificar
+N9WeRV	Troços pouco profundos no traçado (a vermelho na carta)
+sxXIwh	A rota atravessa uma zona de exercícios militares
+5rCM99	Passo a passo
+7GX_YE	Mapa do vento
+9fdLB2	Traçar rota até aqui
+ZKmwvX	Ajustar os limites nas Definições
+4W02BI	Aqui
+Q5tQLr	Noutro local
+iQ0UHB	dados fictícios
+J9c0gB	atualizado
+H4jOTI	vento {1} > {2} kn
+8Y0ZGd	rajadas {1} > {2} kn
+9zxfIU	ondas {1} m > {2} m
+C7RFsM	Local desconhecido
+Eg2uVi	mais tarde
+nNHUHY	A carregar previsões…
+gV94ZN	Previsões indisponíveis
+vGPMCI	Nenhuma previsão guardada para este local. Liga-te uma vez à Internet: depois pode ler-se sem ligação, com a sua idade.
+mLNrzQ	Ondulação ({1} s)
+H2T6JI	Força
+1a1tTy	mar
+xdfxe7	Ondas: sem dados aqui
+ggLSAz	Limites de conforto ultrapassados
+MKM_JZ	Dentro dos teus limites de conforto ({1} kn · {2} m)
+QoPaJB	Hora a hora
+IbUfw1	Médio (escuro), rajadas (claro)
+cQD4tq	Acima dos teus limites de conforto ({1} kn · {2} m)
+NIdWT3	Água sob a quilha na próxima baixa-mar: {1} m às {2}
+a3iXoH	Abaixo da tua margem de segurança: verifica no local.
+h6mfd0	Altura de água em 24 h, em metros
+MkR-q4	Estimativa. A linha tracejada marca o momento atual. Alturas em metros face ao nível médio do mar.
+3At_Jn	Toca numa barra ou usa as setas para ler o valor.
+dobCvT	As tuas estatísticas aparecem aqui
+ipNjsY	Preenchem-se sozinhas com as viagens do teu diário. Inicia uma viagem no ecrã Direto e termina-a à chegada.
+Sje_jC	Ir para Direto
+uy2qmR	Ver com viagens de demonstração
+x0zaaY	ativos
+vAe0jd	Nenhuma navegação neste período
+eeiwUm	Muda de período com as setas ou vê todas as navegações. Verifica também os filtros.
+nvHCzA	Ver todas as navegações
+27Jmlz	{1} no mar
+zsgZhP	À vela {1} %, a motor {2} %
+xxxgAh	À vela {1} % · {2}
+kmWHjG	Motor {1} % · {2}
+ExKAHk	Nenhuma duração registada.
+7TFt6z	{1} medidas
+T9r_Zj	Sem medições de vento nestas viagens: aparece assim que o sensor de vento for recebido durante uma viagem.
+VkvqPp	Velocidade por viagem
+SztW8K	12 últimas
+qHEVj8	média {1} kn, máximo {2} kn
+E5__ZL	Barra: média
+PYsxE1	Traço: máximo
+XJeJ25	Recordes do período
+CeLwVp	Nenhuma escala registada neste período. Será proposta ao parares uma viagem.
+F_q1Cu	Chuva (3 h)
+TPCHtG	Nuvens
+rH6Qx7	Milhas por mês e por época
+uvVmGZ	Parte à vela e a motor
+SVnru0	Velocidades médias e máximas
+toqMEf	Os teus recordes
+_9kiV8	As tuas escalas
+X-hlYg	No mar
+w-ppo2	Vel. média
+KGCQOX	Mais longa
+hDeIJh	Maior distância
+RKzCvg	Maior duração
+oZzUe0	Velocidade mais alta
+v4U12G	Vento mais forte
+enRpDa	{1} viagens
+xU8OrB	{1} viagem
+QJcV7h	{1} visita
+yUcXT4	{1} locais
+T2AYrb	{1} local
+Zn4zAE	De 3 em 3 h
+YvQhnb	Passo do modelo
+tkQXgN	Tentar de novo
+ZJTI6E	registos no diário
+IENeG-	registo no diário
+iy2AZ-	O teu diário está pronto
+AxxHHw	Toca em “Iniciar uma viagem” antes de largar. A viagem também começa sozinha assim que o barco avança.
+x3NIRs	O trajeto, o diário, as fotos e os números da viagem ficam aqui.
+kt-1G3	Viagens anteriores
+ftxGLL	Exportar, imprimir, eliminar
+1Lr96I	Se fechares este painel, o rascunho é guardado.
+eWjg6x	O NOROHE propõe a mensagem certa
+aJycsB	16 socorro e chamada · 70 DSC
+AHQJ_O	Todas as mensagens
+QF-eEc	Previsto para {1}
+wyyK0t	ligações
+Es_VVQ	ligação
+hgLjcT	Barco e tripulação
+tiEbqM	Introduzidos uma só vez, nas Definições
+vWwYBw	Passar uma fronteira de barco
+q_CV3_	páginas
+htIRjz	Originais
+oqfVgG	Abrir em ecrã inteiro
+5MKeOx	Favoritos
+LJoI7K	Funções
+qtJ5SS	Monocasco
+3sYmdW	poço à popa
+nIkKNy	poço central
+6C_C1T	Catamarã
+vhGWaf	dois cascos
+Ks7o5k	Centro
+Du8ym2	Plataforma central
+iyuECn	Cama em V
+ib8Hz9	Cama de casal
+_xsCi1	Cama central
+jxUxjF	Dois beliches
+Gl1PHi	Cama atravessada
+1XxiWj	Beliches sobrepostos
+KnsEdg	Em L
+I3r5ca	Em U
+x73xj4	Em linha
+5f8EvK	No corredor
+Z7-C-f	Virado para a proa
+BcvCMt	Virado para a popa
+2XDu84	Virado para o costado
+KC5mXJ	Só WC
+j3VgQo	WC e duche
+gmD989	Só duche
+purex_	Máquinas
+81TLYq	Saildrive
+piaO0l	Poço
+4TiBWg	Uma roda de leme
+J-uvWb	Duas rodas de leme
+6ywqkd	Corredor
+zymPRV	Mesa e banco
+SMQBT4	Oficina
+REtSbI	Bancada
+apADLj	Banco
+1wzrf1	Mesa
+b8Gzu8	Retangular
+V1pt6x	Redonda
+HGjEow	Com abas
+jZSdx8	Beliche
+jkZMKP	Duplo
+s1Bgzy	Em V
+Vv5J8B	Armário
+GmyXOQ	Roupeiro
+_AXkxn	Paiol pequeno
+FLIMLq	Paiol de ré
+SAHAeO	Escotilha
+UvvECX	Paiol das velas
+VfQedZ	Paiol
+2PmZzU	Boia
+FP6qh1	Plataforma de popa
+YNoIVP	Degraus
+Q8jt36	Divisões
+p1mGsE	Mobiliário
+KcBDQy	Arrumação
+74PRQr	Ao centro
+IhtQ4h	2 camarotes e casa de banho
+nemF4x	Armador
+DId526	Oficina ou paiol
+3pL7jw	Banco direito
+4IiEsO	fotos
+gScW47	foto
+NIraAM	Urgência
+djpN6e	Ligações
+ctFYGV	Mapas de base
+S_rYNy	Alvos
+2lAsx9	Assistente
+LIK3_O	MMSI por preencher
+Gbsr6U	Cada alteração é logo guardada.
+htgY8z	Voltar: {1}
+u1x0HD	Ver em Direto
+80USu4	Mostrador {1}
+nnuo6E	Modelo de vento
+jA5GCs	Modelo de ondas
+Uz8Mif	{1}. Toca numa barra ou usa as setas para ler o valor.
+s7y5vE	Fundo
+gBl4XE	Fundo
+X4QTH0	Manobras
+85c7BW	Navegar sem GPS
+1HyJBP	Passo
+jppEAR	Vela e motor
+oIwx46	Escalas
+StcGJ-	{1} visitas
+FxeJ7q	Nova escala
+jyCP5N	Cana do leme
+1v7Ejo	Descreve a tua situação
+2hedq7	Página {1} de {2} · desliza para mudar
+qU8nQO	Forma dos sofás
+ylAJ-l	Forma da cozinha
+WTmg96	Mesa de cartas, sentas-te virado
+vamO3I	Para o costado
+BTmAYx	2 cabinas, casa de banho
+NxEIW9	Oficina, paiol
+xXWnnp	Disposição do casco
+f6ceCA	Leme e mesa
+yS0atM	Paiol das velas à proa
+tgm8eh	Cozinha e corredor
+g35uUQ	Cozinha, corredor
+8zVii8	Corredor para a cabina de popa
+NvVYng	Equipamento
+A2XWzr	Cabina de popa
+w4YYtR	Cabinas de popa
+OT48Ug	cabinas
+7KxN1Q	cabina
+NcqZqm	A tua planta foi retocada à mão. Recomeçar de um modelo substitui os compartimentos. Os teus sensores ficam.
+I4lHlG	Esta zona foi retocada à mão. Esta escolha substitui-a. Os teus sensores ficam.
+b0oD_a	Manter a minha planta
+uZ6VDJ	Substituir
+CgYb9H	Qual é o teu barco?
+Dko0xH	A planta inicial e as perguntas seguintes dependem disso. Podes mudar mais tarde sem perder os sensores.
+ttJKhv	Número de cabinas
+K8RFY9	A tua planta está pronta
+v7vNr8	Já está guardada. O modo avançado permite mover, redimensionar, dar nome e ligar os sensores.
+gR63zj	Afinar no modo avançado
+vIzPEI	Ver Clima
+N0tcD2	Saltar
+f8UQfe	Mudar
+5gUjke	Proa em cima, bombordo à esquerda
+C58_qR	Progresso
+5mAq5m	Editar a planta
+gpRJNM	Adicionar elemento
+XjDDBh	Proas em cima, bombordo à esquerda
+JfDm9W	Encaixe no casco e anteparas
+-8iDpq	Ver o barco todo
+pr1WGJ	Ajuste do elemento
+xsSQxE	Mudar a largura
+OyiIC4	Mudar o comprimento
+GHzPxF	Rodar um quarto
+aNAVCk	Sem lugar livre: {a} tapa {b}. Arrasta o elemento para onde quiseres.
+41OuQG	{a} eliminado. Sensor por colocar: {b}
+RLurkx	{a} eliminado
+u4odYB	Sensor por colocar: {b}
+kr3i1P	{a} substitui {b} no outro bordo
+yJ7o5v	Encaixe ativo: os elementos colam ao casco e às anteparas
+mvPc0W	Encaixe livre: os elementos ficam onde quiseres
+Ndk_kH	Menos 10 cm
+6NQrgq	Mais 10 cm
+7QG8vy	Sensores por colocar
+AkJSC7	Toca na planta no elemento onde está este sensor
+2R_0Hs	Elementos, da proa à popa
+RjJB-G	Toca num elemento para o ajustar
+LDpjNQ	Nome do elemento
+gRBGfk	Tapa: {b}
+eVu_Nu	Comprimento
+TltLE5	Largura
+b39E9Q	Sensor ligado
+uwC8Oi	Nenhum sensor de clima registado
+ny99Aq	Toca num elemento ou arrasta-o na planta: encaixa no casco e nas anteparas.
+Svl6PW	Cada alteração é guardada de imediato
+53vfd-	A versão 5.0 muda a interface do NOROHE. Para voltar à antiga: “Definições › Idioma e aspeto”, desliga “Nova interface”.
+MbVuU_	• Em todo o lado: o título do ecrã no topo, o tema num toque, o MOB sempre visível, uma só ação laranja por ecrã.
+OzASbC	• “Direto”: o perfil escolhe-se numa lista no topo; desliza para mudar de mostrador; no telemóvel os valores ficam por baixo.
+L3Sjws	• “Carta”: uma faixa de instrumentos no topo; ferramentas e camadas estão em “Camadas e ferramentas”; alguns ajustes fazem-se a ver a carta.
+IfANI3	• “Routing”: dois separadores, “Preparar” e “Resultado”, ao lado da carta.
+DXjCA2	• “Diário” e “Notas”: a ação principal (“Linha do diário”, “Nova nota”) é o botão laranja em baixo.
+JVukO_	• “Piloto”: um grande “ESPERA” em baixo; “Assistentes”, “Teste no cais” e “Diário” no menu “…”.
+uJYxn4	• “Definições”: uma lista de grupos por tema, com pesquisa.
+7M9Tp0	• “Planta do barco”: monocascos com poço à popa ou central e catamarãs, em modo simples ou avançado.
+NDas1m	O que fica igual: o texto das mensagens VHF, os alarmes e os limites, os cálculos, os comandos do piloto e os teus dados.
+bl1vjM	Ainda não experimentado a bordo: a nova interface e a nova planta foram testadas no computador, não no mar. No porto, antes de sair, verifica que encontras o MOB, os alarmes e o piloto.
+x9DvJ5	APK descarregado do site (texto provisório): esta versão está assinada com uma chave nova, o Android não a instala por cima da antiga. Por esta ordem: faz a cópia (“Definições › Cópia de segurança” › “Exportar tudo (JSON)”) e verifica que o ficheiro existe; desinstala a versão antiga; instala a nova; “Importar” o ficheiro. A desinstalação apaga tudo o que não estiver na cópia: lê antes a ficha “Cópia de segurança: o que contém”.
+evdh_I	• A barra de cima: título do ecrã, estado (viagem e GPS; toca para o detalhe), tema e “MOB” (manter premido). Em ecrã grande juntam-se “VHF” e “Ajuda”. Na carta, a faixa de instrumentos substitui o título.
+umyVEF	• O menu: em baixo no telemóvel ao alto, à esquerda nos outros casos.
+SsOcMS	• “Mais” reúne os outros ecrãs: “VHF”, “Ajuda”, “Memorando”, “Documentos”, “Manobras”, “Clima” e os restantes.
+q2NMOu	• O tema, num toque: dia, noite, quarto em vermelho.
+5UULSE	• Voltar à interface antiga: “Definições › Idioma e aspeto”, desliga “Nova interface”.
+Ml5Krr	Em “Definições › Carta” e “Definições › Alarmes e apresentação AIS”, o botão “Ajustar a ver a carta” abre um painel ao lado da carta. “Camadas e ferramentas” também dá acesso a “Laylines” e “Alarmes AIS”.
+bMhaou	A carta muda durante o ajuste e cada alteração é guardada de imediato. Fecha o painel quando terminares.
+UKejJD	Abre a planta com o lápis no ecrã “Clima” ou em “Definições › Planta do barco”. Três tipos: monocasco com poço à popa, monocasco com poço central, catamarã. Podes mudar de tipo mais tarde sem perder os sensores ligados.
+blXj7o	Modo “Simples”: partes de um modelo e respondes zona a zona, da proa à popa, tocando numa miniatura desenhada. “Saltar” deixa uma zona de lado: uma planta incompleta continua válida.
+0nOolP	Modo “Avançado”: toca num elemento para o mover, redimensionar, rodar, renomear, duplicar ou eliminar; “+” acrescenta compartimentos, mobiliário e arrumação.
+xUTfdu	Mudas de modo sem perder nada. A gravação é imediata e “Anular” volta atrás.
+rj8n9-	Se importares uma cópia num aparelho sem calado introduzido, usa-se o do ficheiro. Se forem diferentes, o NOROHE guarda o maior valor para a profundidade de segurança.
+SnBTJQ	Uma mensagem diz o que foi feito. Verifica depois em “Definições › O meu barco”.
+9tlu5u	“Definições › Cópia de segurança” › “Exportar tudo (JSON)” cria um ficheiro; “Importar” volta a lê-lo.
+zJtjVd	Contém as viagens, as notas e fotos, o diário de alterações, as listas de verificação, a manutenção, os abastecimentos, o clima, os aparelhos Victron Energy, os painéis, a planta do barco, os ecrãs personalizados, as escalas, os pontos sem GPS, a ajuda às manobras e o calado. A identidade, a tripulação e os documentos só vão se marcares a respetiva caixa.
+woiWpd	Não contém todas as outras definições (por exemplo a fonte de dados e os alarmes), nem as cartas guardadas ou acrescentadas, nem os ficheiros GRIB: anota as definições antes de desinstalar. Guarda o ficheiro fora do aparelho.
+IFARw7	Esta ajuda descreve a nova interface. Para voltar à antiga: “Definições › Idioma e aspeto”, desliga “Nova interface”; não se perde nada na mudança. O aspeto “Clássico” usa sempre a interface antiga. O botão de tema, no topo, passa num toque do dia para a noite e depois para o quarto em vermelho (preserva a visão noturna).
+vhxpxv	No telemóvel ao alto, o menu em baixo mostra “Direto”, “Carta”, “Diário”, “Energia” e “Mais”. “Mais” abre a grelha dos outros ecrãs; o último aberto aparece contornado.
+eN3YSa	Em tablet, Mac, PC ou telemóvel deitado, o menu é uma coluna à esquerda. “Definições” mostra a lista de grupos, com pesquisa: no telemóvel ao alto, toca num grupo para o abrir e depois em “Definições” para voltar; nos outros casos, o grupo escolhido aparece à direita da lista.
+dYz7Wr	Um painel é um perfil: uma lista de mostradores e 4 a 6 valores principais em grande. Há seis perfis: “Padrão”, “Bolina”, “Popa”, “Motor”, “Fundeio” e “Noite”. Escolhe-o na lista no topo de “Direto” para mudar o ecrã todo de uma vez.
+qV0ifU	Podes criar, renomear, duplicar e personalizar os teus perfis em “Definições › Mostradores”; “Repor” devolve um perfil de origem ao estado inicial. No telemóvel, os valores principais e os blocos de vento, barco, motor e energia estão abaixo do mostrador: desliza em “Direto”.
+rNV04X	A carta mostra a tua posição e o rasto, uma linha de proa, uma linha de fundo (rota real, com o abatimento) e as laylines (rumos limite à bolina, calculados com a polar). No topo, a faixa de instrumentos dá a velocidade sobre o fundo, o rumo sobre o fundo, a profundidade e o vento real. No telemóvel ficam três botões à direita: “Vigia de fundeio”, “Camadas e ferramentas” e “Centrar no barco” (pressão longa: a viagem toda); o zoom faz-se com dois dedos. Em ecrã grande juntam-se o zoom, “Medir uma distância” e “Traçar uma rota”. “Camadas e ferramentas” reúne ferramentas e camadas, entre elas “3D”, que inclina a carta e a faz seguir o barco (desligado por omissão). As laylines são rotas sobre o fundo: têm em conta a corrente medida e um abatimento estimado, com um vento suavizado. Apontam ao próximo ponto da rota; a carta indica quando virar de bordo (ou cambar) e o tempo até à marca, e uma zona sombreada mostra o efeito das rondas recentes. Em “Definições › Carta”, ou em “Ajustar a ver a carta”, escolhes o ângulo (polar, ângulo real ou manual), a suavização, o abatimento e a duração das rondas. São estimativas: sem odómetro nem agulha, a corrente não é medida.
+hQRlWL	Tudo se passa NA CARTA. O botão “Vigia de fundeio” (símbolo de âncora) abre um painel: “Assistente de fundeio” inicia o assistente, “Largar a âncora” inicia a vigia com um raio simples. O painel fica em baixo no telemóvel ao alto e à direita nos outros casos; pode ser reduzido. A carta continua visível com as camadas e em cada passo enquadra o barco e o círculo de alarme. Desenho à escala: âncora, círculo de borneio (linha cheia), círculo da popa (ponteado fino), limite de alarme (tracejado, vermelho em alarme), amarra, casco orientado pela proa, rasto das posições, seta do vento (se o dado for recente) e escala em metros. Em alarme, o círculo e o barco ficam vermelhos, com uma seta e a distância excedida. Se moveres ou ampliares a carta à mão, o enquadramento automático fica em pausa: “Recentrar no fundeio” retoma-o. Podes arrastar o ícone da âncora para corrigir a posição (é pedida confirmação) e a pega do círculo vermelho para ajustar a amarra. Sem rede, a carta aparece sobre fundo liso com o círculo e a escala. Se mudares de ecrã, a vigia continua. “Levantar ferro” para a vigia. Vista 3D (desligada por omissão): a carta passa a perspetiva; arrasta para rodar em torno da âncora, belisca ou usa a roda para ampliar, “Recentrar” repõe a vista. Mover a âncora e a pega do raio só em 2D. Em 3D, o fundo da carta é substituído por um plano de água quadriculado; os cálculos e o alarme não dependem da visualização.
+MoVZP6	Traçar uma rota: “Camadas e ferramentas” › “A minha rota” (ou o botão “Traçar uma rota” em ecrã grande), toca na carta para pôr os pontos, arrasta-os com o dedo e depois “Lançar o routing”.
+6U8Ovc	Escolher a viagem mostrada (“Camadas e ferramentas” › “Viagens”): a atual, uma anterior ou os routings previstos.
+ARhmXX	Zoom: belisca com dois dedos; os botões + e − estão à direita em ecrã grande e em “Camadas e ferramentas”.
+5gU9Ty	Botão “Centrar no barco”; uma pressão longa mostra a viagem toda.
+2a641X	“Camadas e ferramentas” › “3D”: vista inclinada que segue o barco.
+2pAKGd	No telemóvel, “Mais”, em baixo à direita, abre a grelha dos outros ecrãs; o último aberto aparece contornado.
+08v86o	Em tablet, computador ou telemóvel deitado, o menu está à esquerda, com “Definições”.
+4OgRq6	As definições estão em grupos, com pesquisa: toca num grupo para o abrir; em ecrã grande aparece à direita da lista.
+ypmHbR	O separador “Clima” (abre-se em “Mais”) mostra a planta do barco vista de cima, proa em cima e bombordo à esquerda, com a temperatura e a humidade de cada sensor Ruuvi. Toca num sensor para ver o detalhe e as curvas (24 h, 7 d, 30 d). O lápis altera a planta; “Menu do clima” permite alterar, acrescentar e colocar sensores e exportar para CSV.
+CFFnqW	Novidades da versão 5.0
+0Wk_eC	A nova interface num minuto
+Jyaknm	Planta do barco: modo simples e avançado
+oJnTJj	Calado retomado de uma cópia
+5TZUER	Cópia de segurança: o que contém
+jtY4gU	Os mostradores apresentam em direto os dados da rede NMEA 2000: vento, velocidade, proa, profundidade, motor, energia, balanço e arfagem. Desliza para a esquerda ou direita para mudar de mostrador. Um dado com mais de 15 segundos aparece como “--” em vez de um valor desatualizado.
+G0TM77	“Balanço e arfagem” mostra o teu barco em 3D com um arco de adornamento graduado: toca para mudar de vista, arrasta para rodar, belisca para ampliar. O alerta de adornamento ajusta-se em “O meu barco” (25° por omissão). “Barco 3D e meteo” acrescenta sol, nuvens, chuva, ondas e fluxo de vento na posição do barco.
+49Wv-z	Amplia e toca numa boia, numa baliza, num farol ou num destroço para abrir a ficha. Para levar uma zona sem rede, põe a carta sobre ela, abre “Camadas e ferramentas” › “Cartas” e escolhe o nível de detalhe: as profundidades e isóbatas ativas são guardadas, não o fundo OpenStreetMap nem as marcas OpenSeaMap. As isóbatas (2 a 2000 m) calculam-se em segundos ao ampliar.
+rCgsF1	Um alvo vermelho a piscar indica risco de colisão: o CPA (distância mínima de passagem) e o TCPA (tempo até essa passagem) atingiram os teus limites. Os alarmes ajustam-se em “Definições › Alarmes e apresentação AIS”.
+3qj_ja	O botão de âncora da carta e depois “Assistente de fundeio” (ou “Definições › Vigia de fundeio”) abre o assistente em três passos. 1) “Âncora no fundo”: carrega quando a âncora tocar no fundo; a aplicação regista a posição da ÂNCORA (posição GPS deslocada da distância proa–GPS no eixo da proa; sem proa, a posição GPS), a profundidade da sonda (editável) e a hora. 2) “Amarra filada”: regula o comprimento com −5 −1 +1 +5; a relação aparece em direto. 3) “Âncora unhada”: inicia a vigilância. Os dados do barco (comprimento, proa–GPS, rodete, amarra a bordo) só são pedidos no primeiro fundeio. O modo “raio simples” continua na ficha ⚓.
+UzdlV1	Limites: a precisão do GPS (alguns metros) limita a finura da vigia; a aplicação tem de ficar aberta e o aparelho alimentado (o ecrã mantém-se ligado se “manter ecrã ligado” estiver ativo); num telemóvel, um ecrã apagado ou uma aplicação suspensa param a vigilância e o som. O Raspberry Pi, depois de instalado a bordo, poderá vigiar em contínuo. Como nos fabricantes: é uma ajuda à vigia, nunca uma garantia nem um sistema de segurança. Não te afastes do barco sem vigia e verifica o fundeio por azimutes. No fim, “Ferro levantado” guarda um resumo (duração, vento máx., distância máx., garrar) no diário de bordo; a lista “Fundeios anteriores” guarda os últimos.
+KspXKj	Acrescenta uma linha à mão com “Linha do diário” (velame, observação, fotos, tripulação). A ficha de uma viagem mostra a carta colorida por velocidade, gráficos e números principais; exportação GPX, CSV, Excel e PDF pelo botão “Exportar, imprimir, eliminar” da ficha. Todas as alterações ficam no “Diário de alterações (auditoria)”, que não pode ser apagado.
+66WJ3K	Na ficha de uma viagem, “Rever” (botão do relógio) repete a navegação na carta: reprodução, cursor de tempo e velocidades ×1, ×10, ×60 ou ×300. A vista 3D segue o barco.
+tvhTlX	Em “Avançado”, o planeador de partida compara várias horas e propõe a melhor janela. A ferramenta “Percurso” (em “Camadas e ferramentas” da carta) mostra vento, ondas, ondulação e corrente hora a hora ao longo da rota. Três vistas: “Routing”, “O meu traçado” e “Daqui”.
+nFWxrV	A capacidade das baterias (Ah), a reserva mínima (%) e a potência dos painéis ajustam-se em “Definições › Energia, baterias e tanques”, com os “Alarmes da instalação” (bateria, gasóleo, água doce abaixo de uma percentagem, frigorífico demasiado quente). Um Cerbo GX da Victron Energy pode completar os dados (MQTT na rede local).
+dbRwxA	Em “Definições › Ligações e instrumentos”, escolhe a “Fonte de dados”: YDWG-02 direto (Wi-Fi do aparelho Yacht Devices, endereço 192.168.4.1, porta 1456) na aplicação Android e Mac, Signal K, ou demo para experimentar sem barco. Liga-te primeiro ao Wi-Fi do aparelho. No topo, um ponto verde no indicador de estado mostra que o GPS é recebido; toca nele para ver a fonte.
+tA9mk8	Se declaras de propósito o depósito mais pequeno do que é (por exemplo 140 L em vez de 150 L) para teres margem, indica a capacidade real em “Definições › O meu barco › Motor e combustível” (ou por depósito, em “Energia, baterias e tanques”): o consumo é calculado sobre a capacidade real, mas o combustível restante e a autonomia sobre a capacidade apresentada, mais prudente. A autonomia é uma estimativa (restante ÷ L/h médio fiável) e só aparece se a média for fiável. Ajuda à decisão: guarda sempre uma reserva.
+vlDiKr	A “Consola de diagnóstico YDWG” (em “Definições › Ligações e instrumentos”) mostra o que chega realmente do aparelho: tramas em bruto recebidas (R) e emitidas (T), formatos detetados, lista dos PGN recebidos com contador e um veredicto. Um PGN ausente da lista não é emitido no barramento: verifica o sensor ou o gateway, não a aplicação.
+3A72TS	“Mais › Sugestões” serve para assinalar um problema, propor uma ideia ou fazer uma pergunta. O rascunho fica no aparelho, mesmo sem rede. “Enviar” abre no navegador o formulário privado de norohe.com com o teu texto: é aí que terminas o envio (ligação à internet). Só podem ser anexadas a versão da aplicação, a plataforma e a largura do ecrã: nem posição, nem nome do barco, nem diário.
+SIw71I	O tempo restante até ao próximo ponto (marca, ponto da rota, fim da rota calculada) é a distância restante dividida por uma velocidade. Qual? Escolhes em “Definições › Proa e hora de chegada”. O método usado está escrito por baixo do número do bloco.
+yhjx5M	“Camadas e ferramentas” › “Ir para”: escreve o nome de um porto, cidade ou ilha e a carta vai para lá. Sem internet, a aplicação encontra os lugares já procurados e os nomes nas tuas cartas.
+uOfCf1	“Camadas e ferramentas” › “Meteo”: camada meteo da carta (vento, rajadas, ondas, ondulação, corrente, pressão), desenhada pela aplicação, sem serviço pago. Abre-se um painel na carta; fechado, uma etiqueta indica a hora da previsão. Partículas animadas ou setas fixas (automático: setas no telemóvel, em poupança de energia, no tema vermelho ou com “reduzir animações” ativo; a animação pausa quando a carta está oculta, a aplicação em segundo plano ou a vigia de fundeio ativa). Toca na carta para ler o valor no ponto; o cursor de tempo é o mesmo do separador Meteo.
+yQJUiW	“Camadas e ferramentas” › “AIS”: mostrar ou ocultar (esbatido = oculto).
+nvJ_Og	Ativa as cartas náuticas, profundidades ou isóbatas a levar (o fundo OpenStreetMap e as marcas OpenSeaMap não são guardados), enquadra a zona e abre “Camadas e ferramentas” › “Cartas”.
+7dAVW5	Na ficha de uma viagem (Diário), botão “Exportar, imprimir, eliminar”. No Android, o ficheiro abre no menu de partilha (e-mail, Drive…).
+t2mBFz	Menu e Definições
+-jC17d	Procedimento de teste no cais (botão “Teste no cais”, no menu “…” do ecrã Piloto): motor parado, atracado, com o comando Raymarine à vista. Passos: leitura do estado, ESPERA, AUTO, ±1, ±10, regresso a ESPERA. Em cada passo verifica no comando que o piloto fez o que a aplicação anuncia e marca. O comando em navegação só é proposto depois de validado o teste.
+yR7_A9	Diário: cada ordem enviada e a sua confirmação ou falha são datadas (botão “Diário” (menu “…” do ecrã Piloto), exportável em CSV) e, se houver uma viagem em curso, juntas ao diário de bordo. Em modo demo o piloto é simulado: nada é emitido na rede.
+vcwp-4	Fontes, por prioridade: 1) o Cerbo GX (Venus OS 2.80 ou superior), lido em MQTT sobre WebSocket com o endereço em “Ligações e instrumentos”: só retransmite os Ruuvi que ele próprio emparelhou, e a Victron Energy avisa que o Bluetooth integrado do Cerbo não é suficientemente fiável para os Ruuvi (adaptador USB aconselhado); 2) Bluetooth direto (anúncios Ruuvi, formato 5 “RAWv2”), se o aparelho permitir; 3) Signal K (caminhos environment.inside.*). A fonte usada é indicada em cada sensor.
+o1zLNL	Alarmes (Definições › Clima a bordo, ou “Menu do clima › Alterar este sensor”): frigorífico acima de 8 °C durante 20 min, casa do motor acima de 70 °C, humidade da cabina acima de 70 % durante 6 h, gelo abaixo de 2 °C, pilha abaixo de 2,4 V, sensor mudo há 30 min. São PROPOSTAS a adaptar ao teu barco; cada alarme tem um atraso e uma histerese contra falsos alertas e pode ser desativado. Os alarmes não estão ativos em modo demo. É uma ajuda à decisão: não garante a conservação dos alimentos nem a segurança do barco.
+mVM4Ik	Histórico: um ponto a cada 5 minutos durante 7 dias, depois um por hora durante 90 dias (mínimo, média, máximo), guardado neste aparelho enquanto a aplicação estiver a correr (fechada, não regista nada). Está incluído na cópia JSON; a exportação CSV está em “Menu do clima”. Por agora sem sincronização com o Raspberry Pi.
+hNPqxW	O ecrã VHF (a partir de “Mais”, pelo ícone de rádio da barra em ecrã grande, ou pelo botão MOB “Mensagens VHF prontas a ler”) prepara o texto para: Mayday, Pan Pan, Sécurité, Mayday Relay, anulação de um falso alerta, chamada de rotina (porto, eclusa, ponte, outro navio) e teste de rádio. O texto é preenchido com a identidade do barco, a posição atual lida em direto, o número de pessoas a bordo e a natureza do perigo. Um campo vazio aparece como um espaço explícito [indicativo] com uma ligação para o completar: nada é inventado.
+HuEkaW	O separador “Documentos” (abre-se em “Mais”) reúne os papéis do barco e da tripulação: título de registo, seguro, licença de rádio, prova de IVA, passaportes, cartas, revisão da balsa, garantias… Categorias editáveis. Para acrescentar: fotografar, escolher na galeria ou importar uma imagem ou um PDF; um documento pode ter várias páginas. Depois da foto ou da importação, um ecrã de recorte permite colocar os 4 cantos (é proposta a deteção automática das margens, nunca garantida: ajusta os cantos); a aplicação corrige a perspetiva e devolve uma página retangular, a cores, “documento” ou a preto e branco. O original é mantido até escolheres “Substituir o original” (ajustável, o espaço ocupado é indicado). “Digitalizar” encadeia foto, recorte e “Página seguinte” para várias páginas; podes também importar várias imagens de uma vez, reordenar as miniaturas arrastando-as, repetir ou recortar uma página, “Adicionar páginas” a um documento e exportar tudo num só PDF.
+7Phem8	Zona de guarda: escolhe um setor e duas distâncias; soa um alarme se um eco lá ficar várias voltas de antena seguidas (um eco fugaz não dispara nada). Camada na carta: botão “📡 Ver no mapa”; a transparência ajusta-se em Definições → Radar. Não está disponível na vista 3D.
+KC3zOA	Carta › “Navegar sem GPS” (ferramenta “Sem GPS” de “Camadas e ferramentas”) abre um painel recolhível com dois separadores. “Azimutes”: toca numa marca na carta, introduz o azimute lido (agulha ou verdadeiro: é mostrada a correção de desvio e declinação) e traça-se a reta; duas ou três retas dão o ponto e o “chapéu”, que podes guardar como ponto observado.
+ZJs8lX	cais
+JXCO4q	por colocar
+AmdrF_	Círculo laranja: a verificar
+JIDgYY	Círculo vermelho: marca não respeitada
+EZLs0_	A balizagem não diz claramente por que lado passar. Verifica na carta oficial antes de seguires a rota.
+RxnOx7	Não sigas a rota neste ponto: acrescenta uma etapa do lado certo e volta a calcular.
+iXfLVj	Outras ações
+L_nD4d	Explicação
+UBNRox	Comparar, exportar
+RL5Jxo	Voltar ao período atual
+xBE-Q4	Não comparar
+XSfTYX	Com o período anterior
+CjoWQx	Mesmo período, um ano antes
+p0ak0N	Exportar
+KDQCqq	Tabela (CSV)
+ifRNAd	Documento (PDF)
+wRN_j2	Voltar a este ano
+eDtXPn	Ver só este ano
+TiqoAd	Ver todas as épocas
+L7GUzg	Exportar tabela (CSV)
+CKub39	Fonte, pilha e sinal
+k3JV_e	Procurar no memorando
+9_Gfhy	Guardar tudo?
+dKQwHX	A identidade do barco, a tripulação e os documentos não estão marcados: não iriam no ficheiro. Para mudar de aparelho ou de aplicação, inclui-os.
+3Ptjl1	Incluir tudo
+m0mSwQ	Exportar sem eles
+pLPI3J	Recuperado
+ITLG86	{1} viagem(ns), {2} nota(s), {3} foto(s), {4} abastecimento(s).
+PoJmDZ	A fonte de dados, os alarmes, os limites, a rota e a polar voltam ao reiniciar.
+D0IWyM	Não restaurados: o armazenamento está cheio. Liberta espaço em “Armazenamento e cartas offline” e tenta de novo.
+vvqQJz	Definições: não estão neste ficheiro
+VcDG58	Vem de uma versão anterior. Antes de sair, verifica a fonte de dados, os alarmes e os limites, e a vigia de fundeio.
+vOFyv-	Identidade, tripulação e documentos: não restaurados
+oOeoN_	Esta parte está protegida: tenta de novo com a frase certa.
+w2t97s	Não estão neste ficheiro. Na aplicação antiga, marca a inclusão de identidade, tripulação e documentos e exporta de novo.
+ndt-B3	Chaves a reintroduzir
+JWjBO3	Por segurança, o comando tem de ser reativado em Definições.
+h4z_Ry	O código de ecrã não é recuperado: cria-o de novo se quiseres um.
+ahb9Z5	Cartas e ficheiros GRIB
+rMVR1r	Nunca vão na cópia. A lista dos que há que voltar a descarregar está em “Armazenamento e cartas offline”.
+IhgGG3	Nunca vão na cópia: volta a descarregá-los se os tinhas.
+MqNJmg	Cópia restaurada
+GPWxIh	Cartas a descarregar de novo
+v4JLei	Ir para esta zona
+gPH1nA	Abrir as cartas
+y4ZbvP	Feito, retirar a lista
+r_HGdZ	Vens da versão 4? Restaura a tua cópia
+MsVT5Z	O NOROHE 5 instala-se ao lado da aplicação antiga: nada é apagado.
+I71VKo	Na aplicação antiga: Definições, “Identidade do barco e tripulação”, marca a inclusão. Depois “Cópia de segurança”, “Exportar tudo”, e guarda o ficheiro neste aparelho.
+9YcBGS	Aqui: toca em “Escolher a minha cópia” e escolhe esse ficheiro.
+7P51du	Verifica a fonte de dados, os alarmes e as tuas viagens. Depois desinstala a antiga, para não teres duas vigias ao mesmo tempo.
+7IwOES	Escolher a minha cópia
+0aRUrJ	Não, vou começar
+V2dNV1	Mais tarde: Definições, “Cópia de segurança”, “Importar”.
+Tt18o-	O ficheiro contém as viagens, notas, fotos, abastecimentos, manutenção, rota, ecrãs, definições, alarmes e planta do barco. As cartas, profundidades e GRIB não vão: voltas a descarregá-los depois.
+hL8cgV	Reiniciar o NOROHE
+ugVZfG	por ajustar
+ytYL33	Toca na carta para pôr ou mover um ponto
+grJ1SE	Méd. / rajada
+1Xk6-i	Força do vento encontrado
+0sBvKu	Força 0 a 2
+vpjD7R	Força 3
+t5i46P	Força 4
+uJi6e8	Força 5
+uZi8Dq	Força 6
+nGQ7mi	Força 7 ou mais
+b2pChS	Escrever uma nota
+j5nl-I	A bombordo
+nFYYb_	A estibordo
+ukBrOd	Casco de bombordo
+Q0sq9H	Casco de estibordo
+62xFGK	Mesma disposição a estibordo
+m61_OD	Igual a bombordo
+6vOVvX	Mesmo elemento a bombordo
+AuXJaJ	Mesmo elemento a estibordo
+iK8a7g	Simétrico a bombordo
+7yNDve	Simétrico a estibordo
+hxM6wN	Escala de quartos
+9Flzx5	Profundidade exigida em todo o lado: {1} m (calado e margem), sem contar a maré. Não é proposta nenhuma rota.
+BeldyN	A rota segue ao longo de uma zona de separação de tráfego, o que a regra 10 proíbe, durante {1} NM perto de {2}. Não a sigas aí sem a corrigir.
+rkWgl8	A rota percorre um corredor de tráfego em sentido contrário durante {1} NM perto de {2}. Não a sigas aí sem a corrigir.
+PIfgD3	A rota cruza um corredor de tráfego de viés, e não em ângulo reto, durante {1} NM perto de {2}. Corrige esta passagem antes de a seguires.
+rg2vxI	A rota sai do canal balizado perto de {1}, por falta de outra passagem: controla esta passagem na carta antes de a seguires.
+5ya0S8	A rota passa demasiado perto de uma marca ou do lado errado perto de {1}, por falta de outra passagem: controla esta passagem na carta.
+uHZ3zF	A rota entra num esquema de separação de tráfego perto de {1}, por falta de outra passagem: controla esta passagem na carta.
+bChZ4C	A rota passa num parque eólico ou muito perto perto de {1}, por falta de outra passagem: verifica as condições de acesso.
+h2zh7w	A rota entra numa zona proibida ou regulamentada perto de {1}, por falta de outra passagem: verifica as condições de acesso.
+C52eSm	A rota atravessa a zona proibida ou regulamentada « {1} » durante {2} NM perto de {3}. Não a sigas aí sem teres verificado que o acesso é permitido.
+r-9IGl	Encerramento indicado pela carta: {1}.
+kO0T7G	Abertura indicada pela carta: {1}.
+fALJpV	Por precaução, a NOROHE considera-a fechada todo o ano, seja qual for a data.
+Zn8KG4	Zonas proibidas não verificadas: não foi possível ler as cartas. Verifica todo o percurso na carta oficial.
+Gie7T9	Zonas proibidas não verificadas em {1} NM do percurso, perto de {2}: não há nenhuma carta NOROHE instalada aí. Verifica este troço na carta oficial.
+3rUb_z	Zonas proibidas não verificadas por completo em alguns percursos: calcula a rota dessa partida para ver onde.
+bR81WL	sem nome
+3QmtRL	Nenhuma rota só com as cartas instaladas: cálculo repetido com os serviços online (fundos EMODnet).
+cV6xdw	As cartas instaladas não dão os fundos em todo este percurso, perto de {1}: cálculo repetido com os serviços online (fundos EMODnet).
+1ggi63	As cartas instaladas cobrem muito pouco a zona deste percurso: cálculo repetido com os serviços online (fundos EMODnet).
+7ArauA	Conforto dá a mesma rota que Rápida: a previsão fica dentro dos teus limites em todo o percurso (vento até {1} nós, ondas até {2} m).
+sDXNJJ	Conforto dá a mesma rota que Rápida: o cálculo não encontrou outro traçado que respeite melhor os teus limites (vento até {1} nós para {2}, ondas até {3} m para {4} m). Mudar a hora de partida pode ajudar.
+lNWhg4	Vela dá a mesma rota que Rápida: o motor nunca é necessário.
+RHPReX	Vela dá a mesma rota que Rápida: o motor só serve onde a vela não chega ou numa passagem obrigatória, ou seja {1}.
+UWw_8x	A rota passa por fundos desconhecidos perto de {1}, por falta de outra passagem: sonda e verifica na carta oficial.
+EWIVw7	A rota passa sobre um baixio, com menos de 2 m de margem, perto de {1}, por falta de outra passagem: verifica a maré.
+oTxRLU	A rota passa demasiado perto de terra ou de um fundo insuficiente perto de {1}, por falta de outra passagem: controla esta passagem na carta.
+IGuAhf	E mais {1} passagens a vermelho na carta.
+MNelRL	A rota toca em terra perto de {1}: não a sigas aí sem a corrigir.
+MeRYYU	A rota passa sobre um fundo insuficiente ({2} m) perto de {1}: não a sigas aí sem verificar.
+3ELNOb	A rota segue um corredor de tráfego durante {1} NM, no sentido correto: não deves estorvar os navios que o seguem.
+yMmHl2	Em “Definições › Energia, baterias e tanques”, cada bateria e tanque detetado no barramento ajusta-se à parte: nome, apresentação (sim / não), dados mostrados (tensão, corrente, carga, temperatura, autonomia), alarme e, num tanque, capacidade.
+B_CbpH	Em “Definições › Proa e hora de chegada”, “Tipo de proa recebido do barco” diz o que a tua agulha envia: “Automático” segue a etiqueta da mensagem NMEA 2000 / Signal K (sem etiqueta, assume magnética); “Magnético” ou “Real” impõe. O botão “Verificar com o meu plotter…” compara a proa do plotter com a que a aplicação deduz e ajusta a opção por ti.
+UCaPze	Restauro incompleto. O teu ficheiro está bom: guarda-o. Liberta espaço em «Armazenamento e cartas offline» e importa-o novamente.
+x9SbaC	A rota segue durante {1} NM com menos de 2 m de margem acima do limite. Fundo mínimo: {2} m perto de {3}. Verifica a maré.
+9USZnj	A rota segue ao lado do canal balizado, por fora das boias, durante {1} NM perto de {2}: controla esta passagem na carta antes de a seguires.
+mgieaV	A rota sai do canal balizado entre as boias {1}, perto de {2}, e depois regressa: controla esta passagem na carta.
+0hGILF	Alarmes e limites não recuperados
+ueJXGQ	Valor ilegível no ficheiro: {1}. Verifica-os antes de partir.
+P_yylF	Elementos ilegíveis
+mEYN2h	{1} ignorados, o resto voltou.
+8OTiEt	Restauro incompleto. Guarda o ficheiro, reinicia o NOROHE e importa-o de novo.
+DGYEsg	Mareação
+wYtEQJ	A motor, vela grande içada
+db1IgR	Barras: vento médio em nós. Linha: rajadas. Em baixo: altura das ondas. Fundo cinzento: noite.
+y97v4J	Bolina folgada
+tc8Le4	Rumo {1}, vento {2}
+f-NQkZ	Céu limpo
+2-yavH	Céu não fornecido
+x8dOK8	Relatório de rota
+DTsugb	Ocaso da lua
+66c2Y3	Pôr do sol
+C7Zd5i	Corr.
+6zqrm5	Corrente contrária, {1} nós
+zq7gB0	Corrente não fornecida
+T8P2zp	Corrente, para {1}
+n5o62T	Encoberto
+Pc8MUT	Cone preto, vértice para baixo
+7lz9It	Lua minguante
+p84ZE9	Quarto minguante
+BVe-PW	Experimentar a motor
+qz3KJ5	Luzes de bordo e de popa
+ZADGOU	Luzes de bordo, de popa e de mastro
+ARUKJm	Gibosa crescente
+qqFQEd	Gibosa minguante
+yI-N8e	Arrasta para rodar à volta
+Fy86G0	Desliza no gráfico para mudar a hora.
+MCjbFa	Largo aberto
+f9Z4Ap	Altura do sol e da lua, com a rota
+f36U88	Hora da rota
+CL7FOA	A lua só nasce às {1}
+HRPJ21	A rota
+T6RYU5	Largo
+cQGKJZ	Não foi possível preparar o PDF.
+eiWQRE	Nascer da lua
+BfdQMj	Nascer do sol
+Uvstnp	Linhas cinzentas: noite
+vjtZiJ	Lua no céu, {1}% iluminada
+ZujDQh	Mar, m
+P-aIlA	NM
+r1Zify	Lua nova
+7qFPQp	Nublado
+bPzl3g	Noite cerrada das {1} às {2}
+1EFtLL	Noite cerrada até à chegada
+DAFp-N	Noite cerrada até às {1}
+NhiZ58	Noite, lua a {1}%
+3F1PyG	Noite, sem lua
+Tk06LC	Partilhar o PDF
+cGZYS8	Sem noite cerrada durante a rota
+Hd61Zv	Ponto azul: de onde vem o vento. Ponto verde: para onde vai a corrente. Índice laranja: rumo.
+J0v5MI	Lua cheia
+zIMEyZ	Pano todo
+8jHGI3	Lua crescente
+Zoby0N	Quarto crescente
+ySFzgz	A preparar o PDF…
+beimMW	A preparar o relatório…
+grq0iQ	Previsão calculada antes da partida. Prevalecem a carta oficial, os documentos náuticos e o skipper.
+9WjiU3	Rajadas não fornecidas em todo ou parte do trajeto.
+e7Yfu8	Rajadas até {1} nós
+KiOmze	Repetir a travessia
+8jyru9	Notas do cálculo
+JNUR16	Falta percorrer
+y6Mi-2	O cálculo não assinala nada em especial.
+WHVk6N	Sem lua
+YzO9M5	Situação à hora escolhida
+Oh0WCd	Sol
+6cjsoA	Sol e lua
+n8LUdr	Toda a rota
+qEG59O	Traçado sobre fundo simplificado, não serve para navegar
+2fme4u	Linha do gráfico: rajadas.
+Xr6rwh	Través
+UyrQT1	VHF ao longo da rota
+D0D3fB	Ondas não fornecidas
+VUVWFk	Ondas não fornecidas.
+AA-oVN	Ondas até {1} m
+xbwpNG	Escuta no 16 durante toda a rota. Canais a confirmar nos documentos oficiais.
+6EaqmS	Popa
+knFle6	Vento e corrente em nós, ondas e ondulação em metros. As setas mostram para onde vão o vento, o mar e a corrente, norte para cima. Ícone da mareação: proa para cima, seta azul para o vento, traço laranja para a vela grande.
+Fj8OND	Vento não fornecido.
+g6MtFd	Vento {1}, a {2}°
+73ltzu	Vento até {1} nós
+kodKqc	Vento, nós
+tnkzf_	Vento, rajadas e mar
+OZxdvW	Velame, adornamento e rizos: uma estimativa a partir do vento previsto, a adaptar ao teu barco.
+qqB_72	acima do teu limite de {1}
+PyurhX	bb
+eDlC6t	duração
+C0YUJY	desde a partida
+K_7RIa	não fornecido
+zP_utr	rajada máxima
+OBKHxe	rizos
+N0U20x	eb
+TFeuFT	ondas máximas
+BYrB2y	vento máximo
+8e2CRH	velas em borboleta
+a7bTRT	{1} NM feitas, {2} por fazer
+55TABB	A vigiar
+A48o6_	A vigiar (continuação)
+NsPfzb	Abertas
+9HIuCO	Estofa
+GVvhX5	{1}% iluminada
+TDxTaI	estofa
+jw3l6l	Corrente: modelo de 8 km, muitas vezes subestimada junto à costa e nas passagens. Confie no atlas oficial.
+w9mPHp	Células à vista: {1} pedidas, {2} recebidas, {3} sem valor.
+O0eZN4	Nenhuma célula de mar à vista: reduz o zoom.
+D36RDW	Sem previsão de corrente para esta hora.
+yUlRbS	Sem dados de corrente aqui (estuário, águas interiores ou demasiado perto da costa).
+_-RsRy	Corrente recebida, mas demasiado perto de terra para traçar uma seta.
+LOLtTR	Sem ligação ou serviço inacessível: correntes não carregadas aqui.
+EfTEaa	A ler a linha de costa…
+DJvGft	Modelo de 8 km: subestima junto à costa, ver o atlas oficial.
+Jqdl1W	Voltar ao trajeto em curso
+uwvA38	Período (s)
+fLKd5N	Período {1}
+MfTR8B	Por baixo da altura das ondas e da ondulação: o seu período em segundos.
+Km0MIv	Confortável
+Qye1Z4	Agitado
+GyCmay	Desconfortável
+NjeCoM	Duro
+_Hoc9P	estimativa, ainda não testada no mar
+nrd8rb	Conforto: estimativa, ainda não testada no mar.
+Tr7HFE	Por baixo da mareação: conforto no mar (Confortável, Agitado, Desconfortável, Duro), segundo a altura, o período e o ângulo das ondas. Estimativa, ainda não testada no mar.
+3L061_	Só maré: sem vento nem sobrelevação.
+6BuxiS	Fiabilidade {1}
+NUTod_	Não comparado
+MTzpMF	Não comparado com uma previsão oficial.
+BV8cxF	Desvio mediano da previsão oficial: {1} min e {2} cm.
+yYH8nM	Estofo plano ou duplo: a hora é imprecisa.
+Hvda0U	Verificado em quatro meses, não num ano.
+H5rvSH	A nota mede o desvio da previsão oficial, não do mar.
+0fCGWW	Fonte: atlas de marés da carta.
+NzgWVs	atlas de marés da carta
+H7qmz8	No resto: Open-Meteo.
+GT1XfS	O que fazer com este ponto?
+OvDXdV	＋ Ponto intermédio
+_4ELft	Chegada aqui
+kIt4pF	Partida aqui
+GogXyl	rumo medido
+5x5j33	Descrever o meu barco
+UkVx-r	+ Barco vizinho
+kgToDY	+ Vento
+FXyvOM	+ Corrente
+CPyl0B	Faltam cerca de
+gp4mj1	: preveja
+N1l27f	{1} h de motor
+ktoCbm	a mais, ou reduza o consumo em cerca de
+AM6auj	À proa
+G6TIre	À popa
+0ncpqR	modelo {1}
+HX-Ivi	Maré: portos da carta (caixa «Maré» da barra de instrumentos, sem ligação); separador Meteo › Maré: modelo Open-Meteo, em linha. Correntes: escolhe a fonte abaixo. Indicativo: não substitui as tabelas de marés.
+nUn-pz	Sem carta de marés aqui
+B8EHE4	Nenhum porto a menos de 12 M
+LSTEq2	Águas sem maré
+zbecMU	Sem dados de corrente aqui
+A1zLUi	Atlas: só maré, malha de 1,5 a 3 km, sem vento nem sobre-elevação.
+snAShl	Atlas pouco fiável aqui.
+pAOF_7	Fonte das correntes
+ItNsix	Auto: atlas da carta onde é fiável; no resto Open-Meteo, se a rede responder.
+OS75nE	Atlas: sempre o atlas da carta, sem ligação. Só maré.
+7PonCi	Open-Meteo: corrente em linha, malha de cerca de 8 km.
+xWvErb	pouco fiável aqui
+u7XeSS	Não há atlas de correntes aqui.
+1z9IzS	Fonte: Open-Meteo.
+PDIeiA	Atlas: só maré
+OPttCZ	Mudar de fonte
+l78tx1	Hora a hora em 24 h: a seta indica a direção para onde vai a corrente (nós, hora local).
+idrl7c	Correntes do cálculo de rota: atlas de marés da carta.
+w9rc4T	Correntes do cálculo de rota: Open-Meteo.
+Q9iRq5	Atlas pouco fiável em parte do trajeto.
+eLEuJt	Sem dados de corrente em parte do trajeto.
+jDpeHj	A carregar correntes…
+D1ID9U	Correntes indisponíveis
+d1BAEg	Quota de correntes de hoje esgotada.
+yx4LW-	Costa não verificada aqui (offline): as setas podem tocar terra.
+RWm7jQ	Corrente detalhada indisponível: rota calculada com a corrente na malha larga.
 cW1V_u	freshWater
 Fv89Hu	balanço
 KgX2s9	Zero hidrográfico
@@ -4892,6 +6013,9 @@ vrdN48	ArrowLeft
 P1RN9Z	rB
 CI4vRE	https://overpass.private.coffee/api/interpreter
 _e2dmf	arome
+XdcnY6	APK descarregado do site: a versão 5 é uma aplicação nova, que se instala ao lado da antiga sem apagar nada. Por esta ordem: na antiga, em “Definições”, marca a inclusão de identidade, tripulação e documentos, depois “Cópia de segurança” › “Exportar tudo (JSON)”; instala a versão 5 e restaura o ficheiro no primeiro arranque; verifica a fonte de dados e os alarmes, que a versão 4 não guarda na sua cópia; desinstala depois a antiga, para não teres duas vigias ao mesmo tempo.
+OEd5ko	Contém tudo o que introduziste: viagens, notas e fotos, diário de alterações, listas de verificação, manutenção, abastecimentos, energia, clima, painéis, planta do barco, ecrãs, escalas, rota, pontos marcados, polar, ajuda às manobras e todas as definições: fonte de dados, alarmes e limites. A identidade, a tripulação e os documentos só vão se aceitares incluí-los: o NOROHE pergunta antes de exportar. Protege-os com uma frase secreta.
+Cvqnvw	Não contém as cartas, as profundidades nem os ficheiros GRIB, demasiado grandes: depois do restauro, “Armazenamento e cartas offline” dá-te a lista para os voltares a descarregar. As chaves Windy e Victron só vão na parte protegida pela tua frase. O comando do piloto tem sempre de ser reativado. Uma cópia feita com a versão 4 não contém as definições: verifica a fonte de dados e os alarmes. Guarda o ficheiro fora do aparelho.
 i1Sna7	Novidades da versão 4.0: NOROHE
 Ea4QPD	A app passa a chamar-se NOROHE (antes “Carnet de bord”), em smartphone, tablet e Mac. As tuas viagens, definições e cópias de segurança mantêm-se: só muda o nome.
 U4ZIfZ	• Ecrãs personalizados: construtor de painéis, biblioteca de mostradores organizada por dado e por forma, gráficos ao longo do tempo (vento, profundidade, barómetro…), ferramentas de regata.
@@ -4909,19 +6033,12 @@ XpDxcH	• “Routing”: calado mais margem, evitar terra e baixios, verificaç
 mfp5rR	• “Meteo”: marés, correntes e água abaixo da quilha (dados de modelo). “Energia”: baterias e depósitos definidos elemento a elemento. Polares aprendidas das vossas navegações reais.
 yiQ03L	• Aplicação Mac, consola de diagnóstico YDWG-02 e faixa de erro no arranque.
 q-b_o_	Interface: tema, separadores, ecrã grande
-X3ds1j	Em “Definições › Idioma e aspeto”, “Aspeto” propõe “Relevo” (por defeito) ou “Clássico”: as mesmas funções, nada se perde ao mudar. O botão ◐ no topo alterna entre dia, noite e modo vermelho (preserva a visão noturna).
 eL7bfe	“Fluidez do ecrã”: “Económico · mostradores 1 vez por segundo”, “Normal · mostradores 5 vezes por segundo” (por defeito) ou “Fluido · mostradores 10 vezes por segundo”. Mais fluido = agulhas mais vivas, bateria um pouco mais solicitada; os dados recebidos do barco são sempre tratados à chegada.
-oj6_RS	A parte de baixo do ecrã tem cinco entradas: “Direto”, “Carta”, “Diário”, “Energia” e “Mais”. “Mais” abre “Routing”, “Meteo”, “Notas”, “Stats”, “Ajuda” e “Definições”. A seta ‹ recolhe a barra para libertar os botões MOB e viagem.
-x0OxGy	Num ecrã grande (1000 px de largura ou mais: Mac, tablet) a navegação passa para a esquerda, cada separador cabe na janela sem deslocar a página, e “Definições” torna-se uma lista de grupos à esquerda (com pesquisa) e o grupo escolhido à direita. No telemóvel, só um grupo de “Definições” fica aberto de cada vez.
 EjDwmU	“Resposta tátil (vibração)”: “Desativado”, “Ligeira”, “Médio” ou “Forte”. O alerta MOB vibra sempre na potência máxima.
 K_67mU	Direto: mostradores e vistas 3D
-mjLOuG	Os mostradores apresentam em direto os dados da rede NMEA 2000: vento, velocidade, proa, profundidade, motor, energia, balanço e arfagem. Desliza para a esquerda ou direita (ou usa ‹ ›) para mudar de mostrador. Um dado com mais de 15 segundos aparece como “--” em vez de um número desatualizado.
 5c35lQ	O mostrador de vento mostra o aparente e o real, com os arcos vermelho e verde da zona morta à bolina (40° por defeito). O mostrador de velocidade dá a velocidade no fundo, a velocidade na água, o VMG e a corrente. O motor passa a vermelho acima de 95 °C.
-KXgfP8	“Balanço e arfagem” mostra o teu barco em 3D com um arco de adornamento graduado: toca para mudar de vista, desliza para rodar, junta os dedos para fazer zoom. O alerta de adornamento define-se em “Barco e ligação” (25° por defeito). “Barco 3D e meteo” acrescenta sol, nuvens, chuva, ondas e fluxo de vento na posição do barco.
 GQGBgs	Escolhe e ordena os mostradores em “Definições › Mostradores › Configurar os mostradores”: mantém premida a pega ⠿ e arrasta. O botão MOB mantém-se premido um segundo: a posição é registada, o alerta soa e aparece a proa para regressar.
 8tS3x0	Painéis e perfis
-yMSRYY	Um painel é um perfil: uma lista de mostradores e 4 a 6 valores-chave em grande. São fornecidos seis perfis: “Padrão”, “Bolina”, “Popa”, “Motor”, “Fundeio” e “Noite”. Toca no nome na barra superior para mudar o ecrã inteiro de uma vez.
-jIEtU3	Podes criar, mudar o nome, duplicar e personalizar os teus perfis em “Definições › Mostradores”; “Repor” devolve um perfil de origem ao estado inicial. No telemóvel, “Mais ▾” abre o segundo painel de “Direto”: valores-chave, mosaicos de vento, barco, motor e energia.
 _iyNIg	A mudança automática troca de perfil sozinha: “Motor” quando o motor trabalha (mais de 300 rpm) e o barco avança, “Fundeio” quando a vigia está ativa, “Bolina” ou “Popa” conforme o ângulo do vento real (menos de 70° ou mais de 110°). Espera 60 s de condição estável e respeita 5 minutos após uma escolha manual.
 FNuVhd	Proa estabilizada com o barco parado
 H5GhJM	Parado, a bússola oscila 1 a 2° sem o barco rodar e o rumo sobre o fundo deixa de ter sentido. Por isso, a aplicação amortece a proa e ignora variações inferiores a 2° com o barco parado; o rumo sobre o fundo fica fixo abaixo de 0,8 nó.
@@ -4933,42 +6050,35 @@ vV2SLD	Várias páginas com nome: cria-as com “+ Nova página” na ponta da b
 bSkJ72	Gráficos ao longo do tempo: o histórico de cada medida usada (ou já a ser registada) é mantido em memória, mesmo quando o ecrã não está visível: 1 s em 30 minutos, 10 s em 24 h, 5 min em 48 h (mín., média e máximo por passo). É recarregado a partir do traçado da viagem em curso quando possível; o barómetro de 48 h sobrevive aos reinícios, o resto recomeça do zero. Durações de 5 min, 15 min, 1 h, 6 h, 24 h, 48 h: botão de duração, roda do rato ou juntar os dedos. Um cursor (ao passar por cima ou tocar) mostra os valores. As falhas de dados ficam vazias: sem interpolação. “Gráfico do vento”: direção e força do vento real, média móvel, rajadas e rotações assinaladas (desvio de pelo menos 8° em relação à média na duração); “Perfil do fundo”: profundidade com calado e limite de alarme, zona perigosa a vermelho; barómetro: descida de mais de 1 hPa por hora em 30 minutos marcada a vermelho. A animação segue a fluidez escolhida, para fora do ecrã e é reduzida no modo “Económico” ou se o sistema pedir menos animações.
 UQV4eE	Regata (estimativas, ajuda à decisão): “Partida e cronómetro” faz a contagem decrescente 5-4-1-0; no sinal dos 4 minutos ou do minuto, “Sinc.” arredonda o tempo restante ao minuto inteiro. “Linha de partida”: marca o pin e o barco da comissão na posição do barco ou no centro do mapa; a app dá a distância à linha (negativa se ultrapassada), o viés (a extremidade mais a barlavento = favorável, calculado com o vento real médio de 5 minutos) e o tempo a queimar = tempo restante menos o tempo para chegar à linha à velocidade e proa atuais. A rotação favorável / desfavorável compara o vento atual com a média de 10 minutos conforme as amuras; o tempo até à layline e até à marca retoma as laylines do mapa. Estes valores são estimativas: não substituem nem o regulamento de regata nem a vigia.
 4wEsWh	Os fundos de carta, as balizas, as profundidades e as isobatimétricas escolhem-se em “Definições › Carta”: “OpenStreetMap” ou “Sem fundo (offline)”, mais as balizas OpenSeaMap e as profundidades EMODnet (toca na carta para ler a profundidade). Também podes adicionar as tuas cartas (ficheiros MBTiles), incluindo as cartas NOROHE.
-3Pvl4y	O mapa mostra a tua posição e o teu traçado, uma linha de proa, uma linha de rumo sobre o fundo (rota real, com o abatimento) e as laylines (proas limite a barlavento, calculadas com a polar). O botão 3D inclina o mapa em perspetiva e faz com que siga o barco (opção desativada por defeito). No smartphone, o mapa fica apenas com três pequenos botões (centrar no barco, fundeio, “⋯”); “⋯” abre em baixo uma faixa com todas as outras funções, e o zoom faz-se juntando os dedos. As laylines são rumos sobre o fundo: têm em conta a corrente medida e um abatimento estimado, com um vento suavizado. Apontam ao próximo ponto da rota; o mapa indica quando virar por davante (ou cambar) e o tempo até à marca, e uma zona sombreada mostra o efeito das rotações de vento recentes. Em Definições › Carta, escolhes o ângulo (polar, ângulo real ou manual), a suavização, o abatimento e a duração das rotações. São estimativas: sem odómetro nem bússola, a corrente não é medida.
-IvtDWu	Faz zoom e toca numa boia, numa baliza, numa luz ou num naufrágio para abrir a sua ficha. Para levar uma zona sem rede, coloca a carta sobre ela, toca em 💾 e escolhe o nível de detalhe: as profundidades e as isobatimétricas ativas são guardadas, mas não o fundo OpenStreetMap nem as balizas OpenSeaMap. As isobatimétricas (2 a 2000 m) calculam-se em poucos segundos ao fazer zoom.
 PKe8nX	Os fundos, balizas, profundidades e isobatimétricas são indicativos (malha grosseira, maré não corrigida): nunca os uses para passar sobre um baixio ou entrar num porto.
 vjNmzw	AIS e alarmes AIS
 1Izlr0	Um triângulo é um alvo em movimento (ponta = proa, linha a tracejado = rota a 6 min): amarelo para a classe A (navios), ciano para a classe B (recreio). Um losango é um alvo parado. Toca num alvo para ver a ficha; ☆ adiciona-o aos favoritos (10 no máximo).
-YJMvMF	Um alvo vermelho intermitente apresenta risco de colisão: o CPA (distância na maior aproximação) e o TCPA (tempo até essa passagem) ultrapassam os teus limites. Os alarmes definem-se em “Definições › Carta › Alarmes e apresentação AIS”.
 lqIozF	Valores por defeito: alarme de colisão ativado, CPA 0,5 NM, TCPA 12 min, alvos a menos de 1 nó ignorados, silêncio de 10 min após “Silêncio”. Também podes ativar um alarme de proximidade, um alarme de alvo perdido, introduzir o teu MMSI (evita o alarme contigo mesmo) e escolher o comprimento do vetor de rumo. As balizas de distress AIS (MOB, EPIRB, SART) alertam sempre.
 WQZNpr	O AIS é apenas uma ajuda à vigia: nem todos os barcos emitem e um alvo pode desaparecer. Não substitui o vigia.
 5xPVIK	Larga a âncora virtual com o botão ⚓ do mapa ou em “Definições › Vigia de fundeio”. A app traça um círculo de borneio em torno da âncora, regista a deriva e soa se o barco sair dele, se o vento rodar demasiado ou se o GPS se perder.
 65Um04	Por defeito: raio 40 m (10 a 500 m), alarme de rotação do vento a 40° (ativado), alarme de profundidade insuficiente desativado (2,5 m). A saída do círculo (3 posições consecutivas fora) e a perda do GPS (mais de 60 s) soam sempre. A vigia sobrevive a um reinício da app.
 LmsYCF	Com “Definições › Vigia de fundeio”, podes deslocar a âncora para a frente do barco o comprimento da amarra. A vigia é uma ajuda: não substitui um vigia.
-iFHdap	Tudo se passa NO MAPA. O botão ⚓ (ou “Definições › Vigia de fundeio”) abre o separador Carta com o painel do assistente por cima: painel lateral à direita em Mac / tablet (a partir de 1000 px de largura), folha inferior recolhível (seta ▾) no telemóvel. O mapa continua visível com as suas camadas (fundos, profundidades, balizas, AIS) e enquadra-se sozinho em cada passo para mostrar o barco e o círculo de alarme (cerca de 70 % da zona livre, nunca por baixo do painel); reenquadra-se se mudares a amarra ou se o barco sair do enquadramento. Desenho à escala: âncora, círculo de borneio (traço contínuo), círculo da popa (pontilhado fino), limite de alarme (tracejado, vermelho em alarme), amarra, casco do barco orientado pela proa, traçado das posições, setor percorrido, seta do vento (se o dado for recente) e escala em metros. Em alarme, o círculo e o barco passam a vermelho com uma seta e a distância ultrapassada. Se moveres ou ampliares o mapa à mão, o enquadramento automático entra em pausa: “Recentrar no fundeio” retoma-o (o botão ⌖ também). Podes arrastar o pictograma da âncora para corrigir a sua posição (é pedida confirmação) e a pega ◉ do círculo vermelho para ajustar a amarra. Sem rede, o mapa aparece sobre um fundo liso com o círculo e a escala. Se saíres do separador, a vigia continua; o indicador do Direto leva de volta ao mapa. “Levantar ferro” para a vigia e devolve ao mapa o comportamento habitual. Vista 3D (opção “Vista: 2D / 3D” do painel, desativada por defeito): o mapa passa a perspetiva, o círculo de alarme e o barco (casco em volume, orientado pela proa) ficam inteiros na zona livre; desliza para rodar em torno da âncora, junta os dedos ou usa a roda do rato para fazer zoom, “Recentrar” repõe a vista. A deslocação da âncora e a pega do raio são reservadas à vista 2D (um toque nelas propõe voltar a 2D). Em 3D, o fundo de mapa é substituído por um plano de água quadriculado à escala (sem mosaicos); os cálculos e o alarme não dependem da apresentação.
-WHBmPQ	O botão ⚓ do mapa (ou “Definições › Vigia de fundeio”) abre o assistente em três passos. 1) “Âncora no fundo”: toca quando a âncora toca no fundo; a app regista a posição da ÂNCORA (posição GPS deslocada da distância proa–GPS no eixo da proa; sem proa, a posição GPS), a profundidade da sonda (editável) e a hora. 2) “Amarra largada”: ajusta o comprimento de amarra com −5 −1 +1 +5; a relação aparece em direto. 3) “Âncora unhada”: inicia a vigilância. As definições do barco (comprimento, proa–GPS, rolete da proa, amarra a bordo) só são pedidas no primeiro fundeio. O modo “raio simples” continua disponível na ficha ⚓.
 ktu8uv	Fórmulas (amarra esticada, caso mais desfavorável). h = profundidade + altura do rolete da proa. Alcance horizontal = √(amarra² − h²). Relação = amarra ÷ h. Raio de borneio (antena GPS) = alcance + distância proa–GPS. Raio da popa = alcance + comprimento do barco. Limite de garra = raio de borneio + margem (10 m por defeito, ou a precisão do GPS se for conhecida e maior). Exemplo: profundidade 6 m, rolete 1 m, amarra 35 m, proa–GPS 9 m: alcance √(35² − 7²) = 34,29 m; borneio 43,29 m; limite 53,29 m; relação 5,0. Opção “sem a profundidade”: raio = amarra + proa–GPS. Se a amarra for mais curta que h, não chega ao fundo: é preciso largar mais.
 Az0Brn	Referências de relação (hábitos da náutica de recreio, não é uma regra): cerca de 3:1 com tempo calmo, 5:1 habitual, 7:1 com vento forte. Escolhe a tua relação pretendida nas definições; a app dá-te o comprimento de amarra correspondente. Uma amarra mais comprida reduz o esforço na âncora mas aumenta o círculo de borneio: verifica o espaço disponível, os vizinhos e os perigos.
 lwpMzq	Maré: se a app conhecer a maré (modelo Open-Meteo, indicativo), calcula também a amarra a largar para manter a tua relação na próxima preia-mar, o raio de borneio na baixa-mar (menos água: maior alcance) e a água esperada abaixo da quilha. São estimativas de modelo, em relação ao nível médio do mar: a cruzar com as tabelas de marés. A Raymarine não tem em conta a maré; aqui, a maré só intervém nestas estimativas, não no cálculo do limite de garra, que segue a profundidade que definires (ajusta-a se necessário).
 sT2HNv	Alarmes (ajustáveis em “Definições › Vigia de fundeio”): garra (fora do limite durante N segundos seguidos, 20 s por defeito, para ignorar um salto do GPS) com pré-alerta a 90 %; garra lenta (a distância média aumenta regularmente em ~30 min, mesmo ficando dentro do círculo); GPS perdido ou posição parada (“já não estou a vigiar”); profundidade abaixo da quilha insuficiente; salto do vento (o barco vai bornear para o outro lado); vento acima de um limite; alvo AIS na zona da popa. Sirene forte repetida e vibração (volume ajustável). Podes ajustar a profundidade, o comprimento de amarra, a margem e a posição da âncora (arrastá-la no mapa, ou “recentrar no arco observado”: estimativa do centro por ajuste de um círculo às posições, proposta apenas com pontos e arco suficientes).
 WDHBmd	Paragem da vigia quando levantas ferro: toca em “Levantar ferro” e depois em “Confirmar: ferro levantado” (painel de fundeio, no mapa), ou em “Sim, parar a vigia” na pergunta “Levantaste ferro?” que aparece assim que o barco sai do limite ou se afasta a 1,5 nós ou mais. Iniciar uma viagem à mão (“Iniciar uma viagem”, ficha de partida) também para a vigia; o início automático de uma viagem não a para. Paragem automática: apenas depois de o alarme de garra ter soado, e se o barco mantiver pelo menos 3 nós de velocidade no fundo durante 2 minutos seguidos (ajustável, desativável em “Definições › Vigia de fundeio”); um botão “Retomar a vigia” fica visível 5 minutos em caso de erro.
-PQm4bx	Limites: a precisão do GPS (alguns metros) limita o rigor da vigia; a app tem de ficar aberta e o aparelho alimentado (o ecrã é mantido ligado se “manter o ecrã ligado” estiver ativado); num telemóvel, um ecrã desligado ou uma app suspensa para a vigilância e o som. O Raspberry Pi, depois de instalado a bordo, poderá vigiar continuamente. Como nos fabricantes: é uma ajuda à vigia, nunca uma garantia nem um sistema de segurança. Não te afastes do barco sem um vigia e verifica o fundeio através de azimutes. Fim do fundeio: “Ferro levantado” guarda um resumo (duração, vento máx., distância máx., garra) no diário de bordo; a lista 🕘 guarda os últimos fundeios.
 cHCJcW	Diário e diário de bordo automático
 F6pjDj	Uma viagem começa sozinha quando o barco avança (30 s a mais de 1,5 nó) e termina quando para (5 min abaixo de 0,5 nó), ou à mão com “Iniciar uma viagem”. Estes limites definem-se em “Definições › Registo automático”.
 NpBCt5	Durante uma viagem, é adicionada uma linha ao diário a cada 60 minutos (30, 60 ou 120 min em “Diário de bordo e quarto”) e a cada evento detetado: virar por davante, cambar, motor ligado ou desligado, nova força do vento (Beaufort), variação do barómetro. Cada linha guarda posição, proa, velocidades, vento, barómetro e profundidade.
-X3K4AA	Adiciona uma linha à mão com “＋ Linha no diário” (pano, observação, fotos, tripulação). A ficha de uma viagem mostra o mapa colorido pela velocidade, gráficos e os números-chave; exportações GPX, CSV, Excel e PDF. Qualquer alteração fica registada no “Diário de alterações (auditoria)”, que não pode ser apagado.
 igCh46	Ficha de partida: em cada viagem, a app propõe preencher o que o barco não fornece sozinho: chefe de bordo, pessoas a bordo, partida, destino e abrigo alternativo, meteo e maré consultadas, verificações de segurança, pessoa avisada em terra. Partida manual: a ficha abre antes da partida (é possível “Iniciar sem a ficha”). Partida automática: aparece uma faixa “Ficha de partida por preencher” em “Direto” e no “Diário”, sem bloquear nada. A ficha pode ser alterada durante e depois da viagem (alterações registadas na auditoria) e figura no topo do detalhe, no PDF, no CSV e no Excel. Definições › Diário de bordo e quarto: pedir ou não a ficha, campos obrigatórios, porto base, tripulantes habituais. No modo demo, a partida manual não pede a ficha.
 E6JJRE	“Registar no diário” (separador “Meteo”, e painel do mapa quando a meteo da zona está carregada) guarda na ficha da viagem em curso, ou num rascunho retomado pela próxima ficha, a previsão realmente mostrada: fonte (Windy ou GRIB importados), local, hora da consulta, vento mín.–máx. e direção, rajadas, ondas, chuva e pressão quando existem, desde o momento presente até à chegada estimada (12 h caso contrário). Durante uma viagem, é adicionada ao diário uma linha “Meteo consultada” a cada toque. Fundamento: decreto real belga de 28 de junho de 2019 (art. 3.74 e 6.1), divisão 240 francesa (art. 240-1.02, 240-1.03, 240-2.05), SOLAS V/34; estes textos não impõem nenhuma lista de campos. Conforme a tua bandeira e as águas frequentadas; não é um parecer jurídico. Os dados da ficha ficam no aparelho (e no teu próprio Raspberry Pi se a sincronização estiver ativada); a observação médica nunca sai daí.
 f0w-xR	Assistente de quarto
 8hz-Qf	Em “Definições › Diário de bordo e quarto”, o assistente de quarto acrescenta um temporizador de vigia (volta ao horizonte a cada 10, 15, 20 ou 30 min; sem confirmação em 2 min, o alarme passa para a faixa) e indicações: proa a manter, profundidade mínima, vento máximo, queda do barómetro.
 BgQ5aD	Cada indicação é opcional: proa com tolerância de ± 15°, alarme do barómetro a 3 hPa em 3 h. O botão de rendição de quarto anota o novo chefe de quarto no diário. É uma ajuda à decisão: não substitui a vigia visual nem o diário em papel regulamentar.
 MsBUg7	Revisão da viagem
-53zmOr	Na ficha de uma viagem, “Rever” reproduz a navegação no mapa: reprodução, cursor de tempo e velocidades ×1, ×10, ×60 ou ×300. A vista 3D segue o barco reproduzido.
 m_yKEl	A revisão nunca altera os dados em direto. No telemóvel, a barra de reprodução fica fixa na parte de baixo do ecrã.
 LCN7Oj	Escolhe a partida e a chegada (o nome de um lugar, coordenadas ou um ponto na carta) e a hora. Em “Simples”, a app calcula uma só rota, a mais rápida, tendo em conta a terra, os baixios, os esquemas de separação e a balizagem. Em “Avançado” regulas tudo: pontos “Via”, fonte e modelo meteo, motor, limites de vento e de ondas e até três rotas para comparar.
 KRXGfS	O routing evita a terra e os fundos inferiores ao calado mais a margem (1,8 m e 1 m por defeito). Abaixo de 5 nós de vento, supõe-se o barco a motor a 75 % da velocidade de cruzeiro; com mar de proa, a velocidade baixa 8 % por metro de ondas. A corrente é somada se a caixa estiver marcada.
 bDByEE	Com cartas NOROHE instaladas, o cálculo de rotas lê as suas profundidades, mais finas; no resto usa os dados EMODnet. Segue os canais balizados na partida, nos pontos “Via”, na chegada e nas passagens estreitas, contorna as cardinais, os perigos isolados e os parques eólicos, e respeita os esquemas de separação de tráfego (nunca em contramão, travessia em ângulo reto). Estas regras ativam-se ou desativam-se no ecrã de rotas.
-6EKjc4	Em “Avançado”, o planeador de partida compara várias horas de partida e propõe a melhor janela. Um botão de meteo do percurso (🌦) traça vento, ondas, ondulação e corrente hora a hora ao longo da tua rota. Três vistas: “Routing”, “O meu traçado” e “Daqui”.
-QDWQ8I	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos e não conhece as zonas proibidas. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
+hTbkuL	Cada mudança de amura custa tempo no cálculo (2 minutos por defeito, ajustável em “Avançado”): a rota evita bordos inúteis. “Conforto” evita, quando possível, o vento, as rajadas e as ondas acima dos teus limites.
+kll6r_	Uma profundidade desconhecida nunca é considerada segura: a rota contorna-a. Se não houver outra passagem, atravessa-a, mostra-a a laranja na carta e indica as horas e o comprimento. Num porto ou numa doca sem sondas, verifica tu mesmo.
+bM8F9-	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos. Lê as zonas proibidas, os fundeadouros de navios e as zonas militares nas cartas NOROHE instaladas: sem carta, não as verifica. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
 DzQMgJ	Verificação da rota e máscara terra / mar
 yloTAM	Cada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.
 maQWnS	A máscara terra / mar é pedida ao serviço EMODnet; se estiver indisponível, um recurso prudente trata as zonas negativas isoladas do mar aberto como terra, e o ecrã avisa. Durante uma viagem, se te afastares mais de 2 NM da rota ou se o vento real se afastar de forma duradoura da previsão, uma faixa propõe “Recalcular a partir da minha posição”.
@@ -4982,9 +6092,7 @@ XftMSd	Previsões: o Open-Meteo é a fonte por defeito (gratuita, sem chave, pas
 eDy74J	Quota e modo sem ligação: a app só consulta quando necessário (zona e modelo mantidos em memória 3 a 6 h), conta as chamadas do dia em “Definições › Diagnóstico” e para de forma limpa na quota gratuita. Sem ligação, as últimas previsões continuam visíveis com a sua idade; para além de 6 h são marcadas como desatualizadas: não confies nelas para decidir.
 huo1F7	“Energia › Direto”: um esquema animado mostra os fluxos entre painéis, MPPT, cais 230 V, carregador, alternador, baterias e consumidores; por baixo, mostradores de carga, tensão, corrente, autonomia, solar, consumo, gasóleo, água doce, águas cinzentas e negras.
 1YXJyb	“Energia › Análise”: dia, semana, mês, trimestre, ano ou época com ‹ ›; produção, consumo, balanço, horas de motor e conclusões escritas; “Comparar” põe dois períodos lado a lado; exportações CSV e PDF. “Energia › Passagem”: indica duração, carga e consumo, a app diz se a reserva aguenta e quantas horas de motor acrescentar; “Vigiar esta passagem” alerta se a reserva não for mantida.
-AamYVh	A capacidade das baterias (Ah), a reserva mínima (%) e a potência dos painéis definem-se em “Definições › Barco e ligação”, com os “Alarmes da instalação” (bateria, gasóleo, água doce abaixo de uma percentagem, frigorífico demasiado quente). Um Cerbo GX da Victron Energy pode completar os dados (MQTT na rede local).
 yjWAnl	Baterias e depósitos, elemento a elemento
-QAhQuu	Em “Definições › Baterias e depósitos”, cada bateria e cada depósito detetado no barramento define-se separadamente: nome, apresentação (sim / não), informações mostradas (tensão, corrente, carga, temperatura, autonomia), alarme e, para um depósito, capacidade.
 _uCo36	O alarme define-se em percentagem (e em volts para uma bateria). Introduz a capacidade em litros de um depósito para ver o nível em litros em vez de %. Os nomes escolhidos são usados em todo o lado: mostradores, lista “Energia”, alarmes.
 UTTlsq	A polar dá a velocidade que o teu barco mantém conforme o ângulo e a força do vento real. Serve para o routing, para as laylines e para o rendimento polar. Pode ser importada, genérica (a partir da velocidade de cruzeiro) ou aprendida, em “Definições › Polar do barco”.
 UhA2kk	A polar aprendida guarda, para cada célula vento × ângulo, o percentil 90 das velocidades medidas à vela (30 amostras por célula por defeito). “Usar a polar aprendida” mistura-a com a antiga, que “Voltar à polar anterior” restaura; “Analisar as minhas viagens registadas” aprende com as viagens já feitas.
@@ -4994,7 +6102,6 @@ o2JRJK	Notas, Stats, check-lists e manutenção
 7YXM35	Fotos: tocar numa miniatura (diário da viagem, notas, janelas de edição) abre a foto em grande: ecrã inteiro, deslizar para passar à foto seguinte ou anterior, juntar os dedos ou tocar duas vezes para fazer zoom, deslizar para baixo ou Esc para fechar; a legenda dá a data, o texto da nota ou do registo, a viagem e a posição, com “Ver no mapa”, a partilha e a eliminação. Cada foto pode ser georreferenciada. Tirada com a câmara a partir da app, recebe a posição do barco nesse instante (ou a do telemóvel), apenas se estiver atualizada, nunca uma antiga. Importada da galeria, recebe as coordenadas GPS dos seus metadados EXIF, se existirem (a data de captura EXIF passa então a ser a sua data); caso contrário, se a data calhar durante uma viagem registada, a app propõe a posição do barco a essa hora segundo o traçado. A proveniência é sempre indicada; “Colocar no mapa” ou “Corrigir a posição” (tocar no mapa ou arrastar o pionés) e “Retirar a posição” permitem alterá-la. Atenção: alguns telemóveis e seletores de ficheiros Android retiram a posição das fotos partilhadas (definição “remover a localização” ou comportamento do sistema): a app não a consegue então recuperar, coloca a foto à mão. As fotos georreferenciadas aparecem no mapa como pionés redondos (camada “Fotos”: botão do mapa ou Definições › Carta; filtro todas, viagem mostrada ou viagem em curso), agrupadas com um contador quando se sobrepõem: toca num grupo para fazer zoom ou espalhá-lo, num pionés para a pré-visualização e depois na miniatura para o visualizador. Durante a vigia de fundeio, o mapa não mostra as fotos. Vida privada: as posições ficam no aparelho como o resto do diário; a imagem guardada é recodificada pela app e já não contém nenhuma coordenada EXIF; a partilha só junta a posição à mensagem se marcares a opção.
 _aibVh	“Stats”: escolhe Total, Época, Mês, Semana ou Dia (‹ › para navegar), filtra por tipo de navegação (vela, mista, motor) ou por tripulação. A época vai de 1 de abril a 31 de outubro por defeito. As viagens de demonstração são excluídas.
 N5Ob1a	Definições e ligação ao barco
-Q4wmli	Em “Definições › Barco e ligação”, escolhe a “Fonte de dados”: YDWG-02 direto (Wi-Fi do equipamento Yacht Devices, endereço 192.168.4.1, porta 1456) na app Android e na app Mac, Signal K, ou demo para experimentar sem barco. Liga-te primeiro ao Wi-Fi do equipamento; os indicadores no topo ficam verdes quando chegam tramas.
 F24iej	O GPS do telemóvel pode complementar ou substituir o do barco (definição “Fonte do GPS (posição, velocidade e rumo sobre o fundo)”, “Automático” por defeito). “Testar o YDWG” verifica a ligação. As chaves Windy, o idioma e a cópia de segurança (“Cópia de segurança”) também estão em “Definições”; o botão “Abrir a ajuda e o memento náutico” reabre esta ajuda.
 NOfesj	Versão macOS
 Bm6cP3	A aplicação existe para Mac (Apple Silicon): é a mesma aplicação numa janela dedicada, com uma ligação direta ao YDWG-02. A navegação é uma coluna à esquerda, cada separador cabe na janela e “Definições” é uma lista com pesquisa.
@@ -5004,10 +6111,7 @@ wJoKc1	A aplicação Mac é compilada por ti e não está assinada pela Apple: n
 etfYyf	“Energia › Combustível” calcula, para cada saída a motor, as horas de motor, os litros consumidos, os L/h e os litros por milha. O tempo de motor vem do contador de horas da rede, se existir; senão, do tempo passado acima do limite de regime (300 rpm por defeito). Os litros vêm, por esta ordem, do que introduzires, do caudal instantâneo do motor se for transmitido, ou da variação do nível (nível em % × capacidade).
 iCHTns	Um indicador de nível de depósito é impreciso: mexe com o adornamento e com o marulho, e a sua resolução é da ordem de alguns %. Por isso, a app toma a mediana das medições em cerca de 60 segundos na partida e na chegada, e marca uma saída como “aproximada” quando a variação é inferior a 3 % da capacidade ou o motor trabalhou menos de 20 minutos. Uma subida nítida do nível (mais de 5 %) é vista como um abastecimento, não como um consumo negativo. Sem indicador nem capacidade, o valor é “indisponível”: nada é inventado, podes introduzi-lo à mão.
 ZZdAZP	O método dos abastecimentos é a referência: com “Registar um abastecimento” (data, litros metidos, horas no contador, depósito cheio sim ou não, preço por litro), o consumo entre dois abastecimentos completos é igual aos litros metidos a dividir pelas horas de motor decorridas. Não depende nem do indicador nem do adornamento, e serve para controlar o indicador: acima de 10 % de diferença, verifica a capacidade real ou a calibração. A média da época é ponderada (total de litros ÷ total de horas), não a média dos L/h.
-TshW_Q	Se declarares de propósito o teu depósito mais pequeno do que o tamanho real (por exemplo, 140 L em vez de 150 L) para ficar com margem, indica a verdadeira capacidade em “Definições › Energia de bordo › Motor e combustível” (ou por depósito, em “Baterias e depósitos”): o consumo é calculado com a capacidade real, enquanto o combustível restante e a autonomia continuam a ser calculados com a capacidade mostrada, mais prudente. A autonomia é uma estimativa (restante ÷ L/h médio fiável) e só aparece se essa média for fiável. Ajuda à decisão: mantém sempre uma reserva.
-mG0Hd_	A “Consola de diagnóstico YDWG” (em “Definições › Barco e ligação”) mostra o que chega realmente do equipamento: tramas brutas recebidas (R) e emitidas (T), formatos detetados, lista dos PGN recebidos com o respetivo contador e um veredicto. Um PGN ausente da lista não é emitido no barramento: verifica o sensor ou o gateway, não a aplicação.
 ub1Tj9	Se ocorrer um erro nos primeiros 20 segundos depois de abrir a app, uma faixa vermelha “Erro no arranque” mostra a mensagem e a linha em causa: envia uma captura. “Diagnóstico e log” resume a versão, a fonte e os erros; “Gravar o log” produz um diário técnico para partilhar (as chaves Windy não constam).
-U1kiw8	“Mais › Sugestões” (no ecrã grande: separador “Sugestões”) serve para comunicar um problema, propor uma ideia ou fazer uma pergunta. O rascunho fica no aparelho, mesmo sem rede. “Enviar” abre o formulário privado de norohe.com no navegador, com o teu texto: é aí que concluis o envio (ligação à Internet). Só podem ser juntos a versão da app, a plataforma e a largura do ecrã: nem posição, nem nome do barco, nem diário.
 H0DTxt	O que não está verificado em condições reais
 cLT7Rm	Os serviços online nunca foram chamados durante o desenvolvimento: o Open-Meteo (marés e correntes) e o EMODnet (profundidades, máscara terra / mar) só estão validados quanto ao formato da resposta e com dados de demonstração. Nada foi testado em iPhone. Não existe nenhum telecomando do piloto automático na 3.0.
 ohXbqf	A receção dos dados do YDWG-02 (vento, proa, GPS, baterias) foi constatada num Mac e num telemóvel Android; a app Mac não está assinada pela Apple. Controla os primeiros valores reais (marés, profundidades) com os documentos oficiais.
@@ -5016,12 +6120,10 @@ U8a3ei	Esta aplicação é uma ajuda à decisão: não garante nem a segurança 
 cBsQgR	Mantém sempre um meio de navegação de recurso (carta em papel, bússola, VHF) e verifica a meteorologia oficial antes de partir.
 TDmiSU	Proa verdadeira, proa magnética e declinação
 838-OM	Uma bússola mede o norte magnético; uma carta, um GPS (rumo sobre o fundo) e o vento calculado raciocinam em relação ao norte verdadeiro. A diferença entre os dois é a declinação (ou variação): positiva a Este, negativa a Oeste. Proa verdadeira = proa magnética + declinação.
-8dR0gz	Em “Definições › Barco e ligação › Proa e declinação”, “Tipo de proa recebido do barco” diz o que a tua bússola envia: “Automático” segue a etiqueta da mensagem NMEA 2000 / Signal K (e, sem etiqueta, supõe uma proa magnética); “Magnético” ou “Verdadeiro” impõe-no. O botão “Verificar com o meu plotter…” compara a proa mostrada no teu plotter com a que a app deduz e ajusta a opção por ti.
 73_7qn	“Mostrar proas e azimutes em” escolhe o que lês: °V (verdadeiro) ou °M (magnético), para ficares alinhado com o teu plotter. Cada proa, rumo sobre o fundo, azimute, direção do vento ou do mar leva o seu sufixo. Os ângulos relativos ao barco (ângulo do vento, adornamento, leme) não o têm. Internamente, tudo é calculado em verdadeiro (vento, corrente, laylines, MOB, fundeio, routing): mudar a apresentação não altera nenhum cálculo.
 xQ0ccd	A declinação vem, por esta ordem: (1) da rede do barco, se a difundir (PGN 127258 ou 127250), se for recente (menos de 10 min) e plausível (menos de 15° de diferença em relação ao modelo); (2) do modelo magnético WMM2025 integrado (offline, válido de 2025.0 a 2030.0, a partir da última posição conhecida); (3) do valor que introduzires. A definição “Fonte da declinação” também pode impor uma delas. Sem nenhuma declinação, uma proa magnética é mostrada como “°M * ” (referência magnética, não corrigida) e os valores que dela dependem levam a mesma marca: a app nunca os apresenta como verdadeiros.
 SYx6EE	Fora da validade do modelo (antes de 2025.0 ou depois de 2030.0), o valor é extrapolado e assinalado: atualiza a app. O diário regista a proa verdadeira e a declinação usada em cada registo; as viagens antigas, sem esta informação, são marcadas “referência desconhecida”. É uma ajuda à decisão: em caso de dúvida, verifica na carta em papel e na bússola de governo.
 S83vSD	Hora de chegada e tempo restante
-PmBteV	O tempo restante até ao próximo ponto (marca, ponto da rota, fim da rota calculada) é a distância restante a dividir por uma velocidade. Qual? Escolhes em “Definições › Barco e ligação › Hora de chegada”. O método usado está escrito por baixo do número do mosaico.
 oz3EuU	VMC suavizada (por defeito): a VMC é a velocidade realmente ganha em direção ao ponto (velocidade no fundo × cosseno da diferença entre o teu rumo e o azimute do ponto). É feita a média em 5 a 30 minutos (10 por defeito): a hora de chegada mantém-se estável durante as viradas, as ondas e as refregas. Nos primeiros minutos após uma mudança de ponto, a app mostra a VMC instantânea e avisa. VMC instantânea: reage logo, mas salta a cada virada. Velocidade no fundo (SOG): não tem em conta a proa, por isso é demasiado otimista assim que não vais direito ao ponto, sobretudo à bolina. Segundo o routing: tempo restante da rota calculada (horas previstas dos pontos), desde que exista uma rota, que estejas a menos de 3 NM dela e que nenhuma rota manual esteja ativa; senão, a VMC suavizada toma o seu lugar e indica-o.
 aDy0oo	Quando te afastas do ponto (VMC negativa ou nula), o mosaico mostra “--” e “estás a afastar-te do ponto”: nenhum tempo é inventado. Parado, mostra “parado”. O tempo restante de um “homem ao mar” também segue esta definição (velocidade no fundo, senão VMC instantânea). Fonte do vocabulário: o glossário B&G define a VMC como o VMG em direção a um waypoint, e precisa que o “VMG” de um GPS é na realidade uma VMC (bandg.com/glossary). As páginas de ajuda da Raymarine e da Garmin consultadas listam o “tempo até ao waypoint” sem dar a fórmula: não presumas que o teu plotter usa o mesmo método que a app; é precisamente por isso que existe a escolha. É uma estimativa: o vento, a corrente e o mar mudam, verifica-a regularmente.
 wsSvD1	VMG a barlavento: velocidade na água ou velocidade no fundo?
@@ -5032,20 +6134,11 @@ Ykj7SP	Um GPS imóvel nunca está perfeitamente imóvel: a sua posição “trem
 1ZZ1cZ	O filtro combina quatro salvaguardas. (1) Velocidade no fundo suavizada: abaixo do limite (0,3 nó por defeito, ajustável em “Registo automático”), o barco está parado. (2) Deslocação líquida: enquanto a posição suavizada não se afastar mais do que a incerteza do GPS (15 m por defeito, ajustável, aumentada se o ruído medido for maior) do ponto onde o barco parou, nada é contado; depois conta-se a deslocação a partir desse ponto e, em seguida, a velocidade no fundo multiplicada pelo tempo. (3) Pontos anómalos: um salto cuja velocidade implícita ultrapasse o dobro da velocidade plausível (por exemplo, 2 NM em poucos segundos) é excluído. (4) Fundeado: um barco que roda em torno da âncora não conta nenhuma distância, e durante a vigia de fundeio não é somada nenhuma distância. Se o GPS deixar de receber durante mais de 2 minutos (túnel, cabo desligado), o segmento é traçado em linha reta e assinalado. Parado, a app só regista um ponto por minuto (em vez de um de 10 em 10 s): acabou a nuvem de pontos em torno da âncora. O alarme de fundeio não é alterado.
 1a1mG7	O detalhe de uma viagem mostra a distância sobre o fundo, a distância na água (odómetro) quando a velocidade na água é registada, o tempo a navegar e o tempo parado. A velocidade média é a distância a dividir pelo tempo a navegar (e não pela duração total, que incluía as noites fundeado). As viagens antigas não são alteradas automaticamente: o detalhe propõe “Recalcular a distância (filtro de ruído)”. O valor antigo continua visível e “Repor o valor antigo” volta ao estado de origem; os pontos registados nunca são alterados. Limites: uma deriva mais lenta do que o limite de velocidade (0,3 nó por defeito) é contada como paragem; o filtro não deteta uma velocidade no fundo errada mas plausível. São estimativas de ajuda à decisão.
 vKojNW	O mapa: os botões
-w7p1jP	🔎 Ir para um lugar: escreve o nome de um porto, de uma cidade ou de uma ilha e a carta desloca-se para lá. Sem Internet, a app encontra os lugares já procurados e os nomes inscritos nas tuas cartas.
-KqzXd9	Traçar uma rota: toca no mapa para colocar os pontos, move-os com o dedo e depois “Lançar o routing”.
-Mc76lB	Escolher a viagem mostrada: em curso, uma viagem antiga ou os routings previstos.
-_Mz2yy	Ampliar / reduzir (ou juntar os dedos).
-fCglTo	Recentrar no barco.
-y6GT3J	Camada meteo do mapa (vento, rajadas, ondas, ondulação, corrente, pressão): desenhada pela app, sem serviço pago. Abre-se um painel sobre o mapa; fechado, um indicador mostra a hora da previsão. Partículas animadas ou setas fixas (automático: setas no telemóvel, em economia de energia, no tema vermelho ou se “reduzir as animações” estiver ativo; a animação entra em pausa quando o mapa está oculto, a app em segundo plano ou a vigia de fundeio ativa). Toca no mapa para ler o valor no ponto; o cursor de tempo é o mesmo do separador Meteo.
 yUb7LO	Recarregamento automático: com “Meteo da zona mostrada”, quando sais da zona carregada ou ampliares muito, a zona é recarregada sozinha com uma grelha mais fina (cerca de um segundo depois do teu gesto). Os dados não são recarregados a cada zoom: a apresentação é interpolada entre os pontos da grelha.
-mAYDkC	Alvos AIS: mostrar ou ocultar (cinzento = oculto).
-ar3KVK	Vista 3D inclinada que segue o barco.
 AyfI-j	Informações sobre boias, balizas, naufrágios
 6iKyLh	Ativa “Balizas e luzes marítimas” (Definições › Carta), faz zoom e toca numa boia, baliza, luz ou naufrágio.
 iz5dTc	Aparece uma ficha: tipo, nome, categoria, cor, características da luz, estado do naufrágio. Desaparece sozinha ao fim de 15 s, ou toca-lhe para a fechar.
 Fn-n38	As informações vêm do OpenStreetMap / OpenSeaMap (é necessária ligação): são indicativas e por vezes incompletas. Verifica sempre na carta náutica oficial.
-U11ri8	Ativa as cartas náuticas, profundidades ou isobatimétricas a levar (o fundo OpenStreetMap e as balizas OpenSeaMap não são guardados), enquadra a zona e toca em 💾.
 U21SsH	Escolhe o nível de detalhe: a app indica o número de mosaicos e o tamanho (máximo 4000 mosaicos); toca em “Descarregar esta zona”.
 lfzinx	A barra enche-se. Sem ligação, as cartas guardadas aparecem automaticamente. Descarrega no porto, com Wi-Fi.
 hdgNxH	As profundidades (routing que evita terra e baixios, medição ao toque) são guardadas com a zona se a caixa estiver marcada. Para libertar espaço: Definições › Armazenamento e cartas offline › Apagar (cartas, profundidades, GRIB).
@@ -5062,7 +6155,6 @@ UW2XnS	Homem ao mar (MOB)
 PLJjcf	Mantém o botão MOB premido cerca de 1 segundo: um simples toque não desencadeia nada (sem alarme por engano).
 Q5_xjf	O anel enche-se; no fim, a posição é registada e o telemóvel vibra na potência máxima.
 B6PBo7	O ponto MOB, a rota e a distância para lá voltar aparecem no mapa; tudo é anotado no diário.
-l58vJl	Mostrador de vento
 uBerpp	Barra de bússola animada: a proa do barco por cima do mostrador.
 AcaM9n	Ângulos do vento nos cantos de cima: aparente (azul) à esquerda, real à direita.
 BuiTx7	Velocidades do vento nos cantos de baixo, da mesma cor que a respetiva seta.
@@ -5077,7 +6169,6 @@ IMJkEn	Podes limitar o vento e as ondas máximos e privilegiar o conforto, a rap
 sM_X5O	Exportar o diário
 pJypH3	Excel (.xlsx), sem fotos: 3 folhas — Resumo, Diário (todas as medidas por registo) e Traçado.
 RIEx5D	PDF (A4 horizontal), sem fotos: resumo da viagem e depois uma linha por registo; os alertas MOB são realçados a vermelho.
-CIIXV4	Na ficha de uma viagem (Diário). No Android, o ficheiro abre no menu de partilha (e-mail, Drive…).
 PNHueN	Meteo GRIB offline
 ivvjg6	Descarrega um ficheiro GRIB (vento, ondas…) de um fornecedor, por exemplo Great Circle (Genval), Windy, Saildocs ou NOAA.
 18rMIy	Importa-o em Definições › Meteo GRIB (GRIB 1 e 2). Fica guardado no telemóvel.
@@ -5087,10 +6178,6 @@ IBWHMh	Check-lists prontas a usar: antes da partida, à chegada e verificações
 vVqZBK	Verificação periódica: o ponto mostra “daqui a X dias / horas de motor” (verde), “em breve” (laranja) ou “em atraso” (vermelho). ✓ regista a data e as horas de motor.
 m1mGTZ	Interruptor 🔔: lembretes dos prazos (notificação no próprio dia) e convite à check-list na partida e na chegada de uma viagem. Pode ser desativado a qualquer momento.
 mYZ8TA	Separador Manutenção: regista cada intervenção (data, horas de motor, custo, peças) e fixa o próximo prazo em meses, dias ou horas de motor. Exportação Excel.
-p-lv6g	Menu inferior e Definições
-7XN5HR	‹ à esquerda do menu: recolhe o menu para libertar os botões MOB e viagem.
-S5N9-y	Pequeno separador › na margem esquerda: volta a abrir o menu.
-Tp4yyF	As Definições estão em grupos: toca num título para o abrir (um grupo de cada vez). No ecrã grande: lista à esquerda com pesquisa, grupo escolhido à direita.
 Lv-ea8	Resposta tátil ajustável (desativada, ligeira, média, forte); o alerta MOB vibra sempre no máximo.
 bKq1YN	Esta aplicação é uma ajuda: não substitui nem as cartas náuticas oficiais atualizadas (SHOM, UKHO, hidrografia nacional…), nem os instrumentos de navegação, nem o discernimento do skipper.
 2wY2Bg	Os fundos de mapa (OpenStreetMap), as balizas OpenSeaMap e as profundidades EMODnet são indicativos: malha grosseira, dados por vezes antigos, alturas de água não corrigidas da maré. Nunca os uses para passar sobre um baixio ou entrar num porto.
@@ -5386,7 +6473,6 @@ QbJaUn	Masthead light (branca): 225°, da proa até 22,5° para ré do través, 
 HQfHOk	Sidelights: verde a estibordo, vermelha a bombordo, 112,5° cada. Sternlight (branca): 135°.
 7Fk9Vj	Alcance mínimo para um barco com menos de 12 m: masthead light 2 milhas, sidelights 1 milha, sternlight e luzes a todo o horizonte 2 milhas. De 12 a menos de 20 m: 3, 2 e 2.
 DPoGPy	Abaixo de 20 m, as sidelights e a sternlight podem ser reunidas numa lanterna no topo do mastro. Em alternativa, opcional: vermelha sobre verde no topo do mastro, nunca com essa lanterna.
-jppEAR	Vela e motor
 0njFb2	Velas içadas mas motor engrenado: és um power-driven vessel. Luzes de um barco a motor; de dia, um cone com o vértice para baixo, à proa.
 5X-dxe	Abaixo de 12 m: bastam uma luz branca a todo o horizonte e as sidelights. Abaixo de 7 m e 7 nós no máximo: a luz branca a todo o horizonte (e as sidelights, se possível).
 ghYcNa	Power-driven de 50 m ou mais
@@ -5465,13 +6551,10 @@ fGlaJZ	Águas vivas
 jeSxCq	Águas mortas
 715I6v	águas mortas
 KiQNBe	águas vivas
-X2Q9GJ	Sonda
 _D5Nj1	Folga sob a quilha
 Xt7g-K	Máx.: meia maré
 DKmFDX	Estofo: 0
 lciEGk	Sentido inverso
-s7y5vE	Fundo
-gBl4XE	Fundo
 WPK-m_	Proa virada à corrente
 NAm2Zx	Vazante a sair
 mnS5H_	Barra
@@ -5491,7 +6574,6 @@ hF8lVX	Ver o esquema
 QsDSG_	Som
 _Hgb3k	Reconhecer
 cukcrz	O que anuncia
-55TABB	A vigiar
 _vvwQK	O que muitas vezes vem depois
 21wVqB	Valores e prazos indicativos.
 b135jx	Nuvem
@@ -5769,7 +6851,6 @@ SPDLq8	À volta da âncora, o barco roda com o vento e a corrente. O círculo n�
 gzYm5x	A app tem uma vigia de fundeio (definições, “Vigia de fundeio”): ajuda, mas não substitui a vigia.
 Nmfx29	Geometria (limite superior); Transport Western Australia, “Anchors” (espaço de borneio)
 Xt2elT	Auxiliar de memória. Cada barco e cada tripulação tem o seu método: escolhe-se e repete-se no treino, antes de ser preciso. Desenhos e trajetórias esquemáticos, feitos à mão.
-1HyJBP	Passo
 TpzXg3	Início: a pessoa cai
 mCV3W_	Ver
 TJPpRx	Passo anterior
@@ -6007,8 +7088,6 @@ UGygH3	Por que via: com um Raspberry Pi, a app envia as ordens por Signal K (plu
 wB8V5w	Definições da YDWG-02 para a emissão direta: servidor no protocolo “RAW” e porta em modo bidirecional (nem “só leitura” nem “só escrita”), filtros de emissão vazios. Os endereços de origem e os fragmentos “fast packet” são geridos pela app; o endereço do piloto é detetado no barramento ou introduzido nas definições.
 Qg1OCJ	Desde esta versão, a app Android e a app Mac sabem escrever no gateway, mas a emissão continua desativada enquanto não marcares “Emissão direta para o YDWG-02” (depois do aviso e do teste no cais). Por prudência, a parte nativa só aceita tramas em formato RAW (identificador e 1 a 8 bytes em hexadecimal) e no máximo 20 tramas por segundo; tudo o resto é recusado com uma mensagem. Se o piloto não reagir, verifica primeiro se a porta do servidor da YDWG-02 é mesmo bidirecional.
 xY7EO3	Limites: estes comandos baseiam-se em mensagens Raymarine não documentadas oficialmente. A virada só funciona no modo VENTO e não se pode testar no cais (ver o parágrafo “Virada”). O modo ROTA segue a navegação ativa do plotter, não a rota da app. Sem ligação, a app não pode pôr o piloto em espera: retoma o leme ou usa a consola. O sinal do ângulo do leme segue a convenção da app (positivo = estibordo): verifica-o no cais.
--p98Xd	Procedimento de teste no cais (botão “Teste no cais” do ecrã Piloto): motor parado, no cais, consola Raymarine à vista. Passos: leitura do estado, ESPERA, AUTO, ±1, ±10, regresso a ESPERA. Em cada passo, verifica na consola que o piloto fez mesmo o que a app anuncia e depois marca-o. O comando a navegar só é proposto após a validação do teste.
-qMEQqe	Diário: cada ordem enviada, a sua confirmação ou a sua falha são datadas com a hora (botão “Diário”, exportável em CSV) e, se houver uma viagem em curso, acrescentadas ao diário de bordo. No modo demonstração, o piloto é simulado: nada é emitido na rede.
 eQDRi8	Assistentes de leme (conselho)
 QK6fL6	Princípio: os assistentes observam o vento, a proa e o leme lidos na rede, calculam uma correção do valor definido e PROPÕEM-TA num cartão (correção, razão com números, botões “Aplicar” e “Ignorar”). Nada é enviado sem o teu toque (no modo conselho; a opção avançada está descrita em “Automatismo”): um toque em “Aplicar” envia UMA tecla da consola (+1 ou +10, −1 ou −10), exatamente como se a premisses, e depois o assistente recalcula e propõe o seguinte. Para uma correção de +7°, tocas portanto várias vezes em “Aplicar +1°”: a app nunca envia várias teclas com um só toque. Estão desativados por defeito e cada um ativa-se separadamente.
 n6SqFW	Os seis assistentes. 1) Manter um ângulo de vento real (modo Auto): fixas o ângulo de vento real atual; a app suaviza o vento real (10 a 60 s), calcula a proa que o devolveria e propõe a correção quando o desvio suavizado ultrapassa o limiar (5° por defeito) há pelo menos a duração mínima (20 s). 2) Seguir a polar: propõe o ângulo de vento real de melhor VMG à bolina ou à popa (polar do barco importada) e a correção correspondente; sem polar importada, fica indisponível e di-lo. 3) Rajada e adornamento: uma rajada (vento curto contra vento longo) ou um adornamento suavizado demasiado forte e duradouro desencadeia a proposta de arribar (à bolina) ou de orçar (à popa) N°, e depois voltar à proa de partida; à popa, arribar aproxima da cambagem, daí a escolha de orçar; todos os sentidos são reguláveis. 4) Rotação do vento: alerta quando o vento real rodou de forma duradoura (rotação desfavorável ou favorável) no modo Auto, ou quando a proa derivou no modo Vento. 5) Qualidade do leme: desvio-padrão do desvio de proa, número e amplitude dos movimentos de leme por minuto, guinada, com um veredicto; a app não regula nada no piloto. 6) Alarmes: desvio de proa demasiado longo, perda do dado de vento no modo Vento, passagem inesperada a espera, ligação perdida com o piloto engatado; nunca enviam nada.
@@ -6020,16 +7099,12 @@ ajNuU_	Salvaguardas. Apenas quando o piloto é LIDO no modo Auto (nunca em esper
 akbdYy	Paragem imediata (regresso ao conselho, alerta sonoro e visual, registo no diário) assim que: tocas num comando do piloto na app, ou o valor definido ou o modo mudam a partir da consola; o piloto passa a espera ou muda de modo; um dado necessário (proa, valor definido, vento, velocidade) tem mais de 5 s; a ligação é perdida ou instável; um alarme grave está ativo (homem ao mar, colisão AIS, profundidade, fundeio); a app passa para segundo plano ou o ecrã bloqueia (na dúvida, para-se); a demonstração ou a fonte muda; uma tecla não é confirmada. Uma faixa violeta permanente “AUTOMATISMO ATIVO” (luz lenta) tem o grande botão “PARAR O AUTOMATISMO”. ESPERA continua a ser o maior botão e a consola Raymarine continua a ter prioridade. O diário (exportável em CSV com o do piloto) anota cada tecla automática (hora, razão com números, valor definido antes / depois) e cada paragem com a sua causa.
 8S8hS3	Se a app ou o tablet pararem (bateria, falha, ecrã apagado, Wi‑Fi cortado): o piloto Raymarine MANTÉM o último valor definido e continua a segui-lo, sem correção; a app não consegue corrigi-lo nem pô-lo em espera. O que a app NÃO pode garantir: que uma tecla chegue (a ligação pode perder ou atrasar mensagens), que detete imediatamente um corte (até 15 s consoante a fonte), que veja um perigo (só olha para os dados que recebe), nem que pare o piloto em caso de problema. Não é um sistema de segurança: o timoneiro continua responsável e mantém a vigia. Ensaio aconselhado: no cais, com o motor parado, é impossível (não há vento real nem proa a mudar); fá-lo portanto em águas livres, com vento fraco, com um limite de 5°, com uma mão perto de ESPERA ou da consola; verifica que as teclas são mesmo confirmadas, que um toque numa tecla da consola para o automatismo, e só depois aumenta o limite.
 q84Zfe	Clima a bordo (sensores Ruuvi)
-5Y6z9D	O separador “Clima” (menu lateral em ecrã grande, “Mais” no smartphone) mostra a planta do barco vista de cima, proa em cima e bombordo à esquerda, com a temperatura e a humidade de cada sensor Ruuvi. Toca num sensor para ver o detalhe e as curvas (24 h, 7 d, 30 d). “⋯” permite alterar, adicionar, colocar os sensores arrastando-os, exportar em CSV.
-vWBq7A	Fontes, por prioridade: 1) o Cerbo GX (Venus OS 2.80 ou superior), lido em MQTT sobre WebSocket com o endereço introduzido em “Barco e ligação”: só retransmite os Ruuvi que ele próprio emparelhou, e a Victron Energy indica que o Bluetooth integrado do Cerbo não é suficientemente fiável para os Ruuvi (adaptador USB aconselhado); 2) o Bluetooth direto (anúncios Ruuvi, formato 5 “RAWv2”), se o aparelho o permitir; 3) Signal K (caminhos environment.inside.*). A fonte utilizada é apresentada para cada sensor.
 O6T2dL	Escolha da fonte (Definições › Clima a bordo › “Fonte dos sensores”): “Automática” (Cerbo se responder, senão Bluetooth), “Apenas Cerbo” ou “Apenas Bluetooth”. Cada sensor pode impor a sua própria fonte (“Alterar › Fonte deste sensor”). O ecrã Clima indica a fonte realmente utilizada e, em Bluetooth, o sinal e a idade do último anúncio. O Signal K só serve em último recurso, se for introduzido um nome de sensor Signal K.
 RIYchF	Bluetooth no Android: “Escutar os Ruuvi” pede a autorização “Dispositivos próximos” (Android 12 e superior; no Android 11 e inferior, o Android exige a localização para qualquer pesquisa Bluetooth). A app escuta passivamente os anúncios, sem nunca se ligar ao sensor, em modo de baixo consumo. Entra em pausa quando a app passa para segundo plano, exceto se a ligação ao gateway YDWG-02 estiver ativa (serviço em primeiro plano). Se recusares a permissão, uma mensagem indica-o; podes concedê-la mais tarde nas definições Android da app. No Mac e num navegador sem Web Bluetooth, a escolha Bluetooth fica a cinzento.
 -RiiMk	Associação Bluetooth: “Procurar os sensores” lista os Ruuvi ouvidos (endereço, temperatura, sinal, idade do último anúncio). Para reconhecer um sensor, vê a temperatura: o que está no frigorífico é o mais frio; aproxima também o telemóvel de um sensor para ver o sinal subir. Atribui cada um a um sensor existente ou a uma nova zona. Só é lido o formato de dados 5 (o dos Ruuvi recentes).
 0KofVC	Uma medida com mais de 5 minutos é considerada em falta: o quadro fica a cinzento com “Sem medidas há…” e nenhum valor é inventado. Um Ruuvi colocado num frigorífico metálico (gaiola de Faraday) emite mal: coloca-o perto da porta ou da borracha, ou num compartimento de plástico.
 OiwAep	Pressão atmosférica: os Ruuvi também a medem. É apresentada em cada quadro e no detalhe do sensor, com a tendência em 3 horas assim que o histórico cobrir essa duração (diferença entre a última média de 5 minutos e a de há 3 horas). O botão “hPa” traça a sua curva, com a escala à direita. É a pressão medida no local do sensor, não reduzida ao nível do mar e não calibrada: o valor pode diferir alguns hPa do de um barómetro ou de um boletim, mas a sua variação continua a ser útil. O histórico de pressão começa nesta versão.
 ftaI-u	Ponto de orvalho (fórmula de Magnus, constantes b = 17,62 e c = 243,12 °C): γ = ln(HR/100) + b·T/(c+T), Td = c·γ/(b−γ). Uma superfície mais fria do que o ponto de orvalho cobre-se de condensação: é o indicador útil para o bolor na cabina.
-I-GNda	Alarmes (Definições › Clima a bordo, ou “⋯ › Alterar este sensor”): frigorífico acima de 8 °C durante 20 min, porão do motor acima de 70 °C, humidade da cabina acima de 70 % durante 6 h, gelo abaixo de 2 °C, pilha abaixo de 2,4 V, sensor mudo há 30 min. São PROPOSTAS, a adaptar ao teu barco; cada alarme tem um atraso e uma histerese para evitar falsos alertas, e pode ser desativado. Os alarmes não estão ativos no modo demonstração. É um apoio à decisão: não garante a conservação dos alimentos nem a segurança do barco.
-r0Lg_4	Histórico: um ponto de 5 em 5 minutos durante 7 dias e depois um ponto por hora durante 90 dias (mínimo, média, máximo), guardado neste aparelho enquanto a app estiver a funcionar (nada é registado quando está fechada). Está incluído na cópia de segurança JSON; a exportação CSV está em “⋯”. Sem sincronização com o Raspberry Pi por agora.
 HUtoh2	Victron Energy por Bluetooth (energia sem Cerbo)
 S9FZjV	Para que serve: ler os teus aparelhos Victron Energy (SmartShunt, BMV, controladores solares MPPT, carregadores, inversores…) diretamente por Bluetooth, sem Cerbo GX. As medidas alimentam os mesmos dados que o Cerbo: os níveis de bateria, os alarmes, o esquema dos fluxos de energia, os ecrãs personalizados e o histórico funcionam sem alterações. Definições › Aparelhos Victron Energy por Bluetooth.
 P_GpMC	Onde encontrar a chave: cada aparelho cifra os seus anúncios. No VictronConnect, liga-te ao aparelho › roda dentada (Definições) › Informações do produto › Instant readout: ativa-o se estiver desativado, depois “Mostrar os dados de cifragem” e copia a chave de 32 carateres. Cola-a na app (aceita espaços e dois-pontos). O firmware do aparelho tem de estar atualizado. Se a chave estiver incorreta (ou se mudares o código PIN do aparelho), a app mostra “Chave incorreta” e nenhum valor.
@@ -6058,7 +7133,6 @@ Df4h01	Limites, sem promessas excessivas: a cifragem não protege um aparelho j�
 OtVNSP	— a escolher —
 uJ95Ii	Número de noites
 OPiZXv	Passa para o canal {n} e transmite a tua mensagem (posição, natureza, assistência pedida, pessoas a bordo).
-1v7Ejo	Descreve a tua situação
 weaXxF	Auxiliar de memória: não substitui a formação de rádio.
 CZvC3o	Consulta médica
 vAHxRp	Pedido de reboque
@@ -6070,12 +7144,10 @@ VN9v13	Não sei
 utZlur	Um perigo para a navegação dos outros
 y97MJu	Respondeste “Não sei”: por prudência, a app prepara o MAYDAY (socorro). Se não houver perigo grave e imediato, escolhe PAN PAN.
 7Ns8Y-	Mensagens VHF personalizadas (Mayday, Pan Pan, Sécurité…)
-wJbW2Q	O ecrã VHF (ícone de rádio do cabeçalho, folha “Mais”, ou botão “Mensagens VHF prontas a ler” do MOB) prepara o texto a ler para: Mayday, Pan Pan, Sécurité, Mayday Relay, anulação de um falso alerta, chamada de rotina (porto, eclusa, ponte, outro navio) e teste de rádio. O texto é preenchido com a identidade do barco, a posição atual lida em direto, o número de pessoas a bordo e a natureza do socorro. Um campo vazio aparece como um espaço em branco explícito [indicativo] com uma ligação para o preencher: nada é inventado.
 XBI0wd	Posição: lida em direto (graus e minutos decimais, hora UTC da posição). Se o GPS não for recente, o texto indica “posição desconhecida” e propõe um azimute e uma distância a partir de um ponto conhecido: uma posição antiga nunca é apresentada como atual. Com um MOB ativo, a mensagem “homem ao mar” é pré-selecionada e a posição do MOB é distinguida da posição atual. O modo de leitura apresenta o texto em letras muito grandes, passo a passo, com a soletração fonética como opção; continua legível no tema vermelho.
 hWVuIh	Estrutura seguida (voz, canal 16): MAYDAY ×3, THIS IS, nome do barco ×3, indicativo, MMSI; depois MAYDAY, nome, indicativo, MMSI, posição, natureza do socorro, assistência pedida, pessoas a bordo, outras informações, OVER (UIT, Regulamento das Radiocomunicações, art. 32; gov.uk, GMDSS VHF DSC para pequenas embarcações; RYA). Pan Pan e Sécurité: PAN PAN ou SECURITE ×3, ALL STATIONS ×3, THIS IS, nome ×3, indicativo, MMSI, mensagem, OVER (art. 33). Mayday Relay e anulação (“PLEASE CANCEL MY DISTRESS ALERT OF … UTC”): art. 32. Chamada de rotina: Rec. UIT-R M.1171. As fórmulas internacionais nunca são traduzidas; só o conteúdo (FR, EN, NL, DE, ES).
 ZJLsE-	Limites: é uma ajuda à formulação, não substitui a formação, nem o certificado de operador, nem o procedimento de bordo; a app não emite nada. As fontes divergem ligeiramente: a UIT (art. 32) não coloca “THIS IS” na mensagem de socorro, a app segue a UIT. Numa situação de socorro, o primeiro gesto continua a ser o alerta DSC (tampa vermelha, tecla DISTRESS premida, cerca de 5 s consoante o rádio) e depois a voz no canal 16. Os canais dos portos não são inventados: introdu-los tu. Equivalentes nacionais (“ICI”, “A VOUS”) não confirmados pelas fontes consultadas: não utilizados.
 oKWeBL	Documentos de bordo (digitalizações, fotos, validades)
-P-SiKA	O separador “Documentos” (menu lateral em ecrã grande, “Mais” no smartphone) reúne os papéis do barco e da tripulação: acte de francisation ou certificado de registo, seguro, licença de rádio, prova de IVA, passaportes, cartas de navegação, revisão da jangada, garantias… Categorias alteráveis. Para adicionar: fotografar, escolher na galeria ou importar uma imagem ou um PDF; um documento pode ter várias páginas. Depois da fotografia ou da importação, um ecrã de recorte permite colocar os 4 cantos do documento (deteção automática das margens proposta, nunca garantida: ajusta os cantos); a app corrige então a perspetiva e produz uma página retangular, a cores, “documento” ou a preto e branco. O original não recortado é guardado enquanto não escolheres “Substituir o original” (regulável, o espaço ocupado é indicado). “Digitalizar” encadeia fotografia, recorte e “Página seguinte” para um documento de várias páginas; também podes importar várias imagens de uma vez, reordenar as miniaturas arrastando-as, repetir ou recortar uma página, “Adicionar páginas” a um documento existente e exportar tudo num único PDF.
 KhFT_R	Cada documento tem um título, uma categoria, a pessoa ou o equipamento em causa, um número, uma data de emissão e uma data de validade. Uma pastilha indica o prazo: verde (válido), laranja (a menos de 90 dias por defeito), vermelha (a menos de 30 dias ou expirado); os limiares regulam-se em Definições › Documentos de bordo. A lista “A renovar” agrupa os documentos perto do fim da validade e o separador tem um ponto laranja ou vermelho; é mostrada uma notificação no arranque. Estão disponíveis pesquisa, filtro por categoria e ordenação por validade.
 DEExsT	Visualizador em ecrã inteiro com zoom (roda, gesto de pinça, botões, toque duplo para ajustar) e navegação entre páginas. “Partilhar / exportar” abre a folha de partilha no Android e guarda o ficheiro no Mac e no navegador: útil para enviar um documento a uma capitania. Os PDF aparecem no visualizador no Mac e no navegador; no Android, usa “Partilhar” para os abrir noutra app.
 a2jgfO	Armazenamento: base IndexedDB local dedicada ao aparelho (nunca sincronizada com o Raspberry Pi), imagens em JPEG de boa qualidade (lado maior 2400 px) para continuarem legíveis, incluindo um passaporte. O espaço ocupado é indicado. A eliminação pede confirmação. Bloqueio opcional por código: simples proteção de ecrã local, NÃO é uma cifragem. Os documentos só estão na cópia de segurança JSON se marcares “Incluir identidade, tripulação e documentos”. A fotografia direta depende do aparelho: no Mac, a app propõe o seletor de ficheiros.
@@ -6110,7 +7182,6 @@ FRin5V	Formalidades de chegada a um novo país
 l2YqP1	A partir de Documentos › “Formalidades de chegada”: escolhe o país de partida, o país de chegada e a data. A app produz uma check-list personalizada (antes da partida, imigração, alfândega e IVA, bandeiras, documentos a ter ligados ao separador Documentos: presente, em falta ou expirado), uma lista da tripulação para exportar em PDF ou imprimir, uma ficha de informações para copiar ao preencher os formulários oficiais online, e um botão para registar “formalidades de entrada efetuadas” no diário. A app NÃO submete nada e não se liga a nenhum serviço; as ligações oficiais abrem-se no navegador.
 I4nQsK	Primeiro conjunto de países: Bélgica, Países Baixos, França, Reino Unido, Ilhas do Canal (Jersey, Guernsey), Alemanha, Dinamarca, Irlanda, Espanha, Portugal, Noruega, para um barco de bandeira belga e uma tripulação da UE. Cada regra tem uma etiqueta “confirmado” (vista numa fonte oficial) ou “a verificar” (não confirmada aqui: é fornecida a ligação da autoridade). A data de verificação e as fontes constam da ficha. Um país ausente dá uma check-list genérica. Os dados estão numa única tabela (FORMAL.DATA), fácil de atualizar.
 0Nt70e	Limites e honestidade: as regras mudam e isto não é aconselhamento jurídico; verifica junto da autoridade antes da partida. Bandeira Q: confirmada para o Reino Unido, Jersey e Guernsey, a verificar noutros locais. Para vários países (Países Baixos, Alemanha, Dinamarca, Irlanda, Espanha, Portugal, Noruega), as regras de entrada por mar não puderam ser lidas numa página oficial acessível: a ficha di-lo e remete para a autoridade. A lista da tripulação é um modelo geral inspirado na lista FAL da OMI, não um formulário oficial. A impressão depende do aparelho: no Android, passa pelo PDF.
-hxM6wN	Escala de quartos
 DWr2vp	De quarto agora
 ufHrdz	Rendição em
 9nwZq_	Início em
@@ -6150,10 +7221,8 @@ hLzYM1	Radar Raymarine Quantum (Doppler)
 4V5ugN	O que é preciso a bordo: o radar Quantum (Q24D) ligado por Ethernet (cabo e adaptadores RayNet para RJ45 da Raymarine), um switch e um Raspberry Pi a correr um servidor de radar livre (Mayara) com a interface de radar do Signal K. A app não capta o radar sozinha: lê a imagem fornecida por esse servidor. Introduz o endereço em Definições → Radar, se não for o do Signal K.
 HxhKuq	No modo demonstração, tudo funciona sem radar: uma imagem simulada (costa, boias, alvos AIS com o seu Doppler, aguaceiro, ecos do mar) mostra o ecrã, a camada no mapa, a zona de guarda e os comandos. A faixa “Demonstração” está sempre visível.
 0OrcOw	Leitura do ecrã: o topo é a proa (ou o norte, à escolha), os círculos dão a distância, a linha tracejada é a linha de proa. Doppler: os alvos que se aproximam estão a vermelho, os que se afastam a verde (legenda por baixo da imagem). Toca na imagem: azimute e distância (EBL / VRM). Os alvos AIS e o seu vetor sobrepõem-se ao eco para comparar.
-dxtny-	Zona de guarda: escolhe um setor e duas distâncias; soa um alarme se um eco lá permanecer várias voltas seguidas da antena (um eco fugaz não desencadeia nada). Camada no mapa: botão “📡”; a transparência regula-se em Definições → Radar. Não está disponível na vista 3D.
 UxxiyA	Segurança: o radar emite micro-ondas. Passa à emissão apenas se ninguém estiver perto da antena: botão mantido premido; o estado apresentado é sempre o lido no radar, nunca presumido. Se a ligação se perder, a imagem fica fixa e a cinzento, com a sua idade.
 sbCMTs	Limites: o suporte do Quantum pelo servidor livre é assegurado por voluntários e ainda está por validar a bordo; o Wi-Fi do radar não é suportado (cabo Ethernet obrigatório); a imagem na app pode ter alguns segundos de atraso. O plotter continua a ser a referência e a app nunca substitui a vigia visual.
-oIwx46	Escalas
 0qtSw3	Fundeadouro
 PTCpF5	Poita
 xu7Fav	Cais público
@@ -6164,7 +7233,6 @@ cs4ZJB	1 noite
 xO5Z3X	{1} noites
 U185um	sem noite
 Si-cln	1 visita
-StcGJ-	{1} visitas
 ujBQIN	Preço por noite
 VA0sQt	Acesso e soleira
 iFz-Zx	Escalas anteriores
@@ -6172,7 +7240,6 @@ Zkjptl	Ordenar por
 9qaipj	Noites
 7I8LuH	Visitas
 adsX4y	Nenhuma escala. Ser-te-á proposta ao parar uma viagem, ou cria-a à mão.
-FxeJ7q	Nova escala
 RgzDeX	Ver todas as escalas na carta
 0WuWkN	As tuas notas ficam no aparelho e voltam quando te aproximas do mesmo local. Estão na cópia de segurança.
 TBgSPz	Definições das escalas
@@ -6468,7 +7535,6 @@ ML7Y38	Um nó é uma milha por hora: distância (milhas) = velocidade (nós) × 
 TJE6Xm	A aterragem é o momento em que a estima é mais antiga e a costa mais próxima: prepara-a antes de lá estares.
 SM7ZxK	Ver também: os sinais sonoros
 lU3MSI	Navegação na carta
-85c7BW	Navegar sem GPS
 M5XWbq	Apoio ao traçado: a carta oficial atualizada e o discernimento do chefe de bordo fazem fé. Uma posição estimada é uma estimativa.
 oZRLNu	Azimutes
 EQE4IH	Estima
@@ -6516,9 +7582,8 @@ M9Q2ec	Nenhuma viagem em curso: guardado neste modo e na cópia de segurança.
 JolnhJ	Navegar por estima
 IWFr4u	Estima corrigida pela posição observada.
 tzU0eq	ordem de grandeza
-KR2_bX	Carta › “Navegar sem GPS” (em “⋯” no telemóvel) abre um painel recolhível com dois separadores. “Azimutes”: toca numa conhecença na carta, introduz o azimute lido (agulha ou verdadeiro: a correção de desvio e declinação é apresentada), a linha traça-se; duas ou três linhas dão a posição e o “chapéu”, que podes guardar como posição observada.
 1bc41z	“Estima”: a partir da última posição GPS, de uma posição observada ou de um ponto tocado na carta, a app faz avançar uma posição ESTIMADA com o rumo, a velocidade, o abatimento e a corrente que introduzires (o rumo e a velocidade dos instrumentos são propostos, nunca aplicados automaticamente). É desenhada como um quadrado violeta com um círculo de dúvida que cresce; essa dúvida é uma ordem de grandeza regulável, não uma garantia. Uma nova posição observada corrige a estima.
-58tQmo	Quando o GPS fica calado mais de um minuto, a aplicação propõe este modo sem nunca o abrir por si. Os pontos observados e estimados vão para o diário da viagem em curso e para a cópia de segurança JSON. Tudo funciona offline. Ajuda ao traçado: a carta oficial atualizada, os documentos náuticos e o discernimento do chefe de bordo prevalecem. Os métodos são explicados em Ajuda › Memento náutico › Navegação na carta.
+1JU_nu	Quando o GPS se cala há mais de um minuto, a aplicação propõe este modo sem nunca o abrir sozinha. Os pontos observados e estimados vão para o diário da viagem em curso e para a cópia JSON. Tudo funciona offline. Ajuda ao traçado: fazem fé a carta oficial atualizada, as publicações náuticas e o juízo do skipper. Os métodos são explicados em Memorando › Navegação na carta.
 ImsF2C	Atracar com vento fraco
 4Z5iOK	Atracar (cais ou pontão)
 rzhj81	Cais livre, pouco vento e corrente
@@ -7153,7 +8218,6 @@ N0aLcW	Avante muito devagar contra esse cabo, cana do leme para o finger: o barc
 yMtem8	Cana do leme toda para o lado oposto ao da rotação, aceleração franca avante.
 0evWFK	Voltar avante, cana do leme para o lado oposto ao da rotação.
 hTaf1B	Ajuda às manobras de porto
-X4QTH0	Manobras
 xDdVSl	É uma ajuda e não é infalível: cada barco reage à sua maneira e quem decide é o skipper.
 HOUioq	Perguntas
 omBNlB	Desenhar a cena
@@ -7179,7 +8243,6 @@ aCaqdP	Finger
 d0zHiS	Box com estacas
 ojvXn2	Duques d’alba
 8KaV7j	Popa ao cais, cabo-guia
-pG8HZt	Boia
 fIS0pS	Espaço apertado
 YeCPGV	Pontão de espera
 M1mmcf	Finger de que lado?
@@ -7349,7 +8412,6 @@ rsliiH	com corrente fraca
 2_3YPx	Solução de recurso: se não puderes usar o cunho a meia-nau
 lwoeV7	Lugar curto: vê também as manobras para entrar entre dois barcos
 aWtgBJ	Roda de leme
-jyCP5N	Cana do leme
 jGngrB	Roda
 0l7dkV	Instruções dadas para a tua roda de leme: roda-a para o lado indicado. Em marcha avante, a proa vai para esse lado.
 xPJ8zb	Instruções dadas para a tua cana do leme: empurra-a para o lado indicado. Em marcha avante, a proa vai para o lado oposto.
@@ -7429,7 +8491,6 @@ H8n_Gq	Ver as propostas
 f5E95N	O meu barco: nada preenchido
 CqHbQd	{1}: não
 F8rXEX	Descreve o teu barco uma vez: algumas manobras dependem disso.
-5x5j33	Descrever o meu barco
 2Ikg2x	Usar o último lugar
 QpCOPs	Forma de descrever a situação
 _qdjDp	Outros objetos
@@ -7443,16 +8504,79 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menu “Mais” › Manobras (aspeto clássico: no topo das Definições): descreve a situação com algumas perguntas ou desenhando a cena e depois escolhe uma manobra. Cada uma é animada, com os seus passos, pontos de atenção e “E se correr mal?”.
 vwe7BI	São ajudas à decisão, não instruções: cada barco reage à sua maneira. Os esquemas são desenhados à mão e cada manobra mostra o seu estado de revisão. Tudo fica no aparelho e na cópia de segurança.
+Mkz7K9	Correntes: escolher a fonte
+pY4FwQ	A fonte das correntes escolhe-se em “Definições › Marés e correntes”. Serve para a carta, para “Meteo › Corrente” e para o cálculo de rota. A fonte usada está sempre escrita no ecrã.
+nyFe8z	• Auto (predefinição): o atlas da carta onde é fiável, incluindo as passagens. Nas cartas de fiabilidade baixa, Open-Meteo se a rede responder; senão o atlas, marcado “pouco fiável aqui”.
+aH8dph	• Atlas: só a corrente de maré, malha de 1,5 a 3 km, sem ligação, válido até à próxima atualização das cartas. Não tem em conta o vento nem a sobrelevação.
+pGjUUH	• Open-Meteo: a corrente total, malha de cerca de 8 km, no máximo 10 dias (8 na carta), com ligação. Pouco precisa perto da costa e nas passagens.
+c9-et-	Um ficheiro GRIB importado e o modo demo têm prioridade sobre esta escolha. Ajuda à decisão: compara com o atlas oficial de correntes.
+2ivfyq	Meteo do percurso: corrente e maré
+HuqjNg	O painel «Meteo ao longo do percurso» mostra vento, ondas, ondulação e corrente no ponto e na hora escolhidos no gráfico ou com o cursor de tempo da carta. O período das ondas aparece quando a previsão o dá.
+eIVy5P	Por baixo do detalhe: a maré do porto mais próximo (12 M no máximo) das cartas instaladas, com o desenho escolhido na barra de instrumentos (escala, duodécimos ou curva), a altura, maré a subir ou a descer, preia-mar e baixa-mar. Toca para ver o porto, o zero das alturas e a fonte.
+bJx7af	A barra de instrumentos mostra apenas o direto (ou o trajeto revisto): a caixa da maré não segue o roteamento. Sem dados, diz porquê: sem posição, sem carta de marés aqui, nenhum porto a menos de 12 M ou águas sem maré.
+-p98Xd	Procedimento de teste no cais (botão “Teste no cais” do ecrã Piloto): motor parado, no cais, consola Raymarine à vista. Passos: leitura do estado, ESPERA, AUTO, ±1, ±10, regresso a ESPERA. Em cada passo, verifica na consola que o piloto fez mesmo o que a app anuncia e depois marca-o. O comando a navegar só é proposto após a validação do teste.
+0IkZw0	Navegação
+3Pvl4y	O mapa mostra a tua posição e o teu traçado, uma linha de proa, uma linha de rumo sobre o fundo (rota real, com o abatimento) e as laylines (proas limite a barlavento, calculadas com a polar). O botão 3D inclina o mapa em perspetiva e faz com que siga o barco (opção desativada por defeito). No smartphone, o mapa fica apenas com três pequenos botões (centrar no barco, fundeio, “⋯”); “⋯” abre em baixo uma faixa com todas as outras funções, e o zoom faz-se juntando os dedos. As laylines são rumos sobre o fundo: têm em conta a corrente medida e um abatimento estimado, com um vento suavizado. Apontam ao próximo ponto da rota; o mapa indica quando virar por davante (ou cambar) e o tempo até à marca, e uma zona sombreada mostra o efeito das rotações de vento recentes. Em Definições › Carta, escolhes o ângulo (polar, ângulo real ou manual), a suavização, o abatimento e a duração das rotações. São estimativas: sem odómetro nem bússola, a corrente não é medida.
 3spv7H	A aplicação não inclui nenhuma carta: adiciona uma carta NOROHE (norohe.com) ou o teu próprio ficheiro MBTiles de “imagem” (PNG, JPEG ou WebP). Uma carta antiga não é uma carta atualizada. Estas imagens servem de fundo: o routing não lê nelas nem a terra nem as profundidades.
+53zmOr	Na ficha de uma viagem, “Rever” reproduz a navegação no mapa: reprodução, cursor de tempo e velocidades ×1, ×10, ×60 ou ×300. A vista 3D segue o barco reproduzido.
+58tQmo	Quando o GPS fica calado mais de um minuto, a aplicação propõe este modo sem nunca o abrir por si. Os pontos observados e estimados vão para o diário da viagem em curso e para a cópia de segurança JSON. Tudo funciona offline. Ajuda ao traçado: a carta oficial atualizada, os documentos náuticos e o discernimento do chefe de bordo prevalecem. Os métodos são explicados em Ajuda › Memento náutico › Navegação na carta.
+5Y6z9D	O separador “Clima” (menu lateral em ecrã grande, “Mais” no smartphone) mostra a planta do barco vista de cima, proa em cima e bombordo à esquerda, com a temperatura e a humidade de cada sensor Ruuvi. Toca num sensor para ver o detalhe e as curvas (24 h, 7 d, 30 d). “⋯” permite alterar, adicionar, colocar os sensores arrastando-os, exportar em CSV.
+6EKjc4	Em “Avançado”, o planeador de partida compara várias horas de partida e propõe a melhor janela. Um botão de meteo do percurso (🌦) traça vento, ondas, ondulação e corrente hora a hora ao longo da tua rota. Três vistas: “Routing”, “O meu traçado” e “Daqui”.
+7XN5HR	‹ à esquerda do menu: recolhe o menu para libertar os botões MOB e viagem.
+8dR0gz	Em “Definições › Barco e ligação › Proa e declinação”, “Tipo de proa recebido do barco” diz o que a tua bússola envia: “Automático” segue a etiqueta da mensagem NMEA 2000 / Signal K (e, sem etiqueta, supõe uma proa magnética); “Magnético” ou “Verdadeiro” impõe-no. O botão “Verificar com o meu plotter…” compara a proa mostrada no teu plotter com a que a app deduz e ajusta a opção por ti.
 AFUvHB	Simples: três variantes (rápido, conforto, veleiro) a partir de uma partida, uma chegada e pontos “Via”.
+AamYVh	A capacidade das baterias (Ah), a reserva mínima (%) e a potência dos painéis definem-se em “Definições › Barco e ligação”, com os “Alarmes da instalação” (bateria, gasóleo, água doce abaixo de uma percentagem, frigorífico demasiado quente). Um Cerbo GX da Victron Energy pode completar os dados (MQTT na rede local).
+CIIXV4	Na ficha de uma viagem (Diário). No Android, o ficheiro abre no menu de partilha (e-mail, Drive…).
 HveoCG	Indica partida, chegada e pontos “Via” (toca no mapa para os colocar), a data de partida e a velocidade de cruzeiro; modo “Simples” ou “Avançado”. A app calcula três variantes: “Rápido”, “Conforto” e “Veleiro”, com as previsões Open-Meteo (gratuitas, sem chave) ou um ficheiro GRIB importado, e a tua polar. A fonte e o modelo escolhem-se em “Definições › Routing e meteo”; o resultado indica a fonte, o modelo e a hora do descarregamento.
+I-GNda	Alarmes (Definições › Clima a bordo, ou “⋯ › Alterar este sensor”): frigorífico acima de 8 °C durante 20 min, porão do motor acima de 70 °C, humidade da cabina acima de 70 % durante 6 h, gelo abaixo de 2 °C, pilha abaixo de 2,4 V, sensor mudo há 30 min. São PROPOSTAS, a adaptar ao teu barco; cada alarme tem um atraso e uma histerese para evitar falsos alertas, e pode ser desativado. Os alarmes não estão ativos no modo demonstração. É um apoio à decisão: não garante a conservação dos alimentos nem a segurança do barco.
+IvtDWu	Faz zoom e toca numa boia, numa baliza, numa luz ou num naufrágio para abrir a sua ficha. Para levar uma zona sem rede, coloca a carta sobre ela, toca em 💾 e escolhe o nível de detalhe: as profundidades e as isobatimétricas ativas são guardadas, mas não o fundo OpenStreetMap nem as balizas OpenSeaMap. As isobatimétricas (2 a 2000 m) calculam-se em poucos segundos ao fazer zoom.
+IynaHK	Ajustar a ver a carta
+K0M1i5	Planta do barco: modo simples e avançado
+KR2_bX	Carta › “Navegar sem GPS” (em “⋯” no telemóvel) abre um painel recolhível com dois separadores. “Azimutes”: toca numa conhecença na carta, introduz o azimute lido (agulha ou verdadeiro: a correção de desvio e declinação é apresentada), a linha traça-se; duas ou três linhas dão a posição e o “chapéu”, que podes guardar como posição observada.
+KXgfP8	“Balanço e arfagem” mostra o teu barco em 3D com um arco de adornamento graduado: toca para mudar de vista, desliza para rodar, junta os dedos para fazer zoom. O alerta de adornamento define-se em “Barco e ligação” (25° por defeito). “Barco 3D e meteo” acrescenta sol, nuvens, chuva, ondas e fluxo de vento na posição do barco.
+KqzXd9	Traçar uma rota: toca no mapa para colocar os pontos, move-os com o dedo e depois “Lançar o routing”.
+Mc76lB	Escolher a viagem mostrada: em curso, uma viagem antiga ou os routings previstos.
 OwGZQr	O routing é uma ajuda à decisão, baseada em previsões que podem falhar. Não conhece nem os perigos isolados, nem os canais, nem as zonas interditas, nem os traffic separation schemes. Verifica sempre a rota na carta oficial.
+P-SiKA	O separador “Documentos” (menu lateral em ecrã grande, “Mais” no smartphone) reúne os papéis do barco e da tripulação: acte de francisation ou certificado de registo, seguro, licença de rádio, prova de IVA, passaportes, cartas de navegação, revisão da jangada, garantias… Categorias alteráveis. Para adicionar: fotografar, escolher na galeria ou importar uma imagem ou um PDF; um documento pode ter várias páginas. Depois da fotografia ou da importação, um ecrã de recorte permite colocar os 4 cantos do documento (deteção automática das margens proposta, nunca garantida: ajusta os cantos); a app corrige então a perspetiva e produz uma página retangular, a cores, “documento” ou a preto e branco. O original não recortado é guardado enquanto não escolheres “Substituir o original” (regulável, o espaço ocupado é indicado). “Digitalizar” encadeia fotografia, recorte e “Página seguinte” para um documento de várias páginas; também podes importar várias imagens de uma vez, reordenar as miniaturas arrastando-as, repetir ou recortar uma página, “Adicionar páginas” a um documento existente e exportar tudo num único PDF.
+PQm4bx	Limites: a precisão do GPS (alguns metros) limita o rigor da vigia; a app tem de ficar aberta e o aparelho alimentado (o ecrã é mantido ligado se “manter o ecrã ligado” estiver ativado); num telemóvel, um ecrã desligado ou uma app suspensa para a vigilância e o som. O Raspberry Pi, depois de instalado a bordo, poderá vigiar continuamente. Como nos fabricantes: é uma ajuda à vigia, nunca uma garantia nem um sistema de segurança. Não te afastes do barco sem um vigia e verifica o fundeio através de azimutes. Fim do fundeio: “Ferro levantado” guarda um resumo (duração, vento máx., distância máx., garra) no diário de bordo; a lista 🕘 guarda os últimos fundeios.
 PekKp8	O resultado do routing (3 rotas, plano de navegação) aparecerá aqui.
+PmBteV	O tempo restante até ao próximo ponto (marca, ponto da rota, fim da rota calculada) é a distância restante a dividir por uma velocidade. Qual? Escolhes em “Definições › Barco e ligação › Hora de chegada”. O método usado está escrito por baixo do número do mosaico.
+Q4wmli	Em “Definições › Barco e ligação”, escolhe a “Fonte de dados”: YDWG-02 direto (Wi-Fi do equipamento Yacht Devices, endereço 192.168.4.1, porta 1456) na app Android e na app Mac, Signal K, ou demo para experimentar sem barco. Liga-te primeiro ao Wi-Fi do equipamento; os indicadores no topo ficam verdes quando chegam tramas.
+QAhQuu	Em “Definições › Baterias e depósitos”, cada bateria e cada depósito detetado no barramento define-se separadamente: nome, apresentação (sim / não), informações mostradas (tensão, corrente, carga, temperatura, autonomia), alarme e, para um depósito, capacidade.
+QDWQ8I	O cálculo de rotas é uma ajuda à decisão, baseada em previsões que podem falhar. Os seus dados de profundidade e balizagem podem estar incompletos e não conhece as zonas proibidas. Ainda não foi verificado no mar. Verifica sempre a rota na carta oficial.
+S5N9-y	Pequeno separador › na margem esquerda: volta a abrir o menu.
+Tp4yyF	As Definições estão em grupos: toca num título para o abrir (um grupo de cada vez). No ecrã grande: lista à esquerda com pesquisa, grupo escolhido à direita.
+TshW_Q	Se declarares de propósito o teu depósito mais pequeno do que o tamanho real (por exemplo, 140 L em vez de 150 L) para ficar com margem, indica a verdadeira capacidade em “Definições › Energia de bordo › Motor e combustível” (ou por depósito, em “Baterias e depósitos”): o consumo é calculado com a capacidade real, enquanto o combustível restante e a autonomia continuam a ser calculados com a capacidade mostrada, mais prudente. A autonomia é uma estimativa (restante ÷ L/h médio fiável) e só aparece se essa média for fiável. Ajuda à decisão: mantém sempre uma reserva.
+U11ri8	Ativa as cartas náuticas, profundidades ou isobatimétricas a levar (o fundo OpenStreetMap e as balizas OpenSeaMap não são guardados), enquadra a zona e toca em 💾.
+U1kiw8	“Mais › Sugestões” (no ecrã grande: separador “Sugestões”) serve para comunicar um problema, propor uma ideia ou fazer uma pergunta. O rascunho fica no aparelho, mesmo sem rede. “Enviar” abre o formulário privado de norohe.com no navegador, com o teu texto: é aí que concluis o envio (ligação à Internet). Só podem ser juntos a versão da app, a plataforma e a largura do ecrã: nem posição, nem nome do barco, nem diário.
+WHBmPQ	O botão ⚓ do mapa (ou “Definições › Vigia de fundeio”) abre o assistente em três passos. 1) “Âncora no fundo”: toca quando a âncora toca no fundo; a app regista a posição da ÂNCORA (posição GPS deslocada da distância proa–GPS no eixo da proa; sem proa, a posição GPS), a profundidade da sonda (editável) e a hora. 2) “Amarra largada”: ajusta o comprimento de amarra com −5 −1 +1 +5; a relação aparece em direto. 3) “Âncora unhada”: inicia a vigilância. As definições do barco (comprimento, proa–GPS, rolete da proa, amarra a bordo) só são pedidas no primeiro fundeio. O modo “raio simples” continua disponível na ficha ⚓.
+X2Q9GJ	Sonda
+X3K4AA	Adiciona uma linha à mão com “＋ Linha no diário” (pano, observação, fotos, tripulação). A ficha de uma viagem mostra o mapa colorido pela velocidade, gráficos e os números-chave; exportações GPX, CSV, Excel e PDF. Qualquer alteração fica registada no “Diário de alterações (auditoria)”, que não pode ser apagado.
+X3ds1j	Em “Definições › Idioma e aspeto”, “Aspeto” propõe “Relevo” (por defeito) ou “Clássico”: as mesmas funções, nada se perde ao mudar. O botão ◐ no topo alterna entre dia, noite e modo vermelho (preserva a visão noturna).
+YJMvMF	Um alvo vermelho intermitente apresenta risco de colisão: o CPA (distância na maior aproximação) e o TCPA (tempo até essa passagem) ultrapassam os teus limites. Os alarmes definem-se em “Definições › Carta › Alarmes e apresentação AIS”.
+_Mz2yy	Ampliar / reduzir (ou juntar os dedos).
 _ZVmGH	⚠️ Apenas apoio à decisão. O routing evita terra e os fundos inferiores ao calado + margem segundo dados EMODnet indicativos (malha grosseira, maré não considerada); não conhece os outros perigos: verifica sempre a rota na carta oficial e acrescenta pontos “Via” para contornar as costas.
+ar3KVK	Vista 3D inclinada que segue o barco.
+boFhW5	Energia
+dxtny-	Zona de guarda: escolhe um setor e duas distâncias; soa um alarme se um eco lá permanecer várias voltas seguidas da antena (um eco fugaz não desencadeia nada). Camada no mapa: botão “📡”; a transparência regula-se em Definições → Radar. Não está disponível na vista 3D.
+fCglTo	Recentrar no barco.
 fEQcQ7	“SEELONCE MAYDAY”: só falam a estação em distress e a que coordena. “SEELONCE FEENEE” (fim do silêncio) ou “PRUDONCE” (retoma parcial): o distress terminou.
+iFHdap	Tudo se passa NO MAPA. O botão ⚓ (ou “Definições › Vigia de fundeio”) abre o separador Carta com o painel do assistente por cima: painel lateral à direita em Mac / tablet (a partir de 1000 px de largura), folha inferior recolhível (seta ▾) no telemóvel. O mapa continua visível com as suas camadas (fundos, profundidades, balizas, AIS) e enquadra-se sozinho em cada passo para mostrar o barco e o círculo de alarme (cerca de 70 % da zona livre, nunca por baixo do painel); reenquadra-se se mudares a amarra ou se o barco sair do enquadramento. Desenho à escala: âncora, círculo de borneio (traço contínuo), círculo da popa (pontilhado fino), limite de alarme (tracejado, vermelho em alarme), amarra, casco do barco orientado pela proa, traçado das posições, setor percorrido, seta do vento (se o dado for recente) e escala em metros. Em alarme, o círculo e o barco passam a vermelho com uma seta e a distância ultrapassada. Se moveres ou ampliares o mapa à mão, o enquadramento automático entra em pausa: “Recentrar no fundeio” retoma-o (o botão ⌖ também). Podes arrastar o pictograma da âncora para corrigir a sua posição (é pedida confirmação) e a pega ◉ do círculo vermelho para ajustar a amarra. Sem rede, o mapa aparece sobre um fundo liso com o círculo e a escala. Se saíres do separador, a vigia continua; o indicador do Direto leva de volta ao mapa. “Levantar ferro” para a vigia e devolve ao mapa o comportamento habitual. Vista 3D (opção “Vista: 2D / 3D” do painel, desativada por defeito): o mapa passa a perspetiva, o círculo de alarme e o barco (casco em volume, orientado pela proa) ficam inteiros na zona livre; desliza para rodar em torno da âncora, junta os dedos ou usa a roda do rato para fazer zoom, “Recentrar” repõe a vista. A deslocação da âncora e a pega do raio são reservadas à vista 2D (um toque nelas propõe voltar a 2D). Em 3D, o fundo de mapa é substituído por um plano de água quadriculado à escala (sem mosaicos); os cálculos e o alarme não dependem da apresentação.
+iSzZtP	Energia
+jIEtU3	Podes criar, mudar o nome, duplicar e personalizar os teus perfis em “Definições › Mostradores”; “Repor” devolve um perfil de origem ao estado inicial. No telemóvel, “Mais ▾” abre o segundo painel de “Direto”: valores-chave, mosaicos de vento, barco, motor e energia.
+mAYDkC	Alvos AIS: mostrar ou ocultar (cinzento = oculto).
+mG0Hd_	A “Consola de diagnóstico YDWG” (em “Definições › Barco e ligação”) mostra o que chega realmente do equipamento: tramas brutas recebidas (R) e emitidas (T), formatos detetados, lista dos PGN recebidos com o respetivo contador e um veredicto. Um PGN ausente da lista não é emitido no barramento: verifica o sensor ou o gateway, não a aplicação.
+mjLOuG	Os mostradores apresentam em direto os dados da rede NMEA 2000: vento, velocidade, proa, profundidade, motor, energia, balanço e arfagem. Desliza para a esquerda ou direita (ou usa ‹ ›) para mudar de mostrador. Um dado com mais de 15 segundos aparece como “--” em vez de um número desatualizado.
+oj6_RS	A parte de baixo do ecrã tem cinco entradas: “Direto”, “Carta”, “Diário”, “Energia” e “Mais”. “Mais” abre “Routing”, “Meteo”, “Notas”, “Stats”, “Ajuda” e “Definições”. A seta ‹ recolhe a barra para libertar os botões MOB e viagem.
+p-lv6g	Menu inferior e Definições
+pG8HZt	Boia
 piqk6t	Cada rota calculada é verificada em relação às profundidades conhecidas: os troços menos profundos do que o limite (calado mais margem) ou que atravessam terra são listados em “Resultado” com as respetivas horas e traçados a vermelho no mapa. Sem profundidades disponíveis, o ecrã mostra “profundidades não verificadas”.
+qMEQqe	Diário: cada ordem enviada, a sua confirmação ou a sua falha são datadas com a hora (botão “Diário”, exportável em CSV) e, se houver uma viagem em curso, acrescentadas ao diário de bordo. No modo demonstração, o piloto é simulado: nada é emitido na rede.
+r0Lg_4	Histórico: um ponto de 5 em 5 minutos durante 7 dias e depois um ponto por hora durante 90 dias (mínimo, média, máximo), guardado neste aparelho enquanto a app estiver a funcionar (nada é registado quando está fechada). Está incluído na cópia de segurança JSON; a exportação CSV está em “⋯”. Sem sincronização com o Raspberry Pi por agora.
 uFtbQi	O routing é uma ajuda à decisão: apoia-se em previsões que falham e não conhece todos os perigos, nem as zonas interditas, traffic separation schemes, parques eólicos, zonas militares ou de pesca. Verifica cada rota numa carta oficial e lê os avisos à navegação (AVURNAV/NAVTEX).
-l49s02	{1} dia em {2} consumiu mais do que se produziu (défice a compensar com o motor ou o cais).
-NguFkk	Cons.
-wNgj_l	Fundos lidos nas tuas cartas (malha ≈ {1} m): fundos < {2} m evitados, canais balizados seguidos perto da partida, das etapas e da chegada (motor se o vento não permitir). Maré não considerada, eclusas e pontes não geridas: verifica o traçado com as boias e a carta oficial.
-hqxrC5	Adicionar um documento
+vWBq7A	Fontes, por prioridade: 1) o Cerbo GX (Venus OS 2.80 ou superior), lido em MQTT sobre WebSocket com o endereço introduzido em “Barco e ligação”: só retransmite os Ruuvi que ele próprio emparelhou, e a Victron Energy indica que o Bluetooth integrado do Cerbo não é suficientemente fiável para os Ruuvi (adaptador USB aconselhado); 2) o Bluetooth direto (anúncios Ruuvi, formato 5 “RAWv2”), se o aparelho o permitir; 3) Signal K (caminhos environment.inside.*). A fonte utilizada é apresentada para cada sensor.
+w7p1jP	🔎 Ir para um lugar: escreve o nome de um porto, de uma cidade ou de uma ilha e a carta desloca-se para lá. Sem Internet, a app encontra os lugares já procurados e os nomes inscritos nas tuas cartas.
+wJbW2Q	O ecrã VHF (ícone de rádio do cabeçalho, folha “Mais”, ou botão “Mensagens VHF prontas a ler” do MOB) prepara o texto a ler para: Mayday, Pan Pan, Sécurité, Mayday Relay, anulação de um falso alerta, chamada de rotina (porto, eclusa, ponte, outro navio) e teste de rádio. O texto é preenchido com a identidade do barco, a posição atual lida em direto, o número de pessoas a bordo e a natureza do socorro. Um campo vazio aparece como um espaço em branco explícito [indicativo] com uma ligação para o preencher: nada é inventado.
+x0OxGy	Num ecrã grande (1000 px de largura ou mais: Mac, tablet) a navegação passa para a esquerda, cada separador cabe na janela sem deslocar a página, e “Definições” torna-se uma lista de grupos à esquerda (com pesquisa) e o grupo escolhido à direita. No telemóvel, só um grupo de “Definições” fica aberto de cada vez.
+y6GT3J	Camada meteo do mapa (vento, rajadas, ondas, ondulação, corrente, pressão): desenhada pela app, sem serviço pago. Abre-se um painel sobre o mapa; fechado, um indicador mostra a hora da previsão. Partículas animadas ou setas fixas (automático: setas no telemóvel, em economia de energia, no tema vermelho ou se “reduzir as animações” estiver ativo; a animação entra em pausa quando o mapa está oculto, a app em segundo plano ou a vigia de fundeio ativa). Toca no mapa para ler o valor no ponto; o cursor de tempo é o mesmo do separador Meteo.
+yMSRYY	Um painel é um perfil: uma lista de mostradores e 4 a 6 valores-chave em grande. São fornecidos seis perfis: “Padrão”, “Bolina”, “Popa”, “Motor”, “Fundeio” e “Noite”. Toca no nome na barra superior para mudar o ecrã inteiro de uma vez.

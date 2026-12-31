@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Routage : le MÊME champ de vent analytique, fourni par trois sources (GRIB importé, Open-Meteo au format documenté, Windy), doit donner la même route.
    Open-Meteo : grille multi-points (≤ 50 points par requête) interpolée en espace (U/V) et en temps par les fonctions déjà auditées des GRIB. Vérifie aussi :
    la source, le modèle et l'heure du run affichés avec le résultat ; le coût annoncé avant de lancer ; le plafond d'appels ; GRIB prioritaire ; le repli hors ligne. */

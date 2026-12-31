@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Couche de vent / météo dessinée par l'appli sur la carte : sens et direction exacts, couleurs ↔ force (Beaufort), curseur de temps commun avec l'onglet Météo,
    pause (arrière-plan, onglet masqué, veille au mouillage, rendu fixe), coût par image (CPU ralenti ×4), fuite mémoire (2 minutes simulées), hors ligne, thème rouge,
    valeur au toucher, isobares, modes par défaut. Open-Meteo est simulé au format documenté (test/fixtures/om-mock.js). Captures dans /tmp/meteo-shots/. */
@@ -156,9 +157,9 @@ const redOK = (r, g, b) => g <= 0.62 * r + 12 && b <= 0.62 * r + 12;
   await p.evaluate(() => { MV.z = 9; const s = $('#fxLayer'); s.value = 'waves'; s.onchange({ target: s }); FX.key = ''; scheduleDraw() }); await pause(600);
   const Wv = await p.evaluate(() => { const W = $('#map').clientWidth, H = $('#map').clientHeight, z = MV.z, ox = wx(MV.lon, z) - W / 2, oy = wy(MV.lat, z) - H / 2; FX.key = ''; const f = fxEnsure(W, H, ox, oy, z), c = f.vals[Math.floor(f.vals.length / 2)]; return { ang: (Math.atan2(c.u, c.v) * 180 / Math.PI + 360) % 360, m: c.m } });
   assert(Math.abs(Wv.ang - 100) < 0.01 && Math.abs(Wv.m - 1.4) < 0.31); ok('vagues : venant de 280°, la flèche va vers 100° ; hauteur ' + Wv.m.toFixed(2) + ' m (aplat de couleur + flèches)');
-  await p.evaluate(() => { const s = $('#fxLayer'); s.value = 'cur'; s.onchange({ target: s }); FX.key = '' }); await pause(400);
-  const Cu = await p.evaluate(() => { const W = $('#map').clientWidth, H = $('#map').clientHeight, z = MV.z, ox = wx(MV.lon, z) - W / 2, oy = wy(MV.lat, z) - H / 2; FX.key = ''; const f = fxEnsure(W, H, ox, oy, z), c = f.vals[Math.floor(f.vals.length / 2)]; return { ang: (Math.atan2(c.u, c.v) * 180 / Math.PI + 360) % 360, m: c.m } });
-  assert(Math.abs(Cu.ang - 90) < 0.01 && Math.abs(Cu.m - 2) < 0.01); ok('courant : direction « vers » 090° conservée (la flèche va vers l\'est), 3,704 km/h = ' + Cu.m.toFixed(2) + ' nds');
+  await p.evaluate(() => { const s = $('#fxLayer'); s.value = 'cur'; s.onchange({ target: s }); FX.key = '' }); for (let k = 0; k < 40 && !(await p.evaluate(() => CURF.stat.dessin.length)); k++) await pause(250);   // la couche charge ses propres mailles
+  const Cu = await p.evaluate(() => CURF.stat.dessin[0] || null);
+  assert(Cu && Math.abs(Cu.ang - 90) < 0.01 && Math.abs(Cu.m - 2) < 0.01); ok('courant : direction « vers » 090° conservée (la flèche va vers l\'est), 3,704 km/h = ' + Cu.m.toFixed(2) + ' nds');
   await p.evaluate(() => { const s = $('#fxLayer'); s.value = 'gust'; s.onchange({ target: s }); FX.key = '' }); await pause(300);
   const Gu = await p.evaluate(() => { const W = $('#map').clientWidth, H = $('#map').clientHeight, z = MV.z, ox = wx(MV.lon, z) - W / 2, oy = wy(MV.lat, z) - H / 2; FX.key = ''; const f = fxEnsure(W, H, ox, oy, z), c = f.vals[Math.floor(f.vals.length / 2)]; return { m: c.m } });
   assert(Gu.m > 20 && Gu.m < 26); ok('rafales : ' + Gu.m.toFixed(1) + ' nds (champ analytique : 20 + 4 × Δlat)');

@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test de l'aide aux manœuvres de port — Playwright. Usage : NODE_PATH=$(npm root -g) node test/manoeuvres.js
    Hors ligne : toute requête non locale est abandonnée. */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
@@ -223,6 +224,8 @@ const search = () => {
     await p.waitForTimeout(1500);
     t(await p.evaluate(() => MNV.scenes().length === 1 && MNV.boat().mid === true && MNV.boat().loa === 10.7), 'restauré');
 
+    /* 5.0 : la fenêtre « Sauvegarde restaurée » se ferme par son bouton */
+    if (await p.locator('#svFin').count()) { await p.click('#svFin'); await p.waitForTimeout(1500); await p.waitForFunction(() => typeof go === 'function' && window.MNV); await p.waitForTimeout(800); }
     /* entrée par le menu « Plus » */
     await p.setViewportSize({ width: 390, height: 844 });
     await p.evaluate(() => { go('dash'); document.getElementById('navMore').click(); });

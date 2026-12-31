@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Polices de marque (Unbounded, Manrope) : embarquées et chargées sans réseau, métriques, chiffres tabulaires, « -- » intact,
    aucun débordement à 360 px dans les cinq langues, valeurs d'instruments extrêmes entièrement visibles,
    Unbounded réservée au nom et aux titres d'écran, titres en grec en Manrope, fenêtre « Polices et licences ». */

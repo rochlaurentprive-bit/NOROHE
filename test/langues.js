@@ -3,6 +3,7 @@
    NODE_PATH=$(npm root -g) node test/langues.js            parcours court des écrans principaux par langue (360 px)
    LANGUES_COMPLET=1 … node test/langues.js                 parcours complet (toutes les fiches du pense-bête et des manœuvres)
    LANGUES=it,el … node test/langues.js                     seulement ces langues
+   LANGUES_ESSAI=1 : essai faux du contrôle des langues de base (doit échouer).
    LANGUES_REF=<commit> : état de référence pour « les cinq langues existantes donnent les mêmes textes » (par défaut c769bf8, 40.3-r).
    Vérifie : démarrage, aucune erreur, aucun « undefined », aucune case vide, aucun texte français résiduel, pas de débordement à 360 px,
    sélecteur (douze langues sous leur propre nom, avis unique, cibles de 44 px, apparence classique), réglage conservé, premier lancement,
@@ -132,6 +133,9 @@ const VIDES = () => [...document.querySelectorAll('button,summary,label,option,l
     amb.slice(0, 6).forEach((e, i) => assert.strictEqual(r.amb[i], '‹it› ' + e.en, e.fr)); ok(`texte français à double sens : départagé par l’anglais (${amb.slice(0, 3).map(e => '« ' + e.fr + ' » → ' + e.en).join(' ; ')})`);
     assert.strictEqual(r.seg, '7 · ‹it› ' + tups[11].en); assert.strictEqual(r.segKo, '7 · ' + sansT.en); if (gab) assert.strictEqual(r.gab, '‹it› ' + gab.en.replace(/\{(\d)\}/g, (x, d) => 'v' + d)); ok('tuples composés (« 7 · … », phrases à valeurs des fiches Beaufort) : traduits, sinon anglais en entier');
     assert.deepStrictEqual(r.inconnu, ['Texte absent du dictionnaire', 'Missing tuple', 'Seul le français', '']); assert.deepStrictEqual(r.vhf, ['en', 'it', 'it-IT']); ok('texte inconnu : jamais « undefined » ; message VHF en anglais d’office ; formats it-IT');
+    /* phrase dont les {n} ne se suivent pas dans le français : chaque valeur garde sa place dans toutes les langues (« in {3} Abstand ») */
+    const ordre = await P.evaluate(() => { I18N.setLang('de'); const f = 'Côté à vérifier : {1}, {4}. La route passe à {2}, {3} de la marque.', r = [TF(f, 'N1', '50 m', 'westlich', 'BB'), tr('Côté à vérifier : N1, BB. La route passe à 50 m, au nord de la marque.')]; I18N.setLang('it'); return r; });
+    assert.deepStrictEqual(ordre, ['Seite prüfen: N1, BB. Die Route verläuft in 50 m Abstand, westlich des Zeichens.', 'Seite prüfen: N1, BB. Die Route verläuft in 50 m Abstand, nördlich des Zeichens.']); ok('valeurs {1}, {4}, {2}, {3} dans le désordre : chacune à sa place');
     // toutes les chaînes du catalogue, par lots : jamais vide, jamais « undefined »
     let mauvais = 0; for (let i = 0; i < cat.length; i += 800) mauvais += await P.evaluate(es => es.filter(e => { const a = e.t ? X([e.fr, e.nl, e.en, e.de, e.es]) : tr(e.fr); return typeof a !== 'string' || !a || /undefined/.test(a); }).length, cat.slice(i, i + 800).filter(e => !e.gabarit && !e.vhf).map(e => ({ fr: e.fr, nl: e.nl, en: e.en, de: e.de, es: e.es, t: e.src === 'tuple' })));
     assert.strictEqual(mauvais, 0); ok(`les ${cat.length} chaînes du catalogue rendent un texte non vide en italien`);
@@ -142,14 +146,37 @@ const VIDES = () => [...document.querySelectorAll('button,summary,label,option,l
   { let ref = null; try { ref = execSync(`git show ${REF}:www/index.html`, { cwd: path.join(__dirname, '..'), maxBuffer: 64 << 20, encoding: 'utf8' }); } catch (e) { info('référence introuvable, comparaison sautée'); }
     if (ref) {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'langues-ref-')); fs.writeFileSync(path.join(tmp, 'index.html'), ref); const S2 = await serve(tmp);
-      const memes = (a, c) => { const m = new Map(c.map(e => [e.fr + '\u0001' + e.en, e])); return a.filter(e => { const x = m.get(e.fr + '\u0001' + e.en); return x && x.nl === e.nl && x.de === e.de && x.es === e.es; }); };
-      const communs = memes(L.catalogue(ref), cat).filter(e => !e.gabarit && !e.vhf).map(e => ({ fr: e.fr, nl: e.nl, en: e.en, de: e.de, es: e.es, t: e.src !== 'raw' })), sorties = [];
-      for (const u of [S2.url, url]) { const P = await ouvrir(b, u, 'fr', { horloge: false }), o = {};
+      /* toutes les chaînes encore présentes (même français, même anglais), même si une de leurs traductions a changé depuis */
+      const la = new Set(cat.map(e => e.fr + '\u0001' + e.en)), communs = L.catalogue(ref).filter(e => la.has(e.fr + '\u0001' + e.en) && !e.gabarit && !e.vhf).map(e => ({ fr: e.fr, nl: e.nl, en: e.en, de: e.de, es: e.es, t: e.src !== 'raw' })), sorties = [];
+      let essai = null, urlCour = url;
+      if (process.env.LANGUES_ESSAI) { // copie de l'appli actuelle avec une traduction anglaise existante altérée : le contrôle doit la voir
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'langues-essai-')), cible = L.raw(html).lignes.find(e => e.fr === 'Annuler'), ligne = [cible.fr, cible.nl, cible.en, cible.de, cible.es].join('|');
+        assert(html.includes('\n' + ligne + '\n'), 'essai : ligne introuvable');
+        fs.writeFileSync(path.join(dir, 'index.html'), html.replace('\n' + ligne + '\n', () => '\n' + [cible.fr, cible.nl, 'Essai faux', cible.de, cible.es].join('|') + '\n'));
+        essai = await serve(dir); urlCour = essai.url; info('ESSAI FAUX : « Annuler » altéré en anglais, ce contrôle doit échouer');
+      }
+      for (const u of [S2.url, urlCour]) { const P = await ouvrir(b, u, 'fr', { horloge: false }), o = {};
         for (const l of L.BASE) { await P.evaluate(l => I18N.setLang(l), l); o[l] = []; for (let i = 0; i < communs.length; i += 1000) o[l].push(...await P.evaluate(es => es.map(e => [tr(e.fr), e.t ? X([e.fr, e.nl, e.en, e.de, e.es]) : '', tr(e.fr.replace(/\{(\d)\}/g, '7')), tr(' ' + e.fr + ' · ' + e.fr)]), communs.slice(i, i + 1000))); }
         o.divers = await P.evaluate(() => { const r = {}; for (const l of ['fr', 'nl', 'en', 'de', 'es']) { I18N.setLang(l); r[l] = [LOC(), card(0), card(90), card(225), card(270), WEST(), hrFmtD(3.5), hrFmtD(-3.5), unitK(), TF('{1} sur {2}', 3, 4), VHF.ML(), tr('12 nds'), tr('« Direct »')]; } return r; });
         sorties.push(o); assert.deepStrictEqual(P.errs, []); await P.context().close(); }
-      assert.deepStrictEqual(sorties[1], sorties[0]); ok(`${communs.length} chaînes × 5 langues × 4 formes (tr, tuple, phrase à valeurs, texte composé) : sorties identiques à la référence`);
-      S2.srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
+      /* Seul écart admis : la référence laissait le texte en français dans les quatre langues (tr() ne le connaissait pas) et il est
+         maintenant traduit. Le français ne change jamais ; tout autre changement reste un échec.
+         LANGUES_ESSAI=1 : essai volontairement faux (une traduction existante est altérée dans l'appli servie), le test doit échouer. */
+      const [avant, apres] = sorties, ecarts = []; let traduits = 0;
+      assert.deepStrictEqual(apres.divers, avant.divers);
+      const seg = s => s.split(/\s[·\/]\s/);   // tr() traduit aussi morceau par morceau : « Dynamo · quai », « terre / mer »
+      const admis = (i, k, l, v) => { const f = avant.fr[i][k], a = avant[l][i][k];
+        if (l === 'fr' || apres.fr[i][k] !== f) return false;
+        if (L.BASE.every(x => avant[x][i][k] === f)) return v !== f;   // texte entier laissé en français par la référence
+        const F = seg(f), A = seg(a), V = seg(v); if (A.length !== F.length || V.length !== F.length) return false;
+        return V.every((x, j) => x === A[j] || L.BASE.every(y => seg(avant[y][i][k])[j] === F[j])); };
+      for (const l of L.BASE) { assert.strictEqual(apres[l].length, avant[l].length);
+        apres[l].forEach((forme, i) => forme.forEach((v, k) => { const a = avant[l][i][k]; if (v === a) return;
+          if (admis(i, k, l, v)) traduits++;
+          else ecarts.push({ langue: l, fr: communs[i].fr, avant: a, maintenant: v }); })); }
+      assert.deepStrictEqual(ecarts.slice(0, 5), [], ecarts.length + ' écart(s) avec la référence');
+      ok(`${communs.length} chaînes × 5 langues × 4 formes (tr, tuple, phrase à valeurs, texte composé) : identiques à la référence, sauf ${traduits} sortie(s) restée(s) en français dans la référence et traduite(s) depuis`);
+      S2.srv.close(); if (essai) essai.srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
     } }
 
   await b.close(); srv.close();

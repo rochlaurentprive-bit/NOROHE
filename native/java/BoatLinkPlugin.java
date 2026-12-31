@@ -111,7 +111,7 @@ public class BoatLinkPlugin extends Plugin {
     }
 
     /* ----- téléchargement des cartes NOROHE : dans le dossier de l'appli, repris là où il s'était arrêté ----- */
-    private static final String MBT_SRC = "https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/cartes-monde/";
+    private static final String MBT_SRC = "https://github.com/rochlaurentprive-bit/NOROHE/releases/download/cartes-monde/";
     private final ExecutorService mbtNet = Executors.newSingleThreadExecutor();
     private final java.util.Set<String> mbtStop = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
 
@@ -132,6 +132,7 @@ public class BoatLinkPlugin extends Plugin {
             java.net.HttpURLConnection c = null;
             try {
                 if (mbtStop.remove(name)) { call.reject("annulé"); return; }
+                if (part.exists() && System.currentTimeMillis() - part.lastModified() > 86400000L) part.delete();   // la carte a pu changer depuis : pas de mélange de deux versions
                 long deja = part.exists() ? part.length() : 0;
                 c = (java.net.HttpURLConnection) new java.net.URL(MBT_SRC + name).openConnection();
                 c.setConnectTimeout(20000);
@@ -168,7 +169,9 @@ public class BoatLinkPlugin extends Plugin {
                 fin.delete();
                 if (!part.renameTo(fin)) { call.reject("écriture impossible"); return; }
                 JSObject o = new JSObject();
-                o.put("id", android.net.Uri.fromFile(fin).toString());
+                final String id = android.net.Uri.fromFile(fin).toString();
+                mbtIo.execute(() -> { try { android.os.ParcelFileDescriptor p = mbtOpen.remove(id); if (p != null) p.close(); } catch (Exception e) { /* rien */ } });   // mise à jour : ne plus lire l'ancien fichier resté ouvert
+                o.put("id", id);
                 o.put("name", name);
                 call.resolve(o);
             } catch (Exception e) {

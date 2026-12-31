@@ -11,7 +11,7 @@ module.exports = function (userData, showOpenDialog) {
     if (!open.has(id)) open.set(id, fs.promises.open(files[id], 'r').catch(e => { open.delete(id); throw e; }));
     return open.get(id);
   };
-  const SRC = 'https://github.com/rochlaurentprive-bit/Sailing-Live-Logbook/releases/download/cartes-monde/', stops = new Map();
+  const SRC = 'https://github.com/rochlaurentprive-bit/NOROHE/releases/download/cartes-monde/', stops = new Map();
   const inscrire = f => { const id = crypto.createHash('sha256').update(f).digest('hex').slice(0, 16); files[id] = f; save(); return { id, name: path.basename(f) }; };
   return {
     async pick() {
@@ -23,6 +23,7 @@ module.exports = function (userData, showOpenDialog) {
     async download(name, progress) {
       name = String(name); if (!/^[a-z0-9_-]+\.norohe\.mbtiles$/.test(name)) throw new Error('nom refusé');
       const dir = path.join(userData, 'cartes'), fin = path.join(dir, name), part = fin + '.part'; fs.mkdirSync(dir, { recursive: true });
+      if (fs.existsSync(part) && Date.now() - fs.statSync(part).mtimeMs > 86400000) fs.unlinkSync(part);
       const deja = fs.existsSync(part) ? fs.statSync(part).size : 0, ac = new AbortController(); stops.set(name, ac);
       try {
         const r = await fetch(SRC + name, { signal: ac.signal, headers: deja ? { Range: 'bytes=' + deja + '-' } : {} });

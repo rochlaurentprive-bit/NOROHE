@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Mouillage assisté : calculs chiffrés, assistant 3 étapes, alarmes temporisées, tendance, recentrage, persistance, résumé, mise en page. Mode démo. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };

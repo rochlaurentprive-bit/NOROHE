@@ -21,8 +21,8 @@ Safari (macOS 14 ou plus) : ouvrir l'adresse de l'appli > Fichier > Ajouter au D
 
 ## Compiler soi-même sur le Mac
 ```
-git clone https://github.com/rochlaurentprive-bit/sailing-live-logbook.git
-cd sailing-live-logbook
+git clone https://github.com/rochlaurentprive-bit/NOROHE.git
+cd NOROHE
 bash mac/build-local.sh          # construit, installe dans Applications et ouvre
 bash mac/build-local.sh --run    # ou : lancer sans installer (test rapide)
 ```

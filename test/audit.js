@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Audit de propreté des écrans : débordements, champs trop étroits, textes coupés, superpositions.
    Usage : node test/audit.js [--shots dossier]   → liste des défauts par écran (code de sortie 0 : c'est un rapport, pas un test bloquant). */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');

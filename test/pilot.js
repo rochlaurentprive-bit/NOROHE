@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+const { montre } = require('./_ui');   // UI=2 : même test dans la nouvelle interface
 /* Pilote automatique (Raymarine Evolution) : trames octet par octet, lecture, garde-fous, ordres, confirmation, perte de liaison,
    démonstration (zéro émission), simulateur, journal, disposition 390 × 844 et 1440 × 900, 5 langues. Captures dans $SHOTS (/tmp/pilot-shots).
    Sources des vecteurs (voir le rapport) :
@@ -61,7 +63,7 @@ const stubMac = withSend => `(()=>{const L={lines:[],status:[],stats:[]};window.
   };
   const st = P => P.evaluate(() => PILOT.state());
   const holdBtn = async (P, sel, ms = 1150) => { const b = await P.$(sel); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await P.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await P.mouse.down(); await pause(ms); await P.mouse.up(); };
-  const click = async (P, sel) => { const b = await P.$(sel); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await P.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+  const click = async (P, sel) => { await montre(P, sel); const b = await P.$(sel); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await P.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
   const noOverflow = async (P, what) => { const r = await P.evaluate(() => ({ w: document.documentElement.scrollWidth <= innerWidth + 1, h: document.documentElement.scrollHeight <= innerHeight + 1, y: scrollY })); assert(r.w && r.h, what + ' débordement ' + JSON.stringify(r)); };
   const stbyVisible = async (P, what) => { const r = await P.evaluate(() => { const b = document.getElementById('apStby'), q = b.getBoundingClientRect(), e = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return { top: q.top >= 0, bot: q.bottom <= innerHeight, hit: e === b || b.contains(e), h: q.height, w: q.width } }); assert(r.top && r.bot && r.hit, what + ' VEILLE masqué ' + JSON.stringify(r)); return r; };
 
@@ -503,7 +505,7 @@ const stubMac = withSend => `(()=>{const L={lines:[],status:[],stats:[]};window.
     await click(P, '#apEn'); await pause(300); const tx3 = await P.evaluate(() => { const o = new Set(), w = document.createTreeWalker(document.getElementById('apWarn'), NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const t = n.data.trim(); if (t.length > 3) o.add(t) } return [...o] });
     const all = [...new Set([...tx, ...tx2, ...tx3])];
     if (lang === 'fr') { FR = new Set(all); assert(all.length > 40, 'textes fr ' + all.length) }
-    else { const KEEP = new Set(['AUTO', 'ROUTE', 'Signal K', 'YDWG-02', 'NMEA 2000', 'CAP', 'STANDBY', 'Raymarine Evolution', 'EV-1', 'ACU-200', 'Pilot', 'Piloot', 'Journal', 'Assistants', 'Correction', '/min']); const same = all.filter(t => FR.has(t) && !KEEP.has(t) && !/^[\d\W]+$/.test(t)); assert.deepStrictEqual(same, [], lang + ' textes restés en français : ' + same.join(' | ').slice(0, 400)); }
+    else { const KEEP = new Set(['AUTO', 'ROUTE', 'Signal K', 'YDWG-02', 'NMEA 2000', 'CAP', 'STANDBY', 'Raymarine Evolution', 'EV-1', 'ACU-200', 'Pilot', 'Piloot', 'Journal', 'Assistants', 'Correction', '/min', 'NOROHE']); const same = all.filter(t => FR.has(t) && !KEEP.has(t) && !/^[\d\W]+$/.test(t)); assert.deepStrictEqual(same, [], lang + ' textes restés en français : ' + same.join(' | ').slice(0, 400)); }
     ok(lang + ' : ' + all.length + ' textes de l’écran, des réglages et de l’avertissement' + (lang === 'fr' ? '' : ' traduits'));
     assert.deepStrictEqual(P.errs, [], P.errs.join()); await P.ctx.close();
   }

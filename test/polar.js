@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 // Test « Polaires apprises » : unitaire (accumulation, centile, filtres) puis Playwright (affichage, actions, démo)
 const assert = require('assert'), fs = require('fs'), path = require('path'), http = require('http');
 const WWW = path.join(__dirname, '..', 'www'), html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');

@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+require('./_hors-ligne');   // les vrais services ne doivent jamais répondre à la place des réponses simulées
 /* Masque terre / mer : isobathes, routage, vérification de route, lecture au toucher.
    TOUT EST SIMULÉ : le réseau réel vers EMODnet n'est pas joignable dans le bac à sable. Le service (WMS emodnet:mean_multicolour, depth_profile, depth_sample) est remplacé par des
    réponses fabriquées (routes Playwright) qui reproduisent le cas de Bruinisse / Grevelingen : mer au nord, digue (+3 m), polder (-2 m puis -5 m) au sud.
@@ -228,6 +230,7 @@ const PINFO = `(()=>{const f=(la,lo)=>${inPolder.toString()};return f})()`;
     GAPS = true;
     console.log('Application : AVANT (commit de départ ' + BASE + ')');
     P = await mkPage(browser, UO, 'ok'); await gotoMap(P);
+    await P.context().clock.setFixedTime(new Date('2026-12-29T02:35:00Z'));   // le vent de démonstration dépend de l'heure : le trajet « avant » doit être reproductible
     await isoRun(P);
     const c = await segCount(P); assert(c > 0); ok('isobathes avec la version de départ : ' + c + ' segments dans le polder (défaut reproduit)');
     r = await route(P); assert(r.R.some(x => x.inP > 0), JSON.stringify(r.R)); ok('routage version de départ : la route traverse le polder (' + r.R.map(x => x.inP).join(' / ') + ' segments dedans selon la stratégie)');

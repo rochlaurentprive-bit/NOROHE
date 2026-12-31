@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'); const pause = ms => new Promise(r => setTimeout(r, ms));
 (async () => {

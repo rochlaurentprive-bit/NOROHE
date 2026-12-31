@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Audit du module pilote (assistants de barre + automatisme), LECTURE SEULE sur la copie du module la plus récente.
    Lancer : PNKE_WWW=<www portant le module pilote, défaut : www/> NODE_PATH=$(npm root -g) node test/calc-audit-pilot.js
    La page est servie depuis une COPIE (/tmp) : rien n'est écrit dans l'arbre qui porte le module.

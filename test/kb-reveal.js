@@ -1,3 +1,4 @@
+require('./_ui1');   // ancienne interface : avant tout lancement du navigateur
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let bad=0;
 for(const [w,h] of [[1472,920],[390,844],[1280,800]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true});
 await c.addInitScript(()=>{localStorage.setItem('cfg',JSON.stringify({src:'demo',demoSpeed:1,lang:'fr'}));localStorage.setItem('ackResp','1');localStorage.setItem('piInit','1')});

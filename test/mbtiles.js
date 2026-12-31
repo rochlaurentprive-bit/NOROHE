@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Cartes MBTiles de l'utilisateur : lecteur SQLite à accès aléatoire, axe Y, refus du vectoriel, gros fichier, réglages, carte.
    Les fichiers d'essai sont fabriqués ici (Node 22 : node:sqlite), rien n'est téléchargé. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');

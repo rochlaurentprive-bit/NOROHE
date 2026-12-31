@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* « Mode démo du site » (demo.norohe.com) : inactif partout ailleurs ; en démo : source forcée, langue par l'adresse,
    carte hors ligne bloquée, liaison postMessage à liste fermée avec la seule page parente autorisée. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
@@ -81,7 +82,7 @@ const serve = (host) => new Promise(res => {
   assert.strictEqual(await F.evaluate(() => document.querySelector('section.on').id), 'v-live'); ok('commande d’une autre origine : refusée');
 
   console.log('Vrai nom d’hôte (simulé)');
-  P = await mk({ src: 'ydwg', lang: 'fr' }); await P.context().route('https://demo.norohe.com/**', r => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(path.join(WWW, 'index.html')) }));
+  P = await mk({ src: 'ydwg', lang: 'fr' }); await P.context().route('https://demo.norohe.com/**', r => (f => r.fulfill({ contentType: f.endsWith('.js') ? 'text/javascript' : 'text/html', body: fs.readFileSync(path.join(WWW, f)) }))(r.request().url().includes('fond-monde.js') ? 'fond-monde.js' : r.request().url().includes('aide-visuels.js') ? 'aide-visuels.js' : 'index.html'));
   await P.goto('https://demo.norohe.com/app/?lang=es'); await pause(2000);
   assert.deepStrictEqual(await state(P), { demo: true, src: 'demo', lang: 'es', off: true }); ok('demo.norohe.com : activé sans paramètre');
 

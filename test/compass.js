@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Compas (Direct et écrans personnalisés) : cap, libellé et route fond lisibles, sans chevauchement avec la rose tournante ni la coque. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'); let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };

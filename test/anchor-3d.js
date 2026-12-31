@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Vue 3D optionnelle du mouillage (perspective explicite dans le canevas) : démarrage → onglet Carte, cadrage automatique (zone libre, proportion du cercle), suspension / recentrage,
    glisser l'ancre et la poignée de rayon, alarme visible, levée de l'ancre, hors mouillage, 4 tailles d'écran, thèmes, hors ligne. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
@@ -112,7 +113,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
   assert((await v3(P)).on);
   await P.click('#asLift'); await pause(300); await P.click('#asEndOk'); await pause(500); await P.click('#asEndX'); await pause(900);
   r = await v3(P); assert(!r.on && !r.dbg && !r.hit); assert(await P.evaluate(() => !ANCMAP.on() && !document.getElementById('mapStage').classList.contains('anc') && document.getElementById('ancScr').classList.contains('hide')));
-  await pause(900); const mv1 = await P.evaluate(() => JSON.stringify([MV.lat.toFixed(6), MV.lon.toFixed(6), MV.z.toFixed(3), MV.auto])); assert(mv1 === mv0, '2D ' + mv0 + ' / 3D ' + mv1);
+  await pause(900); const mv1 = await P.evaluate(() => JSON.stringify([MV.lat.toFixed(6), MV.lon.toFixed(6), MV.z.toFixed(3), MV.auto])); { const a = JSON.parse(mv0), b = JSON.parse(mv1); /* carte en suivi : son centre peut être sur le bateau ou encore sur l'ancre (25 m) selon l'instant ; même zoom, même suivi, moins de 40 m */
+    assert(a[2] === b[2] && a[3] === b[3] && Math.abs(a[0] - b[0]) * 111320 < 40 && Math.abs(a[1] - b[1]) * 111320 * Math.cos(47.5 * Math.PI / 180) < 40, '2D ' + mv0 + ' / 3D ' + mv1); }
   // la carte normale est repeinte (échelle NM et plus de HUD 3D) : le fond n'est plus la teinte uniforme de la 3D
   assert(await P.evaluate(() => cfg.ancView3d === true)); await P.evaluate(() => { renderMap(); }); await pause(300);
   const cnt = await P.evaluate(async () => { let nm = 0; const g = document.getElementById('map').getContext('2d'), o = g.fillText; g.fillText = function (t) { if (/ NM$/.test(t)) nm++; return o.apply(this, arguments); }; renderMap(); await new Promise(r => setTimeout(r, 150)); g.fillText = o; return nm; });

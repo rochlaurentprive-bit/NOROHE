@@ -1,17 +1,24 @@
 name: Publier les 2 packages (Android et Raspberry Pi)
 
-# Lancement : Actions > « Publier les 2 packages » > Run workflow, ou pousser un tag vX.Y.
+# Lancement : Actions > « Publier les 2 packages » > Run workflow, seulement. Le résultat est un BROUILLON : rien n'est public avant le bouton « Publish release ».
+# (Plus de lancement par tag : publier le brouillon crée le tag, ce qui referait les paquets après leur contrôle.)
 # La version vient de package.json. La documentation doit être dans docs/v<version>/<langue>/ (voir docs/README.md).
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 permissions:
   contents: write
 
 jobs:
+  # APK signé, identifiant com.norohe.app
+  apk:
+    uses: ./.github/workflows/build-apk-site.yml
+    permissions:
+      contents: read
+    secrets: inherit
+
   release:
+    needs: apk
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,11 +26,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
 
       - name: Version
         id: v
@@ -43,26 +45,16 @@ jobs:
           npx playwright install --with-deps chromium
           node test/regression.js
 
-      - name: Créer le projet Android
-        run: npx cap add android
-
-      - name: Ajouter le plugin natif, les permissions et l'icône
-        run: node scripts/patch-android.js
-
-      - name: Copier l'appli dans le projet Android
-        run: npx cap sync android
-
-      - name: Compiler l'APK
-        working-directory: android
-        run: |
-          for i in 1 2 3; do
-            ./gradlew assembleDebug && break
-            echo "Tentative $i échouée (réseau ?), nouvelle tentative…"; sleep 20
-          done
-          test -f app/build/outputs/apk/debug/app-debug.apk
+      - name: Reprendre l'APK signé
+        uses: actions/download-artifact@v4
+        with:
+          name: norohe-apk-site
+          path: apk
 
       - name: Nommer l'APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "norohe.apk"
+        run: |
+          (cd apk && sha256sum -c norohe-*.apk.sha256)
+          cp "apk/norohe-${{ steps.v.outputs.ver }}.apk" norohe.apk
 
       - name: Playwright (test de synchro dans un navigateur)
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
@@ -90,7 +82,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.zip --clobber
           else
-            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "NOROHE $TAG" --notes-file "$NOTES"
+            gh release create "$TAG" --draft dist/*.zip --target "$GITHUB_SHA" --title "NOROHE $TAG" --notes-file "$NOTES"
           fi
 
       - name: Garder aussi les packages comme artefacts
