@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Chiffrement au repos : activation (assistant), migration, verrouillage, temporisation, changement de phrase, code de secours,
    altération, interruption, désactivation, sauvegarde chiffrée / protégée, VHF verrouillé, WebCrypto absent, mise en page. */
 const { start, ok, count, pause } = require('./_dh'); const fs = require('fs'), path = require('path');
@@ -166,7 +167,7 @@ async function wizard(P, T, shots, vp) {
   ok(await P.evaluate(async () => { await DOCS.refresh(); return DOCS.all().length === 3 && IDENT.crew().length === 3 }), 'après reprise : 2 documents et 3 personnes intacts');
   /* ---- restauration sur profil vierge ---- */
   const T2 = await start({ vp: { width: 1440, height: 900 } }); const P2 = T2.P; const dialogs = []; P2.on('dialog', d => { dialogs.push(d.message()); d.dismiss() });
-  const restoreIn = async (file, pass) => { await P2.setInputFiles('#bImport', file); await pause(600); if (pass != null) { await P2.fill('.mbm input[type=password]', pass); await P2.click('.mbm button:has-text("Ouvrir la sauvegarde")') } await pause(4500) };
+  const restoreIn = async (file, pass) => { await P2.setInputFiles('#bImport', file); await pause(600); if (pass != null) { await P2.fill('.mbm input[type=password]', pass); await P2.click('.mbm button:has-text("Ouvrir la sauvegarde")') } await pause(4500); ok(await P2.locator('#svFinM').count() === 1, 'restauration : un seul écran de fin'); await P2.click('#svFin') };
   await restoreIn('/tmp/crypt-bk-active.json', 'phrase fausse'); ok(/Phrase incorrecte ou fichier/.test(dialogs.join()) && await P2.evaluate(() => DOCS.all().length === 0 && IDENT.crew().length === 0), 'restauration : mauvaise phrase → rien restauré');
   const badF = JSON.parse(fs.readFileSync('/tmp/crypt-bk-active.json', 'utf8')); badF.secure.meta = badF.secure.meta.slice(0, 40) + (badF.secure.meta[40] === 'A' ? 'B' : 'A') + badF.secure.meta.slice(41); fs.writeFileSync('/tmp/crypt-bk-bad.json', JSON.stringify(badF));
   dialogs.length = 0; await restoreIn('/tmp/crypt-bk-bad.json', PASS); ok(/altéré/.test(dialogs.join()) && await P2.evaluate(() => IDENT.crew().length === 0), 'restauration : fichier altéré refusé');

@@ -1,3 +1,45 @@
+Iv1lpp	Kartan suunta
+6NYeZZ	Kulkusuunta ylös
+J5ASCZ	Veneen paikka näytöllä
+4uWmy8	Kaksi kolmasosaa alas
+G-BkLn	Paluu veneeseen kartan siirron jälkeen
+fqPmgl	Älä palaa automaattisesti
+FWkSYH	Painike ”Keskitä veneeseen” aloittaa seurannan: vene pysyy paikallaan ja kartta liikkuu.
+l6cuTg	Paluu veneeseen {1} s kuluttua
+oq_AE4	Automaattinen paluu veneeseen
+x4Vizz	Pysy tässä
+gFY03l	Kartta: pohjoinen ylös
+RuUKLk	Kartta: kulkusuunta ylös
+fQ5gxz	Palkki
+HEIKnA	Säädä mittaripalkki
+B3MSVH	Mittaripalkki
+6ZaDK-	Napauta tietoa lisätäksesi tai poistaaksesi sen. Napauta palkin ruutua vaihtaaksesi sen.
+yeXISs	Napauta tietoa korvataksesi kohteen ”{1}” tai vedä se palkkiin.
+kicRfu	Pidä vähintään yksi tieto.
+JqQr_-	Ei enää tilaa. Napauta ensin palkista vaihdettava ruutu.
+X50lO6	Mittari
+S_u-qU	Kahdestoistaosat
+ApWSvf	Käyrä
+VQP817	Vuorovesi: vesimittari
+RAzFPc	Vuorovesi: kahdestoistaosat
+-i8ouL	Vuorovesi: päivän käyrä
+ug7tR5	Vesi nousee.
+98m76u	Vesi laskee.
+m9UOU5	Satama: {1}, {2} M veneestä.
+2fWfXS	Korkeudet merikartan nollatasosta.
+spHOUG	Korkeudet alimmasta tähtitieteellisestä laskuvedestä, NOROHEn laskema (ei virallinen nollataso).
+dympyv	Ei korvaa virallisia vuorovesitaulukoita.
+e04HOP	Ei vuorovesitietoja täällä: asennetuilla kartoilla ei ole riittävän läheistä satamaa.
+8BSXce	Poista palkista
+xjo7GB	Palauta alkuperäinen palkki
+mTZGr7	Mallit
+l58vJl	Tuulimittari
+hUooO3	Tuuli, 10 min
+o7FhQX	Syvyys, 10 min
+4pfkBA	Suuntanauha
+pQUQeS	Meri ja vene
+dkNOnL	Vedessä
+8Dhd4b	Seuraava
 e_u7vM	Suora
 pp5e2X	Kojelauta
 pEiZSx	Näytön sujuvuus
@@ -106,8 +148,44 @@ I__Eu8	tuulimylly
 651_2Y	savupiippu
 _X4sDR	majakka
 14qWYG	tuulivoimala
+1ufxLX	ampuma-alue
+Aga0Cf	lentoharjoitukset
+O7DJ4H	pintaharjoitukset
+5fh0MR	sukellusveneharjoitukset
+kYsB-L	miinanetsintä
+XzgXG4	kansallinen puolustusalue
+ccRSHQ	Näytä kaikki lähteet painamalla
+EWEVMQ	Virallinen profiili: 11 m, tasainen pohja 90 m. Ei luotaus: rantojen lähellä vähemmän vettä. Tarkista voimassa olevat tiedonannot.
+0ksfMq	Virallinen profiili: 11 m, tasainen pohja 44 m. Ei luotaus: rantojen lähellä vähemmän vettä. Tarkista voimassa olevat tiedonannot.
+lVB1P6	Lue tiedonannot merenkulkijoille ennen ylitystä.
 pqguVr	moskeija
 W-oUcw	tornin huippu
+4uzAGD	Sotilasharjoitusalue
+UexOmT	Meriruoho
+XqrTlB	Levät
+r3gKIR	Kiinteä pyydys
+R4Kjih	Kalastusalue
+YJ-JpR	Tuotantoalue
+bbAQ9Z	Kaapelialue
+i6LS3K	Putkialue
+vDHXVy	Läjitysalue
+nbMszW	Rajoitus
+vN_s3Z	ankkurointi kielletty
+V9VHmb	kalastus kielletty
+TyQaFM	troolaus kielletty
+x_ZEUN	pääsy kielletty
+NqAaFf	sukellus kielletty
+z8vrpb	ruoppaus kielletty
+dlDfWi	ankkurointi rajoitettu
+cjr3HB	kalastus rajoitettu
+_oeN9d	pääsy rajoitettu
+EJE1_U	rajoitettu nopeus
+YAIREI	osterit ja simpukat
+S5GUOC	äyriäiset
+cVT3rd	kalat
+FFzHr4	tuulipuisto
+h6xZlb	luonnonsuojelualue
+F6n3zn	räjähteet
 Eo4YZt	Reittiä lasketaan
 o56rgl	Luetaan karttojesi syvyyksiä…
 oUwTQq	Etsitään väyliä…
@@ -815,8 +893,7 @@ juV0e0	Moottorin lämpötila
 35oXWe	Koneen lämpö
 9ARPX-	Öljynpaine
 fCuJFy	Konetunnit
-boFhW5	Energia
-iSzZtP	Energia
+knTZVP	Energia
 m5x5yA	Maa-/merimaski…
 1iGmQV	Maa-/merimaski ei saatavilla: merenpinnan alapuoliset alueet (polderit) voidaan tulkita vedeksi
 5kYGkV	Varovainen varatapa käytössä: avomerestä erilliset negatiiviset alueet tulkitaan maaksi.
@@ -970,6 +1047,49 @@ yl9nFN	Merimerkkien huomiointi pois käytöstä: tarkista, kummalta puolelta kuk
 ajEmLA	Merimerkkejä ei tarkistettu (offline tai palvelu ei käytettävissä): tarkista virallisesta kartasta.
 XebN0H	OpenStreetMapin merimerkit huomioitu (kardinaalit, väylät, erilliset vaarat): suuntaa antava, tarkista virallisesta kartasta.
 jrFafV	Merimerkkejä ei voida noudattaa tällä matkalla: reitti laskettu ilman tätä sääntöä, tarkista jokainen merkki ennen sen seuraamista.
+edhfHe	Viitoitus luettu OpenStreetMapista ja asennetuista kartoistasi: suuntaa antava, tarkista virallisesta merikartasta.
+9Xsft3	Verkkopalvelu ei ole käytettävissä: reittijakojärjestelmät ja viitoitus on luettu vain asennetuista kartoista, tarkista virallinen merikartta.
+9Wnxbd	Nopein reitti, matkanopeus {1} kn. Maa, matalikot ja reittijakojärjestelmät on huomioitu. Viitoitus tarkistetaan laskennan jälkeen: lue tulos.
+vW93sU	🔶 Jotkin matkat ohittavat merkin väärältä puolelta tai liian läheltä: laske kyseisen lähdön reitti nähdäksesi, mitkä.
+Hyf2GV	Viitoitus on tarkistettu vain osittain: laske valitun lähdön reitti nähdäksesi tarkistettavat merkit.
+ipVB7X	North cardinal
+E172ZN	South cardinal
+xbUx9K	East cardinal
+gvXjvI	West cardinal
+BU44qs	cardinal, sektori tuntematon
+NX4tHA	isolated danger
+h8Xw-G	port-hand lateral
+Satpb5	starboard-hand lateral
+uKCh3R	lateral, puoli tuntematon
+FftN0v	special mark
+2oGn-A	pohjoispuolella
+wvHkWa	koillispuolella
+D1ZXht	itäpuolella
+-F_Xhi	kaakkoispuolella
+0aL2R2	eteläpuolella
+OPMgAn	lounaispuolella
+HQ2gAu	länsipuolella
+cp8WGW	luoteispuolella
+5sywaj	jätetty paapuurin puolelle
+lT_Quf	jätetty tyyrpuurin puolelle
+XE4-K_	Merkki ohitettu väärältä puolelta: {1}. Reitti kulkee {2} päässä, merkin {3}, {4}.
+-nZDIA	Merkki ohitettu liian läheltä: {1}. Reitti kulkee {2} päässä, merkin {3}.
+sB8s_K	Tarkista puoli: {1}, {4}. Reitti kulkee {2} päässä, merkin {3}.
+L05fGq	Viitoitusta ei ole tarkistettu tälle aiemmalla versiolla lasketulle reitille: laske uudelleen ennen kuin seuraat sitä.
+QSMCS0	Ja {1} muuta tarkistettavaa merkkiä: ne on ympyröity kartalla.
+dAarHF	Viitoitusta ei ole tarkistettu tälle reitille: viitoitustietoja ei ole. Tarkista jokainen merkki virallisesta merikartasta.
+MqzA4q	Ei tunnettuja merkkejä alle 1 NM:n päässä reitistä: viitoitusta ei ole tarkistettu.
+YoeTS3	Viitoitusta ei ole tarkistettu {1} NM:n matkalla asennettujen karttojesi ulkopuolella.
+Na91Un	Viitoitus tarkistettu tälle reitille: {1} tunnettua merkkiä alle 1 NM:n päässä, kaikki huomioitu. Tiedot: {2}, varmista virallisesta merikartasta.
+ghMr9H	kartoistasi
+y31NEp	OpenStreetMapista ja kartoistasi
+nCfqmH	Näytä tulos
+znGjJ4	Laske reititys uudelleen
+Ooc2NR	Reititys laskettu
+7rPSyL	Viitoitus: {1} tarkistettavaa, lue tulos
+7Uz1IF	Tarkista viitoitus, lue tulos
+lI1XaD	Pisteet muuttuivat: näytetyt reititykset ovat vanhentuneet
+j4tcUf	Reitit näytetään ilman viitoituksen tarkistusta: laske uudelleen
 VBM0_Z	Reittijakojärjestelmät…
 WpI6Ec	Reittijakojärjestelmien säännöt pois käytöstä: tarkista ylitykset itse.
 fpD_3R	Reittijakojärjestelmiä ei tarkistettu (offline tai palvelu ei käytettävissä): tarkista virallisesta kartasta.
@@ -994,6 +1114,16 @@ oXKsdt	Kriteeri
 TmubkA	ennusteita korotettu {1} %
 VvARYa	⭐ suositeltu
 HB5wOv	⚡ nopein
+fu1HMf	”Mukavuus”-reititys: suurin puuska (solmua, 0 = ei rajaa)
+ErJN45	Vendan tai jiipin aikahukka (minuuttia)
+ll6R5_	Syvyys tuntematon osalla matkaa, koska muuta reittiä ei ole: luotaa ja tarkista virallisesta merikartasta ennen kuin ajat sisään.
+9zvXj7	Osuudet, joilla syvyys on tuntematon
+XEwKnW	Suurin puuska
+S75Cxy	Vendat ja jiipit
+02Gi9y	Tässä ennusteessa ei ole puuskia: puuskarajaa ei voitu käyttää.
+Cw3vxd	Koko matkalla ei voi pysyä alle {1} kn tuulen, {2} kn puuskien ja {3} m aaltojen: rajat ylittyvät paikoin.
+C5MB7h	Nopea: lyhin aika. Mukavuus: välttää tuulta > {1} kn, puuskia > {2} kn ja aaltoja > {3} m. Purjeet: mahdollisimman vähän moottoria.
+DvlqcI	⚠️ ylittää rajasi ({1} kn, puuskat {2} kn, {3} m)
 nm0F41	⚠️ ylittää rajasi ({1} kn / {2} m)
 BkIB-B	… saapuu ennustejakson jälkeen. Laske kyseinen lähtö napauttamalla riviä.
 baBFEc	ennusteiden ulkopuolella
@@ -1771,6 +1901,15 @@ DEn3pW	Kyltit ja etäisyysmerkit
 hwMqNE	Laiturirakenteet
 ob1MlN	Satamat ja palvelut
 cZCsBH	Merikaapelit ja -putket
+MaFecg	Ankkurointialueet
+jbjC_a	Ankkurointi kielletty
+sJ-XPh	Kalastus ja kalastuskiellot
+fx1AOp	Merifarmit
+4XyegR	Sotilasalueet
+WfQBVa	Meriruohoniityt
+rhGZPs	Tuulivoimalat ja tuulipuistot
+eLkmfj	Maamerkit (kirkontornit, vesitornit, myllyt)
+urPafR	Ryhmän piilottaminen muuttaa vain näyttöä: reititys väistää edelleen tuulivoimalat.
 RaZPB1	Alueet ja väylät
 s8nPfV	Merimerkit, loistot, vaarat, paalut, sillat ja ilmajohdot näkyvät aina.
 DvRJW7	Viivoitettu tausta: syvyys rannikon lähellä tuntematon. Pidä aluetta matalana.
@@ -1994,6 +2133,7 @@ Q4y62_	Noudatettava vähimmäissyvyys (metriä, 0 = ei huomioida)
 LHQPU6	Syväys + turvamarginaali. EMODnet-tiedot (Euroopan meret, tarkkuus alueen koon mukaan), korkeus suhteessa karttatasoon: tarkista viralliselta merikartalta.
 0pKw9l	Maa {1} ja syvyydet < {2} m {3}
 wOeFM4	Maa-alueet ja < {1} m syvyydet vältetty (EMODnet, ruutu ≈ {2} NM). Karkea ruudukko: lisää ”Via”-pisteitä rannikon lähelle.
+WyJoN7	Reitin pienin syvyys ≈ {1} m (karttojesi syvyydet, tarkistettava).
 VXkFKr	Pienin syvyys reitillä ≈ {1} m (EMODnet, tarkistettava).
 a4KPDN	EMODnet-syvyydet eivät saatavilla (Euroopan ulkopuolella, ei verkkoa tai palvelu estetty): reititys ei huomioi maata eikä matalikkoja.
 CgE5M9	Reititys ei huomioi maata eikä matalikkoja: tarkista reitti.
@@ -2142,7 +2282,8 @@ _Iu8Ve	pikapaikannus epäonnistui:
 dRy06C	Pidä näyttö päällä (Android)
 2ijZmx	Värinäpalaute (kevyt värähdys kosketettaessa)
 EZP9_w	Kieli
-0IkZw0	Navigointi
+wgt67K	Navigointi
+6XTJjX	Merimiestaito
 dqW-hs	Varmuuskopio
 HuIguX	Vie kaikki (JSON)
 zDwYYb	Tyhjennä kaikki
@@ -2546,6 +2687,7 @@ wU04gr	Tähän henkilöön on liitetty {1} henkilöllisyystodistus(ta). Mitä ni
 vPv0OM	Säilytetyt todistukset jäävät Asiakirjat-välilehdelle, edelleen salattuina, ilman liitettyä henkilöä.
 GzEBZC	Henkilötodistukset
 Qp4Guv	Lisää tila
+hqxrC5	Lisää todistus
 1IJb_b	Skannattu tai tuotu henkilöllisyystodistus tallennetaan aina salattuna. Se näkyy myös Asiakirjat-välilehdellä (luokka Miehistö), ilman kaksoiskappaletta.
 SfHcI0	Tallenna ensin henkilö lisätäksesi hänen henkilötodistuksensa.
 PMZXG5	Tällä henkilöllä ei ole henkilötodistusta.
@@ -2629,7 +2771,7 @@ RU7CEo	DSC-turvallisuuskutsu (valinnainen)
 eNtRDE	Turvallisuussanoma (kanava 16)
 J3uhFO	Ennen välittämistä
 urGuT6	Välitä vain hätäkutsu, jonka olet KUULLUT ja johon ei ole vastattu, tai jos hädässä oleva alus ei voi lähettää.
-HWFsgk	Kirjaa kuulemasi nimi, sijainti, hädän laatu ja UTC-aika: täytä alla olevat kentät.
+DU2p9T	Kirjaa kuulemasi nimi, sijainti, hädän laatu ja UTC-aika: täytä kentät.
 j3aW2N	Hätäsanoman välitys (kanava 16)
 VWZUvu	Peruuta DSC-hälytys
 rPqRKp	Jos radiosi sallii, peruuta DSC-hälytys DSC:llä (katso käyttöohje). Peruuta joka tapauksessa myös puheella.
@@ -3240,6 +3382,7 @@ yG5S28	todellinen tuulikulma
 hFBJzO	näennäinen tuulikulma
 AnRVu1	suunta
 Y5XQgH	Mies yli laidan
+SCllUi	Mies yli laidan: liikkeet
 wde4RC	Sijainti ei saatavilla
 tkTaqz	Puhelimen GPS
 8eKjz0	viimeisin tunnettu sijainti
@@ -3330,6 +3473,148 @@ c7DBKL	Turvamarginaali
 8mKXqv	Ei mitään
 qFC1N5	Tuuli ja aallot +10 %
 1tXUBP	Tuuli ja aallot +20 %
+kkX_58	Lähtöjä vertaillaan
+Y9hQok	Näiden pisteiden välillä ei ole kulkureittiä syvyysruudukossa (noin 1 NM, liian karkea kapeisiin kohtiin). Asenna alueen NOROHE-kartta.
+yhn3F_	Syvyydet ja väylät luettu asennetuista kartoistasi. Vuorovettä ei oteta huomioon.
+n98Jjx	Matkalla ei ole NOROHE-karttaa: syvyydet luettu karkeasta ruudukosta (noin 1 NM), väyliä ei seurata.
+wNo3YZ	🔶 Lähtö laskettu noudattamatta kaikkia sääntöjä (merimerkit, reittijako): tarkista reitti ennen kuin seuraat sitä.
+z6pPpY	Jotkin matkat kulkevat yhä liian matalassa vedessä, usein lähdön tai määränpään lähellä: laske tämän lähdön reitti, niin näet kohdat punaisella.
+XoF-Ig	Vältä kiellettyjä tai rajoitettuja alueita
+QHJzvw	Vältä laivojen ankkuripaikkoja
+thEM-E	Vältä sotilasharjoitusalueita
+CZBuuf	Reitti kulkee kielletyn tai rajoitetun alueen läpi, koska muuta väylää ei ole tai merkitty väylä kulkee siitä: tarkista pääsyehdot.
+9MOkyO	Reitti kulkee laivojen ankkuripaikan läpi, koska muuta väylää ei ole tai merkitty väylä kulkee siitä: tähystä erityisen tarkasti.
+VrKedr	Reitti kulkee sotilasharjoitusalueen läpi, koska muuta väylää ei ole: lue tiedonannot merenkulkijoille.
+C27Z3F	Kiellettyjä alueita ja ankkuripaikkoja ei ole tarkistettu: ne luetaan NOROHE-kartoista, eikä mikään niistä kata tätä matkaa.
+PJ_P23	ammunnan vaara-alue
+_NXSSd	miinoitus
+HGiD69	sotilaallinen
+5kz8bX	tihtaali
+i3q8AT	tolppa
+BFEIQF	paalu
+pYsBO_	pollari
+SxUGd-	lepuuttaja
+urjTp9	kiinteä
+zVCDZo	avattava
+_hXMND	läppäsilta
+DRCO8L	kääntösilta
+QmWvJc	nostosilta
+vZfZfc	venesatama
+CYcaiE	venesatama ilman palveluja
+xMqZWW	vesiväylän oikea ranta
+1Weqs1	vesiväylän vasen ranta
+ZBNhBv	väylän oikea reuna
+3fluhH	väylän vasen reuna
+znCIF6	väylän haarautuma
+aIROyE	satamansuun oikea puoli
+ORwLf-	satamansuun vasen puoli
+SIy-z4	vaara oikealla rannalla
+rj6J4Z	vaara vasemmalla rannalla
+lmUixU	kielto
+l8dcBb	kielto päättyy
+bKsztS	tieto
+jqRLKQ	määräys
+6tu-Ai	suositus
+WyYgLa	rajoitus
+I4jrW_	varoitus
+6pPoAj	tiedonanto
+XjBHoy	ei kylttiä paikalla
+tvCxB8	taulu
+0gMhhS	veneenlaskuluiska
+BArr0M	vessat
+qbUCrD	suihkut
+5cY6Fa	pesula
+MLvS8l	laituripaikka
+JdnBxi	vieraspaikka
+fcs6E6	polttoaine
+4PllNl	venenostin
+1_hR1f	veneveistämö
+yfcWFq	hajallaan olevia osia
+P9rgMl	runko näkyvissä
+c4wxEZ	likainen pohja
+1pCHLd	puomi
+eZQdyW	linja
+Ut1UEu	kiinteät merkit
+5vT4sQ	virkistysalue
+ymn_y0	huviveneily
+b-SQWi	ankkuripaikka
+29FRhk	rekisteröinti
+Tl2jye	etärekisteröinti
+AvxBQQ	merimittauspoiju
+_HpQ0f	kaapeli
+1gzQ0m	sähkö
+B5KA5e	siirto
+K4q2eh	valokuitu
+SiEuFN	syöttö
+XygcT5	kontit
+wxpvSi	sulku
+BzBeJ8	tulvapato
+NjED-5	alikulkukorkeus
+tkMD8Z	sillan alitus
+WjflPQ	vapaasti kulkeva
+zrmuXy	satamakonttori
+1tozwG	pelastusvene
+IByN1x	pelastusvene poijussa
+G3SKEk	meriruoho
+JeqS7D	kaksisuuntainen väylä
+D7Anni	yksisuuntainen väylä
+DKmevu	kiinnittyminen kielletty
+ztLU3I	kiinnitys kielletty
+MqNZ1f	kiinnitys sallittu
+ThXSYA	aallonmuodostus kielletty
+prmdhb	pakollinen pysähdys
+RVrHah	rajoitettu alikulkukorkeus
+S_ZKEx	radioyhteys pakollinen
+oIIQNk	tietoja radiolla
+peIqsV	älä ohita vasemmalta
+VOItv3	älä ohita oikealta
+7eGw5N	suositus: ohita vasemmalta
+Pn3wXk	suositus: ohita oikealta
+LVwemg	huviveneily sallittu
+hH_TZk	leijalautailu
+he1ZpI	pienet veneet
+IslgHM	turvavyöhyke
+AJT9Gl	tuotanto
+n-5u45	ruoppausmassa
+DV8mO2	matalikko
+aci7AA	valvonta
+4uJl7n	masto
+iDghGb	kelluva aallonmurtaja
+vwzjMd	valot
+jWIuAN	Ennen vaara-alueelle menoa ota yhteys ”Vliehors Range Control” -asemaan VHF-kanavalla 74 ja kysy käynnissä olevista harjoituksista.
+SmP9iO	Alueella EHR 8 lentokoneet ja alukset voivat ampua tykistöllä maanantaista torstaihin 07:00–19:00 ja perjantaisin 07:00–15:00 paikallista aikaa.
+qA5G8j	Useita päällekkäisiä sektoreita. Vaara-alue riippuu ampumasuunnasta ja -paikasta (5 mahdollista paikkaa Pettenissä). Katso tiedonannot merenkulkijoille.
+Wk_CHm	Miinantorjunta-alusten harjoitusalue.
+QQpGPG	Fort Erfprinsin (Den Helder) ampuma-alueen vaara-alue merellä.
+EjZ2kY	Marnewaardin ampuma-alueen vaara-alue merellä. Raja on merkitty kymmenellä valopylväällä, katso tiedonannot merenkulkijoille.
+ix0t0G	Alankomaiden kuninkaallisen laivaston harjoitusalue.
+kvGVia	Varoitukset: VHF 25, 27 ja 83. Ampumapatteri: VHF 1.
+1lVa3X	Torpedojen ampuma-alue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+4-AP9t	Varoitusalue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+8xNlJH	Vaara-alue, liikkuminen sallittu harjoitusaikojen ulkopuolella.
+BiAeE7	Sota-alusten maaliinammunta-alue. Liikkuminen ei ole kielletty: alus valitsee vapaan sektorin.
+Ngsgg6	Lue tiedonannot merenkulkijoille ennen ylitystä. Alue on merkitty kansalliseen merisuunnitelmaan.
+vhyHu0	Sotilasalueet reitillä
+1tWr3u	Arvioidut ohitusajat. Tiedot tulevat OpenStreetMapista ja voivat olla vanhoja: tarkista voimassa olevat tiedonannot merenkulkijoille.
+jqVeyo	Ajat
+z7F3lk	kutsu
+PcF_XN	VHF-kanavat (sektorit, satamat, sillat, sulut)
+QynGwh	VHF-kutsut reitillä
+I01D_s	Liikennesektori
+Tt6e7e	Lähtösatama
+uZUFWY	Tulosatama
+72b2fm	Ilmoittautumispaikka
+Hx1_Nf	Liikennevalot
+Mc-ETQ	Luotsit
+c-OReF	Näytä lisää
+Pd3syj	Kanava on hiljattain varattu datalle: tarkista.
+wViCdP	Rotterdamin edustan ylitys: ilmoittaudu poijulla MV etelästä tullessa, MN1 pohjoisesta tullessa.
+m2FFe2	Arvioidut ajat. Luettelo on puutteellinen Alankomaiden ulkopuolella: kanavan puuttuminen ei tarkoita, ettei ole ketään kutsuttavaa. Tarkista virallisista asiakirjoista ja päivystä kanavalla 16.
+K8nVyu	Merivartiosto
+osdz0c	Lähteet
+m312A2	Ilmoittautuminen on pakollista suurille aluksille. Huviveneille suositellaan kuuntelua: tarkista paikalliset säännöt, varsinkin jos käytät reittijakojärjestelmää.
+4QlTwF	IMO
+DxHshz	Kuuntelu on pakollista kaikille veneille, joissa on VHF. Ilmoittautuminen riippuu veneen koosta: tarkista sektorin säännöt.
 02A1Ek	🔎 Vertaa lähtöjä
 hU7qJY	Laske reititys tällä lähtöajalla
 _YGo4c	Kesto
@@ -3459,6 +3744,7 @@ UktMyg	Vältä maata ja matalikkoja
 gq038f	Alueen syvyydet ladattu
 CgpRbl	Syvyydet eivät saatavilla: reititys ilman välttämistä
 ApW1AH	Välttäminen pois
+lAaKtZ	Syvyydet luetaan asennetuista kartoistasi ja täydennetään tarvittaessa verkosta (EMODnet).
 bkcXRR	Syvyydet ladataan laskennan yhteydessä (EMODnet tai offline, jos ne on ladattu).
 Cwgdt6	⚠️ Vain päätöksenteon apuna. Reititys välttää maata ja matalikkoja NOROHE-karttojesi tai muuten EMODnet-tietojen perusteella (vuorovettä ei huomioida). Se huomioi tunnetut väylät, kardinaalimerkit, yksittäiset vaarat ja reittijaot, mutta tiedot voivat olla puutteellisia: tarkista reitti aina viralliselta merikartalta ja lisää tarvittaessa “Via”-pisteitä.
 y_vWU7	Turvamarginaali kölin alla (metriä)
@@ -3787,7 +4073,7 @@ h_tjrl	Ei vielä tietoja.
 Q71Oka	Päivä
 v-7il5	Viikko
 ZWjXBZ	Kuukausi
-V5gIIl	Vuosineljännes
+V5gIIl	Neljännes
 Jqc9Eg	Vuosi
 h0OdJO	Kausi
 zywBtE	Viikko {1}
@@ -3812,6 +4098,9 @@ Rjk9s3	― Alin varaus
 yU5oFo	asteikon maks. {1} kWh
 _X7njQ	Mitä tietosi kertovat
 WEQBqb	{1} päivänä {2} päivästä kulutus ylitti tuotannon.
+l49s02	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
+wNgj_l	Syvyydet luettu kartoistasi (ruutu ≈ {1} m): alle {2} m:n syvyydet vältetään, merkittyjä väyliä seurataan lähdön, välipisteiden ja saapumisen lähellä (kone, jos tuuli ei salli). Vuorovettä ei huomioida, sulkuja ja siltoja ei käsitellä: tarkista reitti poijuista ja viralliselta merikartalta.
+NguFkk	Kulutus
 Dl42qq	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
 s07s6o	Selkeä päivä: tuotanto {1} Wh; pilvinen päivä: {2} Wh ({3} % vähemmän).
 EnXO39	Alin varaus: {1} % ({2}).
@@ -4853,6 +5142,838 @@ DwrvSF	NOROHE käyttää kahta vapaata fonttia, jotka sisältyvät sovellukseen:
 6W3535	Valitse kieli
 UOSTI5	laitteen kieli
 DzhXmk	Konekäännös, jota äidinkielinen puhuja ei ole vielä tarkistanut. Virheitä voi olla, myös merisanastossa.
+49RPJI	Syväys palautettu varmuuskopiosta: {1} m. Turvasyvyys ottaa sen huomioon.
+5pF4zt	Tämän laitteen syväys säilytetty: {1} m (varmuuskopio: {2} m). Turvasyvyys käyttää suurempaa arvoa.
+DCEt_d	Syväys palautettu varmuuskopiosta: {1} m (tässä laitteessa oli {2} m). Turvasyvyys käyttää suurempaa arvoa.
+tX6CW-	Laskenta poistuu karttojesi syvyyksiltä lähellä {1}: täydennetty EMODnetillä.
+wRmQ8h	Reittiä ei löytynyt vain karttojesi syvyyksillä: täydennetty EMODnetillä.
+GYDk7R	Karttasi kattavat liian vähän tästä matkasta: täydennetty EMODnetillä.
+oR-iur	Virtaukset (karttojesi atlas, jos sellainen on; muuten Open-Meteo, tai Windy jos avaimesi kattaa ne)
+jrPTv8	Optimoi virtauksen mukaan: purjehdi siellä ja silloin, kun vastavirta on heikoin
+prAfGS	vastavirta: enintään {1} kn
+h79Ocd	Suurin vastavirta (solmua, 0 = ei rajaa)
+urZSbX	Tuuli virtaa vastaan: varoita tästä virtauksesta alkaen (solmua, 0 = ei)
+zgjdiM	Tuuli virtaa vastaan: ja tästä tuulesta alkaen (solmua)
+ipLwyC	Pienin nopeus pohjan suhteen (solmua, 0 = ei rajaa)
+YsHJk5	Vastavirtaa jopa {1} kn lähellä {2} klo {3}: yli {4} kn:n rajasi.
+ok1sXs	Tuuli virtaa vastaan {1} NM matkalla alkaen {2}, lähellä {3}: virta jopa {4} kn, tuuli jopa {5} kn. Odota lyhyttä, jyrkkää aallokkoa.
+rWcs39	Nopeus pohjan suhteen alle {1} kn {2} NM matkalla alkaen {3}, lähellä {4}.
+9gQaxE	Tässä ennusteessa ei ole virtausta tälle matkalle: virtausrajojasi ei voitu tarkistaa.
+Q3ujNz	Mikään lähtö ei täytä kaikkia virtausrajojasi: suositeltu ylittää ne vähiten.
+PbfEzQ	Vastavirta
+hB7JOh	🌊 ylittää virtausrajasi
+TnHi9c	{1} – {2}
+cLAdfU	Etapit ilman asennettua karttaa, joten ilman otetta: {1}.
+1mrfGl	Etsi veneeni polaarikäyrä ↗
+xMTM4v	Avaa toisen sivuston (vaatii internetin), joka pyytää tiliä tiedoston lataamiseen.
+FFQIFj	Kartat PDF:ssä
+mjf5bP	Reittikartat
+xjQare	Yleiskuva
+Q3xF4y	Etappi {1}
+lVmlq0	Huomioitavat kohdat kartalla
+sTeCkj	Ei navigointikäyttöön
+gejkpn	Tälle alueelle ei ole asennettu karttaa: yksinkertaistettu tausta
+CYUucp	Valmistellaan karttoja…
+agcVQY	Ja {1} muuta kohtaa: katso huomioitavien kohtien luettelo.
+kRbqXo	Ilmoita vastavirta alkaen
+MpNoCi	Versio {1} saatavilla ({2}) · {3}
+9QVghj	päivitys saatavilla
+XqKPTy	Uudempi merikortti on saatavilla
+dl_x1G	Uusi käyttöliittymä
+mwf6hP	Syvyys
+aDXNOV	Kartan syvyys
+n_BEmL	Muistio
+gvo-ew	Muodollisuudet
+-gcqkM	Omat mittarinäkymäsi
+vlaFB0	Nopein reitti
+y5MkuK	Tutkakuva ja AIS-kohteet
+2-RafT	Autopilotin kauko-ohjaus
+M_KwIJ	Tuuli, vuorovesi, virtaus, ennuste
+_j_0bJ	Lämpötila ja kosteus veneessä
+SNE1s9	Mailit, tunnit, kaudet
+igJZHV	Valmistele satamamanööveri
+M0oF58	Veneilijän muistilista
+bXmfQr	Veneen ja miehistön paperit
+mF1Emy	Valmiit radioviestit luettaviksi
+h80TZQ	Ohjeet ja alkuun pääsy
+DlpZDh	Kirjoita tekijälle
+GxzYTU	Vene, yhteydet, hälytykset
+WZqI4B	avaa ”Lisää” napauttamalla uudelleen
+4TnOat	Mies yli laidan, pidä sekunti
+fDdSHa	Teema: päivä, yö, punainen
+I9nhPt	Ei matkaa käynnissä
+-Ik3QY	Demon nopeus
+n0giF0	Seuraava hälytys
+5bLWXa	Laajenna paneeli
+-Q5MEm	Pienennä paneeli
+5l-1BJ	Toiminnot
+QUWeGa	Mittarit
+97FFK6	Siirry
+ZBdKt8	Tuulikulma
+GclZM7	Pitkä painallus: koko matka
+-z5VF7	Pitkä painallus tai Vaihto + C: koko matka
+TF1VH4	Lopeta mittaus
+MTULjC	Viitat
+K20d6e	Viitat ja loistot
+dn6W0S	Tasot
+u0JDpL	Tasot ja työkalut
+KOH8Xy	Kartta ja näkymä
+0owd91	Kartat
+47Oaak	Valitse ensin toistettava matka.
+hNqy3a	Kartan ohjaimet
+z3i5Xg	Loitonna
+FIt-19	OpenStreetMap-pohja
+XO3549	Merenpohja
+T4eoNp	Leveys- ja pituusruudukko
+ar3t2B	Mittaa
+53gdOw	Työkalut
+FpIAij	Reitti
+B1_qQk	Veneen sijainti tuntematon
+3Veg2k	Syvyydet väreinä
+QUb3Q6	Toista näytetty matka
+BQdaTh	Ilman GPS
+ak5-_M	Koko matka
+EY4zB8	Näytä kaikki
+23tGfh	Näytä koko matka
+va9KZ4	Lähennä +
+xIAbbJ	Loitonna −
+Zh28pf	Lähennä
+KAKiAC	Kuten Asetuksissa ({1})
+c_9nyj	Kuten Asetuksissa ({1} kn · {2} m)
+uhglTu	Muut rajat, vain reititykseen
+Ydr8qf	Muut rajat, vain säähän
+O3BqWu	Mukavuusrajat
+9qjELK	Mukavuusraja: suurin tuuli (solmua)
+n7sXHu	Mukavuusraja: suurin aallokko (m)
+hZDfst	Käytetään ”Mukava”-reittiin ja suotuisiin sääikkunoihin.
+zv2zoG	Tallenna avaimet
+05WQSu	Avaimet tallennettu
+X9det5	Yhteydet tallennettu
+lnfb8T	Tallennettu
+ECFdkm	Muutos kumottu
+OfCoxZ	Arvo hylätty ({1}): vanha säilytetään
+6MTS4R	keskeneräinen luku
+Z9czvi	tyhjä kenttä
+w0P0TZ	välillä {1}–{2}
+G28iqI	vähintään {1}
+utWXkl	enintään {1}
+hPGKZo	MMSI:ssä on 9 numeroa
+ymkknr	Windy vaatii avaimen: Open-Meteo on lähde, kunnes avain on tallennettu
+KjkTJ3	Vähemmän
+ECVrXg	Luovikulma
+RRKkCY	Kulman lähde
+6uVdpW	Korjaa virtaus
+Q7Ql66	Myötätuulikulma
+BAfHqr	Mahdolliset luovit veneeltä
+n_xrgO	Näytä laylinet
+6f10bd	Keulaviiva
+Ub8ddv	Pohjasuuntaviiva
+zLoab9	Kaikki layline-asetukset
+S1C3MN	Laylinet piilotettu
+z7Vpxs	Näkyvät nykyisellä matkalla
+vXiy73	Tuuli tai sijainti puuttuu
+PaUux7	Kohti seuraavaa reittipistettä
+Vb47yL	Veneeltä, ilman merkkiä
+4YBl1K	Näytetyt syvyyskäyrät (metriä)
+IU8zX8	Näytä syvyyskäyrät
+d3zjU5	EMODnet-tiedoista lasketut käyrät: suuntaa-antavia, vuorovettä ei ole korjattu.
+v565Me	Kaikki kartta-asetukset
+gf7LOU	Syvyyskäyrät piilotettu
+_AuEOJ	Käyrät muuttuvat kartalla
+jsxT-F	Turvaetäisyys (CPA)
+QqW5nY	Aika ohitukseen (TCPA)
+sVlGyf	Törmäyshälytys
+9KYxMY	Näytä turvaympyrä
+e5ODzE	Ohita hitaat kohteet
+pETp6F	AIS-kohteet kartalla
+_eGR8c	Kaikki AIS-asetukset
+aAxhmI	Ympyrä ja hälyttävät kohteet muuttuvat kartalla säädön aikana. Jokainen muutos tallennetaan heti.
+LXjkqO	Vain tähystyksen apu: se ei korvaa tähystäjää.
+1JK7-B	AIS-kohteet piilotettu
+aVRX8k	hälyttävää kohdetta
+ewr6Qs	Hälyttää
+DsJGfu	Ei hälyttäviä kohteita
+bkO6GG	Aseta pisteet napauttamalla karttaa, siirrä pistettä vetämällä.
+dYOnRd	Säädä vetämällä pistettä
+tvlPL2	Etäisyys ja tosisuunta
+fPbkKa	Lisää napauttamalla karttaa
+U1q4xK	Vahti päällä
+ffhsii	Ympyrän ulkopuolella
+caVRBM	Ankkuri suunnassa
+38pXQP	ympyrän sisällä
+dWDH6G	Ympyrä näyttää, missä ankkuria valvotaan
+56bqDC	Ankkuri laahaa: raja ylitetty
+nY6509	Vara
+zQIf6t	Kääntösäde
+LJSjob	Viivat liikkuvat säädön aikana
+gNkcvo	Kaikki asetukset
+rLdWMT	Näytä vaiheet ja ohjaimet
+9Q6yxR	Ilmoitus ja ääni
+2DuwNi	Myös kun paneeli on suljettu
+xVzi_A	Laylinet
+z8HBPe	AIS-hälytykset
+_xfT3Q	Toteutunut
+Ouayx5	Kiinteä
+CoJR1b	Säädä kartta näkyvissä
+RFjKPR	Säädä kartta näkyvissä
+U1Egty	Vahvistus, meri, sade
+WQynmt	Kuva
+wTTNe4	Kuva muuttuu säädön aikana.
+ELc7No	AIS pois
+5xzYPx	Ohittaa
+_SIpqM	Suunta tuntematon: lähintä ohitusta ei laskettu
+JN-jma	Muut kohteet
+iNpjcd	Lyhennä lista
+hT_FGA	Victron Energy -laitteita vastaanotettu: {1}
+NaY2zg	{1} Victron Energy -laite vastaanotettu
+-oN8Tg	Victron Energy -laitteet: {1}/{2} vastaanotettu
+3ywH9X	kuvitteellisia
+Kv_9fq	Aseta akkujen kapasiteetti Asetuksissa
+DWa-MM	{1} anturia ·
+GXqgeT	{1} anturi ·
+wfmczc	Moottori alle
+wZ93Bb	Vähemmän tuulta
+MuWNE-	Lisää tuulta
+00dcYp	Ei koskaan
+OdZJNB	Keskeytä laskenta
+272z73	Laskenta keskeytetty.
+DGp2jy	Ei verkkoa: säätä ei voitu ladata. Pisteesi säilyvät; laske uudelleen, kun yhteys palaa.
+CwXZZu	Syväys ja vara
+ZF4-7v	Maa ja matalikot
+mAkx3-	Vältetään
+RNnA0t	Ei vältetä
+GblORf	Matkanopeus
+MKHtwM	Näytä koko reitti
+ECGvaW	Lisää välietappi nimellä
+A90Eyq	Päätöksenteon tuki: lue rajoitukset
+ZoniST	Eteenpäin
+UQy235	Taaksepäin
+iS1I9X	Reitti muuttui: laske uudelleen
+z8TlNt	Muokkaa reittiä
+aQ1-fo	Reititystä ei ole laskettu. Aseta lähtö ja määränpää ja käynnistä laskenta.
+tRORCl	Matkan tuuli
+AniF3l	Reittijaot
+mtogEw	Viitoitus
+XXlifF	Alueet
+EM8h8q	Puuttuvat tiedot
+ZnKLt1	Tarkistettava
+N9WeRV	Liian matalat osuudet reitillä (punaisella kartalla)
+sxXIwh	Reitti kulkee sotilaallisen harjoitusalueen läpi
+5rCM99	Vaihe vaiheelta
+7GX_YE	Tuulikartta
+9fdLB2	Reititä tänne
+ZKmwvX	Säädä rajat Asetuksissa
+4W02BI	Tässä
+Q5tQLr	Muualla
+iQ0UHB	kuvitteelliset tiedot
+J9c0gB	päivitetty
+H4jOTI	tuuli {1} > {2} kn
+8Y0ZGd	puuskat {1} > {2} kn
+9zxfIU	aallot {1} m > {2} m
+C7RFsM	Tuntematon paikka
+Eg2uVi	myöhemmin
+nNHUHY	Ladataan ennusteita…
+gV94ZN	Ennusteet eivät saatavilla
+vGPMCI	Paikalle ei ole tallennettua ennustetta. Yhdistä kerran internetiin: sen jälkeen ennuste on luettavissa ilman yhteyttä ikätietoineen.
+mLNrzQ	Maininki ({1} s)
+H2T6JI	Voimakkuus
+1a1tTy	meri
+xdfxe7	Aallot: ei tietoja täällä
+ggLSAz	Mukavuusrajat ylittyvät
+MKM_JZ	Mukavuusrajojesi sisällä ({1} kn · {2} m)
+QoPaJB	Tunti tunnilta
+IbUfw1	Keskituuli (tumma), puuskat (vaalea)
+cQD4tq	Mukavuusrajojesi yli ({1} kn · {2} m)
+NIdWT3	Vettä kölin alla seuraavalla laskuvedellä: {1} m klo {2}
+a3iXoH	Alle turvavarasi: tarkista paikan päällä.
+h6mfd0	Vedenkorkeus 24 h ajalta, metreinä
+MkR-q4	Arvio. Katkoviiva merkitsee nykyhetkeä. Korkeudet metreinä keskivedenpinnasta.
+3At_Jn	Lue arvo napauttamalla pylvästä tai nuolilla.
+dobCvT	Tilastosi näkyvät täällä
+ipNjsY	Ne täyttyvät itsestään lokikirjan matkoista. Aloita matka Live-näytöltä ja päätä se perillä.
+Sje_jC	Siirry Liveen
+uy2qmR	Katso demomatkoilla
+x0zaaY	käytössä
+vAe0jd	Ei matkoja tällä jaksolla
+eeiwUm	Vaihda jaksoa nuolilla tai katso kaikki matkasi. Tarkista myös suodattimet.
+nvHCzA	Näytä kaikki matkat
+27Jmlz	{1} merellä
+zsgZhP	Purjeilla {1} %, koneella {2} %
+xxxgAh	Purjeilla {1} % · {2}
+kmWHjG	Kone {1} % · {2}
+ExKAHk	Kestoa ei ole kirjattu.
+7TFt6z	{1} mitattu
+T9r_Zj	Näillä matkoilla ei ole tuulimittausta: se näkyy heti, kun tuulianturi vastaanotetaan matkan aikana.
+VkvqPp	Nopeus matkoittain
+SztW8K	12 viimeisintä
+qHEVj8	keskiarvo {1} kn, suurin {2} kn
+E5__ZL	Pylväs: keskiarvo
+PYsxE1	Viiva: suurin
+XJeJ25	Jakson ennätykset
+CeLwVp	Jaksolla ei ole kirjattuja satamia. Sitä ehdotetaan, kun lopetat matkan.
+F_q1Cu	Sade (3 h)
+TPCHtG	Pilvet
+rH6Qx7	Mailit kuukausittain ja kausittain
+uvVmGZ	Purje- ja koneosuus
+SVnru0	Keski- ja huippunopeudet
+toqMEf	Ennätyksesi
+_9kiV8	Satamasi
+X-hlYg	Merellä
+w-ppo2	Keskinopeus
+KGCQOX	Pisin
+hDeIJh	Pisin matka
+RKzCvg	Pisin kesto
+oZzUe0	Suurin nopeus
+v4U12G	Kovin tuuli
+enRpDa	{1} matkaa
+xU8OrB	{1} matka
+QJcV7h	{1} käynti
+yUcXT4	{1} paikkaa
+T2AYrb	{1} paikka
+Zn4zAE	3 h välein
+YvQhnb	Mallin aikaväli
+tkQXgN	Yritä uudelleen
+ZJTI6E	lokimerkintää
+IENeG-	lokimerkintä
+iy2AZ-	Lokikirjasi on valmis
+AxxHHw	Napauta ”Aloita matka” ennen irrotusta. Matka alkaa myös itsestään, kun vene lähtee liikkeelle.
+x3NIRs	Jälki, lokikirja, kuvat ja matkan luvut tallentuvat tänne.
+kt-1G3	Aiemmat matkat
+ftxGLL	Vie, tulosta, poista
+1Lr96I	Jos suljet paneelin, luonnos säilyy.
+eWjg6x	NOROHE ehdottaa oikeaa viestiä
+aJycsB	16 hätä ja kutsu · 70 DSC
+AHQJ_O	Kaikki viestit
+QF-eEc	Suunniteltu {1}
+wyyK0t	linkkiä
+Es_VVQ	linkki
+hgLjcT	Vene ja miehistö
+tiEbqM	Syötetään kerran Asetuksissa
+vWwYBw	Rajanylitys veneellä
+q_CV3_	sivua
+htIRjz	Alkuperäiset
+oqfVgG	Avaa koko näytössä
+5MKeOx	Suosikit
+LJoI7K	Toiminnot
+qtJ5SS	Yksirunko
+3sYmdW	peräistumalaatikko
+nIkKNy	keskiistumalaatikko
+6C_C1T	Katamaraani
+vhGWaf	kaksi runkoa
+Ks7o5k	Keskellä
+Du8ym2	Keskikansi
+iyuECn	Keulapunkka
+ib8Hz9	Parivuode
+_xsCi1	Saarekevuode
+jxUxjF	Kaksi punkkaa
+Gl1PHi	Poikittaisvuode
+1XxiWj	Kerrospunkat
+KnsEdg	L-muotoinen
+I3r5ca	U-muotoinen
+x73xj4	Suora
+5f8EvK	Käytävässä
+Z7-C-f	Keulaan päin
+BcvCMt	Perään päin
+2XDu84	Kylkeen päin
+KC5mXJ	Vain WC
+j3VgQo	WC ja suihku
+gmD989	Vain suihku
+purex_	Koneet
+81TLYq	S-vetolaite
+piaO0l	Istumalaatikko
+4TiBWg	Yksi ruori
+J-uvWb	Kaksi ruoria
+6ywqkd	Käytävä
+zymPRV	Pöytä ja penkki
+SMQBT4	Verstas
+REtSbI	Työpenkki
+apADLj	Penkki
+1wzrf1	Pöytä
+b8Gzu8	Suorakaide
+V1pt6x	Pyöreä
+HGjEow	Klaffipöytä
+jZSdx8	Punkka
+jkZMKP	Pari
+s1Bgzy	Keulaan kapeneva
+Vv5J8B	Kaappi
+GmyXOQ	Vaatekaappi
+_AXkxn	Komero
+FLIMLq	Perälokero
+SAHAeO	Luukku
+UvvECX	Purjesäilö
+VfQedZ	Säilytysboksi
+2PmZzU	Poiju
+FP6qh1	Uimataso
+YNoIVP	Askelmat
+Q8jt36	Tilat
+p1mGsE	Kalusteet
+KcBDQy	Säilytys
+74PRQr	Keskellä
+IhtQ4h	2 hyttiä ja WC-tila
+nemF4x	Omistaja
+DId526	Verstas tai varasto
+3pL7jw	Suora penkki
+4IiEsO	kuvaa
+gScW47	kuva
+NIraAM	Hätätilanne
+djpN6e	Yhteydet
+ctFYGV	Karttapohjat
+S_rYNy	Kohteet
+2lAsx9	Opas
+LIK3_O	MMSI puuttuu
+Gbsr6U	Jokainen muutos tallennetaan heti.
+htgY8z	Takaisin: {1}
+u1x0HD	Näytä Livessä
+80USu4	Mittari {1}
+nnuo6E	Tuulimalli
+jA5GCs	Aaltomalli
+Uz8Mif	{1}. Lue arvo napauttamalla pylvästä tai nuolilla.
+s7y5vE	Pohja
+gBl4XE	Syvyys
+X4QTH0	Satamaliikkeet
+85c7BW	Navigointi ilman GPS:ää
+1HyJBP	Vaihe
+jppEAR	Purje ja moottori
+oIwx46	Pysähdykset
+StcGJ-	{1} käyntiä
+FxeJ7q	Uusi pysähdys
+jyCP5N	Pinna
+1v7Ejo	Kuvaile tilanteesi
+2hedq7	Sivu {1}/{2} · vaihda pyyhkäisemällä
+qU8nQO	Penkkien muoto
+ylAJ-l	Pentterin muoto
+WTmg96	Karttapöytä, istut kasvot
+vamO3I	Laidalle päin
+BTmAYx	2 hyttiä, WC-tila
+NxEIW9	Työtila, varasto
+xXWnnp	Rungon pohjaratkaisu
+f6ceCA	Ruori ja pöytä
+yS0atM	Purjevarasto keulassa
+tgm8eh	Pentteri ja käytävä
+g35uUQ	Pentteri, käytävä
+8zVii8	Käytävä perähyttiin
+NvVYng	Varusteet
+A2XWzr	Perähytti
+w4YYtR	Perähytit
+OT48Ug	hyttiä
+7KxN1Q	hytti
+NcqZqm	Pohjakuvaasi on muokattu käsin. Mallista uudelleen aloittaminen korvaa tilat. Anturisi säilyvät.
+I4lHlG	Tätä aluetta on muokattu käsin. Tämä valinta korvaa sen. Anturisi säilyvät.
+b0oD_a	Pidä pohjakuvani
+uZ6VDJ	Korvaa
+CgYb9H	Millainen veneesi on?
+Dko0xH	Aloituspohja ja seuraavat kysymykset riippuvat siitä. Voit vaihtaa myöhemmin menettämättä antureitasi.
+ttJKhv	Hyttien määrä
+K8RFY9	Pohjakuvasi on valmis
+v7vNr8	Se on jo tallennettu. Edistyneessä tilassa voit siirtää, muuttaa kokoa, nimetä ja liittää antureita.
+gR63zj	Viimeistele edistyneessä
+vIzPEI	Näytä Sisäilma
+N0tcD2	Ohita
+f8UQfe	Vaihda
+5gUjke	Keula ylhäällä, paapuuri vasemmalla
+C58_qR	Eteneminen
+5mAq5m	Muokkaa pohjaa
+gpRJNM	Lisää kohde
+XjDDBh	Keulat ylhäällä, paapuuri vasemmalla
+JfDm9W	Kohdistus runkoon ja laipioihin
+-8iDpq	Näytä koko vene
+pr1WGJ	Kohteen asetukset
+xsSQxE	Muuta leveyttä
+OyiIC4	Muuta pituutta
+GHzPxF	Käännä neljänneskierros
+aNAVCk	Ei vapaata tilaa: {a} peittää kohteen {b}. Vedä kohde haluamaasi paikkaan.
+41OuQG	{a} poistettu. Sijoitettava anturi: {b}
+RLurkx	{a} poistettu
+u4odYB	Sijoitettava anturi: {b}
+kr3i1P	{a} korvaa kohteen {b} toisella laidalla
+yJ7o5v	Kohdistus päällä: kohteet tarttuvat runkoon ja laipioihin
+mvPc0W	Vapaa sijoittelu: kohteet asettuvat minne haluat
+Ndk_kH	10 cm vähemmän
+6NQrgq	10 cm enemmän
+7QG8vy	Sijoitettavat anturit
+AkJSC7	Napauta pohjakuvasta kohdetta, jossa anturi on
+2R_0Hs	Kohteet keulasta perään
+RjJB-G	Säädä kohdetta napauttamalla
+LDpjNQ	Kohteen nimi
+gRBGfk	Peittää: {b}
+eVu_Nu	Pituus
+TltLE5	Leveys
+b39E9Q	Liitetty anturi
+uwC8Oi	Ei tallennettuja ilmastoantureita
+ny99Aq	Napauta kohdetta tai vedä sitä pohjakuvassa: se kohdistuu runkoon ja laipioihin.
+Svl6PW	Jokainen muutos tallentuu heti
+53vfd-	Versio 5.0 muuttaa NOROHEn käyttöliittymän. Takaisin vanhaan: ”Asetukset › Kieli ja ulkoasu”, poista ”Uusi käyttöliittymä” käytöstä.
+MbVuU_	• Kaikkialla: näkymän otsikko ylhäällä, teema yhdellä napautuksella, MOB aina näkyvissä, vain yksi oranssi toiminto näkymää kohti.
+OzASbC	• ”Suora”: valitse profiili ylhäällä olevasta listasta; vaihda mittaritaulua pyyhkäisemällä; puhelimessa arvot ovat sen alla.
+L3Sjws	• ”Kartta”: ylhäällä mittarinauha; työkalut ja tasot ovat kohdassa ”Tasot ja työkalut”; osa asetuksista säädetään kartta näkyvissä.
+IfANI3	• ”Reititys”: kaksi välilehteä, ”Valmistele” ja ”Tulos”, kartan vieressä.
+DXjCA2	• ”Lokikirja” ja ”Muistiot”: päätoiminto (”Lokirivi”, ”Uusi muistio”) on oranssi painike alhaalla.
+JVukO_	• ”Autopilotti”: suuri ”VALMIUS” alhaalla; ”Avustajat”, ”Laituritesti” ja ”Päiväkirja” valikossa ”…”.
+uJYxn4	• ”Asetukset”: aiheittain ryhmitelty lista ja haku.
+7M9Tp0	• ”Veneen pohjakuva”: yksirunkoiset, joissa istumalaatikko on perässä tai keskellä, sekä katamaraanit, yksinkertaisessa tai edistyneessä tilassa.
+NDas1m	Ennallaan pysyvät: VHF-viestien teksti, hälytykset ja niiden rajat, laskelmat, autopilotin komennot ja tietosi.
+bl1vjM	Ei vielä kokeiltu veneessä: uusi käyttöliittymä ja uusi pohjakuva on testattu tietokoneella, ei merellä. Varmista satamassa ennen lähtöä, että löydät MOB:n, hälytykset ja autopilotin.
+x9DvJ5	Verkkosivuilta ladattu APK (alustava teksti): tämä versio on allekirjoitettu uudella avaimella, eikä Android asenna sitä vanhan päälle. Tässä järjestyksessä: varmuuskopioi (”Asetukset › Varmuuskopio” › ”Vie kaikki (JSON)”) ja tarkista, että tiedosto on olemassa; poista vanha versio; asenna uusi; ”Tuo” tiedosto. Poisto hävittää kaiken, mikä ei ole varmuuskopiossa: lue ensin kortti ”Varmuuskopio: mitä se sisältää”.
+evdh_I	• Yläpalkki: näkymän otsikko, tila (matka ja GPS; napauta tietoja varten), teema ja ”MOB” (pidä painettuna). Suurella näytöllä lisäksi ”VHF” ja ”Ohje”. Kartalla mittarinauha korvaa otsikon.
+umyVEF	• Valikko: pystyssä pidetyssä puhelimessa alhaalla, muuten vasemmalla.
+SsOcMS	• ”Lisää” kokoaa muut näkymät: ”VHF”, ”Ohje”, ”Muistio”, ”Asiakirjat”, ”Satamaliikkeet”, ”Sisäilma” ja muut.
+q2NMOu	• Teema yhdellä napautuksella: päivä, yö, punainen yövahti.
+5UULSE	• Takaisin vanhaan käyttöliittymään: ”Asetukset › Kieli ja ulkoasu”, poista ”Uusi käyttöliittymä” käytöstä.
+Ml5Krr	Kohdissa ”Asetukset › Kartta” ja ”Asetukset › AIS-hälytykset ja näyttö” painike ”Säädä kartta näkyvissä” avaa paneelin kartan viereen. ”Tasot ja työkalut” antaa pääsyn myös kohtiin ”Laylinet” ja ”AIS-hälytykset”.
+bMhaou	Kartta muuttuu säätäessäsi, ja jokainen muutos tallentuu heti. Sulje paneeli, kun olet valmis.
+UKejJD	Avaa pohjakuva ”Sisäilma”-näkymän kynästä tai kohdasta ”Asetukset › Veneen pohjakuva”. Kolme tyyppiä: yksirunkoinen perässä olevalla istumalaatikolla, yksirunkoinen keskellä olevalla istumalaatikolla, katamaraani. Voit vaihtaa tyyppiä myöhemmin menettämättä liitettyjä antureita.
+blXj7o	Tila ”Yksinkertainen”: aloitat mallista ja vastaat alue kerrallaan keulasta perään napauttamalla piirrettyä pienoiskuvaa. ”Ohita” jättää alueen väliin: keskeneräinenkin pohjakuva kelpaa.
+0nOolP	Tila ”Edistynyt”: napauta kohdetta siirtääksesi, muuttaaksesi kokoa, kääntääksesi, nimetäksesi, monistaaksesi tai poistaaksesi sen; ”+” lisää tiloja, kalusteita ja säilytystilaa.
+xUTfdu	Voit vaihtaa tilaa menettämättä mitään. Tallennus on välitön ja ”Kumoa” palaa taaksepäin.
+rj8n9-	Kun tuot varmuuskopion laitteelle, johon syväystä ei ole syötetty, se otetaan tiedostosta. Jos arvot eroavat, NOROHE säilyttää suuremman turvasyvyyttä varten.
+SnBTJQ	Viesti kertoo, mitä tehtiin. Tarkista sen jälkeen kohdasta ”Asetukset › Oma veneeni”.
+9tlu5u	”Asetukset › Varmuuskopio” › ”Vie kaikki (JSON)” kirjoittaa tiedoston; ”Tuo” lukee sen takaisin.
+zJtjVd	Se sisältää matkat, muistiot kuvineen, muutoslokin, tarkistuslistat, huollot, tankkaukset, sisäilmaston, Victron Energy -laitteet, paneelit, veneen pohjakuvan, omat näkymät, pysähdykset, ilman GPS:ää määritetyt sijainnit, satamaliikeavun ja syväyksen. Tunnistetiedot, miehistö ja asiakirjat ovat mukana vain, jos valitset niiden ruudun.
+woiWpd	Se ei sisällä kaikkia muita asetuksia (esimerkiksi tietolähdettä ja hälytyksiä), tallennettuja tai lisättyjä karttoja eikä GRIB-tiedostoja: kirjoita asetukset muistiin ennen poistamista. Säilytä tiedosto laitteen ulkopuolella.
+IFARw7	Tämä ohje kuvaa uutta käyttöliittymää. Takaisin vanhaan: ”Asetukset › Kieli ja ulkoasu”, poista ”Uusi käyttöliittymä” käytöstä; mitään ei katoa vaihdettaessa. ”Klassinen” ulkoasu käyttää aina vanhaa käyttöliittymää. Yläreunan teemapainike vaihtaa napautuksella päivästä yöhön ja sitten punaiseen yövahtiin (säästää hämäränäköä).
+vhxpxv	Pystyssä pidetyssä puhelimessa alavalikossa ovat ”Suora”, ”Kartta”, ”Lokikirja”, ”Energia” ja ”Lisää”. ”Lisää” avaa muiden näkymien ruudukon; viimeksi avattu on siinä kehystetty.
+eN3YSa	Tabletissa, Macissa, PC:ssä tai vaakasuuntaisessa puhelimessa valikko on vasemmalla sarakkeena. ”Asetukset” näyttää ryhmälistan ja haun: pystyssä pidetyssä puhelimessa avaa ryhmä napauttamalla ja palaa ”Asetukset”-painikkeella; muualla valittu ryhmä näkyy listan oikealla puolella.
+dYz7Wr	Kojelauta on profiili: lista mittaritauluja ja 4–6 suurella näytettävää avainarvoa. Mukana on kuusi profiilia: ”Vakio”, ”Kryssi”, ”Myötäinen”, ”Kone”, ”Ankkurointi” ja ”Yö”. Valitse profiili ”Suora”-näkymän yläosan listasta, niin koko näkymä vaihtuu kerralla.
+qV0ifU	Voit luoda, nimetä, monistaa ja muokata profiilejasi kohdassa ”Asetukset › Mittarit”; ”Nollaa” palauttaa valmiin profiilin. Puhelimessa avainarvot sekä tuulen, veneen, koneen ja energian ruudut ovat mittaritaulun alla: vieritä ”Suora”-näkymää.
+rNV04X	Kartta näyttää sijaintisi ja jälkesi, suuntaviivan, pohjan suhteen kuljetun linjan (todellinen reitti sorron kanssa) ja laylinet (kryssin rajasuunnat polaarista laskettuina). Ylhäällä mittarinauha näyttää nopeuden ja suunnan pohjan suhteen, syvyyden ja tosituulen. Puhelimessa oikealla on kolme painiketta: ”Ankkurivahti”, ”Tasot ja työkalut” ja ”Keskitä veneeseen” (pitkä painallus: koko matka); zoomaa kahdella sormella. Suurella näytöllä lisäksi zoomaus, ”Mittaa etäisyys” ja ”Piirrä reitti”. ”Tasot ja työkalut” kokoaa työkalut ja tasot, myös ”3D”:n, joka kallistaa kartan ja saa sen seuraamaan venettä (oletuksena pois). Laylinet ovat reittejä pohjan suhteen: ne huomioivat mitatun virran ja arvioidun sorron tasoitetulla tuulella. Ne tähtäävät seuraavaan reittipisteeseen; kartta näyttää, milloin tehdä vastakäännös (tai jiippi) ja ajan merkille, ja varjostettu alue näyttää viimeaikaisten tuulenkäänteiden vaikutuksen. Kohdassa ”Asetukset › Kartta” tai painikkeella ”Säädä kartta näkyvissä” valitset kulman (polaari, todellinen kulma tai käsin), tasoituksen, sorron ja käänteiden keston. Ne ovat arvioita: ilman lokia ja kompassia virtaa ei mitata.
+hQRlWL	Kaikki tapahtuu KARTALLA. ”Ankkurivahti”-painike (ankkurisymboli) avaa paneelin: ”Ankkurointiavustaja” käynnistää avustajan, ”Laske ankkuri” käynnistää vahdin yksinkertaisella säteellä. Paneeli on pystyssä pidetyssä puhelimessa alhaalla, muuten oikealla; sen voi pienentää. Kartta näkyy tasoineen ja rajaa joka vaiheessa veneen ja hälytysympyrän. Mittakaavapiirros: ankkuri, kääntöympyrä (yhtenäinen viiva), perän ympyrä (hieno pisteviiva), hälytysraja (katkoviiva, hälytyksessä punainen), ketju, runko keulasuunnan mukaan, sijaintijälki, tuulinuoli (jos tieto on tuore) ja mittakaava metreinä. Hälytyksessä ympyrä ja vene muuttuvat punaisiksi, ja näkyvät nuoli ja ylitysmatka. Jos siirrät tai zoomaat karttaa käsin, automaattinen rajaus keskeytyy: ”Keskitä ankkurointiin” jatkaa sitä. Voit korjata ankkurin sijaintia vetämällä sen kuvaketta (vahvistus kysytään) ja säätää ketjua punaisen ympyrän kahvasta. Ilman verkkoa kartta näkyy yksivärisellä taustalla ympyrän ja mittakaavan kanssa. Jos vaihdat näkymää, vahti jatkuu. ”Nosta ankkuri” lopettaa vahdin. 3D-näkymä (oletuksena pois): kartta näkyy perspektiivissä; kierrä ankkurin ympäri vetämällä, zoomaa nipistämällä tai rullalla, ”Keskitä” palauttaa näkymän. Ankkurin siirto ja sädekahva toimivat vain 2D:ssä. 3D:ssä karttapohjan tilalla on ruudutettu vedenpinta; laskelmat ja hälytys eivät riipu näytöstä.
+MoVZP6	Reitin piirtäminen: ”Tasot ja työkalut” › ”Oma reittini” (tai suurella näytöllä painike ”Piirrä reitti”), lisää pisteet napauttamalla karttaa, siirrä niitä sormella ja valitse ”Käynnistä reititys”.
+6U8Ovc	Näytettävän matkan valinta (”Tasot ja työkalut” › ”Matkat”): käynnissä oleva, aiempi matka tai suunnitellut reititykset.
+ARhmXX	Zoomaus: nipistä kahdella sormella; + ja − -painikkeet ovat suurella näytöllä oikealla sekä kohdassa ”Tasot ja työkalut”.
+5gU9Ty	Painike ”Keskitä veneeseen”; pitkä painallus näyttää koko matkan.
+2a641X	”Tasot ja työkalut” › ”3D”: kallistettu näkymä, joka seuraa venettä.
+2pAKGd	Puhelimessa oikean alakulman ”Lisää” avaa muiden näkymien ruudukon; viimeksi avattu on kehystetty.
+08v86o	Tabletissa, tietokoneessa tai vaakasuuntaisessa puhelimessa valikko on vasemmalla, ja siinä on ”Asetukset”.
+4OgRq6	Asetukset on ryhmitelty, ja niissä on haku: avaa ryhmä napauttamalla; suurella näytöllä se näkyy listan oikealla puolella.
+ypmHbR	”Sisäilma”-välilehti (avataan ”Lisää”-kohdasta) näyttää veneen pohjakuvan ylhäältä, keula ylhäällä ja paapuuri vasemmalla, sekä jokaisen Ruuvi-anturin lämpötilan ja kosteuden. Napauta anturia nähdäksesi tiedot ja käyrät (24 h, 7 vrk, 30 vrk). Kynällä muokataan pohjakuvaa; ”Sisäilmaston valikko” antaa muokata, lisätä ja sijoittaa antureita sekä viedä CSV-muotoon.
+CFFnqW	Version 5.0 uutuudet
+0Wk_eC	Uusi käyttöliittymä minuutissa
+Jyaknm	Pohjakuva: yksinkertainen ja edistynyt tila
+oJnTJj	Varmuuskopiosta otettu syväys
+5TZUER	Varmuuskopio: mitä se sisältää
+jtY4gU	Mittarit näyttävät NMEA 2000 -verkon tiedot reaaliajassa: tuuli, nopeus, suunta, syvyys, kone, energia, keinunta ja jyskintä. Vaihda mittaria pyyhkäisemällä vasemmalle tai oikealle. Yli 15 sekuntia vanha tieto näkyy muodossa ”--” vanhentuneen luvun sijaan.
+G0TM77	”Keinunta ja jyskintä” näyttää veneesi 3D:nä asteikollisen kallistuskaaren kanssa: vaihda näkymää napauttamalla, kierrä vetämällä, zoomaa nipistämällä. Kallistushälytys säädetään kohdassa ”Oma veneeni” (oletus 25°). ”3D-vene ja sää” lisää auringon, pilvet, sateen, aallot ja tuulivirtauksen veneen sijaintiin.
+49Wv-z	Zoomaa lähemmäs ja napauta poijua, viittaa, majakkaa tai hylkyä avataksesi sen kortin. Ottaaksesi alueen mukaan ilman verkkoa aseta kartta sen päälle, avaa ”Tasot ja työkalut” › ”Kartat” ja valitse tarkkuus: syvyydet ja käytössä olevat syvyyskäyrät tallentuvat, mutta eivät OpenStreetMap-tausta eivätkä OpenSeaMapin merkit. Syvyyskäyrät (2–2000 m) lasketaan muutamassa sekunnissa zoomatessa.
+rCgsF1	Punaisena vilkkuva kohde merkitsee törmäysvaaraa: CPA (pienin ohitusetäisyys) ja TCPA (aika ohitukseen) ovat saavuttaneet rajasi. Hälytykset säädetään kohdassa ”Asetukset › AIS-hälytykset ja näyttö”.
+3qj_ja	Kartan ankkuripainike ja sitten ”Ankkurointiavustaja” (tai ”Asetukset › Ankkurivahti”) avaa kolmivaiheisen avustajan. 1) ”Ankkuri pohjassa”: paina, kun ankkuri koskettaa pohjaa; sovellus tallentaa ANKKURIN sijainnin (GPS-sijainti siirrettynä keulan ja GPS:n välin verran keulasuuntaan; ilman suuntaa GPS-sijainti), kaikuluotaimen syvyyden (muokattavissa) ja kellonajan. 2) ”Laskettu ketju”: säädä ketjun pituus painikkeilla −5 −1 +1 +5; suhde näkyy heti. 3) ”Ankkuri pitää”: valvonta alkaa. Veneen mitat (pituus, keula–GPS, keularulla, ketju veneessä) kysytään vain ensimmäisellä kerralla. ”Yksinkertainen säde” -tila on edelleen ⚓-kortissa.
+UzdlV1	Rajoitukset: GPS-tarkkuus (muutama metri) rajoittaa vahdin tarkkuutta; sovelluksen on pysyttävä auki ja laitteen virroissa (näyttö pysyy päällä, jos ”pidä näyttö päällä” on käytössä); puhelimessa sammunut näyttö tai keskeytetty sovellus pysäyttää valvonnan ja äänen. Raspberry Pi voi veneeseen asennettuna valvoa jatkuvasti. Kuten valmistajillakin: tämä on vahdin apuväline, ei koskaan takuu eikä turvajärjestelmä. Älä jätä venettä ilman vahtia ja tarkista ankkurointi suuntimilla. Lopuksi ”Ankkuri nostettu” tallentaa lokikirjaan yhteenvedon (kesto, suurin tuuli, suurin etäisyys, laahaaminen); ”Aiemmat ankkuroinnit” säilyttää viimeisimmät.
+KspXKj	Lisää rivi käsin painikkeella ”Lokirivi” (purjeet, huomautus, kuvat, miehistö). Matkan kortti näyttää nopeuden mukaan väritetyn kartan, kaaviot ja avainluvut; GPX-, CSV-, Excel- ja PDF-vienti kortin painikkeella ”Vie, tulosta, poista”. Jokainen muutos kirjataan ”Muutoslokiin (tarkastus)”, jota ei voi tyhjentää.
+66WJ3K	Matkan kortissa ”Toista” (kellopainike) toistaa purjehduksen kartalla: toisto, aikaliukusäädin ja nopeudet ×1, ×10, ×60 tai ×300. 3D-näkymä seuraa toistettavaa venettä.
+tvhTlX	”Edistynyt”-tilassa lähdön suunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. ”Reitti”-työkalu (kartan ”Tasot ja työkalut” -kohdassa) näyttää tuulen, aallot, maininkit ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
+nFWxrV	Akkujen kapasiteetti (Ah), vähimmäisvara (%) ja paneeliteho säädetään kohdassa ”Asetukset › Energia, akut ja säiliöt” yhdessä ”Järjestelmähälytysten” kanssa (akku, diesel, makea vesi alle tietyn prosentin, liian lämmin jääkaappi). Victron Energyn Cerbo GX voi täydentää tietoja (MQTT lähiverkossa).
+dbRwxA	Valitse kohdassa ”Asetukset › Yhteydet ja mittarit” ”Tietolähde”: YDWG-02 suoraan (Yacht Devices -laitteen Wi-Fi, osoite 192.168.4.1, portti 1456) Android- ja Mac-sovelluksessa, Signal K tai demo kokeiluun ilman venettä. Yhdistä ensin laitteen Wi-Fiin. Ylhäällä tilakentän vihreä piste kertoo, että GPS vastaanotetaan; lähde näkyy kenttää napauttamalla.
+tA9mk8	Jos ilmoitat säiliön tarkoituksella todellista pienemmäksi (esim. 140 L, vaikka se on 150 L) varmuusvaraksi, anna todellinen tilavuus kohdassa ”Asetukset › Oma veneeni › Moottori ja polttoaine” (tai säiliöittäin kohdassa ”Energia, akut ja säiliöt”): kulutus lasketaan todellisesta tilavuudesta, mutta jäljellä oleva polttoaine ja toimintamatka näytetystä, varovaisemmasta. Toimintamatka on arvio (jäljellä ÷ luotettava keskikulutus L/h) ja näkyy vain, kun keskiarvo on luotettava. Päätöksenteon tuki: pidä aina varaa.
+vlDiKr	”YDWG-vianmäärityskonsoli” (kohdassa ”Asetukset › Yhteydet ja mittarit”) näyttää, mitä laitteelta todella tulee: vastaanotetut (R) ja lähetetyt (T) raakakehykset, tunnistetut muodot, vastaanotettujen PGN-viestien lista laskureineen ja arvio. Listalta puuttuvaa PGN:ää ei lähetetä väylälle: tarkista anturi tai yhdyskäytävä, älä sovellusta.
+3A72TS	”Lisää › Ehdotukset” on ongelman ilmoittamiseen, idean ehdottamiseen tai kysymiseen. Luonnos säilyy laitteessa ilman verkkoakin. ”Lähetä” avaa selaimessa norohe.comin yksityisen lomakkeen tekstisi kanssa: viimeistelet lähetyksen siellä (internetyhteys). Liittää voi vain sovellusversion, alustan ja näytön leveyden: ei sijaintia, veneen nimeä eikä lokia.
+SIw71I	Jäljellä oleva aika seuraavaan pisteeseen (merkki, reittipiste, lasketun reitin loppu) on jäljellä oleva matka jaettuna nopeudella. Millä? Valitset sen kohdassa ”Asetukset › Suunta ja saapumisaika”. Käytetty menetelmä lukee ruudun luvun alla.
+yhjx5M	”Tasot ja työkalut” › ”Siirry”: kirjoita sataman, kaupungin tai saaren nimi, niin kartta siirtyy sinne. Ilman internetiä sovellus löytää aiemmin haetut paikat ja kartoissasi olevat nimet.
+uOfCf1	”Tasot ja työkalut” › ”Sää”: kartan säätaso (tuuli, puuskat, aallot, mainingit, virta, ilmanpaine), jonka sovellus piirtää ilman maksullista palvelua. Kartalle avautuu paneeli; suljettuna pieni merkki näyttää ennusteen ajan. Animoidut hiukkaset tai kiinteät nuolet (automaattisesti: nuolet puhelimessa, virransäästössä, punaisessa teemassa tai jos ”vähennä animaatioita” on käytössä; animaatio pysähtyy, kun kartta on piilossa, sovellus taustalla tai ankkurivahti päällä). Lue pisteen arvo napauttamalla karttaa; aikaliukusäädin on sama kuin Sää-välilehdellä.
+yQJUiW	”Tasot ja työkalut” › ”AIS”: näytä tai piilota (himmennetty = piilossa).
+nvJ_Og	Ota käyttöön mukaan haluamasi merikartat, syvyydet tai syvyyskäyrät (OpenStreetMap-taustaa ja OpenSeaMapin merkkejä ei tallenneta), rajaa alue ja avaa ”Tasot ja työkalut” › ”Kartat”.
+7dAVW5	Matkan kortissa (Lokikirja) painike ”Vie, tulosta, poista”. Androidissa tiedosto avautuu jakovalikkoon (sähköposti, Drive…).
+t2mBFz	Valikko ja Asetukset
+-jC17d	Laituritesti (painike ”Laituritesti” autopilottinäkymän valikossa ”…”): moottori sammutettuna, laiturissa, Raymarine-ohjainyksikkö näkyvissä. Vaiheet: tilan luku, VALMIUS, AUTO, ±1, ±10, paluu VALMIUS-tilaan. Tarkista joka vaiheessa ohjainyksiköstä, että autopilotti teki sen, mitä sovellus ilmoittaa, ja merkitse rasti. Ohjaus purjehduksella tarjotaan vasta hyväksytyn testin jälkeen.
+yR7_A9	Päiväkirja: jokainen lähetetty käsky ja sen vahvistus tai epäonnistuminen aikaleimataan (painike ”Päiväkirja” (autopilottinäkymän valikko ”…”), vietävissä CSV-muotoon) ja lisätään lokikirjaan, jos matka on käynnissä. Demotilassa autopilotti on simuloitu: verkkoon ei lähetetä mitään.
+vcwp-4	Lähteet tärkeysjärjestyksessä: 1) Cerbo GX (Venus OS 2.80 tai uudempi), luetaan MQTT:llä WebSocketin yli kohdan ”Yhteydet ja mittarit” osoitteesta: se välittää VAIN itse pariliittämänsä Ruuvit, ja Victron Energyn mukaan Cerbon sisäinen Bluetooth ei ole Ruuveille riittävän luotettava (suositus: USB-sovitin); 2) suora Bluetooth (Ruuvin lähetykset, muoto 5 ”RAWv2”), jos laite sallii; 3) Signal K (polut environment.inside.*). Käytetty lähde näkyy jokaisen anturin kohdalla.
+o1zLNL	Hälytykset (Asetukset › Sisäilmasto tai ”Sisäilmaston valikko › Muokkaa anturia”): jääkaappi yli 8 °C 20 min, konetila yli 70 °C, hytin kosteus yli 70 % 6 h, pakkasraja alle 2 °C, paristo alle 2,4 V, anturi hiljaa 30 min. Nämä ovat EHDOTUKSIA, jotka sovitat veneeseesi; jokaisella hälytyksellä on viive ja hystereesi väärien hälytysten välttämiseksi, ja sen voi poistaa käytöstä. Hälytykset eivät ole käytössä demotilassa. Tämä on päätöksenteon tuki: se ei takaa ruoan säilymistä eikä veneen turvallisuutta.
+mVM4Ik	Historia: piste 5 minuutin välein 7 päivän ajan, sitten piste tunnissa 90 päivän ajan (pienin, keskiarvo, suurin), tallennetaan tähän laitteeseen sovelluksen ollessa käynnissä (suljettuna mitään ei tallennu). Se sisältyy JSON-varmuuskopioon; CSV-vienti on ”Sisäilmaston valikossa”. Ei vielä synkronointia Raspberry Pin kanssa.
+hNPqxW	VHF-näkymä (kohdasta ”Lisää”, suurella näytöllä palkin radiokuvakkeesta tai MOB:n painikkeesta ”Valmiit VHF-viestit”) valmistelee luettavan tekstin: Mayday, Pan Pan, Sécurité, Mayday Relay, väärän hälytyksen peruutus, rutiinikutsu (satama, sulku, silta, toinen alus) ja radiokokeilu. Tekstiin täytetään veneen tunnistetiedot, suoraan luettu nykyinen sijainti, henkilöiden määrä ja hädän laatu. Tyhjä kenttä näkyy selvänä aukkona [kutsutunnus] ja täydennyslinkkinä: mitään ei keksitä.
+HuEkaW	”Asiakirjat”-välilehti (avataan ”Lisää”-kohdasta) kokoaa veneen ja miehistön paperit: rekisteröintitodistus, vakuutus, radiolupa, ALV-todiste, passit, pätevyyskirjat, lautan huolto, takuut… Luokkia voi muokata. Lisää kuvaamalla, valitsemalla galleriasta tai tuomalla kuva tai PDF; asiakirjassa voi olla useita sivuja. Kuvan tai tuonnin jälkeen sijoitat rajausnäkymässä asiakirjan 4 kulmaa (automaattista reunantunnistusta ehdotetaan, sitä ei taata: säädä kulmat); sovellus oikaisee perspektiivin ja tuottaa suorakulmaisen sivun värillisenä, ”asiakirja”-tilassa tai mustavalkoisena. Alkuperäinen säilyy, kunnes valitset ”Korvaa alkuperäinen” (säädettävissä, viety tila näkyy). ”Skannaa” ketjuttaa kuvauksen, rajauksen ja ”Seuraava sivu” -vaiheen monisivuisille asiakirjoille; voit myös tuoda useita kuvia kerralla, järjestää pienoiskuvia vetämällä, ottaa tai rajata sivun uudelleen, ”Lisää sivuja” asiakirjaan ja viedä kaiken yhteen PDF:ään.
+7Phem8	Vartioalue: valitse sektori ja kaksi etäisyyttä; hälytys soi, jos kaiku pysyy siellä usean peräkkäisen antennikierroksen ajan (hetkellinen kaiku ei laukaise mitään). Taso kartalla: painike ”📡 Näytä kartalla”; läpinäkyvyys säädetään kohdassa Asetukset → Tutka. Ei käytettävissä 3D-näkymässä.
+KC3zOA	Kartta › ”Navigointi ilman GPS:ää” (työkalu ”Ilman GPS” kohdassa ”Tasot ja työkalut”) avaa kokoon taitettavan paneelin, jossa on kaksi välilehteä. ”Suuntimat”: napauta kartalta kiintopistettä ja syötä luettu suuntima (kompassi tai tosi: eksymän ja erannon korjaus näytetään), niin linja piirtyy; kaksi tai kolme linjaa antaa paikan ja virhekolmion, jonka voit tallentaa havaittuna paikkana.
+ZJs8lX	laituri
+JXCO4q	sijoittamatta
+AmdrF_	Oranssi ympyrä: tarkistettava
+JIDgYY	Punainen ympyrä: merkkiä ei noudatettu
+EZLs0_	Viitoitus ei kerro selvästi, kummalta puolelta ohitetaan. Tarkista virallisesta merikartasta ennen kuin seuraat reittiä.
+RxnOx7	Älä seuraa reittiä tässä: lisää etappi oikealle puolelle ja laske uudelleen.
+iXfLVj	Muut toiminnot
+L_nD4d	Selitys
+UBNRox	Vertaa, vie
+RL5Jxo	Nykyiseen jaksoon
+xBE-Q4	Älä vertaa
+XSfTYX	Edelliseen jaksoon
+CjoWQx	Samaan jaksoon vuotta aiemmin
+p0ak0N	Vie
+KDQCqq	Taulukko (CSV)
+ifRNAd	Asiakirja (PDF)
+wRN_j2	Takaisin tähän vuoteen
+eDtXPn	Näytä vain tämä vuosi
+TiqoAd	Näytä kaikki kaudet
+L7GUzg	Vie taulukko (CSV)
+CKub39	Lähde, paristo ja signaali
+k3JV_e	Hae muistiosta
+9_Gfhy	Varmuuskopioidaanko kaikki?
+dKQwHX	Veneen tietoja, miehistöä ja asiakirjoja ei ole valittu: ne eivät olisi tiedostossa. Jos vaihdat laitetta tai sovellusta, ota ne mukaan.
+3Ptjl1	Sisällytä kaikki
+m0mSwQ	Vie ilman niitä
+pLPI3J	Palautettu
+ITLG86	{1} matka(a), {2} muistio(ta), {3} kuva(a), {4} tankkaus(ta).
+PoJmDZ	Tietolähde, hälytykset, rajat, reitti ja polaari palaavat uudelleenkäynnistyksessä.
+D0IWyM	Ei palautettu: tallennustila on täynnä. Vapauta tilaa kohdassa ”Tallennustila ja offline-kartat” ja yritä uudelleen.
+vvqQJz	Asetukset: ei tässä tiedostossa
+VcDG58	Tiedosto on vanhemmasta versiosta. Tarkista ennen lähtöä tietolähde, hälytykset ja niiden rajat sekä ankkurivahti.
+vOFyv-	Tunnistetiedot, miehistö ja asiakirjat: ei palautettu
+oOeoN_	Tämä osa on suojattu: yritä uudelleen oikealla tunnuslauseella.
+w2t97s	Niitä ei ole tässä tiedostossa. Valitse vanhassa sovelluksessa, että tunnistetiedot, miehistö ja asiakirjat otetaan mukaan, ja vie uudelleen.
+ndt-B3	Avaimet syötettävä uudelleen
+JWjBO3	Turvallisuussyistä ohjaus on otettava uudelleen käyttöön asetuksissa.
+h4z_Ry	Näyttökoodia ei siirretä: luo se uudelleen, jos haluat sellaisen.
+ahb9Z5	Kartat ja GRIB-tiedostot
+rMVR1r	Ne eivät koskaan ole varmuuskopiossa. Uudelleen ladattavien lista on kohdassa ”Tallennustila ja offline-kartat”.
+IhgGG3	Ne eivät koskaan ole varmuuskopiossa: lataa ne uudelleen, jos sinulla oli niitä.
+MqNJmg	Varmuuskopio palautettu
+GPWxIh	Uudelleen ladattavat kartat
+v4JLei	Siirry alueelle
+gPH1nA	Avaa kartat
+y4ZbvP	Valmis, poista lista
+r_HGdZ	Tuletko versiosta 4? Palauta varmuuskopiosi
+MsVT5Z	NOROHE 5 asentuu vanhan sovelluksen rinnalle: mitään ei poisteta.
+I71VKo	Vanhassa sovelluksessa: Asetukset, ”Veneen tiedot ja miehistö”, valitse mukaan ottaminen. Sitten ”Varmuuskopio”, ”Vie kaikki”, ja säilytä tiedosto tässä laitteessa.
+9YcBGS	Tässä: napauta ”Valitse varmuuskopio” ja valitse tiedosto.
+7P51du	Tarkista tietolähde, hälytykset ja matkasi. Poista sitten vanha sovellus, ettei kaksi vahtia ole päällä yhtä aikaa.
+7IwOES	Valitse varmuuskopio
+0aRUrJ	En, aloitan
+V2dNV1	Myöhemmin: Asetukset, ”Varmuuskopio”, ”Tuo”.
+Tt18o-	Tiedostossa on matkasi, muistiot, kuvat, tankkaukset, huollot, reitti, näkymät, asetukset, hälytykset ja pohjakuva. Kartat, syvyydet ja GRIB-tiedostot puuttuvat: lataa ne jälkeenpäin.
+hL8cgV	Käynnistä NOROHE uudelleen
+ugVZfG	säädettävä
+ytYL33	Lisää tai siirrä piste napauttamalla karttaa
+grJ1SE	Keski / puuska
+1Xk6-i	Koettu tuulen voimakkuus
+0sBvKu	Voimakkuus 0–2
+vpjD7R	Voimakkuus 3
+t5i46P	Voimakkuus 4
+uJi6e8	Voimakkuus 5
+uZi8Dq	Voimakkuus 6
+nGQ7mi	Voimakkuus 7 tai yli
+b2pChS	Kirjoita muistio
+j5nl-I	Paapuurin puolella
+nFYYb_	Tyyrpuurin puolella
+ukBrOd	Paapuurin runko
+Q0sq9H	Tyyrpuurin runko
+62xFGK	Sama ratkaisu tyyrpuurissa
+m61_OD	Sama kuin paapuurissa
+6vOVvX	Sama kohde paapuuriin
+AuXJaJ	Sama kohde tyyrpuuriin
+iK8a7g	Peilikuvana paapuuriin
+7yNDve	Peilikuvana tyyrpuuriin
+hxM6wN	Vahtivuorot
+9Flzx5	Vaadittu syvyys kaikkialla: {1} m (syväys ja vara), ilman vuorovettä. Reittiä ei ehdoteta.
+BeldyN	Reitti kulkee reittijaon erotusvyöhykettä pitkin, minkä sääntö 10 kieltää, {1} NM matkalla kohdassa {2}. Älä seuraa sitä siinä korjaamatta.
+rkWgl8	Reitti kulkee reittiväylää väärään suuntaan {1} NM kohdassa {2}. Älä seuraa sitä siinä korjaamatta.
+PIfgD3	Reitti ylittää reittiväylän vinosti, ei suorassa kulmassa, {1} NM kohdassa {2}. Korjaa tämä kohta ennen kuin seuraat reittiä.
+rg2vxI	Reitti poistuu viitoitetulta väylältä kohdassa {1}, koska muuta reittiä ei ole: tarkista kohta kartasta ennen kuin seuraat sitä.
+5ya0S8	Reitti ohittaa merkin liian läheltä tai väärältä puolelta kohdassa {1}, koska muuta reittiä ei ole: tarkista kohta kartasta.
+uHZ3zF	Reitti menee reittijakojärjestelmään kohdassa {1}, koska muuta reittiä ei ole: tarkista kohta kartasta.
+bChZ4C	Reitti kulkee tuulipuiston läpi tai aivan sen vierestä kohdassa {1}, koska muuta reittiä ei ole: tarkista pääsyehdot.
+h2zh7w	Reitti menee kielletylle tai rajoitetulle alueelle kohdassa {1}, koska muuta reittiä ei ole: tarkista pääsyehdot.
+C52eSm	Reitti kulkee kielletyn tai rajoitetun alueen « {1} » läpi {2} NM matkalla lähellä {3}. Älä seuraa sitä siellä tarkistamatta, että kulku on sallittu.
+r-9IGl	Merikartan ilmoittama sulkuaika: {1}.
+kO0T7G	Merikartan ilmoittama aukioloaika: {1}.
+fALJpV	Varmuuden vuoksi NOROHE pitää aluetta suljettuna ympäri vuoden päivämäärästä riippumatta.
+Zn8KG4	Kiellettyjä alueita ei tarkistettu: merikarttojen luku epäonnistui. Tarkista koko reitti viralliselta merikartalta.
+Gie7T9	Kiellettyjä alueita ei tarkistettu {1} NM matkalla reitistä, lähellä {2}: siellä ei ole asennettua NOROHE-karttaa. Tarkista tämä osuus viralliselta merikartalta.
+3rUb_z	Kiellettyjä alueita ei tarkistettu kokonaan joillakin reiteillä: laske kyseisen lähdön reitti nähdäksesi missä.
+bR81WL	nimetön
+3QmtRL	Pelkillä asennetuilla kartoilla ei löytynyt reittiä: laskenta tehtiin uudelleen verkkopalveluilla (EMODnet-syvyydet).
+cV6xdw	Asennetut karttasi eivät anna syvyyksiä koko reitillä, lähellä {1}: laskenta tehtiin uudelleen verkkopalveluilla (EMODnet-syvyydet).
+1ggi63	Asennetut karttasi kattavat liian vähän tämän reitin aluetta: laskenta tehtiin uudelleen verkkopalveluilla (EMODnet-syvyydet).
+7ArauA	Mukavuus antaa saman reitin kuin Nopea: ennuste pysyy rajoissasi koko matkan (tuuli enintään {1} kn, aallot enintään {2} m).
+sDXNJJ	Mukavuus antaa saman reitin kuin Nopea: laskenta ei löytänyt toista reittiä, joka pysyisi paremmin rajoissasi (tuuli enintään {1} kn, raja {2}; aallot enintään {3} m, raja {4} m). Toinen lähtöaika voi auttaa.
+lNWhg4	Purjehdus antaa saman reitin kuin Nopea: moottoria ei tarvita lainkaan.
+RHPReX	Purjehdus antaa saman reitin kuin Nopea: moottoria käytetään vain, missä purjeet eivät riitä, tai pakollisella väylällä, yhteensä {1}.
+UWw_8x	Reitti kulkee tuntemattomilla syvyyksillä kohdassa {1}, koska muuta reittiä ei ole: luotaa ja tarkista virallisesta merikartasta.
+EWIVw7	Reitti kulkee matalikon yli, vara alle 2 m, kohdassa {1}, koska muuta reittiä ei ole: tarkista vuorovesi.
+oTxRLU	Reitti kulkee liian läheltä maata tai liian matalaa pohjaa kohdassa {1}, koska muuta reittiä ei ole: tarkista kohta kartasta.
+IGuAhf	Ja {1} muuta kohtaa punaisella kartalla.
+MNelRL	Reitti osuu maahan kohdassa {1}: älä seuraa sitä siinä korjaamatta.
+MeRYYU	Reitti kulkee liian matalassa ({2} m) kohdassa {1}: älä seuraa sitä siinä tarkistamatta.
+3ELNOb	Reitti seuraa reittiväylää {1} NM oikeaan suuntaan: et saa estää sitä kulkevia aluksia.
+yMmHl2	Kohdassa ”Asetukset › Energia, akut ja säiliöt” jokainen väylällä havaittu akku ja säiliö säädetään erikseen: nimi, näyttö (kyllä / ei), näytettävät tiedot (jännite, virta, varaus, lämpötila, jäljellä oleva aika), hälytys ja säiliölle tilavuus.
+B_CbpH	Kohdassa ”Asetukset › Suunta ja saapumisaika” ”Veneeltä saatavan suunnan tyyppi” kertoo, mitä kompassisi lähettää: ”Automaattinen” seuraa NMEA 2000- / Signal K -viestin merkintää (ilman merkintää suunta oletetaan magneettiseksi); ”Magneettinen” tai ”Tosi” pakottaa valinnan. Painike ”Tarkista karttaplotterin avulla…” vertaa plotterin suuntaa sovelluksen päättelemään ja säätää valinnan puolestasi.
+UCaPze	Palautus jäi kesken. Tiedostosi on kunnossa: säilytä se. Vapauta tilaa kohdassa ”Tallennustila ja offline-kartat” ja tuo se uudelleen.
+x9SbaC	Reitillä on {1} NM matkalla alle 2 m varaa rajan yläpuolella. Pienin syvyys: {2} m kohdassa {3}. Tarkista vuorovesi.
+9USZnj	Reitti kulkee viitoitetun väylän vieressä poijujen ulkopuolella {1} NM matkalla lähellä {2}: tarkista kohta merikartalta ennen kuin seuraat reittiä.
+mgieaV	Reitti poistuu merkityltä väylältä poijujen {1} välillä, kohdassa {2}, ja palaa sitten: tarkista kohta kartalta.
+0hGILF	Hälytyksiä ja rajoja ei palautettu
+ueJXGQ	Lukukelvoton arvo tiedostossa: {1}. Tarkista ne ennen lähtöä.
+P_yylF	Lukukelvottomat kohteet
+mEYN2h	{1} ohitettu, muu on palautettu.
+8OTiEt	Palautus jäi kesken. Säilytä tiedosto, käynnistä NOROHE uudelleen ja tuo se uudelleen.
+DGYEsg	Purjehdussuunta
+wYtEQJ	Koneella, isopurje ylhäällä
+db1IgR	Pylväät: keskituuli solmuina. Viiva: puuskat. Alhaalla: aallonkorkeus. Harmaa tausta: yö.
+y97v4J	Avoin luovi
+tc8Le4	Suunta {1}, tuuli {2}
+f-NQkZ	Selkeä taivas
+2-yavH	Taivasta ei saatu
+x8dOK8	Reittiraportti
+DTsugb	Kuunlasku
+66c2Y3	Auringonlasku
+C7Zd5i	Virta
+6zqrm5	Vastavirta, {1} kn
+zq7gB0	Virtaa ei saatu
+T8P2zp	Virta, suuntaan {1}
+n5o62T	Pilvinen
+Pc8MUT	Musta kartio, kärki alas
+7lz9It	Vähenevä sirppi
+p84ZE9	Viimeinen neljännes
+BVe-PW	Kokeile koneella
+qz3KJ5	Sivu- ja perävalot
+ZADGOU	Sivu-, perä- ja mastovalo
+ARUKJm	Kasvava kupera kuu
+qqFQEd	Vähenevä kupera kuu
+yI-N8e	Vedä katsellaksesi ympärille
+Fy86G0	Vaihda aikaa vetämällä kaaviota.
+MCjbFa	Laaja sivumyötäinen
+f9Z4Ap	Auringon ja kuun korkeus reitin kanssa
+f36U88	Reitin aika
+CL7FOA	Kuu nousee vasta {1}
+HRPJ21	Reitti
+T6RYU5	Slööri
+cQGKJZ	PDF-tiedostoa ei voitu luoda.
+eiWQRE	Kuunnousu
+BfdQMj	Auringonnousu
+Uvstnp	Harmaat rivit: yö
+vjtZiJ	Kuu taivaalla, {1}% valaistu
+ZujDQh	Meri, m
+P-aIlA	NM
+r1Zify	Uusikuu
+7qFPQp	Puolipilvinen
+bPzl3g	Säkkipimeää {1}–{2}
+1EFtLL	Säkkipimeää saapumiseen asti
+DAFp-N	Säkkipimeää {1} asti
+NhiZ58	Yö, kuu {1}%
+3F1PyG	Yö, ei kuuta
+Tk06LC	Jaa PDF
+cGZYS8	Reitillä ei ole pimeää yötä
+Hd61Zv	Sininen piste: mistä tuulee. Vihreä piste: minne virta kulkee. Oranssi osoitin: suunta.
+J0v5MI	Täysikuu
+zIMEyZ	Täydet purjeet
+8jHGI3	Kasvava sirppi
+Zoby0N	Ensimmäinen neljännes
+ySFzgz	Luodaan PDF-tiedostoa…
+beimMW	Valmistellaan raporttia…
+grq0iQ	Ennuste on laskettu ennen lähtöä. Virallinen merikartta, merenkulkujulkaisut ja kippari ratkaisevat.
+9WjiU3	Puuskia ei saatu koko matkalle tai osalle siitä.
+e7Yfu8	Puuskat jopa {1} kn
+KiOmze	Toista matka
+8jyru9	Laskennan huomautukset
+JNUR16	Jäljellä
+y6Mi-2	Laskenta ei nosta esiin mitään erityistä.
+WHVk6N	Ei kuuta
+YzO9M5	Tilanne valittuna aikana
+Oh0WCd	Aurinko
+6cjsoA	Aurinko ja kuu
+n8LUdr	Koko reitti
+qEG59O	Jälki yksinkertaistetulla taustalla, ei navigointiin
+2fme4u	Kaavion viiva: puuskat.
+Xr6rwh	Sivutuuli
+UyrQT1	VHF reitin varrella
+D0D3fB	Aaltoja ei saatu
+VUVWFk	Aaltoja ei saatu.
+AA-oVN	Aallot jopa {1} m
+xbwpNG	Päivystä kanavalla 16 koko matkan. Varmista kanavat virallisista julkaisuista.
+6EaqmS	Myötätuuli
+knFle6	Tuuli ja virta solmuina, aallot ja maininki metreinä. Nuolet näyttävät, minne tuuli, meri ja virta kulkevat, pohjoinen ylhäällä. Purjehdussuunnan kuvake: keula ylhäällä, sininen nuoli tuulelle, oranssi viiva isopurjeelle.
+Fj8OND	Tuulta ei saatu.
+g6MtFd	Tuuli {1}, {2}°
+73ltzu	Tuuli jopa {1} kn
+kodKqc	Tuuli, kn
+tnkzf_	Tuuli, puuskat ja meri
+OZxdvW	Purjeet, kallistuma ja reivit: arvio ennustetun tuulen perusteella, sovita veneeseesi.
+qqB_72	yli rajasi {1}
+PyurhX	vp
+eDlC6t	kesto
+C0YUJY	lähdöstä
+K_7RIa	ei saatu
+zP_utr	kovin puuska
+OBKHxe	reivi(ä)
+N0U20x	op
+TFeuFT	korkeimmat aallot
+BYrB2y	kovin tuuli
+8e2CRH	purjeet perhosena
+a7bTRT	{1} NM kuljettu, {2} jäljellä
+55TABB	Seurattava
+A48o6_	Pidä silmällä (jatkuu)
+NsPfzb	Puolipilvistä
+9HIuCO	Seisova vesi
+GVvhX5	{1}% valaistu
+TDxTaI	seisova vesi
+jw3l6l	Virta: 8 km:n malli, usein aliarvioitu rannikon lähellä ja kapeikoissa. Luota viralliseen virtausatlakseen.
+w9mPHp	Ruudut näkymässä: {1} pyydetty, {2} saatu, {3} ilman arvoa.
+O0eZN4	Näkymässä ei ole meriruutua: loitonna.
+D36RDW	Tälle ajankohdalle ei ole virtaennustetta.
+yUlRbS	Täältä ei ole virtatietoja (jokisuu, sisävesi tai liian lähellä rantaa).
+_-RsRy	Virta saatu, mutta liian lähellä maata nuolen piirtämiseen.
+LOLtTR	Ei yhteyttä tai palveluun ei pääse: virtoja ei ladattu tänne.
+EfTEaa	Luetaan rantaviivaa…
+DJvGft	8 km:n malli: rannikolla liian pieni, katso virallinen atlas.
+Jqdl1W	Takaisin nykyiseen matkaan
+uwvA38	Jakso (s)
+fLKd5N	Jakso {1}
+MfTR8B	Aaltojen ja mainingin korkeuden alla: niiden jakso sekunteina.
+Km0MIv	Mukava
+Qye1Z4	Levoton
+GyCmay	Epämukava
+NjeCoM	Raju
+_Hoc9P	arvio, ei vielä koeteltu merellä
+nrd8rb	Mukavuus: arvio, ei vielä koeteltu merellä.
+Tr7HFE	Purjehdussuunnan alla: mukavuus merellä (Mukava, Levoton, Epämukava, Raju) aaltojen korkeuden, jakson ja kulman mukaan. Arvio, ei vielä koeteltu merellä.
+3L061_	Vain vuorovesi: ei tuulta eikä tuulen nostattamaa vettä.
+6BuxiS	Luotettavuus {1}
+NUTod_	Ei verrattu
+MTzpMF	Ei verrattu viralliseen ennusteeseen.
+BV8cxF	Mediaanipoikkeama virallisesta ennusteesta: {1} min ja {2} cm.
+yYH8nM	Loiva tai kaksinkertainen virran käänne: kellonaika on epätarkka.
+Hvda0U	Tarkistettu neljän kuukauden ajalta, ei koko vuodelta.
+H5rvSH	Arvosana mittaa poikkeamaa virallisesta ennusteesta, ei merestä.
+0fCGWW	Lähde: kartan vuorovesiatlas.
+NzgWVs	kartan vuorovesiatlas
+H7qmz8	Muualla: Open-Meteo.
+GT1XfS	Mitä tälle pisteelle tehdään?
+OvDXdV	＋ Välipiste
+_4ELft	Määränpää tähän
+kIt4pF	Lähtö tästä
+GogXyl	mitattu keulasuunta
+5x5j33	Kuvaile veneeni
+UkVx-r	+ Naapurivene
+kgToDY	+ Tuuli
+FXyvOM	+ Virtaus
+CPyl0B	Puuttuu noin
+gp4mj1	: varaa
+N1l27f	{1} h moottoriajoa
+ktoCbm	lisää, tai vähennä kulutusta noin
+AM6auj	Keulassa
+G6TIre	Perässä
+0ncpqR	malli {1}
+HX-Ivi	Vuorovesi: kartan satamat (mittaripalkin ruutu ”Vuorovesi”, ilman yhteyttä); välilehti Sää › Vuorovesi: Open-Meteo-malli, verkossa. Virtaukset: valitse lähde alta. Suuntaa antava: ei korvaa vuorovesitaulukoita.
+nUn-pz	Ei vuorovesikarttaa täällä
+B8EHE4	Ei satamaa 12 M:n säteellä
+LSTEq2	Vuorovedetön vesialue
+zbecMU	Ei virtaustietoja täällä
+A1zLUi	Atlas: vain vuorovesi, hila 1,5–3 km, ilman tuulta ja myrskyvuoksea.
+snAShl	Atlas on tässä epäluotettava.
+pAOF_7	Virtauksen lähde
+ItNsix	Auto: kartan atlas siellä, missä se on luotettava; muualla Open-Meteo, jos verkko vastaa.
+OS75nE	Atlas: aina kartan atlas, ilman yhteyttä. Vain vuorovesi.
+7PonCi	Open-Meteo: virtaus verkosta, noin 8 km:n hila.
+xWvErb	epäluotettava tässä
+u7XeSS	Tässä ei ole virtausatlasta.
+1z9IzS	Lähde: Open-Meteo.
+PDIeiA	Atlas: vain vuorovesi
+OPttCZ	Vaihda lähde
+l78tx1	Tunti tunnilta 24 h: nuoli näyttää suunnan, johon virtaus kulkee (solmua, paikallinen aika).
+idrl7c	Reitityksen virtaukset: kartan vuorovesiatlas.
+w9rc4T	Reitityksen virtaukset: Open-Meteo.
+Q9iRq5	Atlas on epäluotettava osalla matkaa.
+eLEuJt	Osalta matkaa ei ole virtaustietoja.
+jDpeHj	Ladataan virtaustietoja…
+D1ID9U	Virtaustiedot eivät saatavilla
+d1BAEg	Tämän päivän virtaustietokiintiö on täynnä.
+yx4LW-	Rannikkoa ei ole tarkistettu tässä (offline): nuolet voivat osua maalle.
+RWm7jQ	Tarkat virtaustiedot puuttuvat: reitti lasketaan karkean hilan virtauksella.
 cW1V_u	freshWater
 Fv89Hu	keinunta
 KgX2s9	Karttataso
@@ -4892,6 +6013,9 @@ vrdN48	ArrowLeft
 P1RN9Z	rB
 CI4vRE	https://overpass.private.coffee/api/interpreter
 _e2dmf	arome
+XdcnY6	Verkkosivuilta ladattu APK: versio 5 on uusi sovellus, joka asentuu vanhan rinnalle poistamatta mitään. Tässä järjestyksessä: valitse vanhassa sovelluksessa kohdassa ”Asetukset”, että tunnistetiedot, miehistö ja asiakirjat otetaan mukaan, ja sitten ”Varmuuskopio” › ”Vie kaikki (JSON)”; asenna versio 5 ja palauta tiedosto ensimmäisellä käynnistyksellä; tarkista tietolähde ja hälytykset, joita versio 4 ei tallenna varmuuskopioonsa; poista sitten vanha, ettei kaksi vahtia ole päällä yhtä aikaa.
+OEd5ko	Se sisältää kaiken syöttämäsi: matkat, muistiot ja kuvat, muutoslokin, tarkistuslistat, huollot, tankkaukset, energian, sisäilmaston, paneelit, pohjakuvan, näkymät, pysähdykset, reitin, sijainnit, polaarin, satamaliikeavun ja kaikki asetukset: tietolähteen, hälytykset ja rajat. Tunnistetiedot, miehistö ja asiakirjat ovat mukana vain, jos hyväksyt sen: NOROHE kysyy ennen vientiä. Suojaa ne tunnuslauseella.
+Cvqnvw	Se ei sisällä karttoja, syvyyksiä eikä GRIB-tiedostoja, jotka ovat liian suuria: palautuksen jälkeen ”Tallennustila ja offline-kartat” näyttää listan, jotta voit ladata ne uudelleen. Windy- ja Victron-avaimet ovat vain tunnuslauseellasi suojatussa osassa. Autopilotin ohjaus on aina otettava uudelleen käyttöön. Versiolla 4 tehty varmuuskopio ei sisällä asetuksia: tarkista tietolähde ja hälytykset. Säilytä tiedosto laitteen ulkopuolella.
 i1Sna7	Version 4.0 uutuudet: NOROHE
 Ea4QPD	Sovelluksen nimi on nyt NOROHE (entinen ”Carnet de bord”) puhelimessa, tabletilla ja Macissa. Matkasi, asetuksesi ja varmuuskopiosi säilyvät: vain nimi vaihtuu.
 U4ZIfZ	• Omat näytöt: kojelautojen rakentaja, mittarikirjasto tiedon ja muodon mukaan, aikakaaviot (tuuli, syvyys, ilmapuntari…), kilpapurjehduksen työkalut.
@@ -4909,19 +6033,12 @@ XpDxcH	• ”Reititys”: syväys ja marginaali, maan ja matalikkojen välttäm
 mfp5rR	• ”Sää”: vuorovedet, virrat ja vesi kölin alla (mallitietoja). ”Energia”: akut ja säiliöt säädetään yksitellen. Polaarit opitaan omista purjehduksistasi.
 yiQ03L	• Mac-sovellus, YDWG-02-vianmäärityskonsoli ja käynnistysvirheen palkki.
 q-b_o_	Käyttöliittymä: teema, välilehdet, suuri näyttö
-X3ds1j	Kohdassa ”Asetukset › Kieli ja ulkoasu” valinta ”Ulkoasu” tarjoaa ”Kohokuvan” (oletus) tai ”Klassisen”: samat toiminnot, mitään ei katoa vaihdettaessa. Yläreunan ◐-painike kiertää päivän, yön ja punaisen yövahdin (säilyttää hämäränäön).
 eL7bfe	”Näytön sujuvuus”: ”Säästävä · mittarit kerran sekunnissa”, ”Normaali · mittarit 5 kertaa sekunnissa” (oletus) tai ”Sujuva · mittarit 10 kertaa sekunnissa”. Sujuvampi = vilkkaammat neulat, akku kuluu hieman enemmän; veneeltä saadut tiedot käsitellään aina heti niiden saapuessa.
-oj6_RS	Näytön alareunassa on viisi kohtaa: ”Suora”, ”Kartta”, ”Lokikirja”, ”Energia” ja ”Lisää”. ”Lisää” avaa kohdat ”Reititys”, ”Sää”, ”Muistiot”, ”Tilastot”, ”Ohje” ja ”Asetukset”. Nuoli ‹ taittaa palkin ja vapauttaa MOB- ja matkapainikkeet.
-x0OxGy	Suurella näytöllä (leveys vähintään 1000 px: Mac, tabletti) navigointi siirtyy vasemmalle, jokainen välilehti mahtuu ikkunaan ilman sivun vieritystä, ja ”Asetukset” näkyy ryhmien luettelona vasemmalla (haulla) ja valittu ryhmä oikealla. Puhelimessa ”Asetukset”-kohdassa on auki vain yksi ryhmä kerrallaan.
 EjDwmU	”Värinäpalaute”: ”Pois”, ”Kevyt”, ”Keski” tai ”Kova”. MOB-hälytys värisee aina täydellä teholla.
 K_67mU	Suora: mittarit ja 3D-näkymät
-mjLOuG	Mittarit näyttävät NMEA 2000 -verkon tiedot reaaliajassa: tuuli, nopeus, suunta, syvyys, kone, energia, keinunta ja jyskintä. Vaihda mittaria pyyhkäisemällä vasemmalle tai oikealle (tai ‹ ›). Yli 15 sekuntia vanha tieto näkyy ”--” eikä vanhentuneena lukuna.
 5c35lQ	Tuulimittari näyttää näennäisen ja todellisen tuulen sekä kuolleen kulman punaiset ja vihreät kaaret kryssillä (oletus 40°). Nopeusmittari antaa nopeuden pohjan ja veden suhteen, VMG:n ja virran. Kone muuttuu punaiseksi yli 95 °C:ssa.
-KXgfP8	”Keinunta ja jyskintä” näyttää veneesi 3D:nä asteikollisen kallistumakaaren kanssa: napauta vaihtaaksesi näkymää, vedä kiertääksesi, nipistä zoomataksesi. Kallistumahälytys säädetään kohdassa ”Vene ja yhteys” (oletus 25°). ”3D-vene ja sää” lisää auringon, pilvet, sateen, aallot ja tuulivirtauksen veneen sijaintiin.
 GQGBgs	Valitse ja järjestä mittarit kohdassa ”Asetukset › Mittarit › Määritä mittarit”: pidä kahvaa ⠿ painettuna ja vedä. Pidä MOB-painiketta sekunti: sijainti tallentuu, hälytys soi ja paluusuunta näytetään.
 8tS3x0	Kojelaudat ja profiilit
-yMSRYY	Kojelauta on profiili: luettelo mittareista ja 4–6 suurina näytettävää avainarvoa. Valmiita profiileja on kuusi: ”Vakio”, ”Kryssi”, ”Myötäinen”, ”Kone”, ”Ankkuri” ja ”Yö”. Napauta sen nimeä yläpalkissa vaihtaaksesi koko näytön kerralla.
-jIEtU3	Voit luoda, nimetä uudelleen, monistaa ja mukauttaa profiileja kohdassa ”Asetukset › Mittarit”; ”Nollaa” palauttaa valmiin profiilin alkutilaan. Puhelimessa ”Lisää ▾” avaa ”Suora”-näytön toisen ruudun: avainarvot sekä tuuli-, vene-, kone- ja energiaruudut.
 _iyNIg	Automaattinen vaihto vaihtaa profiilia itsestään: ”Kone”, kun kone käy (yli 300 r/min) ja vene kulkee, ”Ankkuri”, kun vahti on päällä, ”Kryssi” tai ”Myötäinen” todellisen tuulikulman mukaan (alle 70° tai yli 110°). Se odottaa, että tilanne pysyy 60 s, eikä puutu 5 minuuttiin käsin tehdyn valinnan jälkeen.
 FNuVhd	Vakautettu suunta paikallaan
 H5GhJM	Paikallaan kompassi heiluu 1–2°, vaikka vene ei käänny, eikä kurssilla pohjan suhteen ole merkitystä. Siksi sovellus vaimentaa suuntaa ja ohittaa alle 2°:n muutokset paikallaan; kurssi pohjan suhteen jäädytetään alle 0,8 solmussa.
@@ -4933,42 +6050,35 @@ vV2SLD	Useita nimettyjä sivuja: luo niitä välilehtipalkin päässä olevalla 
 bSkJ72	Aikakaaviot: jokaisen käytetyn (tai jo tallennettavan) mittaustiedon historia pidetään muistissa, vaikka näyttö ei olisi näkyvissä: 1 s 30 minuutilta, 10 s 24 h:lta, 5 min 48 h:lta (min, keskiarvo ja maksimi per askel). Se ladataan käynnissä olevan matkan jäljestä, kun mahdollista; ilmapuntarin 48 h säilyy uudelleenkäynnistyksissä, muu alkaa nollasta. Kestot 5 min, 15 min, 1 h, 6 h, 24 h, 48 h: kestopainike, hiiren rulla tai nipistys. Kohdistin (osoitus tai kosketus) näyttää arvot. Tietokatkot jäävät tyhjiksi: ei interpolointia. ”Tuulikaavio”: todellisen tuulen suunta ja voima, liukuva keskiarvo, puuskat ja havaitut käännöt (poikkeama vähintään 8° jakson keskiarvosta); ”Pohjaprofiili”: syvyys sekä syväys ja hälytysraja, vaaravyöhyke punaisena; ilmapuntari: yli 1 hPa:n lasku tunnissa 30 minuutin ajalla merkitään punaisella. Animaatio noudattaa valittua sujuvuutta, pysähtyy näytön ulkopuolella ja vähenee ”Säästävä”-tilassa tai jos järjestelmä pyytää vähempää liikettä.
 UQV4eE	Kilpapurjehdus (arvioita, päätöksenteon apu): ”Lähtö ja ajanotto” antaa lähtölaskennan 5-4-1-0; 4 tai 1 minuutin merkin kohdalla ”Sync” pyöristää jäljellä olevan ajan tasaminuuteiksi. ”Lähtölinja”: merkitse linjan pää ja komiteavene veneen sijaintiin tai kartan keskipisteeseen; sovellus näyttää etäisyyden linjalle (negatiivinen, jos ylitetty), linjan edun (tuulen puoleisin pää = edullinen, laskettu 5 minuutin keskimääräisestä todellisesta tuulesta) ja poltettavan ajan = jäljellä oleva aika miinus aika linjalle nykyisellä nopeudella ja suunnalla. Nostava / laskeva kääntö vertaa nykyistä tuulta 10 minuutin keskiarvoon halssin mukaan; aika layline-viivalle ja merkille otetaan kartan layline-viivoista. Arvot ovat arvioita: ne eivät korvaa kilpapurjehdussääntöjä eivätkä tähystystä.
 4wEsWh	Pohjakartat, merimerkit, syvyydet ja syvyyskäyrät valitaan kohdassa ”Asetukset › Kartta”: ”OpenStreetMap” tai ”Ei pohjakarttaa (offline)” sekä OpenSeaMap-merimerkit ja EMODnet-syvyydet (napauta karttaa lukeaksesi syvyyden). Voit myös lisätä omat karttasi (MBTiles-tiedostot), muun muassa NOROHE-kartat.
-3Pvl4y	Kartta näyttää sijaintisi ja jälkesi, suuntaviivan, pohjakurssiviivan (todellinen reitti sorto mukaan lukien) ja layline-viivat (rajasuunnat vastatuuleen, laskettu polaarista). 3D-painike kallistaa kartan perspektiiviin ja saa sen seuraamaan venettä (valinnainen, oletuksena pois). Puhelimessa kartalla on vain kolme pientä painiketta (keskitä veneeseen, ankkurointi, ”⋯”); ”⋯” avaa alareunaan palkin, jossa ovat kaikki muut toiminnot, ja zoomaus tehdään nipistämällä. Layline-viivat ovat pohjan suhteen kulkevia reittejä: ne huomioivat mitatun virran ja arvioidun sorron tasoitetulla tuulella. Ne tähtäävät reitin seuraavaan pisteeseen; kartta näyttää, milloin vendata (tai jiipata) ja ajan merkille, ja varjostettu alue näyttää viimeaikaisten tuulen kääntöjen vaikutuksen. Kohdassa Asetukset › Kartta valitset kulman (polaari, todellinen kulma tai käsin), tasoituksen, sorron ja kääntöjen keston. Nämä ovat arvioita: ilman lokia ja kompassia virtaa ei mitata.
-IvtDWu	Zoomaa ja napauta poijua, merimerkkiä, loistoa tai hylkyä avataksesi sen kortin. Jos haluat alueen mukaan ilman verkkoa, aseta kartta sen kohdalle, napauta 💾 ja valitse tarkkuustaso: käytössä olevat syvyydet ja syvyyskäyrät tallennetaan, eivät OpenStreetMap-taustaa eivätkä OpenSeaMap-merimerkkejä. Syvyyskäyrät (2–2000 m) lasketaan muutamassa sekunnissa zoomatessa.
 PKe8nX	Pohjakartat, merkit, syvyydet ja syvyyskäyrät ovat suuntaa antavia (karkea ruudukko, vuorovettä ei korjattu): älä koskaan käytä niitä matalikon ylittämiseen tai satamaan tuloon.
 vjNmzw	AIS ja AIS-hälytykset
 1Izlr0	Kolmio on liikkuva kohde (kärki = suunta, pisteviiva = 6 minuutin reitti): keltainen luokka A (alukset), syaani luokka B (huviveneet). Vinoneliö on pysähtynyt kohde. Napauta kohdetta nähdäksesi sen tiedot; ☆ lisää sen suosikiksi (enintään 10).
-YJMvMF	Punaisena vilkkuva kohde merkitsee törmäysvaaraa: CPA (etäisyys lähimmässä ohituksessa) ja TCPA (aika siihen) ovat raja-arvojesi sisällä. Hälytykset säädetään kohdassa ”Asetukset › Kartta › AIS-hälytykset ja näyttö”.
 lqIozF	Oletusarvot: törmäyshälytys päällä, CPA 0,5 NM, TCPA 12 min, alle 1 solmun kohteet ohitetaan, 10 min hiljaisuus ”Vaimenna”-painalluksen jälkeen. Voit myös ottaa käyttöön läheisyyshälytyksen ja kadonneen kohteen hälytyksen, syöttää MMSI:si (estää hälytyksen omasta veneestä) ja valita kurssivektorin pituuden. AIS-hätälähettimet (MOB, EPIRB, SART) hälyttävät aina.
 WQZNpr	AIS on vain tähystyksen apu: kaikki veneet eivät lähetä, ja kohde voi kadota. Se ei korvaa tähystäjää.
 5xPVIK	Aseta virtuaalinen ankkuri kartan ⚓-painikkeella tai kohdasta ”Asetukset › Ankkurivahti”. Sovellus piirtää kääntöympyrän ankkurin ympärille, tallentaa sorron ja hälyttää, jos vene poistuu siltä, tuuli kääntyy liikaa tai GPS katoaa.
 65Um04	Oletusarvot: säde 40 m (10–500 m), tuulen käännön hälytys 40° (päällä), matalan veden hälytys pois (2,5 m). Ympyrästä poistuminen (3 peräkkäistä sijaintia ulkona) ja GPS-katko (yli 60 s) hälyttävät aina. Vahti säilyy sovelluksen uudelleenkäynnistyksessä.
 LmsYCF	Kohdassa ”Asetukset › Ankkurivahti” voit siirtää ankkurin veneen eteen ketjun pituuden verran. Vahti on apuväline: se ei korvaa tähystäjää.
-iFHdap	Kaikki tapahtuu KARTALLA. ⚓-painike (tai ”Asetukset › Ankkurivahti”) avaa Kartta-välilehden, jonka päällä on avustajan paneeli: Macissa / tabletilla (leveys vähintään 1000 px) oikea sivupaneeli, puhelimessa taittuva alapaneeli (nuoli ▾). Kartta pysyy näkyvissä tasoineen (pohjat, syvyydet, merkit, AIS) ja rajaa itsensä joka vaiheessa niin, että vene ja hälytysympyrä näkyvät (noin 70 % vapaasta alueesta, ei koskaan paneelin alla); se rajaa uudelleen, jos muutat ketjua tai vene poistuu kuvasta. Mittakaavapiirros: ankkuri, kääntöympyrä (yhtenäinen viiva), perän ympyrä (ohut pisteviiva), hälytysraja (katkoviiva, punainen hälytyksessä), ketju, keulan suuntaan käännetty veneen runko, sijaintien jälki, kuljettu sektori, tuulinuoli (jos tieto on tuore) ja mittakaava metreinä. Hälytyksessä ympyrä ja vene muuttuvat punaisiksi, ja näytetään nuoli ja ylitysetäisyys. Jos siirrät tai zoomaat karttaa itse, automaattinen rajaus keskeytyy: ”Keskitä ankkurointiin” jatkaa sitä (myös ⌖-painike). Voit vetää ankkurikuvaketta korjataksesi sen sijaintia (vahvistus kysytään) ja punaisen ympyrän ◉-kahvaa säätääksesi ketjua. Ilman verkkoa kartta näkyy yksivärisellä taustalla ympyrän ja mittakaavan kanssa. Jos poistut välilehdeltä, vahti jatkuu; ”Suora”-näytön ilmaisin vie takaisin kartalle. ”Nosta ankkuri” lopettaa vahdin ja palauttaa kartan tavalliseen toimintaan. 3D-näkymä (paneelin valinta ”Näkymä: 2D / 3D”, oletuksena pois): kartta siirtyy perspektiiviin, ja hälytysympyrä ja vene (tilavuudellinen runko keulan suuntaan) pysyvät kokonaan vapaalla alueella; vedä kiertääksesi ankkurin ympäri, zoomaa nipistämällä tai rullalla, ”Keskitä ankkurointiin” palauttaa näkymän. Ankkurin siirto ja säteen kahva toimivat vain 2D:ssä (niiden painaminen ehdottaa paluuta 2D-näkymään). 3D:ssä karttapohjan tilalla on mittakaavaan ruudutettu vesitaso (ei karttaruutuja); laskelmat ja hälytys eivät riipu näytöstä.
-WHBmPQ	Kartan ⚓-painike (tai ”Asetukset › Ankkurivahti”) avaa kolmivaiheisen avustajan. 1) ”Ankkuri pohjassa”: paina, kun ankkuri koskettaa pohjaa; sovellus tallentaa ANKKURIN sijainnin (GPS-sijainti siirrettynä keulan ja GPS:n välimatkan verran keulan suuntaan; ilman suuntaa GPS-sijainti), kaikuluotaimen syvyyden (muokattavissa) ja kellonajan. 2) ”Ketjua laskettu”: säädä ketjun pituus painikkeilla −5 −1 +1 +5; suhde näkyy reaaliajassa. 3) ”Ankkuri pitää”: aloittaa valvonnan. Veneen asetukset (pituus, keula–GPS, keularulla, veneen ketju) kysytään vain ensimmäisellä ankkuroinnilla. Yksinkertainen sädetila on edelleen käytettävissä ⚓-sivulla.
 ktu8uv	Kaavat (kireä ketju, pahin tapaus). h = syvyys + keularullan korkeus. Vaakaulottuma = √(ketju² − h²). Suhde = ketju ÷ h. Kääntösäde (GPS-antenni) = ulottuma + keula–GPS-etäisyys. Perän säde = ulottuma + veneen pituus. Laahausraja = kääntösäde + marginaali (oletuksena 10 m, tai GPS-tarkkuus, jos se tiedetään ja on suurempi). Esimerkki: syvyys 6 m, keularulla 1 m, ketju 35 m, keula–GPS 9 m: ulottuma √(35² − 7²) = 34,29 m; kääntösäde 43,29 m; raja 53,29 m; suhde 5,0. Valinta ”ilman syvyyttä”: säde = ketju + keula–GPS. Jos ketju on lyhyempi kuin h, se ei yllä pohjaan: sitä on laskettava lisää.
 Az0Brn	Suhteen ohjearvot (huviveneilijöiden käytäntö, ei sääntö): noin 3:1 tyynellä, 5:1 tavallisesti, 7:1 kovalla tuulella. Valitse tavoitesuhde asetuksissa; sovellus antaa vastaavan ketjun pituuden. Pidempi ketju vähentää ankkuriin kohdistuvaa voimaa mutta suurentaa kääntöympyrää: tarkista käytettävissä oleva tila, naapurit ja vaarat.
 lwpMzq	Vuorovesi: jos sovellus tuntee vuoroveden (Open-Meteo-malli, suuntaa antava), se laskee myös ketjun, jolla suhde säilyy seuraavan nousuveden aikaan, kääntösäteen laskuveden aikaan (vähemmän vettä: pidempi ulottuma) ja odotetun veden kölin alla. Ne ovat mallin arvioita suhteessa keskimerenpintaan: vertaa vuorovesitaulukoihin. Raymarine ei huomioi vuorovettä; tässä se vaikuttaa vain näihin arvioihin, ei laahausrajan laskentaan, joka noudattaa asettamaasi syvyyttä (säädä tarvittaessa).
 sT2HNv	Hälytykset (säädettävissä kohdassa ”Asetukset › Ankkurivahti”): laahaus (rajan ulkopuolella N sekuntia peräkkäin, oletuksena 20 s, GPS-hyppäyksen ohittamiseksi) ja ennakkovaroitus 90 %:ssa; hidas laahaus (keskietäisyys kasvaa tasaisesti noin 30 minuutin aikana, vaikka pysytään ympyrässä); GPS kadonnut tai sijainti jumissa (”en valvo enää”); liian vähän vettä kölin alla; tuulen äkkikääntö (vene kääntyy toiselle puolelle); tuuli yli rajan; AIS-kohde perän alueella. Kova toistuva sireeni ja värinä (voimakkuus säädettävissä). Voit säätää syvyyttä, ketjun pituutta, marginaalia ja ankkurin sijaintia (vedä sitä kartalla, tai ”keskitä havaittuun kaareen”: keskipisteen arvio sovittamalla ympyrä sijainteihin, tarjotaan vain, kun pisteitä ja kaarta on tarpeeksi).
 WDHBmd	Vahdin lopettaminen, kun nostat ankkurin: paina ”Nosta ankkuri” ja sitten ”Vahvista: ankkuri nostettu” (ankkurointipaneeli kartalla), tai ”Kyllä, lopeta vahti” kysymyksessä ”Nostitko ankkurin?”, joka ilmestyy, kun vene ylittää rajan tai etääntyy vähintään 1,5 solmun nopeudella. Myös matkan aloittaminen käsin (”Aloita matka”, lähtölomake) lopettaa vahdin; automaattinen matkan aloitus ei lopeta sitä. Automaattinen lopetus: vasta kun laahaushälytys on soinut ja vene pitää vähintään 3 solmun nopeuden pohjan suhteen 2 minuuttia yhtäjaksoisesti (säädettävissä, voidaan kytkeä pois kohdassa ”Asetukset › Ankkurivahti”); ”Jatka vahtia” -painike näkyy 5 minuuttia virheen varalta.
-PQm4bx	Rajoitukset: GPS-tarkkuus (muutama metri) rajoittaa vahdin tarkkuutta; sovelluksen on pysyttävä auki ja laitteen virrassa (näyttö pidetään päällä, jos ”näytön päällä pitäminen” on käytössä); puhelimessa sammunut näyttö tai keskeytetty sovellus lopettaa valvonnan ja äänen. Kun Raspberry Pi on asennettu veneeseen, se voi valvoa jatkuvasti. Kuten laitevalmistajilla: tämä on vahdin apu, ei koskaan takuu eikä turvajärjestelmä. Älä poistu veneeltä ilman tähystäjää ja tarkista ankkurin pito suuntimilla. Ankkuroinnin päätteeksi ”Ankkuri nostettu” tallentaa yhteenvedon (kesto, suurin tuuli, suurin etäisyys, laahaus) lokikirjaan; 🕘-lista säilyttää viimeisimmät ankkuroinnit.
 cHCJcW	Lokikirja ja automaattinen loki
 F6pjDj	Matka alkaa itsestään, kun vene lähtee liikkeelle (30 s yli 1,5 solmua), ja päättyy, kun se pysähtyy (5 min alle 0,5 solmua), tai käsin painikkeella ”Aloita matka”. Rajat säädetään kohdassa ”Asetukset › Automaattinen tallennus”.
 NpBCt5	Matkan aikana lokirivi lisätään 60 minuutin välein (30, 60 tai 120 min kohdassa ”Lokikirja ja vahti”) ja jokaisesta havaitusta tapahtumasta: vastakäännös, jiippi, kone käynnistetty tai sammutettu, uusi tuulen voima (Beaufort), ilmapuntarin muutos. Jokaisella rivillä säilyvät sijainti, suunta, nopeudet, tuuli, ilmanpaine ja syvyys.
-X3K4AA	Lisää rivi käsin painikkeella ”＋ Lokirivi” (purjeet, huomautus, kuvat, miehistö). Matkan sivulla näkyvät nopeuden mukaan väritetty kartta, kaaviot ja avainluvut; viennit GPX-, CSV-, Excel- ja PDF-muotoon. Jokainen muutos kirjataan kohtaan ”Muutosloki (tarkastus)”, jota ei voi tyhjentää.
 igCh46	Lähtölomake: jokaisella matkalla sovellus ehdottaa täytettäväksi sen, mitä vene ei itse kerro: kippari, henkilöt veneessä, lähtö, määränpää ja varasatama, tarkistettu sää ja vuorovesi, turvallisuustarkistukset, maissa ilmoitettu henkilö. Käsin aloitettu lähtö: lomake avautuu ennen lähtöä (”Aloita ilman lomaketta” on edelleen mahdollinen). Automaattinen lähtö: ”Täytettävä lähtölomake” -palkki näkyy ”Suora”-näytössä ja ”Lokikirjassa” estämättä mitään. Lomaketta voi muokata matkan aikana ja jälkeen (muutokset kirjataan tarkastuslokiin), ja se näkyy matkan tietojen alussa sekä PDF-, CSV- ja Excel-viennissä. Asetukset › Lokikirja ja vahti: kysytäänkö lomaketta, pakolliset kentät, kotisatama, vakiomiehistö. Demotilassa käsin aloitettu lähtö ei kysy lomaketta.
 E6JJRE	”Kirjaa lokikirjaan” (”Sää”-välilehti ja kartan paneeli, kun alueen sää on ladattu) tallentaa käynnissä olevan matkan sivulle tai seuraavan lomakkeen käyttämään luonnokseen todella näytetyn ennusteen: lähde (Windy tai tuodut GRIB-tiedostot), paikka, tarkistusaika, tuulen min–maks ja suunta, puuskat, aallot, sade ja paine, kun saatavilla, nykyhetkestä arvioituun saapumiseen (muuten 12 h). Matkan aikana jokaisesta painalluksesta lisätään lokiin rivi ”Sää tarkistettu”. Peruste: Belgian kuninkaallinen asetus 28.6.2019 (art. 3.74 ja 6.1), Ranskan Division 240 (art. 240-1.02, 240-1.03, 240-2.05), SOLAS V/34; nämä tekstit eivät määrää kenttäluetteloa. Lippuvaltiosi ja kulkuvesiesi mukaan; tämä ei ole oikeudellinen neuvo. Lomakkeen tiedot pysyvät laitteella (ja omalla Raspberry Pi:lläsi, jos synkronointi on käytössä); lääketieteellinen huomautus ei koskaan poistu sieltä.
 f0w-xR	Vahtiavustaja
 8hz-Qf	Kohdassa ”Asetukset › Lokikirja ja vahti” vahtiavustaja lisää tähystysajastimen (vilkaisu ympäri horisonttia 10, 15, 20 tai 30 min välein; jos sitä ei kuitata 2 minuutissa, hälytys siirtyy palkkiin) ja tavoitteet: pidettävä suunta, vähimmäissyvyys, suurin tuuli, ilmapuntarin lasku.
 BgQ5aD	Jokainen tavoite on valinnainen: suunta ± 15° toleranssilla, ilmapuntarihälytys 3 hPa / 3 h. Vahdinvaihtopainike kirjaa uuden vahtipäällikön lokiin. Tämä on päätöksenteon apu: se ei korvaa tähystystä eikä virallista paperista lokikirjaa.
 MsBUg7	Matkan toisto
-53zmOr	Matkan sivulla ”Toista” näyttää purjehduksen uudelleen kartalla: toisto, aikaliukusäädin ja nopeudet ×1, ×10, ×60 tai ×300. 3D-näkymä seuraa toistettavaa venettä.
 m_yKEl	Toisto ei koskaan muuta reaaliaikaisia tietoja. Puhelimessa toistopalkki pysyy näytön alareunassa.
 LCN7Oj	Valitse lähtö ja saapuminen (paikannimi, koordinaatit tai piste kartalla) ja aika. ”Yksinkertainen”-tilassa sovellus laskee yhden reitin, nopeimman, ja ottaa huomioon maan, matalikot, reittijakojärjestelmät ja merimerkit. ”Edistynyt”-tilassa säädät kaiken: ”Via”-pisteet, säälähteen ja -mallin, moottorin, tuuli- ja aaltorajat sekä enintään kolme vertailtavaa reittiä.
 KRXGfS	Reititys välttää maata ja vesiä, jotka ovat syväystä ja marginaalia matalampia (oletuksena 1,8 m ja 1 m). Alle 5 solmun tuulessa veneen oletetaan ajavan koneella 75 %:n nopeudella matkanopeudesta; vasta-aallokossa nopeus laskee 8 % aaltometriä kohti. Virta lisätään, jos ruutu on rastitettu.
 bDByEE	Kun NOROHE-kartat on asennettu, reititys lukee niiden tarkemmat syvyydet; muualla se käyttää EMODnet-tietoja. Se seuraa merkittyjä väyliä lähdössä, “Via”-pisteissä, saapuessa ja kapeissa kohdissa, kiertää kardinaalimerkit, yksittäiset vaarat ja tuulipuistot sekä noudattaa reittijakojärjestelmiä (ei koskaan vastasuuntaan, ylitys suorassa kulmassa). Säännöt voi ottaa käyttöön tai poistaa käytöstä reititysnäytössä.
-6EKjc4	”Edistynyt”-tilassa lähtösuunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. Reitin sääpainike (🌦) piirtää tuulen, aallot, mainingin ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
-QDWQ8I	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia, eikä se tunne kiellettyjä alueita. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
+hTbkuL	Jokainen venda tai jiippi maksaa aikaa laskennassa (oletuksena 2 minuuttia, säädettävissä kohdassa ”Edistynyt”): reitti välttää turhat vendat. ”Mukavuus” välttää mahdollisuuksien mukaan rajasi ylittävää tuulta, puuskia ja aaltoja.
+kll6r_	Tuntematonta syvyyttä ei koskaan pidetä turvallisena: reitti kiertää sen. Jos muuta reittiä ei ole, se kulkee läpi, näyttää osuuden oranssina kartalla ja kertoo ajat ja pituuden. Tarkista itse satamassa tai altaassa, josta ei ole syvyystietoja.
+bM8F9-	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia. Se lukee kielletyt alueet, laivojen ankkurointialueet ja sotilasalueet asennetuista NOROHE-kartoista: ilman karttaa niitä ei tarkisteta. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
 DzQMgJ	Reitin tarkistus ja maa-/merimaski
 yloTAM	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
 maQWnS	Maa-/merimaski pyydetään EMODnet-palvelusta; jos se ei ole saatavilla, varovainen varatapa tulkitsee avomerestä erilliset negatiiviset alueet maaksi, ja näyttö kertoo sen. Jos matkan aikana poikkeat yli 2 NM reitiltä tai todellinen tuuli poikkeaa pysyvästi ennusteesta, palkki ehdottaa ”Laske uudelleen omasta sijainnista”.
@@ -4982,9 +6092,7 @@ XftMSd	Ennusteet: Open-Meteo on oletuslähde (ilmainen, ei avainta, tunnin väle
 eDy74J	Kiintiö ja offline: sovellus tekee kyselyn vain tarvittaessa (alue ja malli säilyvät muistissa 3–6 h), laskee päivän kutsut kohdassa ”Asetukset › Vianmääritys ja loki” ja pysähtyy siististi maksuttomaan kiintiöön. Ilman verkkoa viimeisimmät ennusteet näkyvät ikätietoineen; yli 6 h vanhat merkitään vanhentuneiksi: älä tee päätöksiä niiden varassa.
 huo1F7	”Energia › Suora”: animoitu kaavio näyttää virrat paneelien, MPPT:n, 230 V:n maasähkön, laturin, vaihtovirtageneraattorin, akkujen ja kuluttajien välillä; alla mittarit varaukselle, jännitteelle, virralle, riittävyydelle, aurinkotuotolle, kulutukselle, dieselille, makealle vedelle sekä harmaalle ja mustalle vedelle.
 1YXJyb	”Energia › Analyysi”: päivä, viikko, kuukausi, vuosineljännes, vuosi tai kausi ‹ › -painikkeilla; tuotanto, kulutus, tase, konetunnit ja kirjalliset havainnot; ”Vertaa” asettaa kaksi jaksoa vierekkäin; CSV- ja PDF-vienti. ”Energia › Ylitys”: anna kesto, varaus ja kulutus, ja sovellus kertoo, riittääkö vara ja montako konetuntia pitää lisätä; ”Valvo tätä ylitystä” hälyttää, jos vara ei säily.
-AamYVh	Akkujen kapasiteetti (Ah), vähimmäisvara (%) ja paneelien teho säädetään kohdassa ”Asetukset › Vene ja yhteys” yhdessä ”Järjestelmähälytysten” kanssa (akku, diesel, makea vesi alle prosenttirajan, liian lämmin jääkaappi). Victron Energy Cerbo GX voi täydentää tietoja (MQTT paikallisverkossa).
 yjWAnl	Akut ja säiliöt yksitellen
-QAhQuu	Kohdassa ”Asetukset › Akut ja säiliöt” jokainen väylällä havaittu akku ja säiliö säädetään erikseen: nimi, näyttö (kyllä / ei), näytettävät tiedot (jännite, virta, varaus, lämpötila, riittävyys), hälytys ja säiliölle tilavuus.
 _uCo36	Hälytys asetetaan prosentteina (ja akulle myös voltteina). Syötä säiliön tilavuus litroina, niin taso näkyy litroina prosenttien sijaan. Valitsemiasi nimiä käytetään kaikkialla: mittareissa, ”Energia”-listassa ja hälytyksissä.
 UTTlsq	Polaari kertoo, mitä nopeutta veneesi pitää todellisen tuulen kulman ja voiman mukaan. Sitä käytetään reititykseen, layline-viivoihin ja polaarisuorituskykyyn. Se voi olla tuotu, yleinen (matkanopeuden mukaan) tai opittu, kohdassa ”Asetukset › Veneen polaari”.
 UhA2kk	Opittu polaari säilyttää jokaiselle tuuli × kulma -ruudulle purjeilla mitattujen nopeuksien 90. persentiilin (oletuksena 30 näytettä ruutua kohti). ”Käytä opittua polaaria” yhdistää sen vanhaan, jonka ”Palaa edelliseen polaariin” palauttaa; ”Analysoi tallennetut matkani” oppii jo tehdyistä matkoista.
@@ -4994,7 +6102,6 @@ o2JRJK	Muistiot, tilastot, tarkistuslistat ja huolto
 7YXM35	Kuvat: pienoiskuvan napauttaminen (matkaloki, muistiot, muokkausikkunat) avaa kuvan suurena: koko näyttö, pyyhkäise seuraavaan tai edelliseen kuvaan, nipistä tai kaksoisnapauta zoomataksesi, pyyhkäise alas tai paina Esc sulkeaksesi; kuvatekstissä näkyvät päivämäärä, muistion tai merkinnän teksti, matka ja sijainti sekä ”Näytä kartalla”, jakaminen ja poisto. Jokaiselle kuvalle voi antaa sijainnin. Sovelluksesta kameralla otettu kuva saa veneen sijainnin sillä hetkellä (tai puhelimen sijainnin) vain, jos se on ajantasainen, ei koskaan vanhaa. Galleriasta tuotu kuva saa GPS-koordinaatit EXIF-metatiedoistaan, jos niitä on (EXIF-ottopäivästä tulee silloin sen päiväys); muuten, jos sen päiväys osuu tallennetun matkan ajalle, sovellus ehdottaa veneen sijaintia sillä hetkellä jäljen perusteella. Sijainnin lähde näytetään aina; ”Sijoita kartalle” tai ”Korjaa sijainti” (napauta karttaa tai vedä nastaa) ja ”Poista sijainti” muuttavat sen. Huomio: jotkin Android-puhelimet ja tiedostovalitsimet poistavat sijainnin jaetuista kuvista (asetus ”poista sijaintitieto” tai järjestelmän toiminta): sovellus ei silloin voi palauttaa sitä, sijoita kuva käsin. Sijainnilliset kuvat näkyvät kartalla pyöreinä nastoina (”Kuvat”-taso: kartan painike tai Asetukset › Kartta; suodatin kaikki, näytetty matka tai nykyinen matka), ja päällekkäiset ryhmitellään laskurilla: napauta ryhmää zoomataksesi tai levittääksesi sen, nastaa esikatselua varten ja sitten pienoiskuvaa katseluohjelmaa varten. Ankkurivahdin aikana kartta ei näytä kuvia. Yksityisyys: sijainnit pysyvät laitteella muun lokikirjan tapaan; sovellus koodaa tallennetun kuvan uudelleen, eikä siinä ole enää EXIF-koordinaatteja; jaettaessa sijainti liitetään viestiin vain, jos rastitat valinnan.
 _aibVh	”Tilastot”: valitse Yhteensä, Kausi, Kuukausi, Viikko tai Päivä (selaa ‹ ›), suodata purjehdustyypin (purjeilla, sekä että, koneella) tai miehistön mukaan. Kausi on oletuksena 1. huhtikuuta – 31. lokakuuta. Demomatkat jätetään pois.
 N5Ob1a	Asetukset ja yhteys veneeseen
-Q4wmli	Kohdassa ”Asetukset › Vene ja yhteys” valitse ”Tietolähde”: YDWG-02 suora (Yacht Devices -yhdyskäytävän Wi-Fi, osoite 192.168.4.1, portti 1456) Android- ja Mac-sovelluksessa, Signal K tai demo, jos haluat kokeilla ilman venettä. Liity ensin yhdyskäytävän Wi-Fi-verkkoon; yläreunan pisteet muuttuvat vihreiksi, kun kehyksiä saapuu.
 F24iej	Puhelimen GPS voi täydentää tai korvata veneen GPS:n (asetus ”GPS-lähde (sijainti, nopeus ja kurssi pohjan suhteen)”, oletuksena ”Automaattinen”). ”Testaa YDWG” tarkistaa yhteyden. Windy-avaimet, kieli ja varmuuskopio (”Varmuuskopio”) ovat myös ”Asetuksissa”; painike ”Avaa ohje ja merenkulkijan muistio” avaa tämän ohjeen uudelleen.
 NOfesj	macOS-versio
 Bm6cP3	Sovellus on saatavilla Macille (Apple Silicon): sama sovellus omassa ikkunassaan, suoralla yhteydellä YDWG-02:een. Navigointi on vasemman reunan sarake, jokainen välilehti mahtuu ikkunaan ja ”Asetukset” on haettava lista.
@@ -5004,10 +6111,7 @@ wJoKc1	Mac-sovelluksen käännät itse, eikä Apple ole allekirjoittanut sitä: 
 etfYyf	”Energia › Polttoaine” laskee jokaiselle koneajolle konetunnit, kulutetut litrat, L/h ja litrat mailia kohti. Koneen käyntiaika saadaan verkon tuntimittarista, jos sellainen on, muuten kierroslukurajan (oletuksena 300 r/min) yläpuolella vietetystä ajasta. Litrat tulevat tässä järjestyksessä: omasta syötteestäsi, moottorin hetkellisestä kulutuksesta, jos se lähetetään, tai mittarin muutoksesta (taso % × tilavuus).
 iCHTns	Säiliömittari on epätarkka: se liikkuu kallistuman ja aallokon mukana, ja sen erottelukyky on muutaman prosentin luokkaa. Siksi sovellus ottaa mittausten mediaanin noin 60 sekunnin ajalta lähdössä ja saapuessa ja merkitsee ajon ”likimääräiseksi”, kun muutos on alle 3 % tilavuudesta tai kone kävi alle 20 minuuttia. Selvä tason nousu (yli 5 %) tulkitaan tankkaukseksi, ei negatiiviseksi kulutukseksi. Ilman mittaria tai tilavuutta arvo on ”ei saatavilla”: mitään ei keksitä, voit syöttää sen käsin.
 ZZdAZP	Tankkausmenetelmä on vertailukohta: ”Kirjaa tankkaus” -toiminnolla (päivä, lisätyt litrat, tuntimittarin lukema, täyteen kyllä vai ei, litrahinta) kahden täyden säiliön välinen kulutus on lisätyt litrat jaettuna kertyneillä konetunneilla. Se ei riipu mittarista eikä kallistumasta, ja sillä tarkistetaan mittari: jos ero on yli 10 %, tarkista todellinen tilavuus tai kalibrointi. Kauden keskiarvo on painotettu (litrat yhteensä ÷ tunnit yhteensä), ei L/h-lukujen keskiarvo.
-TshW_Q	Jos ilmoitat säiliön tahallasi todellista pienemmäksi (esimerkiksi 140 L, kun se on 150 L) säilyttääksesi varan, anna todellinen tilavuus kohdassa ”Asetukset › Veneen energia › Moottori ja polttoaine” (tai säiliökohtaisesti kohdassa ”Akut ja säiliöt”): kulutus lasketaan todellisen tilavuuden mukaan, kun taas jäljellä oleva polttoaine ja toimintasäde lasketaan näytettävän, varovaisemman tilavuuden mukaan. Toimintasäde on arvio (jäljellä ÷ luotettava keskimääräinen L/h) ja näkyy vain, kun keskiarvo on luotettava. Päätöksenteon apu: säilytä aina vara.
-mG0Hd_	”YDWG-vianmäärityskonsoli” (kohdassa ”Asetukset › Vene ja yhteys”) näyttää, mitä yhdyskäytävältä todella tulee: vastaanotetut (R) ja lähetetyt (T) raakakehykset, havaitut muodot, saatujen PGN:ien luettelon laskureineen ja päätelmän. Luettelosta puuttuvaa PGN:ää ei lähetetä väylälle: tarkista anturi tai yhdyskäytävä, ei sovellusta.
 ub1Tj9	Jos virhe tapahtuu 20 sekunnin sisällä sovelluksen avaamisesta, punainen palkki (aina ranskaksi: ”Erreur au démarrage”) näyttää viestin ja kyseisen rivin: lähetä siitä ruutukaappaus. ”Vianmääritys ja loki” tiivistää version, lähteen ja virheet; ”Tallenna loki” tuottaa jaettavan teknisen lokin (Windy-avaimia siinä ei ole).
-U1kiw8	”Lisää › Ehdotukset” (suurella näytöllä ”Ehdotukset”-välilehti) on ongelman ilmoittamiseen, idean ehdottamiseen tai kysymyksen esittämiseen. Luonnos säilyy laitteella myös ilman verkkoa. ”Lähetä” avaa selaimessa norohe.comin yksityisen lomakkeen tekstisi kanssa: viimeistelet lähetyksen siellä (tarvitaan internet). Mukaan voidaan liittää vain sovelluksen versio, alusta ja näytön leveys: ei sijaintia, ei veneen nimeä, ei lokia.
 H0DTxt	Mitä ei ole varmennettu todellisissa oloissa
 cLT7Rm	Verkkopalveluja ei ole kehityksen aikana koskaan kutsuttu: Open-Meteo (vuorovedet ja virrat) ja EMODnet (syvyydet, maa-/merimaski) on varmennettu vain vastausmuotonsa osalta ja demotiedoilla. Mitään ei ole testattu iPhonella. Versiossa 3.0 ei ole autopilotin kauko-ohjausta.
 ohXbqf	YDWG-02:n tietojen (tuuli, suunta, GPS, akut) vastaanotto on todettu Macilla ja Android-puhelimella; Apple ei ole allekirjoittanut Mac-sovellusta. Tarkista ensimmäiset todelliset arvot (vuorovedet, syvyydet) virallisista asiakirjoista.
@@ -5016,12 +6120,10 @@ U8a3ei	Tämä sovellus on päätöksenteon apu: se ei takaa veneen eikä miehist
 cBsQgR	Pidä aina varalla toinen tapa navigoida (paperikartta, kompassi, VHF) ja tarkista virallinen sääennuste ennen lähtöä.
 TDmiSU	Tosisuunta, magneettinen suunta ja eranto
 838-OM	Kompassi mittaa magneettista pohjoista; kartta, GPS (kurssi pohjan suhteen) ja laskettu tuuli käyttävät tosipohjoista. Näiden ero on eranto: positiivinen itään, negatiivinen länteen. Tosisuunta = magneettinen suunta + eranto.
-8dR0gz	Kohdassa ”Asetukset › Vene ja yhteys › Suunta ja eranto” valinta ”Veneeltä saatavan suunnan tyyppi” kertoo, mitä kompassisi lähettää: ”Automaattinen” noudattaa NMEA 2000- / Signal K -viestin tunnistetta (ilman tunnistetta oletetaan magneettinen); ”Magneettinen” tai ”Tosi” pakottaa sen. ”Tarkista karttaplotterin avulla…” -painike vertaa karttaplotterisi näyttämää suuntaa sovelluksen päättelemään ja asettaa valinnan puolestasi.
 73_7qn	”Näytä suunnat ja suuntimat muodossa” valitsee, mitä luet: °T (tosi) tai °M (magneettinen), jotta vastaat karttaplotteriasi. Jokaisessa suunnassa, kurssissa pohjan suhteen, suuntimassa sekä tuulen tai meren suunnassa on tunnisteensa. Veneeseen nähden suhteellisissa kulmissa (tuulikulma, kallistuma, peräsin) ei ole. Sisäisesti kaikki lasketaan tosisuuntina (tuuli, virta, layline-viivat, MOB, ankkurointi, reititys): näytön vaihtaminen ei muuta mitään laskelmaa.
 xQ0ccd	Eranto saadaan tässä järjestyksessä: (1) veneen verkosta, jos se lähettää sitä (PGN 127258 tai 127250), kun se on tuore (alle 10 min) ja uskottava (alle 15°:n ero malliin); (2) sisäänrakennetusta WMM2025-magneettimallista (offline, voimassa 2025.0–2030.0, viimeisimmän tunnetun sijainnin perusteella); (3) syöttämästäsi arvosta. ”Erannon lähde” -asetuksella voi myös pakottaa jonkin näistä. Ilman mitään erantoa magneettinen suunta näytetään ”°M *” (magneettinen viite, korjaamaton), ja siitä riippuvat arvot saavat saman merkin: sovellus ei koskaan esitä niitä tosisuuntina.
 SYx6EE	Mallin voimassaoloajan ulkopuolella (ennen 2025.0 tai 2030.0 jälkeen) arvo ekstrapoloidaan ja siitä ilmoitetaan: päivitä sovellus. Lokikirja tallentaa jokaiseen merkintään tosisuunnan ja käytetyn erannon; vanhat matkat, joissa tätä tietoa ei ole, merkitään ”viite tuntematon”. Tämä on päätöksenteon apu: epäselvässä tilanteessa tarkista paperikartalta ja ohjauskompassista.
 S83vSD	Saapumisaika ja jäljellä oleva aika
-PmBteV	Seuraavaan pisteeseen (merkki, reittipiste, lasketun reitin loppu) jäljellä oleva aika on jäljellä oleva matka jaettuna nopeudella. Millä nopeudella? Valitset sen kohdassa ”Asetukset › Vene ja yhteys › Saapumisaika”. Käytetty menetelmä on kirjoitettu ruudun luvun alle.
 oz3EuU	Tasoitettu VMC (oletus): VMC on nopeus, jolla todella lähestyt pistettä (nopeus pohjan suhteen × reittisi ja pisteen suuntiman välisen kulman kosini). Se keskiarvoistetaan 5–30 minuutin ajalta (oletuksena 10), joten saapumisaika pysyy vakaana vastakäännöksissä, aalloissa ja puuskissa. Ensimmäisinä minuutteina pisteen vaihduttua sovellus näyttää hetkellisen VMC:n ja kertoo sen. Hetkellinen VMC: reagoi heti mutta hyppää jokaisessa käännöksessä. Nopeus pohjan suhteen (SOG): ei huomioi suuntaa, joten se on liian optimistinen aina, kun et aja suoraan kohti pistettä, etenkin kryssillä. Reitityksen mukaan: lasketun reitin jäljellä oleva aika (pisteiden suunnitellut kellonajat), edellyttäen että reitti on olemassa, olet alle 3 NM:n päässä siitä eikä käsin tehtyä reittiä ole käytössä; muuten tasoitettu VMC ottaa vastuun ja kertoo sen.
 aDy0oo	Kun etäännyt pisteestä (VMC negatiivinen tai nolla), ruudussa näkyy ”--” ja ”etäännyt pisteestä”: aikaa ei keksitä. Paikallaan siinä näkyy ”paikallaan”. Myös ”mies yli laidan” -tilanteen jäljellä oleva aika noudattaa tätä asetusta (nopeus pohjan suhteen, muuten hetkellinen VMC). Sanaston lähde: B&G:n sanasto määrittelee VMC:n VMG:ksi kohti reittipistettä ja toteaa, että GPS:n ”VMG” on todellisuudessa VMC (bandg.com/glossary). Tarkastellut Raymarinen ja Garminin ohjesivut mainitsevat ”ajan reittipisteeseen” antamatta kaavaa: älä oleta, että karttaplotterisi käyttää samaa menetelmää kuin sovellus; juuri siksi valinta on olemassa. Tämä on arvio: tuuli, virta ja meri muuttuvat, tarkista se säännöllisesti.
 wsSvD1	VMG tuuleen: nopeus veden vai pohjan suhteen?
@@ -5032,20 +6134,11 @@ Ykj7SP	Paikallaan oleva GPS ei ole koskaan täysin paikallaan: sen sijainti ”v
 1ZZ1cZ	Suodatin yhdistää neljä suojakeinoa. (1) Tasoitettu nopeus pohjan suhteen: rajan alapuolella (oletuksena 0,3 solmua, säädettävissä kohdassa ”Automaattinen tallennus”) vene on paikallaan. (2) Nettosiirtymä: niin kauan kuin tasoitettu sijainti ei etäänny pysähtymiskohdasta enempää kuin GPS:n epävarmuus (oletuksena 15 m, säädettävissä, nostetaan, jos mitattu kohina on suurempi), mitään ei lasketa; sen jälkeen lasketaan siirtymä tästä pisteestä ja sitten nopeus pohjan suhteen kertaa aika. (3) Poikkeavat pisteet: hyppy, jonka laskennallinen nopeus ylittää kaksinkertaisesti uskottavan nopeuden (esimerkiksi 2 NM muutamassa sekunnissa), hylätään. (4) Ankkurissa: ankkurin ympäri kääntyvä vene ei kerrytä matkaa, eikä ankkurivahdin aikana lisätä matkaa. Jos GPS ei saa signaalia yli 2 minuuttiin (tunneli, irronnut johto), osuus piirretään suorana viivana ja merkitään. Paikallaan sovellus tallentaa vain yhden pisteen minuutissa (eikä 10 s välein): ei enää pistepilveä ankkurin ympärillä. Ankkurihälytys ei muutu.
 1a1mG7	Matkan tiedoissa näkyvät matka pohjan suhteen, matka veden suhteen (loki), kun nopeus veden suhteen on tallennettu, aika kulussa ja aika paikallaan. Keskinopeus on matka jaettuna kulussa vietetyllä ajalla (ei kokonaiskestolla, johon sisältyivät yöt ankkurissa). Vanhoja matkoja ei muuteta itsestään: niiden tiedoissa tarjotaan ”Laske matka uudelleen (kohinasuodatin)”. Vanha arvo pysyy näkyvissä, ja ”Palauta vanha arvo” palauttaa alkuperäisen tilan; tallennettuja pisteitä ei koskaan muuteta. Rajoitukset: nopeusrajaa (oletuksena 0,3 solmua) hitaampi ajelehtiminen lasketaan pysähdykseksi; suodatin ei havaitse väärää mutta uskottavaa nopeutta pohjan suhteen. Nämä ovat arvioita päätöksenteon avuksi.
 vKojNW	Kartta: painikkeet
-w7p1jP	🔎 Siirry paikkaan: kirjoita sataman, kaupungin tai saaren nimi, ja kartta siirtyy sinne. Ilman internetiä sovellus löytää jo haetut paikat ja kartoissasi olevat nimet.
-KqzXd9	Piirrä reitti: aseta pisteet napauttamalla karttaa, siirrä niitä sormella ja paina ”Käynnistä reititys”.
-Mc76lB	Valitse näytettävä matka: nykyinen, aiempi matka tai suunnitellut reititykset.
-_Mz2yy	Lähennä / loitonna (tai nipistä kahdella sormella).
-fCglTo	Keskitä veneeseen.
-y6GT3J	Kartan sääkerros (tuuli, puuskat, aallot, maininki, virta, ilmanpaine): sovelluksen piirtämä, ilman maksullista palvelua. Kartalle avautuu paneeli; suljettuna pieni merkki näyttää ennusteen ajan. Animoidut hiukkaset tai kiinteät nuolet (automaattinen: nuolet puhelimessa, virransäästössä, punaisessa teemassa tai jos ”vähennä liikettä” on käytössä; animaatio pysähtyy, kun kartta on piilossa, sovellus on taustalla tai ankkurivahti on päällä). Napauta karttaa lukeaksesi arvon siinä pisteessä; aikaliukusäädin on sama kuin Sää-välilehdellä.
 yUb7LO	Automaattinen uudelleenlataus: kun ”Näytettävän alueen sää” on käytössä ja poistut ladatulta alueelta tai lähennät paljon, alue ladataan itsestään uudelleen tiheämmällä ruudukolla (noin sekunti eleen jälkeen). Tietoja ei ladata uudelleen joka zoomauksessa: näyttö interpoloidaan ruudukon pisteiden välillä.
-mAYDkC	AIS-kohteet: näytä tai piilota (harmaa = piilotettu).
-ar3KVK	Kallistettu 3D-näkymä, joka seuraa venettä.
 AyfI-j	Tietoja poijuista, viitoista ja hylyistä
 6iKyLh	Ota käyttöön ”Poijut ja merivalot” (Asetukset › Kartta), lähennä ja napauta poijua, viittaa, valoa tai hylkyä.
 iz5dTc	Näkyviin tulee tietokortti: tyyppi, nimi, luokka, väri, valon ominaisuudet, hylyn tila. Se katoaa itsestään 15 s kuluttua, tai sulje se napauttamalla.
 Fn-n38	Tiedot tulevat OpenStreetMapista / OpenSeaMapista (vaatii yhteyden): ne ovat suuntaa antavia ja joskus puutteellisia. Tarkista aina viralliselta merikartalta.
-U11ri8	Ota käyttöön mukaan otettavat merikartat, syvyydet tai syvyyskäyrät (OpenStreetMap-pohjaa ja OpenSeaMapin merimerkkejä ei tallenneta), rajaa alue ja napauta 💾.
 U21SsH	Valitse tarkkuustaso: sovellus ilmoittaa ruutujen määrän ja koon (enintään 4000 ruutua); napauta ”Lataa tämä alue”.
 lfzinx	Palkki täyttyy. Ilman yhteyttä tallennetut kartat näkyvät automaattisesti. Lataa satamassa Wi-Fillä.
 hdgNxH	Syvyydet (maata ja matalikkoja välttävä reititys, lukeminen napauttamalla) tallennetaan alueen mukana, jos ruutu on rastitettu. Tilaa vapautat: Asetukset › Tallennustila ja offline-kartat › Tyhjennä (kartat, syvyydet, GRIB).
@@ -5062,7 +6155,6 @@ UW2XnS	Mies yli laidan (MOB)
 PLJjcf	Pidä MOB-painiketta painettuna noin 1 sekunti: pelkkä kosketus ei tee mitään (ei vahinkohälytystä).
 Q5_xjf	Rengas täyttyy; lopuksi sijainti tallentuu ja puhelin värisee täydellä teholla.
 B6PBo7	MOB-piste sekä reitti ja etäisyys sinne takaisin näkyvät kartalla; kaikki kirjataan lokiin.
-l58vJl	Tuulimittari
 uBerpp	Animoitu kompassipalkki: veneen suunta mittarin yläpuolella.
 AcaM9n	Tuulikulmat yläkulmissa: näennäinen (sininen) vasemmalla, todellinen oikealla.
 BuiTx7	Tuulen nopeudet alakulmissa samanvärisinä kuin niiden nuoli.
@@ -5077,7 +6169,6 @@ IMJkEn	Voit rajoittaa suurinta tuulta ja aallokkoa ja painottaa mukavuutta, nope
 sM_X5O	Vie lokikirja
 pJypH3	Excel (.xlsx), ilman kuvia: 3 taulukkoa — Yhteenveto, Loki (kaikki mittaukset merkintää kohti) ja Jälki.
 RIEx5D	PDF (A4 vaaka), ilman kuvia: matkan yhteenveto ja rivi merkintää kohti; MOB-hälytykset korostettu punaisella.
-CIIXV4	Matkan sivulla (Lokikirja). Androidissa tiedosto avautuu jakovalikkoon (sähköposti, Drive…).
 PNHueN	Offline-GRIB-sää
 ivvjg6	Lataa GRIB-tiedosto (tuuli, aallot…) palveluntarjoajalta, esimerkiksi Great Circle (Genval), Windy, Saildocs tai NOAA.
 18rMIy	Tuo se kohdassa Asetukset › GRIB-sää (GRIB 1 ja 2). Se jää tallennetuksi puhelimeen.
@@ -5087,10 +6178,6 @@ IBWHMh	Valmiit tarkistuslistat: ennen lähtöä, saapuessa ja säännölliset ta
 vVqZBK	Määräaikaistarkastus: kohdassa näkyy ”X päivän / konetunnin päästä” (vihreä), ”pian” (oranssi) tai ”myöhässä” (punainen). ✓ tallentaa päiväyksen ja konetunnit.
 m1mGTZ	Kytkin 🔔: määräaikamuistutukset (ilmoitus itse päivänä) ja kehotus tarkistuslistaan matkan alussa ja lopussa. Voi kytkeä pois milloin tahansa.
 mYZ8TA	Huolto-välilehti: kirjaa jokainen huoltotyö (päiväys, konetunnit, hinta, osat) ja aseta seuraava määräaika kuukausina, päivinä tai konetunteina. Excel-vienti.
-p-lv6g	Alavalikko ja Asetukset
-7XN5HR	‹ valikon vasemmalla: taittaa valikon ja vapauttaa MOB- ja matkapainikkeet.
-S5N9-y	Pieni › vasemmassa reunassa: avaa valikon uudelleen.
-Tp4yyF	Asetukset ovat ryhmissä: avaa ryhmä napauttamalla otsikkoa (yksi ryhmä kerrallaan). Suurella näytöllä: haettava lista vasemmalla, valittu ryhmä oikealla.
 Lv-ea8	Säädettävä värinäpalaute (pois, kevyt, keski, kova); MOB-hälytys värisee aina täydellä teholla.
 bKq1YN	Tämä sovellus on apuväline: se ei korvaa ajantasaisia virallisia merikarttoja (SHOM, UKHO, kansallinen merikartoituslaitos…), navigointilaitteita eikä kipparin harkintaa.
 2wY2Bg	Pohjakartat (OpenStreetMap), OpenSeaMapin merkit ja EMODnet-syvyydet ovat suuntaa antavia: karkea ruudukko, joskus vanhat tiedot, vedenkorkeutta ei ole korjattu vuoroveden mukaan. Älä koskaan käytä niitä matalikon ohittamiseen tai satamaan tuloon.
@@ -5386,7 +6473,6 @@ QbJaUn	Masthead light (valkoinen): 225°, suoraan edestä 22,5° sivun taakse, m
 HQfHOk	Sivut: vihreä tyyrpuurissa, punainen paapuurissa, 112,5° kumpikin. Perä (valkoinen): 135°.
 7Fk9Vj	Vähimmäiskantama alle 12 m:n veneelle: masthead light 2 mpk, sidelights 1 mpk, sternlight ja all-round-valot 2 mpk. 12 – alle 20 m: 3, 2 ja 2.
 DPoGPy	Alle 20 m: sidelights ja sternlight voidaan yhdistää maston huipun lyhtyyn. Muuten valinnaisena: punainen vihreän päällä maston huipussa, ei koskaan tämän lyhdyn kanssa.
-jppEAR	Purje ja moottori
 0njFb2	Purjeet ylhäällä mutta moottori kytkettynä: olet power-driven vessel. Moottorialuksen valot; päivällä keulassa kartio kärki alaspäin.
 5X-dxe	Alle 12 m: valkoinen all-round-valo ja sidelights riittävät. Alle 7 m ja enintään 7 solmua: valkoinen all-round-valo (ja sidelights, jos mahdollista).
 ghYcNa	Power-driven, vähintään 50 m
@@ -5465,13 +6551,10 @@ fGlaJZ	Springi
 jeSxCq	Nippu
 715I6v	nippu
 KiQNBe	springi
-X2Q9GJ	Kartan syvyys
 _D5Nj1	Köliväli
 Xt7g-K	Max: puolivuoksi
 DKmFDX	Kääntyminen: 0
 lciEGk	Vastasuunta
-s7y5vE	Pohja
-gBl4XE	Syvyys
 WPK-m_	Keula ylävirtaan
 NAm2Zx	Ulosvirtaava lasku
 mnS5H_	Särkkä
@@ -5491,7 +6574,6 @@ hF8lVX	Näytä kuvio
 QsDSG_	Ääni
 _Hgb3k	Tunnista
 cukcrz	Mitä se ennustaa
-55TABB	Seurattava
 _vvwQK	Mitä usein seuraa
 21wVqB	Arvot ja ajat ovat suuntaa antavia.
 b135jx	Pilvi
@@ -5769,7 +6851,6 @@ SPDLq8	Vene kiertää ankkurin ympäri tuulen ja virran mukana. Ympyrä ei ylit�
 gzYm5x	Sovelluksessa on ankkurivahti (asetukset, ”Ankkurivahti”): se auttaa, mutta ei korvaa tähystystä.
 Nmfx29	Geometria (yläraja); Transport Western Australia, ”Anchors” (kääntötila)
 Xt2elT	Muistilista. Jokaisella veneellä ja miehistöllä on oma menetelmänsä: se valitaan ja sitä toistetaan harjoituksissa ennen kuin sitä tarvitaan. Käsin tehdyt kaaviomaiset piirrokset ja reitit.
-1HyJBP	Vaihe
 TpzXg3	Alku: henkilö putoaa
 mCV3W_	Toista
 TJPpRx	Edellinen vaihe
@@ -6007,8 +7088,6 @@ UGygH3	Mitä kautta: Raspberry Pillä sovellus lähettää komennot Signal K:n k
 wB8V5w	YDWG-02:n asetukset suoraa lähetystä varten: palvelin ”RAW”-protokollalla ja portti kaksisuuntaisessa tilassa (ei ”vain luku” eikä ”vain kirjoitus”), lähetyssuodattimet tyhjät. Sovellus hoitaa lähdeosoitteet ja ”fast packet” -osat; autopilotin osoite tunnistetaan väylältä tai syötetään asetuksissa.
 Qg1OCJ	Tästä versiosta alkaen Android- ja Mac-sovellus osaavat kirjoittaa yhdyskäytävään, mutta lähetys pysyy pois käytöstä, kunnes valitset ”Suora lähetys YDWG-02:een” (varoituksen ja laituritestin jälkeen). Varmuuden vuoksi natiiviosa hyväksyy vain RAW-muotoiset kehykset (tunniste ja 1–8 tavua heksadesimaalina) ja enintään 20 kehystä sekunnissa; kaikki muu hylätään viestillä. Jos autopilotti ei reagoi, tarkista ensin, että YDWG-02:n palvelimen portti todella on kaksisuuntainen.
 xY7EO3	Rajoitukset: nämä komennot perustuvat Raymarinen viesteihin, joita ei ole virallisesti dokumentoitu. Vastakäännös toimii vain TUULI-tilassa, eikä sitä voi testata laiturissa (katso kappale ”Vastakäännös”). REITTI-tila seuraa plotterin aktiivista navigointia, ei sovelluksen reittiä. Ilman yhteyttä sovellus ei voi asettaa autopilottia valmiustilaan: ota ruori itse tai käytä ohjainpaneelia. Peräsinkulman etumerkki noudattaa sovelluksen käytäntöä (positiivinen = tyyrpuuri): tarkista se laiturissa.
--p98Xd	Laituritestin vaiheet (Autopilotti-näytön painike ”Laituritesti”): moottori sammutettuna, laiturissa, Raymarine-ohjainpaneeli näkyvillä. Vaiheet: tilan luku, VALMIUS, AUTO, ±1, ±10, paluu VALMIUS-tilaan. Tarkista jokaisessa vaiheessa ohjainpaneelista, että autopilotti todella teki sen, mitä sovellus ilmoittaa, ja merkitse vaihe. Ohjaus merellä tarjotaan vasta, kun testi on hyväksytty.
-qMEQqe	Loki: jokainen lähetetty komento ja sen vahvistus tai epäonnistuminen aikaleimataan (painike ”Päiväkirja”, vietävissä CSV-muodossa), ja jos matka on käynnissä, ne lisätään lokikirjaan. Demotilassa autopilotti on simuloitu: verkkoon ei lähetetä mitään.
 eQDRi8	Ohjausavustajat (neuvonta)
 QK6fL6	Periaate: avustajat tarkkailevat verkosta luettua tuulta, suuntaa ja ruoria, laskevat asetusarvon korjauksen ja EHDOTTAVAT sitä kortilla (korjaus, perustelu lukuina, painikkeet ”Käytä” ja ”Ohita”). Mitään ei lähetetä ilman napautustasi (neuvontatilassa; lisävalinta kuvataan kohdassa ”Automatiikka”): napautus ”Käytä”-painikkeeseen lähettää YHDEN ohjainpaneelin näppäinpainalluksen (+1 tai +10, −1 tai −10), aivan kuin painaisit sitä itse, minkä jälkeen avustaja laskee uudelleen ja ehdottaa seuraavaa. +7° korjaukseen painat siis ”Käytä +1°” useita kertoja: sovellus ei koskaan lähetä useita näppäinpainalluksia yhdellä napautuksella. Avustajat ovat oletuksena pois käytöstä, ja kukin otetaan käyttöön erikseen.
 n6SqFW	Kuusi avustajaa. 1) Pidä todellisen tuulen kulma (Auto-tila): lukitset nykyisen todellisen tuulen kulman; sovellus tasoittaa todellisen tuulen (10–60 s), laskee suunnan, joka palauttaisi kulman, ja ehdottaa korjausta, kun tasoitettu poikkeama on ylittänyt rajan (oletus 5°) vähimmäisajan (20 s). 2) Seuraa polaaria: ehdottaa parhaan VMG:n todellisen tuulen kulmaa hankavastaisessa tai myötäisessä (veneen tuotu polaari) ja vastaavaa korjausta; ilman tuotua polaaria se ei ole käytettävissä ja kertoo sen. 3) Puuska ja kallistuma: puuska (lyhyt tuuli vastaan pitkä tuuli) tai liian suuri ja pitkäkestoinen tasoitettu kallistuma käynnistää ehdotuksen laskautua (hankavastaisessa) tai nostaa (myötäisessä) N° ja palata sitten lähtösuuntaan; myötäisessä laskautuminen tuo lähemmäs jiippiä, siksi valitaan nostaminen; kaikki suunnat ovat säädettävissä. 4) Tuulen kääntymä: hälytys, kun todellinen tuuli on kääntynyt pysyvästi (lasku tai nosto) Auto-tilassa tai kun suunta on ajautunut Tuuli-tilassa. 5) Ohjauksen laatu: suuntapoikkeaman keskihajonta, ruorin liikkeiden määrä ja laajuus minuutissa, mutkittelu ja arvio; sovellus ei säädä autopilotissa mitään. 6) Hälytykset: liian pitkä suuntapoikkeama, tuulitiedon katoaminen Tuuli-tilassa, odottamaton siirtyminen valmiuteen, yhteyden katkeaminen autopilotin ollessa kytkettynä; ne eivät koskaan lähetä mitään.
@@ -6020,16 +7099,12 @@ ajNuU_	Suojaukset. Vain kun autopilotin tilaksi LUETAAN Auto (ei koskaan valmius
 akbdYy	Välitön pysäytys (paluu neuvontaan, ääni- ja näköhälytys, merkintä lokiin) heti kun: kosket autopilotin ohjaimeen sovelluksessa tai asetusarvo tai tila muuttuu ohjainpaneelista; autopilotti siirtyy valmiuteen tai vaihtaa tilaa; tarvittava tieto (suunta, asetusarvo, tuuli, nopeus) on yli 5 s vanha; yhteys katkeaa tai on epävakaa; merkittävä hälytys on aktiivinen (mies yli laidan, AIS-törmäys, syvyys, ankkurointi); sovellus siirtyy taustalle tai näyttö lukittuu (epävarmassa tapauksessa pysäytetään); demo tai lähde vaihtuu; näppäintä ei vahvisteta. Pysyvä violetti palkki ”AUTOMATIIKKA KÄYTÖSSÄ” (hidas merkkivalo) sisältää suuren painikkeen ”PYSÄYTÄ AUTOMATIIKKA”. VALMIUS pysyy suurimpana painikkeena, ja Raymarine-ohjainpaneeli on aina etusijalla. Loki (vietävissä CSV-muodossa autopilotin lokin kanssa) kirjaa jokaisen automaattisen näppäimen (kellonaika, perustelu lukuina, asetusarvo ennen / jälkeen) ja jokaisen pysäytyksen syineen.
 8S8hS3	Jos sovellus tai tabletti pysähtyy (akku, kaatuminen, näyttö sammunut, Wi‑Fi katki): Raymarine-autopilotti PITÄÄ viimeisen asetusarvonsa ja noudattaa sitä edelleen ilman korjauksia; sovellus ei voi korjata sitä eikä asettaa sitä valmiuteen. Mitä sovellus EI voi taata: että näppäin menee perille (yhteys voi kadottaa tai viivästyttää viestejä), että se havaitsee katkon heti (jopa 15 s lähteestä riippuen), että se näkee vaaran (se tarkastelee vain saamiaan tietoja) tai että se pysäyttää autopilotin ongelmatilanteessa. Tämä ei ole turvajärjestelmä: ruorimies on edelleen vastuussa ja pitää tähystystä. Suositeltu koe: laiturissa moottori sammutettuna se on mahdotonta (ei todellista tuulta eikä muuttuvaa suuntaa); tee se siis avoimella vedellä heikossa tuulessa 5° rajalla, käsi lähellä VALMIUS-painiketta tai ohjainpaneelia; varmista, että näppäimet vahvistetaan ja että ohjainpaneelin näppäimen painallus pysäyttää automatiikan, ja vasta sitten suurenna rajaa.
 q84Zfe	Sisäilmasto (Ruuvi-anturit)
-5Y6z9D	”Sisäilma”-välilehti (sivuvalikko isolla näytöllä, ”Lisää” älypuhelimessa) näyttää veneen pohjakuvan ylhäältä, keula ylhäällä ja paapuuri vasemmalla, sekä kunkin Ruuvi-anturin lämpötilan ja kosteuden. Napauta anturia nähdäksesi sen tiedot ja käyrät (24 h, 7 pv, 30 pv). ”⋯”-painikkeella voit muokata, lisätä, sijoittaa antureita vetämällä ja viedä CSV-muodossa.
-vWBq7A	Lähteet tärkeysjärjestyksessä: 1) Cerbo GX (Venus OS 2.80 tai uudempi), luetaan MQTT:llä WebSocketin yli ”Vene ja yhteys” -kohtaan syötetystä osoitteesta: se välittää VAIN itse paritetut Ruuvit, ja Victron Energy huomauttaa, ettei Cerbon sisäinen Bluetooth ole riittävän luotettava Ruuveille (USB-sovitinta suositellaan); 2) suora Bluetooth (Ruuvin mainosviestit, muoto 5 ”RAWv2”), jos laite sallii; 3) Signal K (polut environment.inside.*). Käytetty lähde näytetään jokaiselle anturille.
 O6T2dL	Lähteen valinta (Asetukset › Sisäilmasto › ”Anturien lähde”): ”Automaattinen” (Cerbo, jos se vastaa, muuten Bluetooth), ”Vain Cerbo” tai ”Vain Bluetooth”. Jokainen anturi voi pakottaa oman lähteensä (”Muokkaa › Tämän anturin lähde”). Sisäilmasto-näyttö kertoo todellisuudessa käytetyn lähteen ja Bluetoothilla signaalin ja viimeisimmän viestin iän. Signal K:ta käytetään vain viimeisenä keinona, jos Signal K -anturin nimi on syötetty.
 RIYchF	Bluetooth Androidilla: ”Kuuntele Ruuveja” pyytää ”Lähellä olevat laitteet” -luvan (Android 12 ja uudemmat; Android 11:ssä ja vanhemmissa Android vaatii sijaintiluvan kaikkeen Bluetooth-hakuun). Sovellus kuuntelee mainosviestejä passiivisesti, ei koskaan yhdistä anturiin, vähän virtaa kuluttavassa tilassa. Se tauottaa, kun sovellus siirtyy taustalle, paitsi jos yhteys YDWG-02-yhdyskäytävään on aktiivinen (etualan palvelu). Jos epäät luvan, viesti kertoo siitä; voit myöntää sen myöhemmin sovelluksen Android-asetuksissa. Macissa ja selaimessa ilman Web Bluetoothia Bluetooth-valinta näkyy harmaana.
 -RiiMk	Bluetooth-liittäminen: ”Hae antureita” listaa kuullut Ruuvit (osoite, lämpötila, signaali, viimeisimmän viestin ikä). Tunnista anturi sen lämpötilasta: jääkaapissa oleva on kylmin; voit myös viedä puhelimen lähelle anturia ja katsoa signaalin voimistumista. Määritä kukin olemassa olevalle anturille tai uudelle alueelle. Vain datamuotoa 5 (uudempien Ruuvien muoto) luetaan.
 0KofVC	Yli 5 minuuttia vanhaa mittausta pidetään puuttuvana: ruutu näkyy harmaana tekstillä ”Ei mittausta…”, eikä mitään arvoa keksitä. Metallisessa jääkaapissa (Faradayn häkki) oleva Ruuvi lähettää huonosti: sijoita se oven tai tiivisteen lähelle tai muoviseen lokeroon.
 OiwAep	Ilmanpaine: Ruuvit mittaavat myös sen. Se näkyy jokaisessa ruudussa ja anturin tiedoissa sekä 3 tunnin muutoksena, kun historia kattaa tämän ajan (viimeisimmän 5 minuutin keskiarvon ja 3 tuntia sitten olleen ero). ”hPa”-painike piirtää käyrän, asteikko oikealla. Se on anturin kohdalla mitattu paine, ei merenpinnan tasoon redusoitu eikä kalibroitu: arvo voi poiketa muutaman hPa ilmapuntarin tai säätiedotteen arvosta, mutta sen muutos on silti käyttökelpoinen. Paineen historia alkaa tästä versiosta.
 ftaI-u	Kastepiste (Magnuksen kaava, vakiot b = 17,62 ja c = 243,12 °C): γ = ln(HR/100) + b·T/(c+T), Td = c·γ/(b−γ). Kastepistettä kylmemmälle pinnalle tiivistyy kosteutta: se on hyödyllinen homeriskin mittari hytissä.
-I-GNda	Hälytykset (Asetukset › Sisäilmasto tai ”⋯ › Muokkaa anturia”): jääkaappi yli 8 °C 20 min ajan, moottorin pilssi yli 70 °C, hytin kosteus yli 70 % 6 h ajan, jäätyminen alle 2 °C, paristo alle 2,4 V, anturi vaiti 30 min. Nämä ovat EHDOTUKSIA, sovita ne veneeseesi; jokaisessa hälytyksessä on viive ja hystereesi väärien hälytysten välttämiseksi, ja sen voi poistaa käytöstä. Hälytykset eivät ole käytössä demotilassa. Tämä on päätöksenteon apu: se ei takaa ruoan säilymistä eikä veneen turvallisuutta.
-r0Lg_4	Historia: yksi piste 5 minuutin välein 7 päivän ajan, sitten yksi piste tunnissa 90 päivän ajan (minimi, keskiarvo, maksimi), tallennetaan tälle laitteelle sovelluksen ollessa käynnissä (mitään ei tallenneta, kun se on suljettu). Se sisältyy JSON-varmuuskopioon; CSV-vienti löytyy ”⋯”-kohdasta. Toistaiseksi ei synkronointia Raspberry Pin kanssa.
 HUtoh2	Victron Energy Bluetoothilla (energia ilman Cerboa)
 S9FZjV	Mihin tätä käytetään: Victron Energy -laitteiden (SmartShunt, BMV, MPPT-aurinkolataussäätimet, laturit, invertterit…) lukemiseen suoraan Bluetoothilla ilman Cerbo GX:ää. Mittaukset syöttävät samoja tietoja kuin Cerbo: akkumittarit, hälytykset, energiavirtakaavio, omat näytöt ja historia toimivat muuttumattomina. Asetukset › Victron Energy -laitteet Bluetoothilla.
 P_GpMC	Mistä avain löytyy: jokainen laite salaa lähetteensä. Yhdistä VictronConnectissa laitteeseen › rataskuvake (Settings) › Product info › Instant readout: ota se käyttöön, jos se on pois päältä, valitse sitten ”Show encryption data” ja kopioi 32 merkin avain. Liitä se sovellukseen (välilyönnit ja kaksoispisteet hyväksytään). Laitteen laiteohjelmiston on oltava ajan tasalla. Jos avain on väärä (tai jos vaihdat laitteen PIN-koodin), sovellus näyttää ”Väärä avain” eikä mitään arvoja.
@@ -6058,7 +7133,6 @@ Df4h01	Rajoitukset ilman liikoja lupauksia: salaus ei suojaa jo avattua laitetta
 OtVNSP	— valittava —
 uJ95Ii	Öiden määrä
 OPiZXv	Siirry kanavalle {n} ja anna viestisi (sijainti, hädän laatu, pyydetty apu, henkilöt veneessä).
-1v7Ejo	Kuvaile tilanteesi
 weaXxF	Muistilista: ei korvaa radiokoulutusta.
 CZvC3o	Lääkärin konsultaatio
 vAHxRp	Hinauspyyntö
@@ -6070,12 +7144,10 @@ VN9v13	En tiedä
 utZlur	Vaara muiden alusten merenkululle
 y97MJu	Vastasit ”En tiedä”: varmuuden vuoksi sovellus valmistelee MAYDAY-sanoman (hätä). Jos vakavaa ja välitöntä vaaraa ei ole, valitse PAN PAN.
 7Ns8Y-	Räätälöidyt VHF-viestit (Mayday, Pan Pan, Sécurité…)
-wJbW2Q	VHF-näyttö (yläpalkin radiokuvake, ”Lisää”-sivu tai MOB:n painike ”Luettavaksi valmiit VHF-viestit”) valmistelee luettavan tekstin: Mayday, Pan Pan, Sécurité, Mayday Relay, väärän hälytyksen peruutus, rutiinikutsu (satama, sulku, silta, toinen alus) ja radiokoe. Teksti täytetään veneen tiedoilla, suorana luettavalla nykyisellä sijainnilla, veneessä olevien määrällä ja hädän laadulla. Tyhjä kenttä näkyy selvänä aukkona [kutsutunnus] ja linkkinä sen täyttämiseen: mitään ei keksitä.
 XBI0wd	Sijainti: luetaan suorana (asteet ja desimaaliminuutit, paikannuksen UTC-aika). Jos GPS-tieto ei ole tuore, tekstissä lukee ”sijainti tuntematon” ja tarjotaan suuntimaa ja etäisyyttä tunnetusta pisteestä: vanhaa sijaintia ei koskaan esitetä nykyisenä. Kun MOB on päällä, ”mies yli laidan” -viesti on esivalittu ja MOB-sijainti erotetaan nykyisestä sijainnista. Lukutila näyttää tekstin hyvin suurin kirjaimin vaiheittain, halutessa foneettisen tavauksen kanssa; se pysyy luettavana punaisessa teemassa.
 hWVuIh	Noudatettu rakenne (puhe, kanava 16): MAYDAY ×3, THIS IS, veneen nimi ×3, kutsutunnus, MMSI; sitten MAYDAY, nimi, kutsutunnus, MMSI, sijainti, hädän laatu, pyydetty apu, henkilöt veneessä, muut tiedot, OVER (ITU, radio-ohjesääntö, art. 32; gov.uk, GMDSS VHF DSC pienveneille; RYA). Pan Pan ja Sécurité: PAN PAN tai SECURITE ×3, ALL STATIONS ×3, THIS IS, nimi ×3, kutsutunnus, MMSI, viesti, OVER (art. 33). Mayday Relay ja peruutus (”PLEASE CANCEL MY DISTRESS ALERT OF … UTC”): art. 32. Rutiinikutsu: Rec. ITU-R M.1171. Kansainvälisiä ilmaisuja ei koskaan käännetä; vain sisältö käännetään (FR, EN, NL, DE, ES).
 ZJLsE-	Rajoitukset: muotoiluapu, joka ei korvaa koulutusta, radionkäyttäjän todistusta eikä veneen omia menettelyjä; sovellus ei lähetä mitään. Lähteet eroavat hieman: ITU (art. 32) ei sijoita ”THIS IS” -ilmaisua hätäsanomaan, ja sovellus noudattaa ITU:ta. Hätätilanteessa ensimmäinen toimi on edelleen DSC-hälytys (punainen suojakansi, DISTRESS-näppäin painettuna, noin 5 s radiosta riippuen), sitten puhe kanavalla 16. Satamakanavia ei keksitä: syötät ne itse. Kansallisia vastineita (”ICI”, ”A VOUS”) ei ole vahvistettu käytetyissä lähteissä: niitä ei käytetä.
 oKWeBL	Veneen asiakirjat (skannaukset, kuvat, voimassaolot)
-P-SiKA	”Asiakirjat”-välilehti (sivuvalikko isolla näytöllä, ”Lisää” älypuhelimessa) kokoaa veneen ja miehistön paperit: kansallisuuskirja tai rekisteröintitodistus, vakuutus, radiolupa, ALV-todiste, passit, pätevyyskirjat, lautan huolto, takuut… Luokkia voi muokata. Lisääminen: valokuvaa, valitse galleriasta tai tuo kuva tai PDF; asiakirjassa voi olla useita sivuja. Kuvauksen tai tuonnin jälkeen rajausnäytöllä voi sijoittaa asiakirjan 4 kulmaa (reunojen automaattista tunnistusta tarjotaan, mutta sitä ei koskaan taata: säädä kulmat); sovellus oikaisee sitten perspektiivin ja tuottaa suorakulmaisen sivun värillisenä, ”asiakirja”-ulkoasussa tai mustavalkoisena. Rajaamaton alkuperäinen säilytetään, kunnes valitset ”Korvaa alkuperäinen” (säädettävissä, viety tila näytetään). ”Skannaa” ketjuttaa kuvauksen, rajauksen ja ”Seuraava sivu” monisivuiselle asiakirjalle; voit myös tuoda useita kuvia kerralla, järjestää pikkukuvat vetämällä, ottaa sivun uudelleen tai rajata sen, ”Lisää sivuja” olemassa olevaan asiakirjaan ja viedä kaiken yhtenä PDF:nä.
 KhFT_R	Jokaisella asiakirjalla on nimi, luokka, henkilö tai laite, jota se koskee, numero, myöntämispäivä ja viimeinen voimassaolopäivä. Merkki näyttää voimassaolon: vihreä (voimassa), oranssi (oletuksena alle 90 päivää), punainen (alle 30 päivää tai vanhentunut); rajat säädetään kohdassa Asetukset › Veneen asiakirjat. ”Uusittavat”-luettelo kokoaa pian vanhenevat asiakirjat, ja välilehdessä on oranssi tai punainen piste; käynnistyksessä näytetään ilmoitus. Haku, luokkasuodatin ja järjestys voimassaolon mukaan ovat käytettävissä.
 DEExsT	Koko näytön katselin, jossa zoomaus (rulla, nipistys, painikkeet, kaksoisnapautus sovittamiseen) ja siirtyminen sivujen välillä. ”Jaa / vie” avaa Androidissa jakonäkymän ja tallentaa tiedoston Macissa ja selaimessa: kätevää, kun asiakirja lähetetään satamakonttorille. PDF:t näkyvät katselimessa Macissa ja selaimessa; Androidissa avaa ne toisessa sovelluksessa valitsemalla ”Jaa”.
 a2jgfO	Tallennus: laitteen oma paikallinen IndexedDB-tietokanta (ei koskaan synkronoida Raspberry Pin kanssa), kuvat hyvälaatuisina JPEG-kuvina (pidempi sivu 2400 px), jotta ne pysyvät luettavina, passikin. Käytetty tila näytetään. Poistaminen vaatii vahvistuksen. Valinnainen koodilukitus: yksinkertainen paikallinen näyttösuoja, EI salaus. Asiakirjat ovat JSON-varmuuskopiossa vain, jos valitset ”Sisällytä henkilötiedot, miehistö ja asiakirjat”. Suora kuvaaminen riippuu laitteesta: Macissa sovellus tarjoaa tiedostovalitsimen.
@@ -6110,7 +7182,6 @@ FRin5V	Saapumismuodollisuudet uudessa maassa
 l2YqP1	Kohdasta Asiakirjat › ”Saapumismuodollisuudet”: valitse lähtömaa, saapumismaa ja päivä. Sovellus tekee räätälöidyn tarkistuslistan (ennen lähtöä, maahantulo, tulli ja ALV, liput, tarvittavat asiakirjat linkitettynä Asiakirjat-välilehteen: mukana, puuttuu tai vanhentunut), miehistöluettelon PDF-vientiin tai tulostettavaksi, tietokortin, josta kopioida virallisiin verkkolomakkeisiin, sekä painikkeen, jolla kirjataan ”maahantulomuodollisuudet hoidettu” lokiin. Sovellus ei lähetä MITÄÄN eikä ota yhteyttä mihinkään palveluun; viralliset linkit avautuvat selaimessa.
 I4nQsK	Ensimmäinen maasarja: Belgia, Alankomaat, Ranska, Yhdistynyt kuningaskunta, Kanaalisaaret (Jersey, Guernsey), Saksa, Tanska, Irlanti, Espanja, Portugali, Norja, Belgian lipun alla purjehtivalle veneelle ja EU-miehistölle. Jokaisessa säännössä on merkintä ”vahvistettu” (nähty virallisessa lähteessä) tai ”tarkistettava” (ei vahvistettu tässä: viranomaisen linkki annetaan). Tarkistuspäivä ja lähteet näkyvät kortissa. Puuttuvasta maasta saa yleisen tarkistuslistan. Tiedot ovat yhdessä helposti päivitettävässä taulukossa (FORMAL.DATA).
 0Nt70e	Rajoitukset ja rehellisyys: säännöt muuttuvat, eikä tämä ole oikeudellista neuvontaa; varmista viranomaiselta ennen lähtöä. Q-lippu: vahvistettu Yhdistyneelle kuningaskunnalle, Jerseylle ja Guernseylle, tarkistettava muualla. Useiden maiden (Alankomaat, Saksa, Tanska, Irlanti, Espanja, Portugali, Norja) merisaapumissääntöjä ei voitu lukea saatavilla olevalta viralliselta sivulta: kortti kertoo sen ja ohjaa viranomaiseen. Miehistöluettelo on yleismalli, jonka pohjana on IMO:n FAL-luettelo, ei virallinen lomake. Tulostus riippuu laitteesta: Androidissa PDF:n kautta.
-hxM6wN	Vahtivuorot
 DWr2vp	Nyt vahdissa
 ufHrdz	Vaihtoon
 9nwZq_	Alkuun
@@ -6150,10 +7221,8 @@ hLzYM1	Raymarine Quantum -tutka (Doppler)
 4V5ugN	Mitä veneessä tarvitaan: Quantum-tutka (Q24D) Ethernetillä (Raymarinen RayNet–RJ45-kaapeli ja -sovittimet), kytkin ja Raspberry Pi, jossa pyörii vapaa tutkapalvelin (Mayara) Signal K:n tutkarajapinnalla. Sovellus ei sieppaa tutkaa itse: se lukee tämän palvelimen tuottaman kuvan. Ilmoita sen osoite kohdassa Asetukset → Tutka, jos se ei ole sama kuin Signal K:n.
 HxhKuq	Demotilassa kaikki toimii ilman tutkaa: simuloitu kuva (rannikko, poijut, AIS-kohteet Doppler-tietoineen, sadekuuro, aallokkokaiut) näyttää näytön, karttakerroksen, vartioalueen ja säätimet. ”Demo”-palkki näkyy aina.
 0OrcOw	Näytön lukeminen: ylhäällä on suunta (tai pohjoinen, valinnan mukaan), ympyrät näyttävät etäisyyden, katkoviiva on keulalinja. Doppler: lähestyvät kohteet punaisella, loittonevat vihreällä (selite kuvan alla). Napauta kuvaa: suuntima ja etäisyys (EBL / VRM). AIS-kohteet ja niiden vektorit näytetään kaiun päällä vertailua varten.
-dxtny-	Vartioalue: valitse sektori ja kaksi etäisyyttä; hälytys soi, jos kaiku pysyy alueella usean peräkkäisen antennin kierroksen ajan (ohimenevä kaiku ei laukaise mitään). Karttakerros: painike ”📡”; läpinäkyvyys säädetään kohdassa Asetukset → Tutka. Se ei ole käytettävissä 3D-näkymässä.
 UxxiyA	Turvallisuus: tutka lähettää mikroaaltoja. Siirry lähetykseen vain, jos kukaan ei ole antennin lähellä: pidä painike painettuna, näytetty tila on aina tutkasta luettu, ei koskaan oletettu. Jos yhteys katkeaa, kuva pysäytetään ja näytetään harmaana ikänsä kanssa.
 sbCMTs	Rajoitukset: Quantumin tuki vapaassa palvelimessa on vapaaehtoisten ylläpitämä ja se on vielä varmennettava veneessä; tutkan Wi-Fi-yhteyttä ei tueta (Ethernet-kaapeli pakollinen); sovelluksen kuva voi olla muutaman sekunnin jäljessä. Plotteri pysyy vertailukohtana, eikä sovellus koskaan korvaa näkötähystystä.
-oIwx46	Pysähdykset
 0qtSw3	Luonnonankkurointi
 PTCpF5	Kiinnityspoiju
 xu7Fav	Julkinen laituri
@@ -6164,7 +7233,6 @@ cs4ZJB	1 yö
 xO5Z3X	{1} yötä
 U185um	ei yötä
 Si-cln	1 käynti
-StcGJ-	{1} käyntiä
 ujBQIN	Yön hinta
 VA0sQt	Lähestyminen ja kynnys
 iFz-Zx	Aiemmat pysähdykset
@@ -6172,7 +7240,6 @@ Zkjptl	Järjestys
 9qaipj	Yöt
 7I8LuH	Käynnit
 adsX4y	Ei pysähdyksiä. Sovellus ehdottaa sellaista matkan päättyessä, tai luo se käsin.
-FxeJ7q	Uusi pysähdys
 RgzDeX	Näytä kaikki pysähdykset kartalla
 0WuWkN	Muistiinpanosi pysyvät laitteella ja palaavat näkyviin, kun lähestyt samaa paikkaa. Ne ovat mukana varmuuskopiossa.
 TBgSPz	Pysähdysten asetukset
@@ -6468,7 +7535,6 @@ ML7Y38	Solmu on yksi maili tunnissa: matka (mpk) = nopeus (solmua) × aika (tunt
 TJE6Xm	Maan lähestyessä merkintälasku on vanhimmillaan ja rannikko lähimpänä: valmistele se ennen kuin olet siellä.
 SM7ZxK	Katso myös: äänimerkit
 lU3MSI	Karttanavigointi
-85c7BW	Navigointi ilman GPS:ää
 M5XWbq	Piirtämisen apu: ajantasainen virallinen kartta ja kipparin harkinta ratkaisevat. Arvioitu sijainti on arvio.
 oZRLNu	Suuntimat
 EQE4IH	Merkintälasku
@@ -6516,9 +7582,8 @@ M9Q2ec	Matka ei käynnissä: säilytetty tässä tilassa ja varmuuskopiossa.
 JolnhJ	Navigoi merkintälaskulla
 IWFr4u	Merkintälasku korjattu havaittuun paikkaan.
 tzU0eq	suuruusluokka
-KR2_bX	Kartta › ”Navigointi ilman GPS:ää” (puhelimessa ”⋯”-kohdassa) avaa suljettavan paneelin, jossa on kaksi välilehteä. ”Suuntimat”: napauta maamerkkiä kartalla, syötä luettu suuntima (kompassi- tai tosi: eksymän ja erannon korjaus näytetään), suora piirtyy; kaksi tai kolme suoraa antavat paikan ja ”virhekolmion”, jonka voit tallentaa havaittuna paikkana.
 1bc41z	”Merkintälasku”: viimeisimmästä GPS-sijainnista, havaitusta paikasta tai kartalta napautetusta pisteestä sovellus siirtää ARVIOITUA paikkaa syöttämiesi suunnan, nopeuden, sorron ja virran mukaan (mittarien suuntaa ja nopeutta ehdotetaan, niitä ei koskaan käytetä automaattisesti). Se piirretään violettina neliönä, jonka ympärillä on kasvava epävarmuusympyrä; epävarmuus on säädettävä suuruusluokka, ei takuu. Uusi havaittu paikka korjaa merkintälaskun.
-58tQmo	Kun GPS on ollut vaiti yli minuutin, sovellus ehdottaa tätä tilaa avaamatta sitä koskaan itse. Havaitut ja arvioidut paikat menevät käynnissä olevan matkan lokiin ja JSON-varmuuskopioon. Kaikki toimii offline. Piirtämisen apu: ajantasainen virallinen kartta, merenkulkujulkaisut ja kipparin harkinta ratkaisevat. Menetelmät selitetään kohdassa Ohje › Merimuistio › Karttanavigointi.
+1JU_nu	Kun GPS on ollut vaiti yli minuutin, sovellus ehdottaa tätä tilaa mutta ei koskaan avaa sitä itse. Havaitut ja merkintälaskulla arvioidut paikat kirjataan käynnissä olevan matkan lokiin ja JSON-varmuuskopioon. Kaikki toimii ilman verkkoa. Piirtämisen apu: ajantasainen virallinen merikartta, merenkulkujulkaisut ja päällikön harkinta ratkaisevat. Menetelmät selitetään kohdassa Muistio › Karttanavigointi.
 ImsF2C	Rantautuminen heikossa tuulessa
 4Z5iOK	Rantautuminen (laituri tai ponttoni)
 rzhj81	Vapaa laituri, vähän tuulta ja virtaa
@@ -7153,7 +8218,6 @@ N0aLcW	Hyvin hitaasti eteen tätä köyttä vasten, pinna sormilaituriin päin: 
 yMtem8	Pinna ääriasentoon kääntösuuntaa vastaan, reilu sysäys eteen.
 0evWFK	Taas eteen, pinna kääntösuuntaa vastaan.
 hTaf1B	Satamaliikkeiden apu
-X4QTH0	Satamaliikkeet
 xDdVSl	Tämä on apuväline, ei erehtymätön: jokainen vene käyttäytyy omalla tavallaan ja kippari päättää.
 HOUioq	Kysymykset
 omBNlB	Piirrä tilanne
@@ -7179,7 +8243,6 @@ aCaqdP	Sormi
 d0zHiS	Paalupaikka
 ojvXn2	Paalut (Albe)
 8KaV7j	Perä laituriin, pohjaköysi
-pG8HZt	Poiju
 fIS0pS	Ahdas tila
 YeCPGV	Odotuslaituri
 M1mmcf	Kummalla puolella sormi?
@@ -7349,7 +8412,6 @@ rsliiH	heikossa virrassa
 2_3YPx	Varavaihtoehto: jos et voi käyttää keskilaivan knaapia
 lwoeV7	Lyhyt paikka: katso myös väliin ajon liikkeet
 aWtgBJ	Ruoriratas
-jyCP5N	Pinna
 jGngrB	Ratas
 0l7dkV	Ohjeet on annettu ruorirattaalle: käännä sitä ilmoitetulle puolelle. Eteen ajettaessa keula lähtee sille puolelle.
 xPJ8zb	Ohjeet on annettu pinnalle: työnnä sitä ilmoitetulle puolelle. Eteen ajettaessa keula lähtee vastakkaiselle puolelle.
@@ -7429,7 +8491,6 @@ H8n_Gq	Näytä ehdotukset
 f5E95N	Oma vene: ei tietoja
 CqHbQd	{1}: ei
 F8rXEX	Kuvaile veneesi kerran: jotkin liikkeet riippuvat siitä.
-5x5j33	Kuvaile veneeni
 2Ikg2x	Käytä viimeisintä paikkaa
 QpCOPs	Tilanteen kuvaustapa
 _qdjDp	Muut kohteet
@@ -7443,16 +8504,79 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	”Lisää”-valikko › Satamaliikkeet (klassinen ulkoasu: Asetusten alussa): kuvaile tilanne muutamalla kysymyksellä tai piirtämällä näkymä ja valitse sitten liike. Jokainen on animoitu, vaiheineen, huomioitavine seikkoineen ja ”Jos se epäonnistuu?” -kohtineen.
 vwe7BI	Ne ovat päätöksenteon apua, eivät määräyksiä: jokainen vene käyttäytyy omalla tavallaan. Kaaviot on piirretty käsin, ja jokainen liike näyttää tarkistustilansa. Kaikki pysyy laitteella ja varmuuskopiossa.
+Mkz7K9	Virtaukset: valitse lähde
+pY4FwQ	Virtauksen lähde valitaan kohdassa ”Asetukset › Vuorovedet ja virtaukset”. Sitä käyttävät kartta, ”Sää › Virtaus” ja reititys. Käytetty lähde näkyy aina näytöllä.
+nyFe8z	• Auto (oletus): kartan atlas siellä, missä se on luotettava, salmet mukaan lukien. Heikon luotettavuuden kartoilla Open-Meteo, jos verkko vastaa, muuten atlas merkinnällä ”epäluotettava tässä”.
+aH8dph	• Atlas: pelkkä vuorovesivirtaus, 1,5–3 km:n hila, ilman yhteyttä, voimassa karttojen seuraavaan päivitykseen asti. Se ei huomioi tuulta eikä tuulen nostattamaa vettä.
+pGjUUH	• Open-Meteo: kokonaisvirtaus, noin 8 km:n hila, enintään 10 päivää (kartalla 8), yhteydellä. Epätarkka rannikon lähellä ja salmissa.
+c9-et-	Tuotu GRIB-tiedosto ja demotila menevät tämän valinnan edelle. Päätöksenteon apu: vertaa viralliseen virtausatlakseen.
+2ivfyq	Reitin sää: virtaus ja vuorovesi
+HuqjNg	Paneeli ”Sää reitin varrella” näyttää tuulen, aallot, maininkit ja virtauksen kaaviosta tai kartan aikasäätimellä valitussa paikassa ja hetkessä. Aallon periodi näytetään, kun ennuste antaa sen.
+eIVy5P	Tietojen alla: asennettujen karttojen lähimmän sataman (enintään 12 M) vuorovesi mittaripalkissa valitulla piirroksella (mitta, kahdestoistaosat tai käyrä), korkeus, nouseva tai laskeva vesi, nousu- ja laskuvesi. Kosketa nähdäksesi sataman, korkeuksien nollatason ja lähteen.
+bJx7af	Mittaripalkki näyttää vain reaaliaikaiset tiedot (tai toistettavan matkan): vuorovesiruutu ei seuraa reititystä. Ilman tietoja se kertoo syyn: ei sijaintia, ei vuorovesikarttaa täällä, ei satamaa 12 M:n säteellä tai vuorovedetön vesialue.
+-p98Xd	Laituritestin vaiheet (Autopilotti-näytön painike ”Laituritesti”): moottori sammutettuna, laiturissa, Raymarine-ohjainpaneeli näkyvillä. Vaiheet: tilan luku, VALMIUS, AUTO, ±1, ±10, paluu VALMIUS-tilaan. Tarkista jokaisessa vaiheessa ohjainpaneelista, että autopilotti todella teki sen, mitä sovellus ilmoittaa, ja merkitse vaihe. Ohjaus merellä tarjotaan vasta, kun testi on hyväksytty.
+0IkZw0	Navigointi
+3Pvl4y	Kartta näyttää sijaintisi ja jälkesi, suuntaviivan, pohjakurssiviivan (todellinen reitti sorto mukaan lukien) ja layline-viivat (rajasuunnat vastatuuleen, laskettu polaarista). 3D-painike kallistaa kartan perspektiiviin ja saa sen seuraamaan venettä (valinnainen, oletuksena pois). Puhelimessa kartalla on vain kolme pientä painiketta (keskitä veneeseen, ankkurointi, ”⋯”); ”⋯” avaa alareunaan palkin, jossa ovat kaikki muut toiminnot, ja zoomaus tehdään nipistämällä. Layline-viivat ovat pohjan suhteen kulkevia reittejä: ne huomioivat mitatun virran ja arvioidun sorron tasoitetulla tuulella. Ne tähtäävät reitin seuraavaan pisteeseen; kartta näyttää, milloin vendata (tai jiipata) ja ajan merkille, ja varjostettu alue näyttää viimeaikaisten tuulen kääntöjen vaikutuksen. Kohdassa Asetukset › Kartta valitset kulman (polaari, todellinen kulma tai käsin), tasoituksen, sorron ja kääntöjen keston. Nämä ovat arvioita: ilman lokia ja kompassia virtaa ei mitata.
 3spv7H	Sovelluksessa ei ole mukana karttoja: lisää NOROHE-kartta (norohe.com) tai oma MBTiles-kuvatiedostosi (PNG, JPEG tai WebP). Vanha kartta ei ole ajantasainen kartta. Kuvat toimivat vain taustana: reititys ei lue niistä maata eikä syvyyksiä.
+53zmOr	Matkan sivulla ”Toista” näyttää purjehduksen uudelleen kartalla: toisto, aikaliukusäädin ja nopeudet ×1, ×10, ×60 tai ×300. 3D-näkymä seuraa toistettavaa venettä.
+58tQmo	Kun GPS on ollut vaiti yli minuutin, sovellus ehdottaa tätä tilaa avaamatta sitä koskaan itse. Havaitut ja arvioidut paikat menevät käynnissä olevan matkan lokiin ja JSON-varmuuskopioon. Kaikki toimii offline. Piirtämisen apu: ajantasainen virallinen kartta, merenkulkujulkaisut ja kipparin harkinta ratkaisevat. Menetelmät selitetään kohdassa Ohje › Merimuistio › Karttanavigointi.
+5Y6z9D	”Sisäilma”-välilehti (sivuvalikko isolla näytöllä, ”Lisää” älypuhelimessa) näyttää veneen pohjakuvan ylhäältä, keula ylhäällä ja paapuuri vasemmalla, sekä kunkin Ruuvi-anturin lämpötilan ja kosteuden. Napauta anturia nähdäksesi sen tiedot ja käyrät (24 h, 7 pv, 30 pv). ”⋯”-painikkeella voit muokata, lisätä, sijoittaa antureita vetämällä ja viedä CSV-muodossa.
+6EKjc4	”Edistynyt”-tilassa lähtösuunnittelija vertaa useita lähtöaikoja ja ehdottaa parasta ikkunaa. Reitin sääpainike (🌦) piirtää tuulen, aallot, mainingin ja virran tunti tunnilta reittisi varrella. Kolme näkymää: ”Reititys”, ”Oma reittini” ja ”Tästä”.
+7XN5HR	‹ valikon vasemmalla: taittaa valikon ja vapauttaa MOB- ja matkapainikkeet.
+8dR0gz	Kohdassa ”Asetukset › Vene ja yhteys › Suunta ja eranto” valinta ”Veneeltä saatavan suunnan tyyppi” kertoo, mitä kompassisi lähettää: ”Automaattinen” noudattaa NMEA 2000- / Signal K -viestin tunnistetta (ilman tunnistetta oletetaan magneettinen); ”Magneettinen” tai ”Tosi” pakottaa sen. ”Tarkista karttaplotterin avulla…” -painike vertaa karttaplotterisi näyttämää suuntaa sovelluksen päättelemään ja asettaa valinnan puolestasi.
 AFUvHB	Yksinkertainen: kolme vaihtoehtoa (nopea, mukava, purjehdus) lähdön, saapumisen ja ”Via”-pisteiden perusteella.
+AamYVh	Akkujen kapasiteetti (Ah), vähimmäisvara (%) ja paneelien teho säädetään kohdassa ”Asetukset › Vene ja yhteys” yhdessä ”Järjestelmähälytysten” kanssa (akku, diesel, makea vesi alle prosenttirajan, liian lämmin jääkaappi). Victron Energy Cerbo GX voi täydentää tietoja (MQTT paikallisverkossa).
+CIIXV4	Matkan sivulla (Lokikirja). Androidissa tiedosto avautuu jakovalikkoon (sähköposti, Drive…).
 HveoCG	Anna lähtö, saapuminen ja ”Via”-pisteet (aseta ne napauttamalla karttaa), lähtöpäivä ja matkanopeus; tila ”Yksinkertainen” tai ”Edistynyt”. Sovellus laskee kolme vaihtoehtoa: ”Nopea”, ”Mukava” ja ”Purjehdus”, käyttäen Open-Meteo-ennusteita (ilmaisia, ei avainta) tai tuotua GRIB-tiedostoa sekä polaariasi. Lähde ja malli valitaan kohdassa ”Asetukset › Reititys ja sää”; tuloksessa kerrotaan lähde, malli ja latausaika.
+I-GNda	Hälytykset (Asetukset › Sisäilmasto tai ”⋯ › Muokkaa anturia”): jääkaappi yli 8 °C 20 min ajan, moottorin pilssi yli 70 °C, hytin kosteus yli 70 % 6 h ajan, jäätyminen alle 2 °C, paristo alle 2,4 V, anturi vaiti 30 min. Nämä ovat EHDOTUKSIA, sovita ne veneeseesi; jokaisessa hälytyksessä on viive ja hystereesi väärien hälytysten välttämiseksi, ja sen voi poistaa käytöstä. Hälytykset eivät ole käytössä demotilassa. Tämä on päätöksenteon apu: se ei takaa ruoan säilymistä eikä veneen turvallisuutta.
+IvtDWu	Zoomaa ja napauta poijua, merimerkkiä, loistoa tai hylkyä avataksesi sen kortin. Jos haluat alueen mukaan ilman verkkoa, aseta kartta sen kohdalle, napauta 💾 ja valitse tarkkuustaso: käytössä olevat syvyydet ja syvyyskäyrät tallennetaan, eivät OpenStreetMap-taustaa eivätkä OpenSeaMap-merimerkkejä. Syvyyskäyrät (2–2000 m) lasketaan muutamassa sekunnissa zoomatessa.
+IynaHK	Säädä kartta näkyvissä
+K0M1i5	Pohjakuva: yksinkertainen ja edistynyt tila
+KR2_bX	Kartta › ”Navigointi ilman GPS:ää” (puhelimessa ”⋯”-kohdassa) avaa suljettavan paneelin, jossa on kaksi välilehteä. ”Suuntimat”: napauta maamerkkiä kartalla, syötä luettu suuntima (kompassi- tai tosi: eksymän ja erannon korjaus näytetään), suora piirtyy; kaksi tai kolme suoraa antavat paikan ja ”virhekolmion”, jonka voit tallentaa havaittuna paikkana.
+KXgfP8	”Keinunta ja jyskintä” näyttää veneesi 3D:nä asteikollisen kallistumakaaren kanssa: napauta vaihtaaksesi näkymää, vedä kiertääksesi, nipistä zoomataksesi. Kallistumahälytys säädetään kohdassa ”Vene ja yhteys” (oletus 25°). ”3D-vene ja sää” lisää auringon, pilvet, sateen, aallot ja tuulivirtauksen veneen sijaintiin.
+KqzXd9	Piirrä reitti: aseta pisteet napauttamalla karttaa, siirrä niitä sormella ja paina ”Käynnistä reititys”.
+Mc76lB	Valitse näytettävä matka: nykyinen, aiempi matka tai suunnitellut reititykset.
 OwGZQr	Reititys on päätöksenteon apu, joka perustuu ennusteisiin, jotka voivat olla väärässä. Se ei tunne yksittäisiä vaaroja, väyliä, kieltoalueita eikä reittijakojärjestelmiä (traffic separation schemes). Tarkista reitti aina viralliselta merikartalta.
+P-SiKA	”Asiakirjat”-välilehti (sivuvalikko isolla näytöllä, ”Lisää” älypuhelimessa) kokoaa veneen ja miehistön paperit: kansallisuuskirja tai rekisteröintitodistus, vakuutus, radiolupa, ALV-todiste, passit, pätevyyskirjat, lautan huolto, takuut… Luokkia voi muokata. Lisääminen: valokuvaa, valitse galleriasta tai tuo kuva tai PDF; asiakirjassa voi olla useita sivuja. Kuvauksen tai tuonnin jälkeen rajausnäytöllä voi sijoittaa asiakirjan 4 kulmaa (reunojen automaattista tunnistusta tarjotaan, mutta sitä ei koskaan taata: säädä kulmat); sovellus oikaisee sitten perspektiivin ja tuottaa suorakulmaisen sivun värillisenä, ”asiakirja”-ulkoasussa tai mustavalkoisena. Rajaamaton alkuperäinen säilytetään, kunnes valitset ”Korvaa alkuperäinen” (säädettävissä, viety tila näytetään). ”Skannaa” ketjuttaa kuvauksen, rajauksen ja ”Seuraava sivu” monisivuiselle asiakirjalle; voit myös tuoda useita kuvia kerralla, järjestää pikkukuvat vetämällä, ottaa sivun uudelleen tai rajata sen, ”Lisää sivuja” olemassa olevaan asiakirjaan ja viedä kaiken yhtenä PDF:nä.
+PQm4bx	Rajoitukset: GPS-tarkkuus (muutama metri) rajoittaa vahdin tarkkuutta; sovelluksen on pysyttävä auki ja laitteen virrassa (näyttö pidetään päällä, jos ”näytön päällä pitäminen” on käytössä); puhelimessa sammunut näyttö tai keskeytetty sovellus lopettaa valvonnan ja äänen. Kun Raspberry Pi on asennettu veneeseen, se voi valvoa jatkuvasti. Kuten laitevalmistajilla: tämä on vahdin apu, ei koskaan takuu eikä turvajärjestelmä. Älä poistu veneeltä ilman tähystäjää ja tarkista ankkurin pito suuntimilla. Ankkuroinnin päätteeksi ”Ankkuri nostettu” tallentaa yhteenvedon (kesto, suurin tuuli, suurin etäisyys, laahaus) lokikirjaan; 🕘-lista säilyttää viimeisimmät ankkuroinnit.
 PekKp8	Reitityksen tulos (3 reittiä, purjehdussuunnitelma) näkyy tässä.
+PmBteV	Seuraavaan pisteeseen (merkki, reittipiste, lasketun reitin loppu) jäljellä oleva aika on jäljellä oleva matka jaettuna nopeudella. Millä nopeudella? Valitset sen kohdassa ”Asetukset › Vene ja yhteys › Saapumisaika”. Käytetty menetelmä on kirjoitettu ruudun luvun alle.
+Q4wmli	Kohdassa ”Asetukset › Vene ja yhteys” valitse ”Tietolähde”: YDWG-02 suora (Yacht Devices -yhdyskäytävän Wi-Fi, osoite 192.168.4.1, portti 1456) Android- ja Mac-sovelluksessa, Signal K tai demo, jos haluat kokeilla ilman venettä. Liity ensin yhdyskäytävän Wi-Fi-verkkoon; yläreunan pisteet muuttuvat vihreiksi, kun kehyksiä saapuu.
+QAhQuu	Kohdassa ”Asetukset › Akut ja säiliöt” jokainen väylällä havaittu akku ja säiliö säädetään erikseen: nimi, näyttö (kyllä / ei), näytettävät tiedot (jännite, virta, varaus, lämpötila, riittävyys), hälytys ja säiliölle tilavuus.
+QDWQ8I	Reititys on päätöksenteon apuväline, joka perustuu mahdollisesti virheellisiin ennusteisiin. Sen syvyys- ja merkintätiedot voivat olla puutteellisia, eikä se tunne kiellettyjä alueita. Sitä ei ole vielä tarkistettu merellä. Tarkista reitti aina viralliselta merikartalta.
+S5N9-y	Pieni › vasemmassa reunassa: avaa valikon uudelleen.
+Tp4yyF	Asetukset ovat ryhmissä: avaa ryhmä napauttamalla otsikkoa (yksi ryhmä kerrallaan). Suurella näytöllä: haettava lista vasemmalla, valittu ryhmä oikealla.
+TshW_Q	Jos ilmoitat säiliön tahallasi todellista pienemmäksi (esimerkiksi 140 L, kun se on 150 L) säilyttääksesi varan, anna todellinen tilavuus kohdassa ”Asetukset › Veneen energia › Moottori ja polttoaine” (tai säiliökohtaisesti kohdassa ”Akut ja säiliöt”): kulutus lasketaan todellisen tilavuuden mukaan, kun taas jäljellä oleva polttoaine ja toimintasäde lasketaan näytettävän, varovaisemman tilavuuden mukaan. Toimintasäde on arvio (jäljellä ÷ luotettava keskimääräinen L/h) ja näkyy vain, kun keskiarvo on luotettava. Päätöksenteon apu: säilytä aina vara.
+U11ri8	Ota käyttöön mukaan otettavat merikartat, syvyydet tai syvyyskäyrät (OpenStreetMap-pohjaa ja OpenSeaMapin merimerkkejä ei tallenneta), rajaa alue ja napauta 💾.
+U1kiw8	”Lisää › Ehdotukset” (suurella näytöllä ”Ehdotukset”-välilehti) on ongelman ilmoittamiseen, idean ehdottamiseen tai kysymyksen esittämiseen. Luonnos säilyy laitteella myös ilman verkkoa. ”Lähetä” avaa selaimessa norohe.comin yksityisen lomakkeen tekstisi kanssa: viimeistelet lähetyksen siellä (tarvitaan internet). Mukaan voidaan liittää vain sovelluksen versio, alusta ja näytön leveys: ei sijaintia, ei veneen nimeä, ei lokia.
+WHBmPQ	Kartan ⚓-painike (tai ”Asetukset › Ankkurivahti”) avaa kolmivaiheisen avustajan. 1) ”Ankkuri pohjassa”: paina, kun ankkuri koskettaa pohjaa; sovellus tallentaa ANKKURIN sijainnin (GPS-sijainti siirrettynä keulan ja GPS:n välimatkan verran keulan suuntaan; ilman suuntaa GPS-sijainti), kaikuluotaimen syvyyden (muokattavissa) ja kellonajan. 2) ”Ketjua laskettu”: säädä ketjun pituus painikkeilla −5 −1 +1 +5; suhde näkyy reaaliajassa. 3) ”Ankkuri pitää”: aloittaa valvonnan. Veneen asetukset (pituus, keula–GPS, keularulla, veneen ketju) kysytään vain ensimmäisellä ankkuroinnilla. Yksinkertainen sädetila on edelleen käytettävissä ⚓-sivulla.
+X2Q9GJ	Kartan syvyys
+X3K4AA	Lisää rivi käsin painikkeella ”＋ Lokirivi” (purjeet, huomautus, kuvat, miehistö). Matkan sivulla näkyvät nopeuden mukaan väritetty kartta, kaaviot ja avainluvut; viennit GPX-, CSV-, Excel- ja PDF-muotoon. Jokainen muutos kirjataan kohtaan ”Muutosloki (tarkastus)”, jota ei voi tyhjentää.
+X3ds1j	Kohdassa ”Asetukset › Kieli ja ulkoasu” valinta ”Ulkoasu” tarjoaa ”Kohokuvan” (oletus) tai ”Klassisen”: samat toiminnot, mitään ei katoa vaihdettaessa. Yläreunan ◐-painike kiertää päivän, yön ja punaisen yövahdin (säilyttää hämäränäön).
+YJMvMF	Punaisena vilkkuva kohde merkitsee törmäysvaaraa: CPA (etäisyys lähimmässä ohituksessa) ja TCPA (aika siihen) ovat raja-arvojesi sisällä. Hälytykset säädetään kohdassa ”Asetukset › Kartta › AIS-hälytykset ja näyttö”.
+_Mz2yy	Lähennä / loitonna (tai nipistä kahdella sormella).
 _ZVmGH	⚠️ Vain päätöksenteon apu. Reititys väistää maan ja alueet, jotka ovat matalampia kuin syväys + marginaali, suuntaa antavien EMODnet-tietojen mukaan (karkea ruutukoko, vuorovettä ei huomioida); se ei tunne muita vaaroja: tarkista reitti aina virallisesta kartasta ja lisää ”Via”-pisteitä rannikoiden kiertämiseksi.
+ar3KVK	Kallistettu 3D-näkymä, joka seuraa venettä.
+boFhW5	Energia
+dxtny-	Vartioalue: valitse sektori ja kaksi etäisyyttä; hälytys soi, jos kaiku pysyy alueella usean peräkkäisen antennin kierroksen ajan (ohimenevä kaiku ei laukaise mitään). Karttakerros: painike ”📡”; läpinäkyvyys säädetään kohdassa Asetukset → Tutka. Se ei ole käytettävissä 3D-näkymässä.
+fCglTo	Keskitä veneeseen.
 fEQcQ7	”SEELONCE MAYDAY”: vain hädässä oleva asema ja pelastusta johtava asema puhuvat. ”SEELONCE FEENEE” (hiljaisuuden loppu) tai ”PRUDONCE” (osittainen palaaminen): hätätilanne on ohi.
+iFHdap	Kaikki tapahtuu KARTALLA. ⚓-painike (tai ”Asetukset › Ankkurivahti”) avaa Kartta-välilehden, jonka päällä on avustajan paneeli: Macissa / tabletilla (leveys vähintään 1000 px) oikea sivupaneeli, puhelimessa taittuva alapaneeli (nuoli ▾). Kartta pysyy näkyvissä tasoineen (pohjat, syvyydet, merkit, AIS) ja rajaa itsensä joka vaiheessa niin, että vene ja hälytysympyrä näkyvät (noin 70 % vapaasta alueesta, ei koskaan paneelin alla); se rajaa uudelleen, jos muutat ketjua tai vene poistuu kuvasta. Mittakaavapiirros: ankkuri, kääntöympyrä (yhtenäinen viiva), perän ympyrä (ohut pisteviiva), hälytysraja (katkoviiva, punainen hälytyksessä), ketju, keulan suuntaan käännetty veneen runko, sijaintien jälki, kuljettu sektori, tuulinuoli (jos tieto on tuore) ja mittakaava metreinä. Hälytyksessä ympyrä ja vene muuttuvat punaisiksi, ja näytetään nuoli ja ylitysetäisyys. Jos siirrät tai zoomaat karttaa itse, automaattinen rajaus keskeytyy: ”Keskitä ankkurointiin” jatkaa sitä (myös ⌖-painike). Voit vetää ankkurikuvaketta korjataksesi sen sijaintia (vahvistus kysytään) ja punaisen ympyrän ◉-kahvaa säätääksesi ketjua. Ilman verkkoa kartta näkyy yksivärisellä taustalla ympyrän ja mittakaavan kanssa. Jos poistut välilehdeltä, vahti jatkuu; ”Suora”-näytön ilmaisin vie takaisin kartalle. ”Nosta ankkuri” lopettaa vahdin ja palauttaa kartan tavalliseen toimintaan. 3D-näkymä (paneelin valinta ”Näkymä: 2D / 3D”, oletuksena pois): kartta siirtyy perspektiiviin, ja hälytysympyrä ja vene (tilavuudellinen runko keulan suuntaan) pysyvät kokonaan vapaalla alueella; vedä kiertääksesi ankkurin ympäri, zoomaa nipistämällä tai rullalla, ”Keskitä ankkurointiin” palauttaa näkymän. Ankkurin siirto ja säteen kahva toimivat vain 2D:ssä (niiden painaminen ehdottaa paluuta 2D-näkymään). 3D:ssä karttapohjan tilalla on mittakaavaan ruudutettu vesitaso (ei karttaruutuja); laskelmat ja hälytys eivät riipu näytöstä.
+iSzZtP	Energia
+jIEtU3	Voit luoda, nimetä uudelleen, monistaa ja mukauttaa profiileja kohdassa ”Asetukset › Mittarit”; ”Nollaa” palauttaa valmiin profiilin alkutilaan. Puhelimessa ”Lisää ▾” avaa ”Suora”-näytön toisen ruudun: avainarvot sekä tuuli-, vene-, kone- ja energiaruudut.
+mAYDkC	AIS-kohteet: näytä tai piilota (harmaa = piilotettu).
+mG0Hd_	”YDWG-vianmäärityskonsoli” (kohdassa ”Asetukset › Vene ja yhteys”) näyttää, mitä yhdyskäytävältä todella tulee: vastaanotetut (R) ja lähetetyt (T) raakakehykset, havaitut muodot, saatujen PGN:ien luettelon laskureineen ja päätelmän. Luettelosta puuttuvaa PGN:ää ei lähetetä väylälle: tarkista anturi tai yhdyskäytävä, ei sovellusta.
+mjLOuG	Mittarit näyttävät NMEA 2000 -verkon tiedot reaaliajassa: tuuli, nopeus, suunta, syvyys, kone, energia, keinunta ja jyskintä. Vaihda mittaria pyyhkäisemällä vasemmalle tai oikealle (tai ‹ ›). Yli 15 sekuntia vanha tieto näkyy ”--” eikä vanhentuneena lukuna.
+oj6_RS	Näytön alareunassa on viisi kohtaa: ”Suora”, ”Kartta”, ”Lokikirja”, ”Energia” ja ”Lisää”. ”Lisää” avaa kohdat ”Reititys”, ”Sää”, ”Muistiot”, ”Tilastot”, ”Ohje” ja ”Asetukset”. Nuoli ‹ taittaa palkin ja vapauttaa MOB- ja matkapainikkeet.
+p-lv6g	Alavalikko ja Asetukset
+pG8HZt	Poiju
 piqk6t	Jokainen laskettu reitti tarkistetaan tunnettuja syvyyksiä vastaan: rajaa (syväys ja marginaali) matalammat tai maata ylittävät osuudet luetellaan ”Tulos”-kohdassa kellonaikoineen ja piirretään kartalle punaisella. Ilman syvyystietoja näytöllä lukee ”syvyyksiä ei tarkistettu”.
+qMEQqe	Loki: jokainen lähetetty komento ja sen vahvistus tai epäonnistuminen aikaleimataan (painike ”Päiväkirja”, vietävissä CSV-muodossa), ja jos matka on käynnissä, ne lisätään lokikirjaan. Demotilassa autopilotti on simuloitu: verkkoon ei lähetetä mitään.
+r0Lg_4	Historia: yksi piste 5 minuutin välein 7 päivän ajan, sitten yksi piste tunnissa 90 päivän ajan (minimi, keskiarvo, maksimi), tallennetaan tälle laitteelle sovelluksen ollessa käynnissä (mitään ei tallenneta, kun se on suljettu). Se sisältyy JSON-varmuuskopioon; CSV-vienti löytyy ”⋯”-kohdasta. Toistaiseksi ei synkronointia Raspberry Pin kanssa.
 uFtbQi	Reititys on päätöksenteon apu: se perustuu ennusteisiin, jotka erehtyvät, eikä tunne kaikkia vaaroja, kieltoalueita, reittijakojärjestelmiä (traffic separation schemes), tuulipuistoja eikä sotilas- tai kalastusalueita. Tarkista jokainen reitti viralliselta kartalta ja lue tiedonannot merenkulkijoille (NAVTEX).
-l49s02	{1} päivänä {2} päivästä kulutus ylitti tuotannon (vaje katetaan koneella tai maasähköllä).
-NguFkk	Kulutus
-wNgj_l	Syvyydet luettu kartoistasi (ruutu ≈ {1} m): alle {2} m:n syvyydet vältetään, merkittyjä väyliä seurataan lähdön, välipisteiden ja saapumisen lähellä (kone, jos tuuli ei salli). Vuorovettä ei huomioida, sulkuja ja siltoja ei käsitellä: tarkista reitti poijuista ja viralliselta merikartalta.
-hqxrC5	Lisää todistus
+vWBq7A	Lähteet tärkeysjärjestyksessä: 1) Cerbo GX (Venus OS 2.80 tai uudempi), luetaan MQTT:llä WebSocketin yli ”Vene ja yhteys” -kohtaan syötetystä osoitteesta: se välittää VAIN itse paritetut Ruuvit, ja Victron Energy huomauttaa, ettei Cerbon sisäinen Bluetooth ole riittävän luotettava Ruuveille (USB-sovitinta suositellaan); 2) suora Bluetooth (Ruuvin mainosviestit, muoto 5 ”RAWv2”), jos laite sallii; 3) Signal K (polut environment.inside.*). Käytetty lähde näytetään jokaiselle anturille.
+w7p1jP	🔎 Siirry paikkaan: kirjoita sataman, kaupungin tai saaren nimi, ja kartta siirtyy sinne. Ilman internetiä sovellus löytää jo haetut paikat ja kartoissasi olevat nimet.
+wJbW2Q	VHF-näyttö (yläpalkin radiokuvake, ”Lisää”-sivu tai MOB:n painike ”Luettavaksi valmiit VHF-viestit”) valmistelee luettavan tekstin: Mayday, Pan Pan, Sécurité, Mayday Relay, väärän hälytyksen peruutus, rutiinikutsu (satama, sulku, silta, toinen alus) ja radiokoe. Teksti täytetään veneen tiedoilla, suorana luettavalla nykyisellä sijainnilla, veneessä olevien määrällä ja hädän laadulla. Tyhjä kenttä näkyy selvänä aukkona [kutsutunnus] ja linkkinä sen täyttämiseen: mitään ei keksitä.
+x0OxGy	Suurella näytöllä (leveys vähintään 1000 px: Mac, tabletti) navigointi siirtyy vasemmalle, jokainen välilehti mahtuu ikkunaan ilman sivun vieritystä, ja ”Asetukset” näkyy ryhmien luettelona vasemmalla (haulla) ja valittu ryhmä oikealla. Puhelimessa ”Asetukset”-kohdassa on auki vain yksi ryhmä kerrallaan.
+y6GT3J	Kartan sääkerros (tuuli, puuskat, aallot, maininki, virta, ilmanpaine): sovelluksen piirtämä, ilman maksullista palvelua. Kartalle avautuu paneeli; suljettuna pieni merkki näyttää ennusteen ajan. Animoidut hiukkaset tai kiinteät nuolet (automaattinen: nuolet puhelimessa, virransäästössä, punaisessa teemassa tai jos ”vähennä liikettä” on käytössä; animaatio pysähtyy, kun kartta on piilossa, sovellus on taustalla tai ankkurivahti on päällä). Napauta karttaa lukeaksesi arvon siinä pisteessä; aikaliukusäädin on sama kuin Sää-välilehdellä.
+yMSRYY	Kojelauta on profiili: luettelo mittareista ja 4–6 suurina näytettävää avainarvoa. Valmiita profiileja on kuusi: ”Vakio”, ”Kryssi”, ”Myötäinen”, ”Kone”, ”Ankkuri” ja ”Yö”. Napauta sen nimeä yläpalkissa vaihtaaksesi koko näytön kerralla.

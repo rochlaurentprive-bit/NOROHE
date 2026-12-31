@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Aide intégrée 3.0 : 5 langues × (390 × 844, 1440 × 900) : rubriques non vides, pas de « undefined », texte traduit. Captures dans /tmp/h/shots. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'); const pause = ms => new Promise(r => setTimeout(r, ms));

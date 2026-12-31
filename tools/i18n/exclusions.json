@@ -1,9 +1,14 @@
 {
-  "_": "Tableaux de cinq chaînes qui ne sont PAS des tuples de traduction (listes de textes français). Clé : premier élément|troisième élément.",
-  "tuples": [
-    "Génois|Trinquette",
-    "Météo|Moteur / entretien",
-    "Météo|Moteur",
-    "ArrowRight|-"
-  ]
+ "_": "Tableaux de cinq chaînes qui ne sont PAS des tuples de traduction (listes de textes français). Clé : premier élément|troisième élément.",
+ "tuples": [
+  "Génois|Trinquette",
+  "Météo|Moteur / entretien",
+  "Météo|Moteur",
+  "ArrowRight|-",
+  "icon|iconD2",
+  "mobBtn|gpsp",
+  "sKPoint|sLang",
+  "rsGzA|rsGzD1",
+  "Plan du bateau : mode simple et mode avancé|Consommation moteur et pleins"
+ ]
 }

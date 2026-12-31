@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Audit des calculs : appelle les VRAIES fonctions de l'appli et compare à l'oracle indépendant (test/oracle/oracle.py → expected.json).
    Lancer : python3 test/oracle/oracle.py && NODE_PATH=$(npm root -g) node test/calc-audit.js
    Sortie : ✓ conforme · ✗ ERREUR (échoue) · ~ écart documenté (convention B / approximation C : mesuré, ne fait pas échouer). Écrit test/oracle/results.json. */

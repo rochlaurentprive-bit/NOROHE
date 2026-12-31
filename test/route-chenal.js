@@ -13,7 +13,10 @@ for (let i = 0; i < rows; i++) for (let j = 330; j < cols; j++) G.v[i * cols + j
 const M = F.rtMaskBuild(G, { avoidLand: true, minDepth: 2.8 }), E = F.rtEcart(M), A = { lat: 51.02, lon: 3.45 }, B = { lat: 51.38, lon: 3.45 };
 let c = F.rtAStar(G, M, E, 2.8, A, B, null), mil = c[c.length >> 1];
 assert(E[mil] * G.cellNM > 1.5); ok('au large, la route garde plus de 1,5 NM avec la côte (' + (E[mil] * G.cellNM).toFixed(1) + ')');
-const W = F.rtAttrait(M, F.rtChenaux(chenal(51.15, 3.43)), [], [A, B]); c = F.rtAStar(G, M, E, 2.8, A, B, W);
+/* 28/12/2026 : l'attrait a été réduit (détours inutiles à Den Helder). Par 15 m d'eau, un chenal à 0,4 NM est rejoint, un chenal à 0,75 NM ne l'est plus. */
+const W0 = F.rtAttrait(M, F.rtChenaux(chenal(51.15, 3.43)), [], [A, B]); c = F.rtAStar(G, M, E, 2.8, A, B, W0);
+assert(c.filter(k => W0.ch[k]).length === 0); ok('eau profonde partout : pas de détour vers un chenal à 0,75 NM');
+const W = F.rtAttrait(M, F.rtChenaux(chenal(51.15, 3.44)), [], [A, B]); c = F.rtAStar(G, M, E, 2.8, A, B, W);
 assert(c.filter(k => W.ch[k]).length > 30); ok('la route emprunte le chenal balisé voisin');
 assert(F.rtSections(M, E, c, A, B, W).some(s => s.chenal)); ok('le chenal est suivi comme tel');
 console.log(n + ' vérifications réussies');

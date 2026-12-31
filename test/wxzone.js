@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Météo sur la carte : les appels à Windy ne partent que si la vue n'est plus couverte ou si les données ont plus de 3 h. Windy est simulé. */
 const { chromium } = require('playwright'), assert = require('assert'), path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'www', 'index.html'); let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };

@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+require('./_hors-ligne');   // les vrais services ne doivent jamais répondre à la place des réponses simulées
 /* Module Marées et courants : démo, réponse Open-Meteo simulée (route Playwright), cache hors ligne, eau sous la quille, alarme. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
@@ -32,10 +34,11 @@ const mockBody = () => { const t0 = Math.floor(Date.now() / 3600e3) * 3600 - 24 
 
   console.log('Réponse Open-Meteo simulée, puis hors ligne');
   const WX = { mode: 'else', place: { name: 'Brest (test)', lat: 48.38, lon: -4.49 } };
-  P = await mk({ src: 'signalk', host: '127.0.0.1:9', lang: 'fr' }, WX); let calls = 0, lastUrl = '';
-  await P.ctx.route(/marine-api\.open-meteo\.com/, route => { calls++; lastUrl = route.request().url(); route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockBody()) }); });
+  P = await mk({ src: 'signalk', host: '127.0.0.1:9', lang: 'fr' }, WX); let calls = 0; const urls = [];   // l'écran Météo appelle aussi ce service pour les vagues : l'ordre des appels n'est pas garanti
+ 
+  await P.ctx.route(/marine-api\.open-meteo\.com/, route => { calls++; urls.push(route.request().url()); route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockBody()) }); });
   await P.goto(U); await pause(1500); await P.evaluate(() => go('wx')); await pause(2000);
-  assert(calls >= 1 && /hourly=sea_level_height_msl,ocean_current_velocity,ocean_current_direction/.test(lastUrl)); ok('URL : ' + lastUrl.replace(/\?.*/, '') + ' avec les 3 variables horaires');
+  const lastUrl = urls.find(u => /hourly=sea_level_height_msl,ocean_current_velocity,ocean_current_direction/.test(u)); assert(lastUrl, urls.join('\n')); ok('URL : ' + lastUrl.replace(/\?.*/, '') + ' avec les 3 variables horaires');
   r = await P.evaluate(() => ({ txt: document.getElementById('tideBox').textContent, a: TIDE.at(Date.now()) }));
   assert(!/DÉMO/.test(r.txt) && /Open-Meteo\.com/.test(r.txt) && r.a && Math.abs(r.a.h) <= 1.7); assert(Math.abs(r.a.cur.kn - Math.abs(2.5 * Math.cos(2 * Math.PI * (Date.now() / 1000) / (12.42 * 3600))) / 1.852) < 0.15); ok('données réelles simulées : km/h converti en nœuds, attribution Open-Meteo');
   assert(await P.evaluate(() => !!localStorage.getItem('tideCache'))); ok('réponse mise en cache (localStorage)');

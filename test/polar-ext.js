@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Polaire « étendue » (lignes d'angle optimal de près / de portant remplies pour un seul vent, zéros ailleurs, valeurs en VMG) :
    les zéros sont des cases vides, jamais « 0 nœud » ; les optimums du fichier sont respectés ; aucune courbe ne plonge vers le centre. */
 const { chromium } = require('playwright'), assert = require('assert'), fs = require('fs'), path = require('path');

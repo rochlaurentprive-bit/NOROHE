@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Mouillage sur plusieurs jours (Énergie › Passage) : simulation de la charge, rien d'inventé sans données, saisie manuelle hors ligne, prévision déjà récupérée par
    l'appli, historique au mouillage, conseil de recharge, mode traversée intact, 5 langues, 390 et 360 px, aucune erreur JavaScript.
    Captures dans $SHOTS (défaut /tmp/mouillage-energie/shots). */

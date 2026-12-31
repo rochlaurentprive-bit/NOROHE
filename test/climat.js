@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Climat à bord : décodeur Ruuvi (vecteurs officiels), point de rosée, écran (démo, tuiles, plan, détail, états vides et muets), sources (Cerbo par un faux
    serveur MQTT sur WebSocket, même code que l'appli réelle ; Bluetooth ; priorité), alarmes (délai, hystérésis, pile, muet), historique (agrégation, persistance,
    CSV, sauvegarde), déplacement des capteurs, ajout / suppression, mouvement réduit, absence de débordement, traductions, aucune erreur JS.

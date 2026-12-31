@@ -1,3 +1,45 @@
+Iv1lpp	Kortets orientering
+6NYeZZ	Färdriktningen uppåt
+J5ASCZ	Båtens plats på skärmen
+4uWmy8	Två tredjedelar ned
+G-BkLn	Tillbaka till båten efter att kortet flyttats
+fqPmgl	Återgå inte automatiskt
+FWkSYH	Knappen ”Centrera på båten” startar följningen: båten ligger kvar och kortet rullar.
+l6cuTg	Tillbaka till båten om {1} s
+oq_AE4	Automatisk återgång till båten
+x4Vizz	Stanna här
+gFY03l	Kort: norr uppåt
+RuUKLk	Kort: färdriktningen uppåt
+fQ5gxz	List
+HEIKnA	Ställ in instrumentlisten
+B3MSVH	Instrumentlist
+6ZaDK-	Tryck på en uppgift för att lägga till eller ta bort den. Tryck på en ruta i listen för att byta den.
+yeXISs	Tryck på en uppgift för att ersätta ”{1}”, eller dra den till listen.
+kicRfu	Behåll minst en uppgift.
+JqQr_-	Ingen plats kvar. Tryck först på rutan i listen som ska bytas.
+X50lO6	Mätare
+S_u-qU	Tolftedelar
+ApWSvf	Kurva
+VQP817	Tidvatten: vattenmätare
+RAzFPc	Tidvatten: tolftedelar
+-i8ouL	Tidvatten: dagens kurva
+ug7tR5	Vattnet stiger.
+98m76u	Vattnet sjunker.
+m9UOU5	Hamn: {1}, {2} M från båten.
+2fWfXS	Höjder över sjökortets noll.
+spHOUG	Höjder över lägsta astronomiska lågvatten, beräknat av NOROHE (inte officiell nollnivå).
+dympyv	Ersätter inte de officiella tidvattentabellerna.
+e04HOP	Inga tidvattendata här: de installerade korten har ingen hamn tillräckligt nära.
+8BSXce	Ta bort från listen
+xjo7GB	Återställ den ursprungliga listen
+mTZGr7	Mallar
+l58vJl	Vindvisare
+hUooO3	Vind, 10 min
+o7FhQX	Djup, 10 min
+4pfkBA	Kursband
+pQUQeS	Hav och båt
+dkNOnL	Genom vattnet
+8Dhd4b	Nästa
 e_u7vM	Live
 pp5e2X	Instrumentpanel
 pEiZSx	Skärmens följsamhet
@@ -106,8 +148,44 @@ I__Eu8	väderkvarn
 651_2Y	skorsten
 _X4sDR	fyr
 14qWYG	vindkraftverk
+1ufxLX	skjutområde
+Aga0Cf	flygövningar
+O7DJ4H	ytövningar
+5fh0MR	ubåtsövningar
+kYsB-L	minjakt
+XzgXG4	nationellt försvarsområde
+ccRSHQ	Tryck för att se alla källor
+EWEVMQ	Officiell profil: 11 m, plan botten på 90 m. Ingen lodning: mindre vatten nära stränderna. Kontrollera gällande underrättelser.
+0ksfMq	Officiell profil: 11 m, plan botten på 44 m. Ingen lodning: mindre vatten nära stränderna. Kontrollera gällande underrättelser.
+lVB1P6	Läs underrättelser för sjöfarande innan du korsar.
 pqguVr	moské
 W-oUcw	tornspira
+4uzAGD	Militärt övningsområde
+UexOmT	Sjögräs
+XqrTlB	Alger
+r3gKIR	Fast fiskeredskap
+R4Kjih	Fiskeområde
+YJ-JpR	Produktionsområde
+bbAQ9Z	Kabelområde
+i6LS3K	Rörledningsområde
+vDHXVy	Dumpningsområde
+nbMszW	Restriktion
+vN_s3Z	ankring förbjuden
+V9VHmb	fiske förbjudet
+TyQaFM	trålning förbjuden
+x_ZEUN	tillträde förbjudet
+NqAaFf	dykning förbjuden
+z8vrpb	muddring förbjuden
+dlDfWi	ankring begränsad
+cjr3HB	fiske begränsat
+_oeN9d	tillträde begränsat
+EJE1_U	begränsad fart
+YAIREI	ostron och musslor
+S5GUOC	skaldjur
+cVT3rd	fisk
+FFzHr4	vindkraftspark
+h6xZlb	naturreservat
+F6n3zn	sprängämnen
 Eo4YZt	Rutten beräknas
 o56rgl	Läser djup i dina sjökort…
 oUwTQq	Söker farleder…
@@ -262,7 +340,7 @@ a7wjVg	STANDBY
 VKg2Fr	AUTO
 NWl0Xm	VIND
 meYq_p	KURS
-L2zycS	STAGVÄNDNING
+L2zycS	VÄNDNING
 B9IlJe	Koppla in och stagvänd: håll intryckt
 H0VfKN	±1 / ±10: ett tryck
 DE3OCJ	Demonstration
@@ -815,8 +893,7 @@ juV0e0	Motortemperatur
 35oXWe	Motortemp.
 9ARPX-	Oljetryck
 fCuJFy	Motortimmar
-boFhW5	Energi
-iSzZtP	Energi
+knTZVP	Energi
 m5x5yA	Land/hav-mask…
 1iGmQV	Land/hav-masken är inte tillgänglig: områden under havsnivån (poldrar) kan tolkas som vatten
 5kYGkV	Försiktigt reservläge aktivt: områden under havsnivån som är avskurna från öppet hav behandlas som land.
@@ -970,6 +1047,49 @@ yl9nFN	Hänsyn till utmärkningen är avstängd: kontrollera på vilken sida var
 ajEmLA	Utmärkningen är inte kontrollerad (offline eller tjänsten ej tillgänglig): kontrollera det officiella sjökortet.
 XebN0H	Utmärkning från OpenStreetMap beaktad (kardinalmärken, farleder, punktmärken): vägledande, kontrollera det officiella sjökortet.
 jrFafV	Utmärkningen kan inte följas på denna sträcka: rutten är beräknad utan den regeln, kontrollera varje märke innan du följer den.
+edhfHe	Utmärkning läst från OpenStreetMap och dina installerade kort: vägledande, kontrollera det officiella sjökortet.
+9Xsft3	Onlinetjänsten är inte tillgänglig: trafikstråk och utmärkning har bara lästs från de installerade korten, kontrollera det officiella sjökortet.
+9Wnxbd	Snabbaste rutten, marschfart {1} kn. Hänsyn har tagits till land, grund och trafikstråk. Utmärkningen kontrolleras efter beräkningen: läs resultatet.
+vW93sU	🔶 Vissa resor passerar ett märke på fel sida eller för nära: beräkna rutten för den avgången för att se vilka.
+Hyf2GV	Utmärkningen är bara delvis kontrollerad: beräkna rutten för vald avgång för att se vilka märken som ska kontrolleras.
+ipVB7X	nordmärke
+E172ZN	sydmärke
+xbUx9K	ostmärke
+gvXjvI	västmärke
+BU44qs	kardinalmärke, okänd kvadrant
+NX4tHA	punktmärke
+h8Xw-G	babords lateralmärke
+Satpb5	styrbords lateralmärke
+uKCh3R	lateralmärke, okänd sida
+FftN0v	specialmärke
+2oGn-A	norr om
+wvHkWa	nordost om
+D1ZXht	ost om
+-F_Xhi	sydost om
+0aL2R2	söder om
+OPMgAn	sydväst om
+HQ2gAu	väster om
+cp8WGW	nordväst om
+5sywaj	lämnat om babord
+lT_Quf	lämnat om styrbord
+XE4-K_	Märke passerat på fel sida: {1}. Rutten passerar {2} bort, {3} märket, {4}.
+-nZDIA	Märke passerat för nära: {1}. Rutten passerar {2} bort, {3} märket.
+sB8s_K	Sidan ska kontrolleras: {1}, {4}. Rutten passerar {2} bort, {3} märket.
+L05fGq	Utmärkningen är inte kontrollerad för den här rutten, beräknad av en tidigare version: beräkna om innan du följer den.
+QSMCS0	Och {1} andra märken att kontrollera: de är inringade på kortet.
+dAarHF	Utmärkningen är inte kontrollerad för den här rutten: inga data om utmärkning. Kontrollera varje märke på det officiella sjökortet.
+MqzA4q	Inget känt märke inom 1 NM från den här rutten: utmärkningen är inte kontrollerad.
+YoeTS3	Utmärkningen är inte kontrollerad över {1} NM utanför dina installerade kort.
+Na91Un	Utmärkningen är kontrollerad för den här rutten: {1} kända märken inom 1 NM, alla respekterade. Data: {2}, bekräfta på det officiella sjökortet.
+ghMr9H	från dina kort
+y31NEp	från OpenStreetMap och dina kort
+nCfqmH	Visa resultatet
+znGjJ4	Beräkna om routingen
+Ooc2NR	Routingen är klar
+7rPSyL	Utmärkning: {1} att se över, läs resultatet
+7Uz1IF	Kontrollera utmärkningen, läs resultatet
+lI1XaD	Punkter ändrade: visade routingar är inaktuella
+j4tcUf	Rutter visade utan kontroll av utmärkningen: beräkna om
 VBM0_Z	Trafiksepareringssystem…
 WpI6Ec	Reglerna för trafiksepareringar är avstängda: kontrollera korsningarna själv.
 fpD_3R	Trafiksepareringar ej kontrollerade (offline eller tjänsten ej tillgänglig): kontrollera det officiella sjökortet.
@@ -994,6 +1114,16 @@ oXKsdt	Kriterium
 TmubkA	prognoserna höjda med {1} %
 VvARYa	⭐ rekommenderas
 HB5wOv	⚡ snabbast
+fu1HMf	Ruttberäkning ”Komfort”: max byvind (knop, 0 = ingen gräns)
+ErJN45	Tidsförlust per slag eller gipp (minuter)
+ll6R5_	Okänt djup på en del av resan, eftersom det inte finns någon annan passage: loda och kontrollera det officiella sjökortet innan du går in.
+9zvXj7	Sträckor med okänt djup
+XEwKnW	Max byvind
+S75Cxy	Slag och gippar
+02Gi9y	Den här prognosen innehåller inga byar: gränsen för byvind kunde inte tillämpas.
+Cw3vxd	Det går inte att hålla sig under {1} kn vind, {2} kn i byarna och {3} m vågor hela resan: gränserna överskrids på vissa ställen.
+C5MB7h	Snabb: kortast tid. Komfort: undviker vind > {1} kn, byar > {2} kn och vågor > {3} m. Segling: så lite motor som möjligt.
+DvlqcI	⚠️ över dina gränser ({1} kn, byar {2} kn, {3} m)
 nm0F41	⚠️ över dina gränser ({1} kn / {2} m)
 BkIB-B	… ankommer efter prognosernas räckvidd. Tryck på en rad för att beräkna den avgången.
 baBFEc	bortom prognosen
@@ -1771,6 +1901,15 @@ DEn3pW	Skyltar och distansmärken
 hwMqNE	Kajanläggningar
 ob1MlN	Hamnar och service
 cZCsBH	Undervattenskablar och rörledningar
+MaFecg	Ankringsområden
+jbjC_a	Ankring förbjuden
+sJ-XPh	Fiske och fiskeförbud
+fx1AOp	Havsodlingar
+4XyegR	Militära områden
+WfQBVa	Sjögräsängar
+rhGZPs	Vindkraftverk och vindkraftsparker
+eLkmfj	Landmärken (kyrktorn, vattentorn, kvarnar)
+urPafR	När du döljer en grupp ändras bara visningen: routingen undviker fortfarande vindkraftverken.
 RaZPB1	Områden och farleder
 s8nPfV	Sjömärken, fyrar, faror, pålar, broar och luftledningar visas alltid.
 DvRJW7	Streckad botten: okänt djup nära kusterna. Betrakta den som grund.
@@ -1994,6 +2133,7 @@ Q4y62_	Minsta djup att hålla (meter, 0 = ignorera)
 LHQPU6	Djupgående + säkerhetsmarginal. EMODnet-data (europeiska hav, upplösningen beror på områdets storlek), höjd mot sjökortets referensnivå: kontrollera i ett officiellt sjökort.
 0pKw9l	Land {1} och djup < {2} m {3}
 wOeFM4	Land och djup < {1} m undviks (EMODnet, rutnät ≈ {2} NM). Grovt rutnät: lägg till ”Via”-punkter nära kusterna.
+WyJoN7	Minsta djup längs rutten ≈ {1} m (djup från dina kort, ska kontrolleras).
 VXkFKr	Minsta djup längs rutten ≈ {1} m (EMODnet, kontrollera).
 a4KPDN	EMODnet-djup inte tillgängliga (utanför Europa, offline eller blockerad tjänst): routingen tar inte hänsyn till land och grund.
 CgE5M9	Routingen tar inte hänsyn till land och grund: kontrollera rutten.
@@ -2142,7 +2282,8 @@ _Iu8Ve	snabb position misslyckades:
 dRy06C	Håll skärmen tänd (Android)
 2ijZmx	Haptisk återkoppling (lätt vibration vid tryck)
 EZP9_w	Språk
-0IkZw0	Navigation
+wgt67K	Navigation
+6XTJjX	Sjömanskap
 dqW-hs	Säkerhetskopia
 HuIguX	Exportera allt (JSON)
 zDwYYb	Radera allt
@@ -2546,6 +2687,7 @@ wU04gr	{1} ID-handling(ar) är kopplade till personen. Vad ska göras med dem?
 vPv0OM	Sparade handlingar ligger kvar i fliken Dokument, alltid krypterade, utan kopplad person.
 GzEBZC	ID-handlingar
 Qp4Guv	Lägg till ett utrymme
+hqxrC5	Lägg till handling
 1IJb_b	Skannad eller importerad lagras en ID-handling alltid krypterad. Den syns även i fliken Dokument (kategori Besättning), utan dubblett.
 SfHcI0	Spara personen först för att lägga till ID-handlingar.
 PMZXG5	Ingen ID-handling för den här personen.
@@ -2629,7 +2771,7 @@ RU7CEo	DSC-säkerhetsanrop (valfritt)
 eNtRDE	Säkerhetsmeddelande (kanal 16)
 J3uhFO	Innan du vidarebefordrar
 urGuT6	Vidarebefordra bara en nöd du själv HÖRT och som inte fått något svar, eller om det nödställda fartyget inte kan sända.
-HWFsgk	Notera namn, position, typ och UTC-tid för det du hört: fyll i fälten nedan.
+DU2p9T	Notera namn, position, typ och UTC-tid för det du hört: fyll i fälten.
 j3aW2N	Nödrelä (kanal 16)
 VWZUvu	Återkalla DSC-larmet
 rPqRKp	Om radion tillåter det, återkalla DSC-larmet via DSC (se bruksanvisningen). Återkalla i alla händelser även med tal.
@@ -3240,6 +3382,7 @@ yG5S28	sann vindvinkel
 hFBJzO	skenbar vindvinkel
 AnRVu1	kurs
 Y5XQgH	Man överbord
+SCllUi	Man överbord: manövrerna
 wde4RC	Position saknas
 tkTaqz	Telefonens GPS
 8eKjz0	senast kända position
@@ -3330,6 +3473,148 @@ c7DBKL	Säkerhetsmarginal
 8mKXqv	Ingen
 qFC1N5	Vind och vågor +10 %
 1tXUBP	Vind och vågor +20 %
+kkX_58	Jämför avgångar
+Y9hQok	Ingen passage mellan de här punkterna i djuprutnätet (cirka 1 NM, för grovt för trånga passager). Installera NOROHE-kortet för området.
+yhn3F_	Djup och farleder lästa i dina installerade kort. Tidvatten räknas inte med.
+n98Jjx	Inget NOROHE-kort på den här resan: djup lästa i ett grovt rutnät (cirka 1 NM), farleder följs inte.
+wNo3YZ	🔶 Avgång beräknad utan att följa alla regler (utmärkning, trafikseparering): kontrollera rutten innan du följer den.
+z6pPpY	Vissa resor går fortfarande över för grunt vatten, ofta nära start eller mål: beräkna rutten för den avgången för att se det i rött.
+XoF-Ig	Undvik förbjudna eller begränsade områden
+QHJzvw	Undvik ankarplatser för fartyg
+thEM-E	Undvik militära övningsområden
+CZBuuf	Rutten går genom ett förbjudet eller begränsat område, för att det inte finns någon annan väg eller för att den utmärkta farleden går där: kontrollera villkoren för tillträde.
+9MOkyO	Rutten går genom en ankarplats för fartyg, för att det inte finns någon annan väg eller för att den utmärkta farleden går där: håll extra god utkik.
+VrKedr	Rutten går genom ett militärt övningsområde, för att det inte finns någon annan väg: läs underrättelser för sjöfarande.
+C27Z3F	Förbjudna områden och ankarplatser är inte kontrollerade: de läses i NOROHE-korten, och inget av dem täcker den här resan.
+PJ_P23	riskområde för skjutning
+_NXSSd	minläggning
+HGiD69	militär
+5kz8bX	dykdalb
+i3q8AT	stolpe
+BFEIQF	påle
+pYsBO_	pollare
+SxUGd-	fender
+urjTp9	fast
+zVCDZo	öppningsbar
+_hXMND	klaffbro
+DRCO8L	svängbro
+QmWvJc	lyftbro
+vZfZfc	gästhamn
+CYcaiE	gästhamn utan service
+xMqZWW	vattenvägens högra sida
+1Weqs1	vattenvägens vänstra sida
+ZBNhBv	farledens högra sida
+3fluhH	farledens vänstra sida
+znCIF6	farleden delar sig
+aIROyE	hamninloppets högra sida
+ORwLf-	hamninloppets vänstra sida
+SIy-z4	fara vid höger strand
+rj6J4Z	fara vid vänster strand
+lmUixU	förbud
+l8dcBb	förbud upphör
+bKsztS	information
+jqRLKQ	påbud
+6tu-Ai	rekommendation
+WyYgLa	restriktion
+I4jrW_	varning
+6pPoAj	underrättelse
+XjBHoy	ingen skylt på platsen
+tvCxB8	tavla
+0gMhhS	sjösättningsramp
+BArr0M	toaletter
+qbUCrD	duschar
+5cY6Fa	tvättstuga
+MLvS8l	kajplats
+JdnBxi	gästplats
+fcs6E6	bränsle
+4PllNl	båtlyft
+1_hR1f	båtvarv
+yfcWFq	spridda rester
+P9rgMl	synligt skrov
+c4wxEZ	oren botten
+1pCHLd	länsa
+eZQdyW	enslinje
+Ut1UEu	fasta märken
+5vT4sQ	fritidsområde
+ymn_y0	fritidsbåtar
+b-SQWi	ankarplats
+29FRhk	registrering
+Tl2jye	fjärregistrering
+AvxBQQ	havsmätboj
+_HpQ0f	kabel
+1gzQ0m	el
+B5KA5e	överföring
+K4q2eh	optisk fiber
+SiEuFN	försörjning
+XygcT5	containrar
+wxpvSi	sluss
+BzBeJ8	översvämningsbarriär
+NjED-5	fri höjd
+tkMD8Z	bropassage
+WjflPQ	går fritt
+zrmuXy	hamnkontor
+1tozwG	räddningsbåt
+IByN1x	räddningsbåt vid boj
+G3SKEk	sjögräs
+JeqS7D	farled i båda riktningar
+D7Anni	enkelriktad farled
+DKmevu	tilläggning förbjuden
+ztLU3I	förtöjning förbjuden
+MqNZ1f	förtöjning tillåten
+ThXSYA	undvik svall
+prmdhb	obligatoriskt stopp
+RVrHah	begränsad fri höjd
+S_ZKEx	radiokontakt obligatorisk
+oIIQNk	information via radio
+peIqsV	passera inte till vänster
+VOItv3	passera inte till höger
+7eGw5N	passage till vänster rekommenderas
+Pn3wXk	passage till höger rekommenderas
+LVwemg	fritidsbåtar tillåtna
+hH_TZk	kitesurfing
+he1ZpI	små båtar
+IslgHM	säkerhetszon
+AJT9Gl	produktion
+n-5u45	muddermassor
+DV8mO2	grund
+aci7AA	övervakning
+4uJl7n	mast
+iDghGb	flytande vågbrytare
+vwzjMd	ljus
+jWIuAN	Innan du går in i riskområdet: kontakta ”Vliehors Range Control” på VHF 74 för att höra vilka övningar som pågår.
+SmP9iO	I område EHR 8 kan flygplan och fartyg skjuta artilleri måndag till torsdag 07:00 till 19:00 och fredag 07:00 till 15:00, lokal tid.
+qA5G8j	Flera sektorer som överlappar varandra. Riskområdet beror på skjutriktning och skjutplats (5 möjliga platser i Petten). Se underrättelser för sjöfarande.
+Wk_CHm	Övningsområde för minjaktfartyg.
+QQpGPG	Riskområde till sjöss för skjutfältet Fort Erfprins (Den Helder).
+EjZ2kY	Riskområde till sjöss för skjutfältet Marnewaard. Gränsen är märkt med tio stolpar med ljus, se underrättelser för sjöfarande.
+ix0t0G	Nederländska flottans övningsområde.
+kvGVia	Varningar: VHF 25, 27 och 83. Skjutbatteri: VHF 1.
+1lVa3X	Torpedskjutfält, sjöfart tillåten utanför övningstiderna.
+4-AP9t	Varningsområde, sjöfart tillåten utanför övningstiderna.
+8xNlJH	Riskområde, sjöfart tillåten utanför övningstiderna.
+BiAeE7	Område där örlogsfartyg skjuter mot mål. Sjöfart är inte förbjuden här: fartyget väljer en fri sektor.
+Ngsgg6	Läs underrättelser för sjöfarande innan du korsar. Området finns i den nationella havsplanen.
+vhyHu0	Militära områden längs rutten
+1tWr3u	Beräknade passagetider. Uppgifterna kommer från OpenStreetMap och kan vara gamla: kontrollera gällande underrättelser för sjöfarande.
+jqVeyo	Tider
+z7F3lk	anropa
+PcF_XN	VHF-kanaler (sektorer, hamnar, broar, slussar)
+QynGwh	VHF-anrop längs rutten
+I01D_s	Trafiksektor
+Tt6e7e	Avgångshamn
+uZUFWY	Ankomsthamn
+72b2fm	Rapporteringspunkt
+Hx1_Nf	Trafikljus
+Mc-ETQ	Lotsar
+c-OReF	Visa mer
+Pd3syj	Kanalen är sedan kort tid reserverad för data: kontrollera.
+wViCdP	För att korsa utanför Rotterdam: anmäl dig vid boj MV när du kommer söderifrån, MN1 norrifrån.
+m2FFe2	Beräknade tider. Listan är ofullständig utanför Nederländerna: att ingen kanal anges betyder inte att det inte finns någon att anropa. Kontrollera i officiella dokument och passa 16.
+K8nVyu	Kustbevakning
+osdz0c	Källor
+m312A2	Rapportering är obligatorisk för stora fartyg. För fritidsbåtar rekommenderas passning: kontrollera de lokala reglerna, särskilt om du använder trafiksepareringen.
+4QlTwF	IMO
+DxHshz	Passning är obligatorisk för alla båtar med VHF. Om du ska anmäla dig beror på båtens storlek: kontrollera sektorns regler.
 02A1Ek	🔎 Jämför avfärder
 hU7qJY	Beräkna rutten med den här avgången
 _YGo4c	Tid
@@ -3459,6 +3744,7 @@ UktMyg	Undvik land och grund
 gq038f	Djup laddade för området
 CgpRbl	Djup inte tillgängliga: routing utan undvikande
 ApW1AH	Undvikandet avstängt
+lAaKtZ	Djupen läses i dina installerade kort och kompletteras online (EMODnet) vid behov.
 bkcXRR	Djupen laddas vid beräkningen (EMODnet, eller offline om de laddats ner).
 Cwgdt6	⚠️ Endast beslutsstöd. Ruttberäkningen undviker land och grund utifrån dina NOROHE-sjökort eller annars EMODnet-data (tidvatten ingår inte). Den tar hänsyn till kända farleder, kardinalmärken, isolerade faror och trafiksepareringar, men uppgifterna kan vara ofullständiga: kontrollera alltid rutten på det officiella sjökortet och lägg till “Via”-punkter vid behov.
 y_vWU7	Säkerhetsmarginal under kölen (meter)
@@ -3812,6 +4098,9 @@ Rjk9s3	― Lägsta laddn.
 yU5oFo	skala max {1} kWh
 _X7njQ	Vad dina data visar
 WEQBqb	{1} dag av {2} förbrukade mer än vad som producerades.
+l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
+wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
+NguFkk	Förbr.
 Dl42qq	{1} dagar av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
 s07s6o	Klar dag: {1} Wh producerade; mulen dag: {2} Wh ({3} % mindre).
 EnXO39	Lägsta laddning: {1} % den {2}.
@@ -4853,6 +5142,838 @@ DwrvSF	NOROHE använder två fria typsnitt som ingår i appen: de fungerar utan 
 6W3535	Välj språk
 UOSTI5	enhetens språk
 DzhXmk	Automatisk översättning, ännu inte granskad av någon med språket som modersmål. Fel kan förekomma, även i de maritima termerna.
+49RPJI	Djupgående hämtat från säkerhetskopian: {1} m. Säkerhetsdjupet tar hänsyn till det.
+5pF4zt	Den här enhetens djupgående behållet: {1} m (säkerhetskopia: {2} m). Säkerhetsdjupet använder det största värdet.
+DCEt_d	Djupgående hämtat från säkerhetskopian: {1} m (den här enheten angav {2} m). Säkerhetsdjupet använder det största värdet.
+tX6CW-	Beräkningen lämnar dina sjökorts djup nära {1}: kompletterad med EMODnet.
+wRmQ8h	Ingen rutt hittades med enbart dina sjökorts djup: kompletterad med EMODnet.
+GYDk7R	Dina sjökort täcker för lite av denna resa: kompletterad med EMODnet.
+oR-iur	Strömmar (dina sjökorts atlas där det finns; annars Open-Meteo, eller Windy om din nyckel omfattar dem)
+jrPTv8	Optimera efter ström: segla där och när motströmmen är svagast
+prAfGS	motström: högst {1} kn
+h79Ocd	Högsta motström (knop, 0 = ingen gräns)
+urZSbX	Vind mot ström: varna från denna ström (knop, 0 = nej)
+zgjdiM	Vind mot ström: och från denna vind (knop)
+ipLwyC	Lägsta fart över grund (knop, 0 = ingen gräns)
+YsHJk5	Motström upp till {1} kn nära {2} kl. {3}: över din gräns på {4} kn.
+ok1sXs	Vind mot ström under {1} NM från {2}, nära {3}: ström upp till {4} kn, vind upp till {5} kn. Räkna med kort, brant sjö.
+rWcs39	Fart över grund under {1} kn under {2} NM från {3}, nära {4}.
+9gQaxE	Ingen ström i denna prognos på resan: dina strömgränser kunde inte kontrolleras.
+Q3ujNz	Ingen avgång håller alla dina strömgränser: den rekommenderade överskrider dem minst.
+PbfEzQ	Motström
+hB7JOh	🌊 överskrider dina strömgränser
+TnHi9c	Från {1} till {2}
+cLAdfU	Etapper utan installerat sjökort, därför utan utdrag: {1}.
+1mrfGl	Hitta min båts polar ↗
+xMTM4v	Öppnar en annan webbplats (kräver internet), som begär ett konto för att hämta filen.
+FFQIFj	Sjökort i PDF
+mjf5bP	Ruttkort
+xjQare	Översikt
+Q3xF4y	Etapp {1}
+lVmlq0	Punkter att bevaka på kortet
+sTeCkj	Får inte användas för navigation
+gejkpn	Inget sjökort installerat här: förenklad bakgrund
+CYUucp	Förbereder korten…
+agcVQY	Och {1} platser till: se listan över punkter att bevaka.
+kRbqXo	Visa motström från
+MpNoCi	Version {1} tillgänglig ({2}) · {3}
+9QVghj	uppdatering tillgänglig
+XqKPTy	Ett nyare sjökort finns tillgängligt
+dl_x1G	Nytt gränssnitt
+mwf6hP	Djup
+aDXNOV	Kartdjup
+n_BEmL	Minneslista
+gvo-ew	Formaliteter
+-gcqkM	Dina instrumentpaneler
+vlaFB0	Den snabbaste rutten
+y5MkuK	Radarbild och AIS-mål
+2-RafT	Fjärrkontroll för autopiloten
+M_KwIJ	Vind, tidvatten, ström, prognos
+_j_0bJ	Temperatur och fukt ombord
+SNE1s9	Distansminuter, timmar, säsonger
+igJZHV	Förbered en hamnmanöver
+M0oF58	Seglarens minneslista
+bXmfQr	Båtens och besättningens papper
+mF1Emy	Radiomeddelanden klara att läsa
+h80TZQ	Guider och kom igång
+DlpZDh	Skriv till utvecklaren
+GxzYTU	Båt, anslutningar, larm
+WZqI4B	tryck igen för att öppna ”Mer”
+4TnOat	Man överbord, håll en sekund
+fDdSHa	Tema: dag, natt, röd
+I9nhPt	Ingen tur pågår
+-Ik3QY	Demohastighet
+n0giF0	Nästa larm
+5bLWXa	Fäll ut panelen
+-Q5MEm	Fäll ihop panelen
+5l-1BJ	Åtgärder
+QUWeGa	Instrument
+97FFK6	Gå till
+ZBdKt8	Vindvinkel
+GclZM7	Långt tryck: hela turen
+-z5VF7	Långt tryck eller Skift + C: hela turen
+TF1VH4	Sluta mäta
+MTULjC	Sjömärken
+K20d6e	Sjömärken och fyrar
+dn6W0S	Lager
+u0JDpL	Lager och verktyg
+KOH8Xy	Kort och vy
+0owd91	Sjökort
+47Oaak	Välj först turen som ska spelas upp.
+hNqy3a	Kortkontroller
+z3i5Xg	Zooma ut
+FIt-19	OpenStreetMap-karta
+XO3549	Havsbotten
+T4eoNp	Rutnät latitud och longitud
+ar3t2B	Mät
+53gdOw	Verktyg
+FpIAij	Bana
+B1_qQk	Båtens position okänd
+3Veg2k	Djup i färg
+QUb3Q6	Spela upp den visade turen
+BQdaTh	Utan GPS
+ak5-_M	Hela turen
+EY4zB8	Visa allt
+23tGfh	Visa hela turen
+va9KZ4	Zooma +
+xIAbbJ	Zooma −
+Zh28pf	Zooma in
+KAKiAC	Som i Inställningar ({1})
+c_9nyj	Som i Inställningar ({1} kn · {2} m)
+uhglTu	Andra gränser, bara för ruttplanering
+Ydr8qf	Andra gränser, bara för vädret
+O3BqWu	Komfortgränser
+9qjELK	Komfortgräns: max vind (knop)
+n7sXHu	Komfortgräns: max vågor (m)
+hZDfst	Används för rutten ”Komfort” och de gynnsamma väderfönstren.
+zv2zoG	Spara nycklarna
+05WQSu	Nycklarna sparade
+X9det5	Anslutningarna sparade
+lnfb8T	Sparat
+ECFdkm	Ändringen ångrad
+OfCoxZ	Värdet nekades ({1}): det gamla behålls
+6MTS4R	ofullständigt tal
+Z9czvi	tomt fält
+w0P0TZ	mellan {1} och {2}
+G28iqI	minst {1}
+utWXkl	högst {1}
+hPGKZo	ett MMSI har 9 siffror
+ymkknr	Windy kräver en nyckel: Open-Meteo förblir källan tills den sparats
+KjkTJ3	Mindre
+ECVrXg	Kryssvinkel
+RRKkCY	Vinkel enligt
+6uVdpW	Korrigera för ström
+Q7Ql66	Länsvinkel
+BAfHqr	Möjliga slag från båten
+n_xrgO	Visa laylines
+6f10bd	Kurslinje
+Ub8ddv	Linje för kurs över grund
+zLoab9	Alla layline-inställningar
+S1C3MN	Laylines dolda
+z7Vpxs	Synliga på pågående tur
+vXiy73	Vind eller position saknas
+PaUux7	Mot nästa ruttpunkt
+Vb47yL	Från båten, utan valt märke
+4YBl1K	Visade djupkurvor (meter)
+IU8zX8	Visa djupkurvor
+d3zjU5	Kurvor beräknade ur EMODnet-data: vägledande, ej korrigerade för tidvatten.
+v565Me	Alla kortinställningar
+gf7LOU	Djupkurvor dolda
+_AuEOJ	Kurvorna ändras på kortet
+jsxT-F	Säkerhetsavstånd (CPA)
+QqW5nY	Tid till passage (TCPA)
+sVlGyf	Kollisionslarm
+9KYxMY	Visa säkerhetscirkeln
+e5ODzE	Ignorera långsamma mål
+pETp6F	AIS-mål på kortet
+_eGR8c	Alla AIS-inställningar
+aAxhmI	Cirkeln och målen i larm ändras på kortet medan du justerar. Varje ändring sparas direkt.
+LXjkqO	Endast ett vakthjälpmedel: det ersätter inte utkiken.
+1JK7-B	AIS-mål dolda
+aVRX8k	mål i larm
+ewr6Qs	I larm
+DsJGfu	Inga mål i larm
+bkO6GG	Tryck på kortet för att sätta punkter, dra en punkt för att flytta den.
+dYOnRd	Dra en punkt för att justera
+tvlPL2	Distans och rättvisande kurs
+fPbkKa	Tryck på kortet för att lägga till
+U1q4xK	Ankarvakt aktiv
+ffhsii	Utanför cirkeln
+caVRBM	Ankare i
+38pXQP	inom cirkeln
+dWDH6G	Cirkeln visar var ankaret övervakas
+56bqDC	Draggning: gränsen passerad
+nY6509	Marginal
+zQIf6t	Svängrum
+LJSjob	Linjerna rör sig medan du justerar
+gNkcvo	Alla inställningar
+rLdWMT	Visa steg och kontroller
+9Q6yxR	Banderoll och ljud
+2DuwNi	Även när panelen är stängd
+xVzi_A	Laylines
+z8HBPe	AIS-larm
+_xfT3Q	Verklig
+Ouayx5	Fast
+CoJR1b	Justera med kortet synligt
+RFjKPR	Justera med kortet synligt
+U1Egty	Förstärkning, sjö, regn
+WQynmt	Bild
+wTTNe4	Bilden ändras medan du justerar.
+ELc7No	AIS av
+5xzYPx	Passerar på
+_SIpqM	Okänd kurs: närmaste passage ej beräknad
+JN-jma	Andra mål
+iNpjcd	Korta listan
+hT_FGA	{1} Victron Energy-enheter mottagna
+NaY2zg	{1} Victron Energy-enhet mottagen
+-oN8Tg	Victron Energy-enheter: {1} av {2} mottagna
+3ywH9X	fiktiva
+Kv_9fq	Ställ in batterikapaciteten i Inställningar
+DWa-MM	{1} sensorer ·
+GXqgeT	{1} sensor ·
+wfmczc	Motor under
+wZ93Bb	Mindre vind
+MuWNE-	Mer vind
+00dcYp	Aldrig
+OdZJNB	Stoppa beräkningen
+272z73	Beräkningen stoppad.
+DGp2jy	Inget nätverk: vädret kunde inte hämtas. Dina punkter finns kvar; beräkna igen när anslutningen är tillbaka.
+CwXZZu	Djupgående och marginal
+ZF4-7v	Land och grund
+mAkx3-	Undviks
+RNnA0t	Undviks inte
+GblORf	Marschfart
+MKHtwM	Visa hela rutten
+ECGvaW	Lägg till etapp med namn
+A90Eyq	Beslutsstöd: läs begränsningarna
+ZoniST	Framåt
+UQy235	Bakåt
+iS1I9X	Rutten ändrad: beräkna igen
+z8TlNt	Ändra rutten
+aQ1-fo	Ingen rutt beräknad. Sätt start och mål och starta sedan beräkningen.
+tRORCl	Vind längs vägen
+AniF3l	Trafiksepareringar
+mtogEw	Utmärkning
+XXlifF	Zoner
+EM8h8q	Saknade data
+ZnKLt1	Att kontrollera
+N9WeRV	För grunda sträckor längs rutten (rött på kortet)
+sxXIwh	Rutten går genom ett militärt övningsområde
+5rCM99	Steg för steg
+7GX_YE	Vindkarta
+9fdLB2	Planera rutt hit
+ZKmwvX	Ställ in gränser i Inställningar
+4W02BI	Här
+Q5tQLr	Annanstans
+iQ0UHB	fiktiva data
+J9c0gB	uppdaterad
+H4jOTI	vind {1} > {2} kn
+8Y0ZGd	byar {1} > {2} kn
+9zxfIU	vågor {1} m > {2} m
+C7RFsM	Okänd plats
+Eg2uVi	senare
+nNHUHY	Hämtar prognoser…
+gV94ZN	Prognoser ej tillgängliga
+vGPMCI	Ingen prognos sparad för platsen. Anslut till internet en gång: sedan kan den läsas offline, med sin ålder.
+mLNrzQ	Dyning ({1} s)
+H2T6JI	Styrka
+1a1tTy	sjö
+xdfxe7	Vågor: inga data här
+ggLSAz	Komfortgränser överskridna
+MKM_JZ	Inom dina komfortgränser ({1} kn · {2} m)
+QoPaJB	Timme för timme
+IbUfw1	Medel (mörk), byar (ljus)
+cQD4tq	Över dina komfortgränser ({1} kn · {2} m)
+NIdWT3	Vatten under kölen vid nästa lågvatten: {1} m kl. {2}
+a3iXoH	Under din säkerhetsmarginal: kontrollera på plats.
+h6mfd0	Vattenstånd under 24 h, i meter
+MkR-q4	Uppskattning. Den streckade linjen visar nu. Höjder i meter i förhållande till medelvattenståndet.
+3At_Jn	Tryck på en stapel eller använd pilarna för att läsa värdet.
+dobCvT	Här visas din statistik
+ipNjsY	Den fylls av sig själv från turerna i din loggbok. Starta en tur från Live-skärmen och avsluta den vid ankomst.
+Sje_jC	Gå till Live
+uy2qmR	Visa med demoturer
+x0zaaY	aktiva
+vAe0jd	Inga turer under perioden
+eeiwUm	Byt period med pilarna eller se alla dina turer. Kontrollera även filtren.
+nvHCzA	Visa alla turer
+27Jmlz	{1} till sjöss
+zsgZhP	För segel {1} %, för motor {2} %
+xxxgAh	För segel {1} % · {2}
+kmWHjG	Motor {1} % · {2}
+ExKAHk	Ingen tid registrerad.
+7TFt6z	{1} uppmätta
+T9r_Zj	Ingen vindmätning under dessa turer: den visas så snart vindgivaren tas emot under en tur.
+VkvqPp	Fart per tur
+SztW8K	12 senaste
+qHEVj8	medel {1} kn, max {2} kn
+E5__ZL	Stapel: medel
+PYsxE1	Streck: max
+XJeJ25	Periodens rekord
+CeLwVp	Ingen hamn registrerad under perioden. Den föreslås när du avslutar en tur.
+F_q1Cu	Regn (3 h)
+TPCHtG	Moln
+rH6Qx7	Distans per månad och säsong
+uvVmGZ	Andel segel och motor
+SVnru0	Medel- och maxfart
+toqMEf	Dina rekord
+_9kiV8	Dina hamnar
+X-hlYg	Till sjöss
+w-ppo2	Medelfart
+KGCQOX	Längsta
+hDeIJh	Längsta distans
+RKzCvg	Längsta tid
+oZzUe0	Högsta fart
+v4U12G	Starkaste vind
+enRpDa	{1} turer
+xU8OrB	{1} tur
+QJcV7h	{1} besök
+yUcXT4	{1} platser
+T2AYrb	{1} plats
+Zn4zAE	Var 3:e timme
+YvQhnb	Modellsteg
+tkQXgN	Försök igen
+ZJTI6E	loggposter
+IENeG-	loggpost
+iy2AZ-	Din loggbok är klar
+AxxHHw	Tryck på ”Starta en tur” innan du kastar loss. Turen startar även av sig själv när båten gör fart.
+x3NIRs	Spåret, loggboken, bilderna och turens siffror samlas här.
+kt-1G3	Tidigare turer
+ftxGLL	Exportera, skriv ut, radera
+1Lr96I	Om du stänger panelen sparas utkastet.
+eWjg6x	NOROHE föreslår rätt meddelande
+aJycsB	16 nöd och anrop · 70 DSC
+AHQJ_O	Alla meddelanden
+QF-eEc	Planerat {1}
+wyyK0t	länkar
+Es_VVQ	länk
+hgLjcT	Båt och besättning
+tiEbqM	Fylls i en gång, i Inställningar
+vWwYBw	Passera en gräns med båt
+q_CV3_	sidor
+htIRjz	Original
+oqfVgG	Öppna i helskärm
+5MKeOx	Favoriter
+LJoI7K	Funktioner
+qtJ5SS	Enskrovsbåt
+3sYmdW	akterruff
+nIkKNy	mittruff
+6C_C1T	Katamaran
+vhGWaf	två skrov
+Ks7o5k	Mitten
+Du8ym2	Bryggdäck
+iyuECn	V-koj
+ib8Hz9	Dubbelsäng
+_xsCi1	Mittsäng
+jxUxjF	Två kojer
+Gl1PHi	Tvärskeppskoj
+1XxiWj	Våningskojer
+KnsEdg	L-form
+I3r5ca	U-form
+x73xj4	I rak linje
+5f8EvK	I gången
+Z7-C-f	Vänd förut
+BcvCMt	Vänd akterut
+2XDu84	Vänd mot sidan
+KC5mXJ	Endast toalett
+j3VgQo	Toalett och dusch
+gmD989	Endast dusch
+purex_	Maskiner
+81TLYq	Segeldrev
+piaO0l	Sittbrunn
+4TiBWg	En ratt
+J-uvWb	Två rattar
+6ywqkd	Gång
+zymPRV	Bord och soffa
+SMQBT4	Verkstad
+REtSbI	Arbetsbänk
+apADLj	Soffa
+1wzrf1	Bord
+b8Gzu8	Rektangulärt
+V1pt6x	Runt
+HGjEow	Med klaffar
+jZSdx8	Koj
+jkZMKP	Dubbel
+s1Bgzy	Spetsig
+Vv5J8B	Skåp
+GmyXOQ	Garderob
+_AXkxn	Skåp
+FLIMLq	Akterstuv
+SAHAeO	Lucka
+UvvECX	Segelstuv
+VfQedZ	Stuvfack
+2PmZzU	Boj
+FP6qh1	Badplattform
+YNoIVP	Trappsteg
+Q8jt36	Utrymmen
+p1mGsE	Inredning
+KcBDQy	Förvaring
+74PRQr	I mitten
+IhtQ4h	2 hytter och toalettrum
+nemF4x	Ägare
+DId526	Verkstad eller förråd
+3pL7jw	Rak soffa
+4IiEsO	foton
+gScW47	foto
+NIraAM	Nödläge
+djpN6e	Anslutningar
+ctFYGV	Bakgrundskartor
+S_rYNy	Mål
+2lAsx9	Guide
+LIK3_O	MMSI saknas
+Gbsr6U	Varje ändring sparas direkt.
+htgY8z	Tillbaka: {1}
+u1x0HD	Visa i Live
+80USu4	Instrument {1}
+nnuo6E	Vindmodell
+jA5GCs	Vågmodell
+Uz8Mif	{1}. Tryck på en stapel eller använd pilarna för att läsa värdet.
+s7y5vE	Botten
+gBl4XE	Djup
+X4QTH0	Manövrer
+85c7BW	Navigera utan GPS
+1HyJBP	Steg
+jppEAR	Segel och motor
+oIwx46	Hamnbesök
+StcGJ-	{1} besök
+FxeJ7q	Nytt hamnbesök
+jyCP5N	Rorkult
+1v7Ejo	Beskriv din situation
+2hedq7	Sida {1} av {2} · svep för att byta
+qU8nQO	Soffornas form
+ylAJ-l	Pentryts form
+WTmg96	Kartbordet, man sitter vänd
+vamO3I	Mot sidan
+BTmAYx	2 hytter, toalett
+NxEIW9	Verkstad, stuvutrymme
+xXWnnp	Skrovets inredning
+f6ceCA	Ratt och bord
+yS0atM	Segelstuv i fören
+tgm8eh	Pentry och gång
+g35uUQ	Pentry, gång
+8zVii8	Gång till akterhytten
+NvVYng	Utrustning
+A2XWzr	Akterhytt
+w4YYtR	Akterhytter
+OT48Ug	hytter
+7KxN1Q	hytt
+NcqZqm	Din ritning har ändrats för hand. Börjar du om från en mall ersätts utrymmena. Dina sensorer finns kvar.
+I4lHlG	Det här området har ändrats för hand. Valet ersätter det. Dina sensorer finns kvar.
+b0oD_a	Behåll min ritning
+uZ6VDJ	Ersätt
+CgYb9H	Vilken är din båt?
+Dko0xH	Startritningen och nästa frågor beror på det. Du kan byta senare utan att förlora dina sensorer.
+ttJKhv	Antal hytter
+K8RFY9	Din ritning är klar
+v7vNr8	Den är redan sparad. I avancerat läge kan du flytta, ändra storlek, namnge och koppla sensorer.
+gR63zj	Finjustera i avancerat
+vIzPEI	Visa Klimat
+N0tcD2	Hoppa över
+f8UQfe	Byt
+5gUjke	Fören uppåt, babord till vänster
+C58_qR	Förlopp
+5mAq5m	Ändra ritningen
+gpRJNM	Lägg till objekt
+XjDDBh	Förarna uppåt, babord till vänster
+JfDm9W	Fäst mot skrov och skott
+-8iDpq	Visa hela båten
+pr1WGJ	Objektets inställning
+xsSQxE	Ändra bredden
+OyiIC4	Ändra längden
+GHzPxF	Vrid ett kvarts varv
+aNAVCk	Ingen ledig plats: {a} täcker {b}. Dra objektet dit du vill.
+41OuQG	{a} borttagen. Sensor att placera: {b}
+RLurkx	{a} borttagen
+u4odYB	Sensor att placera: {b}
+kr3i1P	{a} ersätter {b} på andra sidan
+yJ7o5v	Fästning på: objekt fastnar mot skrov och skott
+mvPc0W	Fri placering: objekt läggs där du vill
+Ndk_kH	10 cm mindre
+6NQrgq	10 cm mer
+7QG8vy	Sensorer att placera
+AkJSC7	Tryck på ritningen på objektet där sensorn sitter
+2R_0Hs	Objekt, från för till akter
+RjJB-G	Tryck på ett objekt för att ställa in det
+LDpjNQ	Objektets namn
+gRBGfk	Täcker: {b}
+eVu_Nu	Längd
+TltLE5	Bredd
+b39E9Q	Kopplad sensor
+uwC8Oi	Ingen klimatsensor sparad
+ny99Aq	Tryck på ett objekt eller dra det på ritningen: det fäster mot skrov och skott.
+Svl6PW	Varje ändring sparas direkt
+53vfd-	Version 5.0 ändrar NOROHE:s gränssnitt. Tillbaka till det gamla: ”Inställningar › Språk och utseende”, stäng av ”Nytt gränssnitt”.
+MbVuU_	• Överallt: skärmens rubrik överst, temat med ett tryck, MOB alltid synlig, bara en orange åtgärd per skärm.
+OzASbC	• ”Live”: välj profilen i en lista överst; svep för att byta urtavla; på telefonen står värdena under den.
+L3Sjws	• ”Karta”: en instrumentremsa överst; verktyg och lager finns i ”Lager och verktyg”; vissa inställningar görs med kortet synligt.
+IfANI3	• ”Routing”: två flikar, ”Förbered” och ”Resultat”, bredvid kortet.
+DXjCA2	• ”Loggbok” och ”Noteringar”: huvudåtgärden (”Loggrad”, ”Ny anteckning”) är den orange knappen längst ned.
+JVukO_	• ”Autopilot”: ett stort ”STANDBY” längst ned; ”Assistenter”, ”Test vid bryggan” och ”Logg” i menyn ”…”.
+uJYxn4	• ”Inställningar”: en lista med grupper efter ämne, med sökning.
+7M9Tp0	• ”Båtens planritning”: enskrovsbåtar med akter- eller mittsittbrunn och katamaraner, i enkelt eller avancerat läge.
+NDas1m	Det som är oförändrat: texten i VHF-meddelandena, larmen och deras gränser, beräkningarna, autopilotens kommandon och dina data.
+bl1vjM	Ännu inte provat ombord: det nya gränssnittet och den nya planritningen har testats på dator, inte till sjöss. Kontrollera i hamn, före avfärd, att du hittar MOB, larmen och autopiloten.
+x9DvJ5	APK hämtad från webbplatsen (preliminär text): den här versionen är signerad med en ny nyckel, Android installerar den inte över den gamla. I den här ordningen: säkerhetskopiera (”Inställningar › Säkerhetskopia” › ”Exportera allt (JSON)”) och kontrollera att filen finns; avinstallera den gamla versionen; installera den nya; ”Importera” filen. Avinstallationen raderar allt som inte finns i säkerhetskopian: läs först kortet ”Säkerhetskopia: vad den innehåller”.
+evdh_I	• Toppraden: skärmens rubrik, status (resa och GPS; tryck för detaljer), tema och ”MOB” (håll in). På stora skärmar tillkommer ”VHF” och ”Hjälp”. På kortet ersätter instrumentremsan rubriken.
+umyVEF	• Menyn: längst ned på en stående telefon, annars till vänster.
+SsOcMS	• ”Mer” samlar övriga skärmar: ”VHF”, ”Hjälp”, ”Minneslista”, ”Dokument”, ”Manövrer”, ”Klimat” och resten.
+q2NMOu	• Temat med ett tryck: dag, natt, röd nattvakt.
+5UULSE	• Tillbaka till gamla gränssnittet: ”Inställningar › Språk och utseende”, stäng av ”Nytt gränssnitt”.
+Ml5Krr	I ”Inställningar › Karta” och ”Inställningar › AIS-larm och visning” öppnar knappen ”Justera med kortet synligt” en panel bredvid kortet. ”Lager och verktyg” ger också tillgång till ”Laylines” och ”AIS-larm”.
+bMhaou	Kortet ändras medan du justerar, och varje ändring sparas direkt. Stäng panelen när du är klar.
+UKejJD	Öppna ritningen med pennan på skärmen ”Klimat” eller via ”Inställningar › Båtens planritning”. Tre typer: enskrovsbåt med aktersittbrunn, enskrovsbåt med mittsittbrunn, katamaran. Du kan byta typ senare utan att förlora kopplade sensorer.
+blXj7o	Läget ”Enkel”: du utgår från en mall och svarar område för område, från för till akter, genom att trycka på en ritad miniatyr. ”Hoppa över” lämnar ett område: en ofullständig ritning gäller ändå.
+0nOolP	Läget ”Avancerad”: tryck på ett objekt för att flytta, ändra storlek, vrida, byta namn, duplicera eller radera; ”+” lägger till utrymmen, möbler och stuvfack.
+xUTfdu	Du byter läge utan att förlora något. Allt sparas direkt och ”Ångra” går tillbaka.
+rj8n9-	Importerar du en säkerhetskopia på en enhet utan angivet djupgående tas filens värde. Skiljer de sig behåller NOROHE det största värdet för säkerhetsdjupet.
+SnBTJQ	Ett meddelande säger vad som gjorts. Kontrollera sedan i ”Inställningar › Min båt”.
+9tlu5u	”Inställningar › Säkerhetskopia” › ”Exportera allt (JSON)” skriver en fil; ”Importera” läser in den.
+zJtjVd	Den innehåller resor, anteckningar med foton, ändringsloggen, checklistor, underhåll, tankningar, klimat, Victron Energy-enheter, paneler, planritningen, egna skärmar, anhalter, positioner utan GPS, manöverhjälpen och djupgåendet. Identitet, besättning och dokument finns bara med om du kryssar i deras ruta.
+woiWpd	Den innehåller inte alla övriga inställningar (t.ex. datakälla och larm), inte heller sparade eller tillagda sjökort eller GRIB-filer: anteckna dina inställningar innan du avinstallerar. Förvara filen utanför enheten.
+IFARw7	Den här hjälpen beskriver det nya gränssnittet. Tillbaka till det gamla: ”Inställningar › Språk och utseende”, stäng av ”Nytt gränssnitt”; inget går förlorat vid bytet. Utseendet ”Klassisk” använder alltid det gamla gränssnittet. Temaknappen överst går med ett tryck från dag till natt och sedan till röd nattvakt (skonar mörkerseendet).
+vhxpxv	På en stående telefon visar menyn längst ned ”Live”, ”Karta”, ”Loggbok”, ”Energi” och ”Mer”. ”Mer” öppnar rutnätet med övriga skärmar; den senast öppnade är inringad.
+eN3YSa	På surfplatta, Mac, PC eller liggande telefon är menyn en kolumn till vänster. ”Inställningar” visar listan med grupper, med sökning: på en stående telefon trycker du på en grupp för att öppna den och på ”Inställningar” för att gå tillbaka; annars visas vald grupp till höger om listan.
+dYz7Wr	En instrumentpanel är en profil: en lista med urtavlor och 4 till 6 nyckelvärden i stor stil. Sex profiler följer med: ”Standard”, ”Kryss”, ”Undanvind”, ”Motor”, ”Ankring” och ”Natt”. Välj den i listan överst i ”Live” för att byta hela skärmen på en gång.
+qV0ifU	Du kan skapa, byta namn på, duplicera och anpassa dina profiler i ”Inställningar › Mätare”; ”Återställ” återställer en medföljande profil. På telefonen finns nyckelvärdena och rutorna för vind, båt, motor och energi under urtavlan: rulla i ”Live”.
+rNV04X	Kortet visar din position och ditt spår, en kurslinje, en linje över grund (verklig väg, med avdrift) och laylines (gränskurser på kryss, beräknade med polardiagrammet). Överst ger instrumentremsan fart över grund, kurs över grund, djup och sann vind. På telefonen finns tre knappar till höger: ”Ankarvakt”, ”Lager och verktyg” och ”Centrera på båten” (långt tryck: hela resan); zooma med två fingrar. På stora skärmar tillkommer zoom, ”Mät ett avstånd” och ”Rita en rutt”. ”Lager och verktyg” samlar verktyg och lager, däribland ”3D”, som lutar kortet och låter det följa båten (av som standard). Laylines är vägar över grund: de tar hänsyn till uppmätt ström och uppskattad avdrift, med utjämnad vind. De siktar mot nästa ruttpunkt; kortet visar när du ska slå (eller gippa) och tiden till märket, och ett skuggat fält visar effekten av de senaste vindvriden. I ”Inställningar › Karta” eller med ”Justera med kortet synligt” väljer du vinkel (polar, verklig vinkel eller manuell), utjämning, avdrift och vridens varaktighet. Det är uppskattningar: utan logg och kompass mäts inte strömmen.
+hQRlWL	Allt sker PÅ KORTET. Knappen ”Ankarvakt” (ankarsymbol) öppnar en panel: ”Ankringsassistent” startar assistenten, ”Fäll ankaret” startar vakten med en enkel radie. Panelen ligger längst ned på en stående telefon, annars till höger; den kan förminskas. Kortet syns med sina lager och ramar vid varje steg in båten och larmcirkeln. Skalenlig ritning: ankare, svajcirkel (heldragen), aktercirkel (fint prickad), larmgräns (streckad, röd vid larm), kätting, skrov efter kursen, positionsspår, vindpil (om värdet är färskt) och skala i meter. Vid larm blir cirkeln och båten röda, med en pil och hur långt gränsen överskrids. Flyttar eller zoomar du kortet för hand pausas den automatiska inramningen: ”Centrera på ankringen” återupptar den. Du kan dra ankarsymbolen för att rätta positionen (bekräftelse begärs) och handtaget på den röda cirkeln för att ställa in kättingen. Utan nät visas kortet på enfärgad bakgrund med cirkel och skala. Byter du skärm fortsätter vakten. ”Lätta ankar” stoppar vakten. 3D-vy (av som standard): kortet visas i perspektiv; dra för att vrida runt ankaret, nyp eller använd hjulet för att zooma, ”Centrera” återställer vyn. Att flytta ankaret och radiehandtaget går bara i 2D. I 3D ersätts kortbotten av en rutad vattenyta; beräkningar och larm beror inte på visningen.
+MoVZP6	Rita en rutt: ”Lager och verktyg” › ”Min rutt” (eller knappen ”Rita en rutt” på stor skärm), tryck på kortet för att sätta punkter, flytta dem med fingret och välj ”Starta routingen”.
+6U8Ovc	Välj vilken resa som visas (”Lager och verktyg” › ”Resor”): pågående, en tidigare eller planerade routingar.
+ARhmXX	Zoom: nyp med två fingrar; knapparna + och − finns till höger på stora skärmar och i ”Lager och verktyg”.
+5gU9Ty	Knappen ”Centrera på båten”; ett långt tryck visar hela resan.
+2a641X	”Lager och verktyg” › ”3D”: lutad vy som följer båten.
+2pAKGd	På telefonen öppnar ”Mer” längst ned till höger rutnätet med övriga skärmar; den senast öppnade är inringad.
+08v86o	På surfplatta, dator eller liggande telefon finns menyn till vänster, med ”Inställningar”.
+4OgRq6	Inställningarna är ordnade i grupper, med sökning: tryck på en grupp för att öppna den; på stor skärm visas den till höger om listan.
+ypmHbR	Fliken ”Klimat” (öppnas från ”Mer”) visar planritningen uppifrån, fören uppåt och babord till vänster, med temperatur och fukt för varje Ruuvi-sensor. Tryck på en sensor för detaljer och kurvor (24 h, 7 d, 30 d). Pennan ändrar planritningen; med ”Klimatmeny” kan du ändra, lägga till och placera sensorer och exportera till CSV.
+CFFnqW	Nytt i version 5.0
+0Wk_eC	Det nya gränssnittet på en minut
+Jyaknm	Planritning: enkelt och avancerat läge
+oJnTJj	Djupgående från en säkerhetskopia
+5TZUER	Säkerhetskopia: vad den innehåller
+jtY4gU	Mätarna visar livedata från NMEA 2000-nätet: vind, fart, kurs, djup, motor, energi, rullning och stampning. Svep åt vänster eller höger för att byta mätare. Data äldre än 15 sekunder visas som ”--” i stället för en inaktuell siffra.
+G0TM77	”Rullning och stampning” visar din båt i 3D med en graderad krängningsbåge: tryck för att byta vy, dra för att vrida, nyp för att zooma. Krängningslarmet ställs in i ”Min båt” (25° som standard). ”3D-båt och väder” lägger till sol, moln, regn, vågor och vindflöde vid båtens position.
+49Wv-z	Zooma in och tryck på en boj, en prick, en fyr eller ett vrak för att öppna dess kort. För att ta med ett område utan nät, lägg kortet över det, öppna ”Lager och verktyg” › ”Sjökort” och välj detaljnivå: djup och aktiva djupkurvor sparas, men inte OpenStreetMap-bakgrunden eller OpenSeaMap-märkena. Djupkurvorna (2 till 2000 m) beräknas på några sekunder när du zoomar.
+rCgsF1	Ett rött blinkande mål innebär kollisionsrisk: CPA (minsta passageavstånd) och TCPA (tid till passagen) har nått dina gränser. Larmen ställs in i ”Inställningar › AIS-larm och visning”.
+3qj_ja	Ankarknappen på kortet och sedan ”Ankringsassistent” (eller ”Inställningar › Ankarvakt”) öppnar assistenten i tre steg. 1) ”Ankaret i botten”: tryck när ankaret når botten; appen sparar ANKARETS position (GPS-positionen förskjuten med avståndet för–GPS längs kursen; utan kurs GPS-positionen), djupet från ekolodet (kan ändras) och tiden. 2) ”Utsläppt kätting”: ställ in kättinglängden med −5 −1 +1 +5; förhållandet visas direkt. 3) ”Ankaret sitter”: startar bevakningen. Båtens mått (längd, för–GPS, bogrulle, kätting ombord) frågas bara vid första ankringen. Läget ”enkel radie” finns kvar i ⚓-kortet.
+UzdlV1	Begränsningar: GPS-noggrannheten (några meter) begränsar hur fin vakten kan vara; appen måste vara öppen och enheten ha ström (skärmen hålls tänd om ”håll skärmen tänd” är på); på en telefon stoppar släckt skärm eller en vilande app bevakningen och ljudet. Raspberry Pi kan, när den är installerad ombord, bevaka kontinuerligt. Som hos tillverkarna: det är en hjälp för vakten, aldrig en garanti eller ett säkerhetssystem. Lämna inte båten utan utkik och kontrollera ankringen med bäringar. När du är klar: ”Ankaret upptaget” sparar en sammanfattning (tid, max vind, max avstånd, draggning) i loggboken; listan ”Tidigare ankringar” sparar de senaste ankringarna.
+KspXKj	Lägg till en rad för hand med ”Loggrad” (segelföring, anmärkning, foton, besättning). Resans kort visar kartan färgad efter fart, diagram och nyckeltal; export till GPX, CSV, Excel och PDF via knappen ”Exportera, skriv ut, radera” på kortet. Alla ändringar spåras i ”Ändringslogg (granskning)”, som inte kan raderas.
+66WJ3K	I en resas kort spelar ”Spela igen” (klockknappen) upp seglatsen på kortet: uppspelning, tidsreglage och hastigheter ×1, ×10, ×60 eller ×300. 3D-vyn följer den uppspelade båten.
+tvhTlX	I ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår bästa fönstret. Verktyget ”Bana” (i kortets ”Lager och verktyg”) visar vind, vågor, dyning och ström timme för timme längs din rutt. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
+nFWxrV	Batterikapacitet (Ah), minsta reserv (%) och paneleffekt ställs in i ”Inställningar › Energi, batterier och tankar”, tillsammans med ”Larm för installationen” (batteri, diesel, färskvatten under en viss procent, för varmt kylskåp). En Cerbo GX från Victron Energy kan komplettera data (MQTT i det lokala nätet).
+dbRwxA	I ”Inställningar › Anslutningar och instrument” väljer du ”Datakälla”: YDWG-02 direkt (Wi-Fi från Yacht Devices-enheten, adress 192.168.4.1, port 1456) i Android- och Mac-appen, Signal K eller demo för att prova utan båt. Anslut först till enhetens Wi-Fi. Överst visar en grön prick i statusrutan att GPS tas emot; tryck på rutan för att se källan.
+tA9mk8	Om du medvetet anger tanken mindre än den är (t.ex. 140 L för 150 L) för att ha marginal, ange den verkliga volymen i ”Inställningar › Min båt › Motor och bränsle” (eller per tank i ”Energi, batterier och tankar”): förbrukningen beräknas på verklig volym, medan återstående bränsle och räckvidd beräknas på den visade, försiktigare. Räckvidden är en uppskattning (återstående ÷ tillförlitligt medel L/h) och visas bara när medelvärdet är tillförlitligt. Beslutsstöd: håll alltid en reserv.
+vlDiKr	”YDWG-diagnostikkonsol” (i ”Inställningar › Anslutningar och instrument”) visar vad som faktiskt kommer från enheten: mottagna (R) och sända (T) råramar, upptäckta format, listan över mottagna PGN med räknare och ett omdöme. En PGN som saknas i listan sänds inte på bussen: kontrollera givaren eller gatewayen, inte appen.
+3A72TS	”Mer › Förslag” används för att anmäla ett problem, föreslå en idé eller ställa en fråga. Utkastet stannar på enheten, även utan nät. ”Skicka” öppnar det privata formuläret på norohe.com i webbläsaren med din text: där slutför du sändningen (internet). Bara appversion, plattform och skärmbredd kan bifogas: varken position, båtnamn eller logg.
+SIw71I	Återstående tid till nästa punkt (märke, ruttpunkt, slutet av den beräknade rutten) är återstående sträcka delad med en fart. Vilken? Du väljer i ”Inställningar › Kurs och ankomsttid”. Metoden som används står under siffran i rutan.
+yhjx5M	”Lager och verktyg” › ”Gå till”: skriv namnet på en hamn, en stad eller en ö så flyttas kortet dit. Utan internet hittar appen platser du sökt förut och namn som står i dina sjökort.
+uOfCf1	”Lager och verktyg” › ”Väder”: kortets väderlager (vind, byar, vågor, dyning, ström, lufttryck), ritat av appen utan betaltjänst. En panel öppnas på kortet; stängd visar en liten etikett prognosens tid. Animerade partiklar eller fasta pilar (automatiskt: pilar på telefon, vid strömsparande, i rött tema eller om ”minska animationer” är på; animationen pausas när kortet är dolt, appen i bakgrunden eller ankarvakten aktiv). Tryck på kortet för att läsa värdet i punkten; tidsreglaget är samma som i fliken Väder.
+yQJUiW	”Lager och verktyg” › ”AIS”: visa eller dölj (nedtonad = dold).
+nvJ_Og	Slå på de sjökort, djup eller djupkurvor du vill ta med (OpenStreetMap-bakgrunden och OpenSeaMap-märkena sparas inte), rama in området och öppna sedan ”Lager och verktyg” › ”Sjökort”.
+7dAVW5	På en resas kort (Loggbok), knappen ”Exportera, skriv ut, radera”. På Android öppnas filen i delningsmenyn (e-post, Drive…).
+t2mBFz	Meny och Inställningar
+-jC17d	Testförfarande vid bryggan (knappen ”Test vid bryggan” i menyn ”…” på autopilotskärmen): motorn avstängd, vid bryggan, med Raymarine-manöverenheten framför dig. Steg: läs av läget, STANDBY, AUTO, ±1, ±10, tillbaka till STANDBY. Kontrollera på enheten vid varje steg att autopiloten gjort det appen säger och bocka av. Styrning under gång erbjuds först när testet är godkänt.
+yR7_A9	Logg: varje skickad order och dess bekräftelse eller fel tidsstämplas (knappen ”Logg” (menyn ”…” på autopilotskärmen), kan exporteras till CSV) och läggs till i loggboken om en resa pågår. I demoläge simuleras autopiloten: inget skickas på nätet.
+vcwp-4	Källor, i prioritetsordning: 1) Cerbo GX (Venus OS 2.80 eller senare), läst via MQTT över WebSocket med adressen i ”Anslutningar och instrument”: den vidarebefordrar BARA de Ruuvi den själv parkopplat, och Victron Energy påpekar att Cerbons inbyggda Bluetooth inte är tillräckligt pålitlig för Ruuvi (USB-adapter rekommenderas); 2) direkt Bluetooth (Ruuvi-annonser, format 5 ”RAWv2”), om enheten klarar det; 3) Signal K (sökvägarna environment.inside.*). Vilken källa som används visas för varje sensor.
+o1zLNL	Larm (Inställningar › Klimat ombord, eller ”Klimatmeny › Redigera givaren”): kylskåp över 8 °C i 20 min, motorrum över 70 °C, fukt i hytten över 70 % i 6 h, frost under 2 °C, batteri under 2,4 V, givare tyst i 30 min. Det är FÖRSLAG att anpassa till din båt; varje larm har en fördröjning och en hysteres mot falsklarm och kan stängas av. Larmen är inte aktiva i demoläge. Det är beslutsstöd: det garanterar varken matens hållbarhet eller båtens säkerhet.
+mVM4Ik	Historik: en punkt var 5:e minut i 7 dagar, sedan en punkt i timmen i 90 dagar (minimum, medel, maximum), sparad på den här enheten så länge appen körs (inget sparas när den är stängd). Den ingår i JSON-säkerhetskopian; CSV-export finns i ”Klimatmeny”. Ingen synkronisering med Raspberry Pi än så länge.
+hNPqxW	VHF-skärmen (från ”Mer”, via radioikonen i raden på stor skärm, eller via MOB-knappen ”VHF-meddelanden att läsa upp”) förbereder texten för: Mayday, Pan Pan, Sécurité, Mayday Relay, återkallande av falsklarm, rutinanrop (hamn, sluss, bro, annat fartyg) och radiokontroll. Texten fylls i med båtens identitet, aktuell position avläst direkt, antal ombord och nödens art. Ett tomt fält visas som en tydlig lucka [anropssignal] med en länk för att fylla i: inget hittas på.
+HuEkaW	Fliken ”Dokument” (öppnas från ”Mer”) samlar båtens och besättningens papper: registreringsbevis, försäkring, radiolicens, momsbevis, pass, behörigheter, service av flotten, garantier… Kategorierna kan ändras. Lägg till genom att fotografera, välja i galleriet eller importera en bild eller PDF; ett dokument kan ha flera sidor. Efter foto eller import placerar du dokumentets 4 hörn på en beskärningsskärm (automatisk kantavkänning föreslås, aldrig garanterad: justera hörnen); appen rätar sedan upp perspektivet och ger en rektangulär sida i färg, ”dokument” eller svartvitt. Originalet sparas tills du väljer ”Ersätt originalet” (kan ställas in, utrymmet visas). ”Skanna” kedjar foto, beskärning och ”Nästa sida” för flersidiga dokument; du kan också importera flera bilder på en gång, ändra ordning genom att dra miniatyrerna, ta om eller beskära en sida, ”Lägg till sidor” i ett dokument och exportera allt i en PDF.
+7Phem8	Vaktzon: välj en sektor och två avstånd; ett larm ljuder om ett eko ligger kvar där flera antennvarv i följd (ett flyktigt eko utlöser inget). Lager på kortet: knappen ”📡 Visa på kartan”; genomskinligheten ställs in i Inställningar → Radar. Det finns inte i 3D-vyn.
+KC3zOA	Karta › ”Navigera utan GPS” (verktyget ”Utan GPS” i ”Lager och verktyg”) öppnar en hopfällbar panel med två flikar. ”Bäringar”: tryck på ett landmärke på kortet, ange avläst bäring (kompass eller rättvisande: rättningen för deviation och missvisning visas) så ritas linjen; två eller tre linjer ger positionen och ”triangeln”, som du kan spara som observerad position.
+ZJs8lX	kaj
+JXCO4q	att placera
+AmdrF_	Orange cirkel: kontrollera
+JIDgYY	Röd cirkel: märke inte respekterat
+EZLs0_	Utmärkningen säger inte klart på vilken sida du ska passera. Kontrollera det officiella sjökortet innan du följer rutten.
+RxnOx7	Följ inte rutten här: lägg till en etapp på rätt sida och beräkna om.
+iXfLVj	Fler åtgärder
+L_nD4d	Förklaring
+UBNRox	Jämför, exportera
+RL5Jxo	Till aktuell period
+xBE-Q4	Jämför inte
+XSfTYX	Med föregående period
+CjoWQx	Samma period året före
+p0ak0N	Exportera
+KDQCqq	Tabell (CSV)
+ifRNAd	Dokument (PDF)
+wRN_j2	Tillbaka till i år
+eDtXPn	Visa bara i år
+TiqoAd	Visa alla säsonger
+L7GUzg	Exportera tabell (CSV)
+CKub39	Källa, batteri och signal
+k3JV_e	Sök i minneslistan
+9_Gfhy	Säkerhetskopiera allt?
+dKQwHX	Båtens identitet, besättning och dokument är inte ikryssade: de skulle inte finnas i filen. Byter du enhet eller app, ta med dem.
+3Ptjl1	Ta med allt
+m0mSwQ	Exportera utan
+pLPI3J	Återställt
+ITLG86	{1} resa/resor, {2} anteckning(ar), {3} foto(n), {4} tankning(ar).
+PoJmDZ	Datakälla, larm, gränser, rutt och polar kommer tillbaka efter omstart.
+D0IWyM	Inte återställt: lagringen är full. Frigör plats i ”Lagring och offlinekartor” och försök igen.
+vvqQJz	Inställningar: inte i den här filen
+VcDG58	Filen kommer från en äldre version. Kontrollera före avfärd datakällan, larmen och deras gränser samt ankarvakten.
+vOFyv-	Identitet, besättning och dokument: inte återställda
+oOeoN_	Den här delen är skyddad: försök igen med rätt lösenfras.
+w2t97s	De finns inte i den här filen. Kryssa i den gamla appen i att identitet, besättning och dokument ska med och exportera igen.
+ndt-B3	Nycklar att ange igen
+JWjBO3	Av säkerhetsskäl måste styrningen aktiveras igen i Inställningar.
+h4z_Ry	Skärmkoden följer inte med: skapa en ny om du vill ha en.
+ahb9Z5	Sjökort och GRIB-filer
+rMVR1r	De finns aldrig i säkerhetskopian. Listan över dem att hämta igen finns i ”Lagring och offlinekartor”.
+IhgGG3	De finns aldrig i säkerhetskopian: hämta dem igen om du hade några.
+MqNJmg	Säkerhetskopian återställd
+GPWxIh	Sjökort att hämta igen
+v4JLei	Gå till området
+gPH1nA	Öppna sjökorten
+y4ZbvP	Klart, ta bort listan
+r_HGdZ	Kommer du från version 4? Återställ din säkerhetskopia
+MsVT5Z	NOROHE 5 installeras bredvid den gamla appen: inget raderas.
+I71VKo	I den gamla appen: Inställningar, ”Båtens identitet och besättning”, kryssa i att ta med. Sedan ”Säkerhetskopia”, ”Exportera allt”, och spara filen på enheten.
+9YcBGS	Här: tryck på ”Välj säkerhetskopia” och välj filen.
+7P51du	Kontrollera datakällan, larmen och dina resor. Avinstallera sedan den gamla appen, så att inte två vakter går samtidigt.
+7IwOES	Välj säkerhetskopia
+0aRUrJ	Nej, jag börjar
+V2dNV1	Senare: Inställningar, ”Säkerhetskopia”, ”Importera”.
+Tt18o-	Filen innehåller resor, anteckningar, foton, tankningar, underhåll, rutt, skärmar, inställningar, larm och planritning. Sjökort, djup och GRIB-filer finns inte med: hämta dem igen efteråt.
+hL8cgV	Starta om NOROHE
+ugVZfG	att ställa in
+ytYL33	Tryck på kortet för att sätta eller flytta en punkt
+grJ1SE	Medel / by
+1Xk6-i	Upplevd vindstyrka
+0sBvKu	Styrka 0 till 2
+vpjD7R	Styrka 3
+t5i46P	Styrka 4
+uJi6e8	Styrka 5
+uZi8Dq	Styrka 6
+nGQ7mi	Styrka 7 och mer
+b2pChS	Skriv en anteckning
+j5nl-I	Om babord
+nFYYb_	Om styrbord
+ukBrOd	Babords skrov
+Q0sq9H	Styrbords skrov
+62xFGK	Samma inredning om styrbord
+m61_OD	Samma inredning som babord
+6vOVvX	Samma objekt om babord
+AuXJaJ	Samma objekt om styrbord
+iK8a7g	Speglat om babord
+7yNDve	Speglat om styrbord
+hxM6wN	Vaktschema
+9Flzx5	Krävt djup överallt: {1} m (djupgående och marginal), utan tidvatten. Ingen rutt föreslås.
+BeldyN	Rutten går längs en separationszon i trafiksepareringen, vilket regel 10 förbjuder, i {1} NM vid {2}. Följ den inte där utan att rätta den.
+rkWgl8	Rutten går mot trafikriktningen i ett trafikstråk i {1} NM vid {2}. Följ den inte där utan att rätta den.
+PIfgD3	Rutten korsar ett trafikstråk snett, inte i rät vinkel, i {1} NM vid {2}. Rätta det avsnittet innan du följer den.
+rg2vxI	Rutten lämnar den utmärkta farleden vid {1}, i brist på annan passage: kontrollera avsnittet på sjökortet innan du följer den.
+5ya0S8	Rutten passerar ett märke för nära eller på fel sida vid {1}, i brist på annan passage: kontrollera avsnittet på sjökortet.
+uHZ3zF	Rutten går in i ett trafiksepareringssystem vid {1}, i brist på annan passage: kontrollera avsnittet på sjökortet.
+bChZ4C	Rutten går genom eller tätt intill en vindkraftpark vid {1}, i brist på annan passage: kontrollera tillträdesvillkoren.
+h2zh7w	Rutten går in i ett förbjudet eller reglerat område vid {1}, i brist på annan passage: kontrollera tillträdesvillkoren.
+C52eSm	Rutten korsar det förbjudna eller begränsade området « {1} » i {2} NM nära {3}. Följ den inte där utan att ha kontrollerat att tillträde är tillåtet.
+r-9IGl	Stängning enligt sjökortet: {1}.
+kO0T7G	Öppning enligt sjökortet: {1}.
+fALJpV	För säkerhets skull räknar NOROHE området som stängt året runt, oavsett datum.
+Zn8KG4	Förbjudna områden inte kontrollerade: sjökorten kunde inte läsas. Kontrollera hela rutten på det officiella sjökortet.
+Gie7T9	Förbjudna områden inte kontrollerade på {1} NM av rutten, nära {2}: inget NOROHE-kort är installerat där. Kontrollera sträckan på det officiella sjökortet.
+3rUb_z	Förbjudna områden inte helt kontrollerade på vissa rutter: beräkna rutten för den avgången för att se var.
+bR81WL	utan namn
+3QmtRL	Ingen rutt med enbart de installerade korten: beräkningen har gjorts om med onlinetjänsterna (EMODnet-djup).
+cV6xdw	Dina installerade kort ger inte djupen överallt på den här rutten, nära {1}: beräkningen har gjorts om med onlinetjänsterna (EMODnet-djup).
+1ggi63	Dina installerade kort täcker för lite av området för den här rutten: beräkningen har gjorts om med onlinetjänsterna (EMODnet-djup).
+7ArauA	Komfort ger samma rutt som Snabb: prognosen håller sig inom dina gränser hela vägen (vind upp till {1} kn, vågor upp till {2} m).
+sDXNJJ	Komfort ger samma rutt som Snabb: beräkningen hittade ingen annan kurs som håller dina gränser bättre (vind upp till {1} kn mot {2}, vågor upp till {3} m mot {4} m). En annan avgångstid kan hjälpa.
+lNWhg4	Segel ger samma rutt som Snabb: motorn behövs aldrig.
+RHPReX	Segel ger samma rutt som Snabb: motorn används bara där seglen inte räcker eller i en påtvingad passage, totalt {1}.
+UWw_8x	Rutten går över okända djup vid {1}, i brist på annan passage: loda och kontrollera på det officiella sjökortet.
+EWIVw7	Rutten går över ett grund, med mindre än 2 m marginal, vid {1}, i brist på annan passage: kontrollera tidvattnet.
+oTxRLU	Rutten går för nära land eller för grunt vatten vid {1}, i brist på annan passage: kontrollera avsnittet på sjökortet.
+IGuAhf	Och {1} andra passager i rött på kortet.
+MNelRL	Rutten går på land vid {1}: följ den inte där utan att rätta den.
+MeRYYU	Rutten går över för grunt vatten ({2} m) vid {1}: följ den inte där utan att kontrollera.
+3ELNOb	Rutten följer ett trafikstråk i {1} NM, i rätt riktning: du får inte hindra fartygen som följer det.
+yMmHl2	I ”Inställningar › Energi, batterier och tankar” ställs varje batteri och tank på bussen in för sig: namn, visning (ja / nej), visade uppgifter (spänning, ström, laddning, temperatur, återstående tid), larm och, för en tank, volym.
+B_CbpH	I ”Inställningar › Kurs och ankomsttid” anger ”Typ av kurs som tas emot från båten” vad din kompass skickar: ”Automatisk” följer märkningen i NMEA 2000- / Signal K-meddelandet (utan märkning antas magnetisk kurs); ”Missvisande” eller ”Sann” tvingar valet. Knappen ”Kontrollera mot min plotter…” jämför kursen på din plotter med den appen räknar fram och ställer in valet åt dig.
+UCaPze	Återställningen är ofullständig. Din fil är hel: behåll den. Frigör plats i ”Lagring och offlinekartor” och importera den igen.
+x9SbaC	Rutten har under {1} NM mindre än 2 m marginal över gränsen. Minsta djup: {2} m vid {3}. Kontrollera tidvattnet.
+9USZnj	Rutten går längs den utmärkta farleden, utanför bojarna, i {1} NM nära {2}: kontrollera avsnittet på sjökortet innan du följer den.
+mgieaV	Rutten lämnar den utprickade farleden mellan bojarna {1}, vid {2}, och går sedan tillbaka: kontrollera delen på sjökortet.
+0hGILF	Larm och gränser ej återställda
+ueJXGQ	Oläsligt värde i filen: {1}. Kontrollera dem före avfärd.
+P_yylF	Oläsliga poster
+mEYN2h	{1} hoppades över, resten är tillbaka.
+8OTiEt	Återställningen är ofullständig. Behåll filen, starta om NOROHE och importera den igen.
+DGYEsg	Bog
+wYtEQJ	För motor, storseglet hissat
+db1IgR	Staplar: medelvind i knop. Linje: byar. Nederst: våghöjd. Grå bakgrund: natt.
+y97v4J	Öppen bidevind
+tc8Le4	Kurs {1}, vind {2}
+f-NQkZ	Klar himmel
+2-yavH	Himmel saknas
+x8dOK8	Ruttrapport
+DTsugb	Månnedgång
+66c2Y3	Solnedgång
+C7Zd5i	Ström
+6zqrm5	Motström, {1} kn
+zq7gB0	Ström saknas
+T8P2zp	Ström, sätter mot {1}
+n5o62T	Mulet
+Pc8MUT	Svart kon, spetsen nedåt
+7lz9It	Avtagande skära
+p84ZE9	Sista kvarteret
+BVe-PW	Prova för motor
+qz3KJ5	Sidoljus och akterljus
+ZADGOU	Sido-, akter- och topplanternor
+ARUKJm	Tilltagande måne
+qqFQEd	Avtagande måne
+yI-N8e	Dra för att se runt
+Fy86G0	Dra över diagrammet för att byta tid.
+MCjbFa	Slör
+f9Z4Ap	Solens och månens höjd, med rutten
+f36U88	Tid längs rutten
+CL7FOA	Månen går upp först {1}
+HRPJ21	Rutten
+T6RYU5	Halvslör
+cQGKJZ	PDF-filen kunde inte skapas.
+eiWQRE	Månuppgång
+BfdQMj	Soluppgång
+Uvstnp	Grå rader: natt
+vjtZiJ	Månen uppe, {1}% belyst
+ZujDQh	Sjö, m
+P-aIlA	NM
+r1Zify	Nymåne
+7qFPQp	Molnigt
+bPzl3g	Kolmörkt {1}–{2}
+1EFtLL	Kolmörkt till ankomsten
+DAFp-N	Kolmörkt till {1}
+NhiZ58	Natt, månen {1}%
+3F1PyG	Natt utan måne
+Tk06LC	Dela PDF-filen
+cGZYS8	Ingen mörk natt under rutten
+Hd61Zv	Blå punkt: varifrån vinden kommer. Grön punkt: vart strömmen sätter. Orange visare: kurs.
+J0v5MI	Fullmåne
+zIMEyZ	Fulla segel
+8jHGI3	Tilltagande skära
+Zoby0N	Första kvarteret
+ySFzgz	Skapar PDF…
+beimMW	Förbereder rapporten…
+grq0iQ	Prognos beräknad före avfärd. Officiellt sjökort, nautiska publikationer och skepparen gäller.
+9WjiU3	Byar saknas för hela eller delar av sträckan.
+e7Yfu8	Byar upp till {1} kn
+KiOmze	Spela upp överfarten
+8jyru9	Anmärkningar från beräkningen
+JNUR16	Kvar
+y6Mi-2	Beräkningen flaggar inget särskilt.
+WHVk6N	Ingen måne
+YzO9M5	Läget vid vald tid
+Oh0WCd	Sol
+6cjsoA	Sol och måne
+n8LUdr	Hela rutten
+qEG59O	Spår på förenklad bakgrund, inte för navigering
+2fme4u	Linjen i diagrammet: byar.
+Xr6rwh	Halvvind
+UyrQT1	VHF längs rutten
+D0D3fB	Vågor saknas
+VUVWFk	Vågor saknas.
+AA-oVN	Vågor upp till {1} m
+xbwpNG	Passa kanal 16 hela vägen. Kontrollera kanalerna i officiella publikationer.
+6EaqmS	Läns
+knFle6	Vind och ström i knop, vågor och dyning i meter. Pilarna visar vart vind, sjö och ström går, norr uppåt. Bogsymbol: fören uppåt, blå pil för vinden, orange streck för storseglet.
+Fj8OND	Vind saknas.
+g6MtFd	Vind {1}, i {2}°
+73ltzu	Vind upp till {1} kn
+kodKqc	Vind, kn
+tnkzf_	Vind, byar och sjö
+OZxdvW	Segelföring, krängning och rev: en uppskattning från prognosvinden, anpassa till din båt.
+qqB_72	över din gräns på {1}
+PyurhX	bb
+eDlC6t	varaktighet
+C0YUJY	från avfärd
+K_7RIa	saknas
+zP_utr	starkaste by
+OBKHxe	rev
+N0U20x	sb
+TFeuFT	högsta vågor
+BYrB2y	starkaste vind
+8e2CRH	skärande segel
+a7bTRT	{1} NM gjorda, {2} kvar
+55TABB	Håll ögonen på
+A48o6_	Att hålla koll på (forts.)
+NsPfzb	Växlande molnighet
+9HIuCO	Stillvatten
+GVvhX5	{1}% belyst
+TDxTaI	stillvatten
+jw3l6l	Ström: modell på 8 km, ofta underskattad nära kusten och i trånga sund. Lita på den officiella strömatlasen.
+w9mPHp	Rutor i vyn: {1} begärda, {2} mottagna, {3} utan värde.
+O0eZN4	Ingen havsruta i vyn: zooma ut.
+D36RDW	Ingen strömprognos för den tidpunkten.
+yUlRbS	Inga strömdata här (flodmynning, inre vatten eller för nära kusten).
+_-RsRy	Ström mottagen, men för nära land för att rita en pil.
+LOLtTR	Offline eller tjänsten nås inte: strömmar inte hämtade här.
+EfTEaa	Läser kustlinjen…
+DJvGft	8 km-modell: för låg nära kusten, se officiell atlas.
+Jqdl1W	Tillbaka till pågående tur
+uwvA38	Period (s)
+fLKd5N	Period {1}
+MfTR8B	Under höjden på vågor och dyning: deras period i sekunder.
+Km0MIv	Bekvämt
+Qye1Z4	Gungigt
+GyCmay	Obekvämt
+NjeCoM	Tufft
+_Hoc9P	uppskattning, ännu inte prövad till sjöss
+nrd8rb	Komfort: uppskattning, ännu inte prövad till sjöss.
+Tr7HFE	Under seglingsvinkeln: komfort till sjöss (Bekvämt, Gungigt, Obekvämt, Tufft) utifrån vågornas höjd, period och vinkel. Uppskattning, ännu inte prövad till sjöss.
+3L061_	Endast tidvatten: varken vind eller vindstuvning.
+6BuxiS	Tillförlitlighet {1}
+NUTod_	Ej jämförd
+MTzpMF	Inte jämförd med en officiell förutsägelse.
+BV8cxF	Medianavvikelse från den officiella förutsägelsen: {1} min och {2} cm.
+yYH8nM	Flack eller dubbel strömkantring: tiden är oexakt.
+Hvda0U	Kontrollerad över fyra månader, inte över ett år.
+H5rvSH	Betyget mäter avvikelsen från den officiella förutsägelsen, inte från havet.
+0fCGWW	Källa: sjökortets tidvattenatlas.
+NzgWVs	sjökortets tidvattenatlas
+H7qmz8	På andra platser: Open-Meteo.
+GT1XfS	Vad ska göras med den här punkten?
+OvDXdV	＋ Delmål
+_4ELft	Ankomst här
+kIt4pF	Avgång här
+GogXyl	uppmätt kurs
+5x5j33	Beskriv min båt
+UkVx-r	+ Grannbåt
+kgToDY	+ Vind
+FXyvOM	+ Ström
+CPyl0B	Det saknas cirka
+gp4mj1	: räkna med
+N1l27f	{1} h motorgång
+ktoCbm	extra, eller minska förbrukningen med cirka
+AM6auj	Förut
+G6TIre	Akterut
+0ncpqR	modell {1}
+HX-Ivi	Tidvatten: sjökortets hamnar (rutan ”Tidvatten” i instrumentraden, utan anslutning); fliken Väder › Tidvatten: Open-Meteo-modell, online. Strömmar: välj källan nedan. Vägledande: ersätter inte tidvattentabellerna.
+nUn-pz	Inget tidvattenkort här
+B8EHE4	Ingen hamn inom 12 M
+LSTEq2	Vatten utan tidvatten
+zbecMU	Inga strömdata här
+A1zLUi	Atlas: endast tidvatten, rutnät 1,5 till 3 km, utan vind och stormflod.
+snAShl	Atlasen är opålitlig här.
+pAOF_7	Strömkälla
+ItNsix	Auto: sjökortets atlas där den är pålitlig; annars Open-Meteo, om nätet svarar.
+OS75nE	Atlas: alltid sjökortets atlas, utan uppkoppling. Endast tidvatten.
+7PonCi	Open-Meteo: ström online, rutnät på cirka 8 km.
+xWvErb	opålitlig här
+u7XeSS	Ingen strömatlas här.
+1z9IzS	Källa: Open-Meteo.
+PDIeiA	Atlas: endast tidvatten
+OPttCZ	Byt källa
+l78tx1	Timme för timme under 24 h: pilen visar åt vilket håll strömmen sätter (knop, lokal tid).
+idrl7c	Ruttens ström: sjökortets tidvattenatlas.
+w9rc4T	Ruttens ström: Open-Meteo.
+Q9iRq5	Atlasen är opålitlig på en del av sträckan.
+eLEuJt	Inga strömdata på en del av sträckan.
+jDpeHj	Hämtar strömdata…
+D1ID9U	Strömdata inte tillgängliga
+d1BAEg	Dagens kvot för strömdata är förbrukad.
+yx4LW-	Kusten är inte kontrollerad här (offline): pilar kan nudda land.
+RWm7jQ	Detaljerad strömdata saknas: rutten beräknas med ström på det grova nätet.
 cW1V_u	freshWater
 Fv89Hu	rull
 KgX2s9	Sjökortets referensnivå
@@ -4892,6 +6013,9 @@ vrdN48	ArrowLeft
 P1RN9Z	rB
 CI4vRE	https://overpass.private.coffee/api/interpreter
 _e2dmf	arome
+XdcnY6	APK från webbplatsen: version 5 är en ny app som installeras bredvid den gamla utan att radera något. I den här ordningen: kryssa i den gamla appen, under ”Inställningar”, i att identitet, besättning och dokument ska med, sedan ”Säkerhetskopia” › ”Exportera allt (JSON)”; installera version 5 och återställ filen vid första start; kontrollera datakällan och larmen, som version 4 inte tar med i sin säkerhetskopia; avinstallera sedan den gamla, så att inte två vakter går samtidigt.
+OEd5ko	Den innehåller allt du matat in: resor, anteckningar och foton, ändringslogg, checklistor, underhåll, tankningar, energi, klimat, paneler, planritning, skärmar, anhalter, rutt, positioner, polar, manöverhjälp och alla inställningar: datakälla, larm och gränser. Identitet, besättning och dokument finns bara med om du godkänner det: NOROHE frågar före export. Skydda dem med en lösenfras.
+Cvqnvw	Den innehåller inte sjökort, djup eller GRIB-filer, som är för stora: efter återställningen visar ”Lagring och offlinekartor” listan så att du kan hämta dem igen. Windy- och Victron-nycklarna finns bara i den del som din lösenfras skyddar. Autopilotstyrningen måste alltid aktiveras igen. En säkerhetskopia gjord med version 4 innehåller inte inställningarna: kontrollera datakällan och larmen. Förvara filen utanför enheten.
 i1Sna7	Nyheter i version 4.0: NOROHE
 Ea4QPD	Appen heter nu NOROHE (tidigare ”Carnet de bord”), på mobil, surfplatta och Mac. Dina resor, inställningar och säkerhetskopior finns kvar: bara namnet ändras.
 U4ZIfZ	• Egna skärmar: byggare för instrumentpaneler, mätarbibliotek sorterat efter data och form, diagram över tid (vind, djup, barometer…), kappseglingsverktyg.
@@ -4909,19 +6033,12 @@ XpDxcH	• ”Routing”: djupgående plus marginal, undvikande av land och grun
 mfp5rR	• ”Väder”: tidvatten, strömmar och vatten under kölen (modelldata). ”Energi”: batterier och tankar ställs in ett och ett. Polarer inlärda från dina verkliga seglingar.
 yiQ03L	• Mac-app, YDWG-02-diagnostikkonsol och en felbanderoll vid start.
 q-b_o_	Gränssnitt: tema, flikar, stor skärm
-X3ds1j	I ”Inställningar › Språk och utseende” erbjuder ”Utseende” valet ”Relief” (standard) eller ”Klassisk”: samma funktioner, inget går förlorat vid byte. Knappen ◐ högst upp växlar mellan dag, natt och rött nattläge (bevarar mörkerseendet).
 eL7bfe	”Skärmens följsamhet”: ”Snål · mätare 1 gång i sekunden”, ”Normal · mätare 5 gånger i sekunden” (standard) eller ”Mjuk · mätare 10 gånger i sekunden”. Mjukare = piggare visare, något högre batteriförbrukning; data från båten behandlas alltid direkt när de kommer.
-oj6_RS	Längst ner på skärmen finns fem val: ”Live”, ”Karta”, ”Loggbok”, ”Energi” och ”Mer”. ”Mer” öppnar ”Routing”, ”Väder”, ”Noteringar”, ”Statistik”, ”Hjälp” och ”Inställningar”. Pilen ‹ fäller ihop raden så att MOB- och reseknapparna blir fria.
-x0OxGy	På en stor skärm (1000 px bred eller mer: Mac, surfplatta) flyttas navigeringen till vänster, varje flik ryms i fönstret utan att sidan rullas, och ”Inställningar” blir en lista med grupper till vänster (med sökning) och den valda gruppen till höger. På mobilen är bara en grupp i ”Inställningar” öppen åt gången.
 EjDwmU	”Haptisk återkoppling (vibration)”: ”Av”, ”Lätt”, ”Medel” eller ”Stark”. MOB-larmet vibrerar alltid med full styrka.
 K_67mU	Live: mätare och 3D-vyer
-mjLOuG	Mätarna visar i realtid data från NMEA 2000-nätet: vind, fart, kurs, djup, motor, energi, rullning och stampning. Svep åt vänster eller höger (eller använd ‹ ›) för att byta mätare. Data äldre än 15 sekunder visas som ”--” i stället för en gammal siffra.
 5c35lQ	Vindmätaren visar skenbar och sann vind, med röda och gröna bågar för den döda vinkeln på kryss (40° som standard). Fartmätaren visar fart över grund, fart genom vattnet, VMG och ström. Motorn blir röd över 95 °C.
-KXgfP8	”Rullning och stampning” visar din båt i 3D med en graderad krängningsbåge: tryck för att byta vy, dra för att vrida, nyp för att zooma. Krängningslarmet ställs in i ”Båt och anslutning” (25° som standard). ”3D-båt och väder” lägger till sol, moln, regn, vågor och vindflöde vid båtens position.
 GQGBgs	Välj och ordna mätarna i ”Inställningar › Mätare › Ställ in mätarna”: håll i handtaget ⠿ och dra. MOB-knappen hålls inne i en sekund: positionen sparas, larmet ljuder och kursen tillbaka visas.
 8tS3x0	Instrumentpaneler och profiler
-yMSRYY	En instrumentpanel är en profil: en lista med mätare och 4 till 6 nyckelvärden som visas stort. Sex profiler följer med: ”Standard”, ”Kryss”, ”Undanvind”, ”Motor”, ”Ankring” och ”Natt”. Tryck på namnet i den övre raden för att byta hela skärmen på en gång.
-jIEtU3	Du kan skapa, byta namn på, duplicera och anpassa dina profiler i ”Inställningar › Mätare”; ”Återställ” nollställer en inbyggd profil. På mobilen öppnar ”Mer ▾” den andra delen av ”Live”: nyckelvärden och rutor för vind, båt, motor och energi.
 _iyNIg	Den automatiska växlingen byter profil av sig själv: ”Motor” när motorn går (över 300 varv/min) och båten rör sig, ”Ankring” när vakten är aktiv, ”Kryss” eller ”Undanvind” beroende på den sanna vindvinkeln (under 70° eller över 110°). Den väntar på 60 s stabila förhållanden och håller sig undan i 5 minuter efter ett manuellt val.
 FNuVhd	Stabiliserad kurs när båten ligger stilla
 H5GhJM	När båten ligger stilla rör sig kompassen 1 till 2° utan att båten vrider, och kurs över grund saknar mening. Appen dämpar därför kursen och bortser från ändringar under 2° när båten står stilla; kurs över grund fryses under 0,8 knop.
@@ -4933,42 +6050,35 @@ vV2SLD	Flera namngivna sidor: skapa dem med ”+ Ny sida” längst ut i flikrad
 bSkJ72	Diagram över tid: historiken för varje mätvärde som används (eller redan spelas in) hålls i minnet, även när skärmen inte visas: 1 s över 30 minuter, 10 s över 24 h, 5 min över 48 h (min, medel och max per steg). Den laddas om från den pågående resans spår när det går; barometerns 48 h överlever omstarter, resten börjar om från noll. Tidslängder 5 min, 15 min, 1 h, 6 h, 24 h, 48 h: tidsknappen, mushjulet eller nyp. En markör (hovra eller tryck) visar värdena. Luckor i data lämnas tomma: ingen interpolering. ”Vinddiagram”: den sanna vindens riktning och styrka, glidande medelvärde, byar och upptäckta vindskift (avvikelse på minst 8° från medelvärdet över tidslängden); ”Bottenprofil”: djup med djupgående och larmgräns, farlig zon i rött; barometer: fall på mer än 1 hPa per timme under 30 minuter markeras i rött. Animeringen följer vald följsamhet, stannar utanför skärmen och minskas i läget ”Snål” eller om systemet begär mindre animering.
 UQV4eE	Kappsegling (uppskattningar, beslutsstöd): ”Start och tidtagning” ger nedräkningen 5-4-1-0; vid 4-minuters- eller 1-minutssignalen avrundar ”Synk” återstående tid till hel minut. ”Startlinje”: markera pinnänden och startfartyget vid båtens position eller i kartans mitt; appen ger avståndet till linjen (negativt om den passerats), skevheten (den ände som ligger mest i lovart = gynnad, beräknad med sann medelvind över 5 minuter) och tiden att bränna = återstående tid minus tiden till linjen med nuvarande fart och kurs. Vridningen lift / header jämför nuvarande vind med 10-minutersmedelvärdet för respektive halsar; tiden till layline och till märket hämtas från kartans laylines. Värdena är uppskattningar: de ersätter varken kappseglingsreglerna eller utkiken.
 4wEsWh	Bakgrundskartor, sjömärken, djup och djupkurvor väljs i ”Inställningar › Karta”: ”OpenStreetMap” eller ”Ingen bakgrund (offline)”, plus OpenSeaMap-märken och EMODnet-djup (tryck på kartan för att läsa djupet). Du kan också lägga till egna kartor (MBTiles-filer), bland annat NOROHE-korten.
-3Pvl4y	Kartan visar din position och ditt spår, en kurslinje, en linje över grund (verklig kurs, med avdrift) och laylines (gränskurser mot lovart, beräknade med polaren). 3D-knappen lutar kartan i perspektiv och låter den följa båten (tillval, avstängt som standard). På mobilen har kartan bara tre små knappar (centrera på båten, ankring, ”⋯”); ”⋯” öppnar en rad längst ner med alla andra funktioner, och zoom görs med nyp. Laylines är kurser över grund: de tar hänsyn till uppmätt ström och uppskattad avdrift, med utjämnad vind. De siktar på ruttens nästa punkt; kartan visar när du ska stagvända (eller gippa) och tiden till märket, och en skuggad zon visar effekten av de senaste vindskiften. I Inställningar › Karta väljer du vinkeln (polar, verklig eller manuell), utjämningen, avdriften och perioden för vindskift. Det är uppskattningar: utan logg och kompass mäts inte strömmen.
-IvtDWu	Zooma och tryck på en boj, ett sjömärke, en fyr eller ett vrak för att öppna bladet. För att ta med ett område utan nät, lägg kartan över det, tryck på 💾 och välj detaljnivå: aktiva djup och djupkurvor sparas, inte OpenStreetMap-bakgrunden eller OpenSeaMap-märkena. Djupkurvorna (2 till 2000 m) beräknas på några sekunder när du zoomar.
 PKe8nX	Bakgrunder, märken, djup och djupkurvor är vägledande (grovt rutnät, tidvattnet inte korrigerat): använd dem aldrig för att passera ett grund eller gå in i en hamn.
 vjNmzw	AIS och AIS-larm
 1Izlr0	En triangel är ett mål i rörelse (spetsen = kurs, prickad linje = spår över 6 min): gul för klass A (fartyg), cyan för klass B (fritidsbåtar). En romb är ett stillaliggande mål. Tryck på ett mål för dess kort; ☆ gör det till favorit (högst 10).
-YJMvMF	Ett blinkande rött mål innebär kollisionsrisk: CPA (avståndet vid närmaste passage) och TCPA (tiden till den passagen) ligger inom dina gränser. Larmen ställs in i ”Inställningar › Karta › AIS-larm och visning”.
 lqIozF	Standardvärden: kollisionslarm på, CPA 0,5 NM, TCPA 12 min, mål långsammare än 1 knop ignoreras, 10 min tystnad efter ”Tysta”. Du kan också slå på ett närhetslarm och ett larm för förlorat mål, ange ditt MMSI (undviker larm för dig själv) och välja längden på kursvektorn. AIS distress-sändare (MOB, EPIRB, SART) larmar alltid.
 WQZNpr	AIS är bara ett stöd för vakthållningen: alla båtar sänder inte och ett mål kan försvinna. Den ersätter inte utkiken.
 5xPVIK	Fäll det virtuella ankaret med knappen ⚓ på kartan eller från ”Inställningar › Ankarvakt”. Appen ritar en svängcirkel runt ankaret, sparar avdriften och larmar om båten går utanför den, om vinden vrider för mycket eller om GPS tappas.
 65Um04	Standardvärden: radie 40 m (10 till 500 m), larm för vindskift vid 40° (på), larm för för litet djup av (2,5 m). Att lämna cirkeln (3 positioner utanför i följd) och tappad GPS (mer än 60 s) larmar alltid. Vakten överlever en omstart av appen.
 LmsYCF	Med ”Inställningar › Ankarvakt” kan du förskjuta ankaret framför båten med kättinglängden. Vakten är ett stöd: den ersätter inte utkiken.
-iFHdap	Allt sker PÅ KARTAN. Knappen ⚓ (eller ”Inställningar › Ankarvakt”) öppnar fliken Karta med assistentens panel ovanpå: en sidopanel till höger på Mac / surfplatta (från 1000 px bredd), ett hopfällbart blad nedtill (pil ▾) på mobilen. Kartan syns fortfarande med sina lager (bakgrunder, djup, sjömärken, AIS) och ramar in sig själv i varje steg så att båten och larmcirkeln syns (cirka 70 % av den fria ytan, aldrig under panelen); den ramar om ifall du ändrar kättingen eller båten hamnar utanför bilden. Skalenlig ritning: ankare, svängcirkel (heldragen), akterns cirkel (fint prickad), larmgräns (streckad, röd vid larm), kätting, båtens skrov riktat efter kursen, spår av positionerna, genomsvängd sektor, vindpil (om data är färska) och skalstock i meter. Vid larm blir cirkeln och båten röda, med en pil och avståndet utanför gränsen. Om du flyttar eller zoomar kartan för hand pausas den automatiska inramningen: ”Centrera på ankringen” återupptar den (även knappen ⌖). Du kan dra ankarsymbolen för att rätta dess läge (en bekräftelse begärs) och handtaget ◉ på den röda cirkeln för att ställa in kättingen. Utan nät visas kartan mot enfärgad bakgrund med cirkeln och skalan. Lämnar du fliken fortsätter vakten; indikatorn i Live tar dig tillbaka till kartan. ”Lätta ankar” stoppar vakten och ger kartan tillbaka sitt vanliga beteende. 3D-vy (valet ”Vy: 2D / 3D” i panelen, avstängt som standard): kartan visas i perspektiv, larmcirkeln och båten (skrov i volym, riktat efter kursen) syns hela i den fria ytan; dra för att vrida runt ankaret, nyp eller använd mushjulet för att zooma, ”Centrera” återställer vyn. Att flytta ankaret och radiehandtaget går bara i 2D (ett tryck på dem erbjuder att gå tillbaka till 2D). I 3D ersätts bakgrundskartan av en skalenlig vattenyta med rutnät (inga kartrutor); beräkningarna och larmet beror inte på visningen.
-WHBmPQ	Knappen ⚓ på kartan (eller ”Inställningar › Ankarvakt”) öppnar assistenten i tre steg. 1) ”Ankaret i botten”: tryck när ankaret når botten; appen sparar ANKARETS position (GPS-positionen förskjuten med avståndet för–GPS i kursens riktning; utan kurs används GPS-positionen), ekolodets djup (kan ändras) och tiden. 2) ”Utlagd kätting”: ställ in kättinglängden med −5 −1 +1 +5; förhållandet visas direkt. 3) ”Ankaret sitter”: bevakningen startar. Båtens inställningar (längd, för–GPS, bogrulle, kätting ombord) efterfrågas bara vid första ankringen. Läget ”enkel radie” finns kvar i ⚓-panelen.
 ktu8uv	Formler (sträckt kätting, värsta fallet). h = djup + bogrullens höjd. Horisontell räckvidd = √(kätting² − h²). Förhållande = kätting ÷ h. Svängradie (GPS-antennen) = räckvidd + avstånd för–GPS. Akterns radie = räckvidd + båtens längd. Draggningsgräns = svängradie + marginal (10 m som standard, eller GPS-noggrannheten om den är känd och större). Exempel: djup 6 m, bogrulle 1 m, kätting 35 m, för–GPS 9 m: räckvidd √(35² − 7²) = 34,29 m; svängradie 43,29 m; gräns 53,29 m; förhållande 5,0. Valet ”utan djupet”: radie = kätting + för–GPS. Är kättingen kortare än h når den inte botten: ge ut mer.
 Az0Brn	Riktvärden för förhållandet (bruk bland fritidsseglare, ingen regel): cirka 3:1 i lugnt väder, 5:1 normalt, 7:1 i hård vind. Välj önskat förhållande i inställningarna; appen ger motsvarande kättinglängd. Mer kätting minskar belastningen på ankaret men ger en större svängcirkel: kontrollera utrymmet, grannarna och farorna.
 lwpMzq	Tidvatten: om appen känner till tidvattnet (Open-Meteo-modellen, vägledande) beräknar den även kättingen som behövs för att behålla förhållandet vid nästa högvatten, svängradien vid lågvatten (mindre vatten: längre räckvidd) och väntat vatten under kölen. Det är modelluppskattningar mot medelvattennivån: stäm av med tidvattentabellerna. Raymarine tar inte hänsyn till tidvattnet; här ingår det bara i dessa uppskattningar, inte i beräkningen av draggningsgränsen, som följer djupet du ställer in (justera vid behov).
 sT2HNv	Larm (ställs in i ”Inställningar › Ankarvakt”): draggning (utanför gränsen N sekunder i följd, 20 s som standard, för att bortse från GPS-hopp) med förvarning vid 90 %; långsam draggning (medelavståndet ökar stadigt under ~30 min men båten är kvar i cirkeln); tappad GPS eller fryst position (”jag bevakar inte längre”); för litet djup under kölen; vindskift (båten svänger över till andra sidan); vind över en gräns; AIS-mål i akterzonen. Stark, upprepad siren och vibration (volymen kan ställas in). Du kan justera djup, kättinglängd, marginal och ankarets position (dra det på kartan, eller ”centrera på den observerade bågen”: centrum uppskattas genom att en cirkel anpassas till positionerna, erbjuds bara med tillräckligt många punkter och tillräcklig båge).
 WDHBmd	Stoppa vakten när du tar upp ankaret: tryck på ”Lätta ankar” och sedan ”Bekräfta: ankaret upptaget” (ankringspanelen på kartan), eller ”Ja, stoppa vakten” i frågan ”Har du lättat ankar?” som visas så snart båten går utanför gränsen eller avlägsnar sig i 1,5 knop eller mer. Att starta en resa för hand (”Starta en resa”, avgångsbladet) stoppar också vakten; automatisk resestart gör det inte. Automatiskt stopp: först efter att draggningslarmet har ljudit, och om båten håller minst 3 knop över grund i 2 minuter i följd (kan justeras och stängas av i ”Inställningar › Ankarvakt”); knappen ”Återuppta vakten” visas i 5 minuter om det blev fel.
-PQm4bx	Begränsningar: GPS-noggrannheten (några meter) begränsar hur fin vakten kan vara; appen måste vara öppen och enheten ha ström (skärmen hålls tänd om ”Håll skärmen tänd” är på); på en mobil stoppar en släckt skärm eller en pausad app bevakningen och ljudet. När Raspberry Pi väl är installerad ombord kan den bevaka kontinuerligt. Precis som hos tillverkarna: det är ett stöd för vakthållningen, aldrig en garanti eller ett säkerhetssystem. Lämna inte båten utan utkik och kontrollera ankringen med bäringar. Efter ankringen: ”Ankaret upptaget” sparar en sammanfattning (tid, max vind, max avstånd, draggning) i loggboken; listan 🕘 behåller de senaste ankringarna.
 cHCJcW	Loggbok och automatisk skeppsdagbok
 F6pjDj	En resa startar av sig själv när båten rör sig (30 s över 1,5 knop) och avslutas när den stannar (5 min under 0,5 knop), eller för hand med ”Starta en resa”. Gränserna ställs in i ”Inställningar › Automatisk inspelning”.
 NpBCt5	Under en resa läggs en loggrad till var 60:e minut (30, 60 eller 120 min i ”Loggbok och vakt”) och vid varje upptäckt händelse: stagvändning, gipp, motor startad eller stoppad, ny vindstyrka (Beaufort), ändring på barometern. Varje rad sparar position, kurs, farter, vind, barometer och djup.
-X3K4AA	Lägg till en rad för hand med ”＋ Loggrad” (segelföring, anmärkning, foton, besättning). Resans sida visar kartan färgad efter fart, diagram och nyckeltal; export till GPX, CSV, Excel och PDF. Alla ändringar spåras i ”Ändringslogg (granskning)”, som inte kan raderas.
 igCh46	Avgångsblad: vid varje resa erbjuder appen att fylla i det som båten inte kan ge själv: skeppare, personer ombord, avgång, destination och reservhamn, kontrollerat väder och tidvatten, säkerhetskontroller, kontaktperson i land. Manuell start: bladet öppnas före avgången (”Starta utan bladet” går fortfarande). Automatisk start: en banderoll ”Avgångsbladet ska fyllas i” visas i ”Live” och i ”Loggbok”, utan att spärra något. Bladet kan ändras under och efter resan (ändringar spåras i granskningsloggen) och står överst i resans detaljer, i PDF, CSV och Excel. Inställningar › Loggbok och vakt: fråga efter bladet eller inte, obligatoriska fält, hemmahamn, ordinarie besättning. I demoläget frågar manuell start inte efter bladet.
 E6JJRE	”Anteckna i loggen” (fliken ”Väder”, och kartans panel när områdets väder är laddat) sparar den prognos som faktiskt visas i den pågående resans blad, eller i ett utkast som nästa blad tar över: källa (Windy eller importerade GRIB), plats, tidpunkt för kontrollen, vind min–max och riktning, byar, vågor, regn och lufttryck när de finns, från nu till beräknad ankomst (annars 12 h). Under en resa läggs raden ”Vädret kontrollerat” till i loggen vid varje klick. Grund: belgisk kunglig förordning av den 28 juni 2019 (art. 3.74 och 6.1), franska Division 240 (art. 240-1.02, 240-1.03, 240-2.05), SOLAS V/34; texterna kräver ingen särskild fältlista. Beroende på din flagg och vilka vatten du seglar i; detta är inte juridisk rådgivning. Bladets uppgifter stannar på enheten (och på din egen Raspberry Pi om synkroniseringen är på); den medicinska anteckningen lämnar den aldrig.
 f0w-xR	Vaktassistent
 8hz-Qf	I ”Inställningar › Loggbok och vakt” lägger vaktassistenten till en utkikstimer (titta runt horisonten var 10, 15, 20 eller 30 min; utan kvittering inom 2 min går larmet upp i banderollen) och börvärden: kurs att hålla, minsta djup, max vind, fall på barometern.
 BgQ5aD	Varje börvärde är valfritt: kurs med tolerans ± 15°, barometerlarm vid 3 hPa på 3 h. Knappen för vaktbyte noterar den nya vaktchefen i loggen. Det är ett beslutsstöd: det ersätter varken utkiken eller den föreskrivna loggboken på papper.
 MsBUg7	Uppspelning av resan
-53zmOr	På resans sida spelar ”Spela upp” upp seglingen på kartan: uppspelning, tidsreglage och hastigheterna ×1, ×10, ×60 eller ×300. 3D-vyn följer den uppspelade båten.
 m_yKEl	Uppspelningen ändrar aldrig livedata. På mobilen ligger uppspelningsraden kvar längst ner på skärmen.
 LCN7Oj	Välj avgång och ankomst (ett platsnamn, koordinater eller en punkt på kartan) och tiden. I ”Enkel” beräknar appen en enda rutt, den snabbaste, med hänsyn till land, grund, trafikseparering och utmärkning. I ”Avancerad” ställer du in allt: ”Via”-punkter, väderkälla och modell, motor, vind- och våggränser och upp till tre rutter att jämföra.
 KRXGfS	Routingen undviker land och djup under djupgående plus marginal (1,8 m och 1 m som standard). Under 5 knops vind antas båten gå för motor i 75 % av marschfarten; i motsjö minskar farten med 8 % per meter vågor. Strömmen läggs till om rutan är ikryssad.
 bDByEE	När NOROHE-sjökort är installerade läser ruttberäkningen deras finare djup; på andra platser används EMODnet-data. Den följer de utprickade farlederna vid avgång, vid “Via”-punkter, vid ankomst och i trånga passager, går runt kardinalmärken, isolerade faror och vindkraftsparker och respekterar trafiksepareringssystemen (aldrig mot riktningen, korsning i rät vinkel). Du slår på eller av reglerna på ruttskärmen.
-6EKjc4	I läget ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår det bästa fönstret. En knapp för ruttväder (🌦) ritar vind, vågor, dyning och ström timme för timme längs rutten. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
-QDWQ8I	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
+hTbkuL	Varje slag eller gipp kostar tid i beräkningen (2 minuter som standard, kan ändras i ”Avancerat”): rutten undviker onödiga slag. ”Komfort” undviker, när det går, vind, byar och vågor över dina gränser.
+kll6r_	Ett okänt djup räknas aldrig som säkert: rutten går runt det. Finns ingen annan passage går den igenom, visar sträckan i orange på kartan och anger tider och längd. Kontrollera själv i en hamn eller bassäng utan djupsiffror.
+bM8F9-	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga. Den läser förbjudna områden, fartygsankarplatser och militära områden i de installerade NOROHE-korten: utan kort kontrolleras de inte. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
 DzQMgJ	Ruttkontroll och land/hav-mask
 yloTAM	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
 maQWnS	Land/hav-masken hämtas från tjänsten EMODnet; är den inte tillgänglig behandlar ett försiktigt reservläge isolerade negativa områden i öppet hav som land, och skärmen säger det. Om du under en resa avviker mer än 2 NM från rutten eller den verkliga vinden länge skiljer sig från prognosen föreslår en banderoll ”Räkna om från min position”.
@@ -4982,9 +6092,7 @@ XftMSd	Prognoser: Open-Meteo är standardkällan (gratis, utan nyckel, timsteg).
 eDy74J	Kvot och offline: appen frågar bara vid behov (område och modell hålls i minnet 3 till 6 h), räknar dagens anrop i ”Inställningar › Diagnostik” och stannar snyggt vid gratiskvoten. Offline visas de senaste prognoserna med sin ålder; efter 6 h märks de som föråldrade: lita inte på dem för beslut.
 huo1F7	”Energi › Live”: ett animerat schema visar flödena mellan solpaneler, MPPT, landström 230 V, laddare, generator, batterier och förbrukare; därunder mätare för laddning, spänning, ström, räckvidd, sol, förbrukning, diesel, färskvatten, grå- och svartvatten.
 1YXJyb	”Energi › Analys”: dag, vecka, månad, kvartal, år eller säsong med ‹ ›; produktion, förbrukning, balans, motortimmar och skrivna iakttagelser; ”Jämför” ställer två perioder bredvid varandra; export till CSV och PDF. ”Energi › Överfart”: ange tid, laddning och förbrukning, så säger appen om reserven räcker och hur många motortimmar som behöver läggas till; ”Bevaka överfarten” larmar om reserven inte kommer att hållas.
-AamYVh	Batteriernas kapacitet (Ah), minsta reserv (%) och solpanelernas effekt ställs in i ”Inställningar › Båt och anslutning”, tillsammans med ”Larm för installationen” (batteri, diesel, färskvatten under en procentsats, för varm kyl). En Victron Energy Cerbo GX kan komplettera data (MQTT i det lokala nätet).
 yjWAnl	Batterier och tankar, ett och ett
-QAhQuu	I ”Inställningar › Batterier och tankar” ställs varje batteri och varje tank som upptäckts på bussen in separat: namn, visning (ja / nej), uppgifter som visas (spänning, ström, laddning, temperatur, räckvidd), larm och, för en tank, volym.
 _uCo36	Larmet ställs in i procent (och i volt för ett batteri). Ange en tanks volym i liter för att se nivån i liter i stället för i %. Namnen du väljer används överallt: mätare, listan ”Energi”, larm.
 UTTlsq	Polaren visar vilken fart din båt håller beroende på den sanna vindens vinkel och styrka. Den används för routing, laylines och polarprestanda. Den kan vara importerad, generisk (från marschfarten) eller inlärd, i ”Inställningar › Båtens polar”.
 UhA2kk	Den inlärda polaren sparar för varje ruta vind × vinkel 90:e percentilen av farterna uppmätta under segel (30 mätvärden per ruta som standard). ”Använd den inlärda polaren” blandar den med den gamla, som ”Återgå till föregående polar” återställer; ”Analysera mina sparade resor” lär av redan gjorda resor.
@@ -4994,7 +6102,6 @@ o2JRJK	Noteringar, Statistik, checklistor och underhåll
 7YXM35	Foton: ett tryck på en miniatyr (resans logg, noteringar, redigeringsfönster) öppnar fotot i stort: helskärm, svep till nästa eller föregående foto, nyp eller dubbeltryck för att zooma, svep nedåt eller Esc för att stänga; bildtexten ger datum, anteckningens eller postens text, resan och positionen, med ”Visa på kartan”, delning och borttagning. Varje foto kan geotaggas. Tas det med kameran från appen får det båtens position i det ögonblicket (eller telefonens), bara om den är aktuell, aldrig en gammal. Importeras det från galleriet får det GPS-koordinaterna i EXIF-metadata om de finns (EXIF:s fotodatum blir då dess datum); annars, om datumet faller inom en sparad resa, föreslår appen båtens position vid den tiden enligt spåret. Källan anges alltid; med ”Placera på kartan” eller ”Rätta positionen” (tryck på kartan eller dra nålen) och ”Ta bort positionen” kan den ändras. Obs: vissa Android-telefoner och filväljare tar bort positionen från delade foton (inställningen ”ta bort plats” eller systemets beteende): då kan appen inte få tillbaka den, placera fotot för hand. Geotaggade foton visas på kartan som runda nålar (lagret ”Foton”: kartans knapp eller Inställningar › Karta; filter alla, visad resa eller pågående resa), grupperade med en räknare när de överlappar: tryck på en klunga för att zooma eller sprida ut den, på en nål för förhandsvisning och sedan på miniatyren för bildvisaren. Under ankarvakten visar kartan inga foton. Integritet: positionerna stannar på enheten som resten av loggboken; bilden som sparas kodas om av appen och innehåller inte längre några EXIF-koordinater; vid delning följer positionen med i meddelandet bara om du kryssar i valet.
 _aibVh	”Statistik”: välj Totalt, Säsong, Månad, Vecka eller Dag (‹ › för att bläddra), filtrera efter typ av färd (segel, blandat, motor) eller efter besättning. Säsongen går från 1 april till 31 oktober som standard. Demoresor räknas inte.
 N5Ob1a	Inställningar och anslutning till båten
-Q4wmli	I ”Inställningar › Båt och anslutning” väljer du ”Datakälla”: YDWG-02 direkt (Wi-Fi från Yacht Devices-gatewayen, adress 192.168.4.1, port 1456) i Android- och Mac-appen, Signal K, eller demo för att prova utan båt. Anslut först till gatewayens Wi-Fi; prickarna högst upp blir gröna när ramar kommer in.
 F24iej	Telefonens GPS kan komplettera eller ersätta båtens (inställningen ”GPS-källa (position, fart och kurs över grund)”, ”Automatisk” som standard). ”Testa YDWG” kontrollerar anslutningen. Windy-nycklarna, språket och säkerhetskopian (”Säkerhetskopia”) finns också i ”Inställningar”; knappen ”Öppna hjälp och sjömanshandbok” öppnar den här hjälpen igen.
 NOfesj	macOS-version
 Bm6cP3	Appen finns för Mac (Apple Silicon): samma app i ett eget fönster, med direkt länk till YDWG-02. Navigeringen är en kolumn till vänster, varje flik ryms i fönstret och ”Inställningar” är en lista med sökning.
@@ -5004,10 +6111,7 @@ wJoKc1	Mac-appen kompilerar du själv och den är inte signerad av Apple: vid f�
 etfYyf	”Energi › Bränsle” beräknar för varje tur för motor motortimmar, förbrukade liter, L/h och liter per mil. Motortiden kommer från nätverkets timräknare om den finns, annars från tiden över varvtalsgränsen (300 varv/min som standard). Litrarna kommer, i den ordningen, från din inmatning, från motorns momentana flöde om det skickas, eller från förändringen på mätaren (nivå i % × volym).
 iCHTns	En tankmätare är oprecis: den rör sig med krängning och krabb sjö, och upplösningen är några %. Appen tar därför medianen av mätningarna under cirka 60 sekunder vid avgång och ankomst, och märker en tur som ”ungefärlig” när förändringen är under 3 % av volymen eller motorn gått mindre än 20 minuter. En tydlig höjning av nivån (mer än 5 %) tolkas som tankning, inte som negativ förbrukning. Utan mätare eller volym är värdet ”inte tillgängligt”: inget hittas på, du kan ange det för hand.
 ZZdAZP	Tankningsmetoden är referensen: med ”Notera en tankning” (datum, påfyllda liter, timmar på räknaren, full tank ja eller nej, literpris) är förbrukningen mellan två fulla tankar lika med påfyllda liter delat med gångna motortimmar. Den beror varken på en mätare eller på krängning, och används för att kontrollera mätaren: vid mer än 10 % avvikelse, kontrollera den verkliga volymen eller kalibreringen. Säsongsmedlet är viktat (summan av liter ÷ summan av timmar), inte medelvärdet av L/h.
-TshW_Q	Om du medvetet anger en mindre tank än den verkliga (till exempel 140 L i stället för 150 L) för att ha marginal, ange den verkliga volymen i ”Inställningar › Energi ombord › Motor och bränsle” (eller per tank, i ”Batterier och tankar”): förbrukningen räknas på den verkliga volymen, medan återstående bränsle och räckvidd fortfarande räknas på den visade, försiktigare volymen. Räckvidden är en uppskattning (återstående ÷ tillförlitligt medel-L/h) och visas bara om medelvärdet är tillförlitligt. Beslutsstöd: ha alltid en reserv.
-mG0Hd_	”YDWG-diagnostikkonsol” (i ”Inställningar › Båt och anslutning”) visar vad som faktiskt kommer från gatewayen: mottagna (R) och sända (T) råa ramar, upptäckta format, listan över mottagna PGN med räknare och ett omdöme. Ett PGN som saknas i listan sänds inte på bussen: kontrollera sensorn eller gatewayen, inte appen.
 ub1Tj9	Om ett fel uppstår inom 20 sekunder efter att appen öppnats visar en röd banderoll ”Erreur au démarrage” (alltid på franska) meddelandet och den berörda raden: skicka en skärmbild av den. ”Diagnostik och logg” sammanfattar version, källa och fel; ”Spela in loggen” skapar en teknisk logg att dela (Windy-nycklarna finns inte med).
-U1kiw8	”Mer › Förslag” (på stor skärm: fliken ”Förslag”) används för att rapportera ett problem, föreslå en idé eller ställa en fråga. Utkastet stannar på enheten, även utan nät. ”Skicka” öppnar det privata formuläret på norohe.com i webbläsaren med din text: där slutför du sändningen (internet krävs). Bara appens version, plattformen och skärmbredden kan bifogas: varken position, båtens namn eller logg.
 H0DTxt	Det som inte är kontrollerat i verkliga förhållanden
 cLT7Rm	Onlinetjänsterna har aldrig anropats under utvecklingen: Open-Meteo (tidvatten och ström) och EMODnet (djup, land/hav-mask) är bara validerade mot svarsformatet och demodata. Inget har testats på iPhone. Det finns ingen fjärrstyrning av autopiloten i 3.0.
 ohXbqf	Mottagning av data från YDWG-02 (vind, kurs, GPS, batterier) har konstaterats på en Mac och på en Android-telefon; Mac-appen är inte signerad av Apple. Kontrollera de första verkliga värdena (tidvatten, djup) mot de officiella dokumenten.
@@ -5016,12 +6120,10 @@ U8a3ei	Den här appen är ett beslutsstöd: den garanterar varken båtens eller 
 cBsQgR	Ha alltid en reservnavigation (papperssjökort, kompass, VHF) och kontrollera den officiella väderprognosen före avgång.
 TDmiSU	Rättvisande kurs, missvisande kurs och missvisning
 838-OM	En kompass mäter magnetisk nord; ett sjökort, en GPS (kurs över grund) och den beräknade vinden utgår från rättvisande nord. Skillnaden mellan dem är missvisningen: positiv åt ost, negativ åt väst. Rättvisande kurs = missvisande kurs + missvisning.
-8dR0gz	I ”Inställningar › Båt och anslutning › Kurs och missvisning” anger ”Typ av kurs som tas emot från båten” vad din kompass skickar: ”Automatisk” följer märkningen i NMEA 2000- / Signal K-meddelandet (utan märkning antas missvisande kurs); ”Missvisande” eller ”Sann” tvingar fram valet. Knappen ”Kontrollera mot min plotter…” jämför kursen på plottern med den appen räknar fram och ställer in valet åt dig.
 73_7qn	”Visa kurser och bäringar som” väljer vad du läser: °T (rättvisande) eller °M (missvisande), så att det stämmer med din plotter. Varje kurs, kurs över grund, bäring, vind- eller sjöriktning har sitt suffix. Vinklar relativt båten (vindvinkel, krängning, roder) har inget. Internt räknas allt rättvisande (vind, ström, laylines, MOB, ankring, routing): att byta visning ändrar ingen beräkning.
 xQ0ccd	Missvisningen hämtas i ordningen: (1) från båtens nätverk om det sänder den (PGN 127258 eller 127250), om den är färsk (under 10 min) och rimlig (mindre än 15° från modellen); (2) från den inbyggda magnetiska modellen WMM2025 (offline, giltig 2025.0 till 2030.0, utifrån senast kända position); (3) från värdet du anger. Inställningen ”Källa för missvisningen” kan också tvinga fram en av dem. Utan någon missvisning alls visas en missvisande kurs som ”°M *” (magnetisk referens, okorrigerad) och de värden som beror på den får samma märke: appen visar dem aldrig som rättvisande.
 SYx6EE	Utanför modellens giltighet (före 2025.0 eller efter 2030.0) extrapoleras värdet och flaggas: uppdatera appen. Loggboken sparar rättvisande kurs och använd missvisning med varje post; äldre resor utan den uppgiften märks ”okänd referens”. Det är ett beslutsstöd: vid tvekan, kontrollera mot papperssjökortet och styrkompassen.
 S83vSD	Ankomsttid och återstående tid
-PmBteV	Återstående tid till nästa punkt (märke, ruttpunkt, slutet på den beräknade rutten) är återstående distans delad med en fart. Vilken? Du väljer i ”Inställningar › Båt och anslutning › Ankomsttid”. Metoden som används står under siffran i rutan.
 oz3EuU	Utjämnad VMC (standard): VMC är den fart du faktiskt vinner mot punkten (fart över grund × cosinus för vinkeln mellan din kurs över grund och bäringen till punkten). Den medelvärdesbildas över 5 till 30 minuter (10 som standard): ankomsttiden förblir stabil genom stagvändningar, vågor och byar. De första minuterna efter byte av punkt visar appen momentan VMC och säger det. Momentan VMC: reagerar direkt men hoppar vid varje stagvändning. Fart över grund (SOG): tar inte hänsyn till kursen och är därför för optimistisk så fort du inte går rakt mot punkten, särskilt på kryss. Enligt routingen: återstående tid på den beräknade rutten (punkternas planerade tider), förutsatt att en rutt finns, att du är mindre än 3 NM från den och att ingen manuell rutt är aktiv; annars tar utjämnad VMC över och anger det.
 aDy0oo	När du avlägsnar dig från punkten (VMC negativ eller noll) visar rutan ”--” och ”du avlägsnar dig från punkten”: ingen tid hittas på. Ligger båten stilla visas ”stilla”. Återstående tid vid ”man överbord” följer också den här inställningen (fart över grund, annars momentan VMC). Källa för begreppen: B&G:s ordlista definierar VMC som VMG mot en waypoint och påpekar att GPS:ens ”VMG” egentligen är en VMC (bandg.com/glossary). Raymarines och Garmins hjälpsidor som vi tittat på listar ”tid till waypoint” utan att ge formeln: utgå inte från att din plotter använder samma metod som appen; det är just därför valet finns. Det är en uppskattning: vind, ström och sjö ändras, kontrollera den regelbundet.
 wsSvD1	VMG mot vinden: fart genom vattnet eller över grund?
@@ -5032,20 +6134,11 @@ Ykj7SP	En stillaliggande GPS är aldrig helt stilla: positionen ”darrar” nå
 1ZZ1cZ	Filtret kombinerar fyra skydd. (1) Utjämnad fart över grund: under gränsen (0,3 knop som standard, ställs in i ”Automatisk inspelning”) räknas båten som stilla. (2) Verklig förflyttning: så länge den utjämnade positionen inte avlägsnar sig mer än GPS-osäkerheten (15 m som standard, kan ställas in, höjs om uppmätt brus är större) från platsen där båten stannade räknas ingenting; därefter räknas förflyttningen från den platsen, sedan fart över grund gånger tid. (3) Avvikande punkter: ett hopp vars underförstådda fart är mer än dubbelt så hög som en rimlig (till exempel 2 NM på några sekunder) sorteras bort. (4) För ankar: en båt som svänger runt sitt ankare räknar ingen distans, och under ankarvakten läggs ingen distans till. Om GPS:en inte tar emot något i mer än 2 minuter (tunnel, urdragen kabel) dras segmentet som en rak linje och markeras. När båten ligger stilla sparar appen bara en punkt i minuten (i stället för var 10:e s): inga fler punktmoln runt ankaret. Ankarlarmet ändras inte.
 1a1mG7	Resans detaljer visar distans över grund, distans genom vattnet (logg) när farten genom vattnet sparats, tid underway och tid stilla. Medelfarten är distansen delad med tiden underway (inte den totala tiden, som tidigare tog med nätter för ankar). Gamla resor ändras inte automatiskt: deras detaljer erbjuder ”Räkna om distansen (brusfilter)”. Det gamla värdet visas fortfarande och ”Återställ det gamla värdet” går tillbaka till ursprunget; sparade punkter ändras aldrig. Begränsningar: en drift långsammare än fartgränsen (0,3 knop som standard) räknas som stillestånd; filtret upptäcker inte en felaktig men rimlig fart över grund. Det är uppskattningar som beslutsstöd.
 vKojNW	Kartan: knapparna
-w7p1jP	🔎 Gå till en plats: skriv namnet på en hamn, stad eller ö så flyttas kartan dit. Utan internet hittar appen platser du redan sökt och namn från dina kort.
-KqzXd9	Rita en rutt: tryck på kartan för att sätta punkter, flytta dem med fingret, sedan ”Starta routingen”.
-Mc76lB	Välj vilken resa som visas: pågående, en tidigare resa eller planerade routningar.
-_Mz2yy	Zooma in / ut (eller nyp med två fingrar).
-fCglTo	Centrera på båten.
-y6GT3J	Kartans väderlager (vind, byar, vågor, dyning, ström, lufttryck): ritas av appen, utan betaltjänst. En panel öppnas på kartan; när den är stängd visar en bricka prognosens tid. Rörliga partiklar eller fasta pilar (automatiskt: pilar på mobilen, i energisparläge, i det röda temat eller om ”minska rörelser” är på; animeringen pausas när kartan är dold, appen är i bakgrunden eller ankarvakten är aktiv). Tryck på kartan för att läsa värdet i punkten; tidsreglaget är detsamma som i fliken Väder.
 yUb7LO	Automatisk omladdning: med ”Väder för det visade området” laddas området om av sig självt med ett finare rutnät när du lämnar det laddade området eller zoomar mycket (ungefär en sekund efter din gest). Data laddas inte om vid varje zoom: visningen interpoleras mellan rutnätets punkter.
-mAYDkC	AIS-mål: visa eller dölj (grått = dolt).
-ar3KVK	Lutad 3D-vy som följer båten.
 AyfI-j	Info om bojar, sjömärken och vrak
 6iKyLh	Slå på ”Sjömärken och fyrar” (Inställningar › Karta), zooma in och tryck på en boj, ett sjömärke, en fyr eller ett vrak.
 iz5dTc	Ett kort visas: typ, namn, kategori, färg, fyrens karaktär, vrakets tillstånd. Det försvinner av sig självt efter 15 s, eller tryck på det för att stänga.
 Fn-n38	Uppgifterna kommer från OpenStreetMap / OpenSeaMap (kräver anslutning): de är vägledande och ibland ofullständiga. Kontrollera alltid i det officiella sjökortet.
-U11ri8	Slå på de sjökort, djup eller djupkurvor du vill ta med (OpenStreetMap-bakgrunden och OpenSeaMap-märkena sparas inte), rama in området och tryck på 💾.
 U21SsH	Välj detaljnivå: appen anger antal kartrutor och storlek (högst 4000 rutor); tryck på ”Ladda ner området”.
 lfzinx	Mätaren fylls. Utan anslutning visas de sparade korten automatiskt. Ladda ner i hamn, med Wi-Fi.
 hdgNxH	Djupen (routing som undviker land och grund, avläsning med ett tryck) sparas med området om rutan är ikryssad. För att frigöra plats: Inställningar › Lagring och offlinekartor › Rensa (kartor, djup, GRIB).
@@ -5062,7 +6155,6 @@ UW2XnS	Man överbord (MOB)
 PLJjcf	Håll MOB-knappen intryckt cirka 1 sekund: en lätt beröring utlöser ingenting (inga falsklarm).
 Q5_xjf	Ringen fylls; till slut sparas positionen och telefonen vibrerar med full styrka.
 B6PBo7	MOB-punkten, rutten och distansen tillbaka visas på kartan; allt skrivs in i loggen.
-l58vJl	Vindmätaren
 uBerpp	Rörlig kompassrad: båtens kurs ovanför mätaren.
 AcaM9n	Vindvinklar i de övre hörnen: skenbar (blå) till vänster, sann till höger.
 BuiTx7	Vindstyrkor i de nedre hörnen, i samma färg som sin pil.
@@ -5077,7 +6169,6 @@ IMJkEn	Du kan begränsa högsta vind och vågor och prioritera komfort, snabbhet
 sM_X5O	Exportera loggen
 pJypH3	Excel (.xlsx), utan foton: 3 blad — Sammanfattning, Logg (alla mätvärden per post) och Spår.
 RIEx5D	PDF (A4 liggande), utan foton: resans sammanfattning och sedan en rad per post; MOB-larm markeras med rött.
-CIIXV4	På resans sida (Loggbok). På Android öppnas filen i delningsmenyn (e-post, Drive…).
 PNHueN	GRIB-väder offline
 ivvjg6	Ladda ner en GRIB-fil (vind, vågor…) från en leverantör, till exempel Great Circle (Genval), Windy, Saildocs eller NOAA.
 18rMIy	Importera den i Inställningar › GRIB-väder (GRIB 1 och 2). Den finns kvar sparad i telefonen.
@@ -5087,10 +6178,6 @@ IBWHMh	Färdiga checklistor: före avgång, vid ankomst och regelbundna kontroll
 vVqZBK	Periodisk kontroll: punkten visar ”om X dagar / motortimmar” (grönt), ”snart” (orange) eller ”försenat” (rött). ✓ sparar datum och motortimmar.
 m1mGTZ	Reglaget 🔔: påminnelser om förfallodatum (avisering samma dag) och förslag om checklistan vid resans avgång och ankomst. Kan stängas av när som helst.
 mYZ8TA	Fliken Underhåll: registrera varje åtgärd (datum, motortimmar, kostnad, delar) och ange nästa tillfälle i månader, dagar eller motortimmar. Excel-export.
-p-lv6g	Nedre menyn och Inställningar
-7XN5HR	‹ till vänster i menyn: fäller in menyn så att MOB- och reseknapparna blir fria.
-S5N9-y	Liten flik › i vänstra kanten: öppnar menyn igen.
-Tp4yyF	Inställningarna är indelade i grupper: tryck på en rubrik för att öppna den (en grupp i taget). På stor skärm: lista till vänster med sökning, vald grupp till höger.
 Lv-ea8	Haptisk återkoppling kan ställas in (av, lätt, medel, stark); MOB-larmet vibrerar alltid för fullt.
 bKq1YN	Den här appen är ett hjälpmedel: den ersätter varken uppdaterade officiella sjökort (SHOM, UKHO, nationell sjökartering…), navigationsinstrument eller skepparens omdöme.
 2wY2Bg	Bakgrundskartorna (OpenStreetMap), OpenSeaMap-märkena och EMODnet-djupen är vägledande: grovt rutnät, ibland gamla data, vattendjup inte korrigerade för tidvattnet. Använd dem aldrig för att passera ett grund eller gå in i en hamn.
@@ -5386,7 +6473,6 @@ QbJaUn	Toppljus (vitt): 225°, från förut till 22,5° akter om tvärs, på bå
 HQfHOk	Sidor: grönt om styrbord, rött om babord, 112,5° vardera. Akter (vitt): 135°.
 7Fk9Vj	Minsta synvidd för en båt under 12 m: toppljus 2 M, sidoljus 1 M, akterljus och runtlysande ljus 2 M. Från 12 till under 20 m: 3, 2 och 2.
 DPoGPy	Under 20 m får sidoljus och akterljus förenas i en lanterna i masttoppen. Annars, frivilligt: rött över grönt i toppen, aldrig tillsammans med denna lanterna.
-jppEAR	Segel och motor
 0njFb2	Seglen uppe men motorn inkopplad: du är ett maskindrivet fartyg. Motorfartygs ljus; i dagsljus en kon med spetsen ner, förut.
 5X-dxe	Under 12 m: ett vitt runtlysande ljus och sidoljus räcker. Under 7 m och högst 7 knop: det vita runtlysande ljuset (och sidoljus om möjligt).
 ghYcNa	Maskindrivet, 50 m och längre
@@ -5465,13 +6551,10 @@ fGlaJZ	Springtid
 jeSxCq	Niptid
 715I6v	niptid
 KiQNBe	springtid
-X2Q9GJ	Kartdjup
 _D5Nj1	Kölklarning
 Xt7g-K	Max: halvtid
 DKmFDX	Kantring: 0
 lciEGk	Omvänd
-s7y5vE	Botten
-gBl4XE	Djup
 WPK-m_	Stäven mot strömmen
 NAm2Zx	Utgående ebb
 mnS5H_	Bank
@@ -5491,7 +6574,6 @@ hF8lVX	Visa mönstret
 QsDSG_	Ljud
 _Hgb3k	Känn igen
 cukcrz	Vad det förebådar
-55TABB	Håll ögonen på
 _vvwQK	Vad som ofta kommer sedan
 21wVqB	Ungefärliga värden och tider.
 b135jx	Moln
@@ -5769,7 +6851,6 @@ SPDLq8	Runt ankaret svänger båten med vind och ström. Cirkeln blir inte stör
 gzYm5x	Appen har en ankarvakt (inställningar, ”Ankarvakt”): den hjälper till men ersätter inte utkiken.
 Nmfx29	Geometri (övre gräns); Transport Western Australia, ”Anchors” (svajutrymme)
 Xt2elT	Minneslista. Varje båt och besättning har sin metod: den väljs och övas in innan den behövs. Schematiska teckningar och banor, gjorda för hand.
-1HyJBP	Steg
 TpzXg3	Start: personen faller
 mCV3W_	Spela
 TJPpRx	Föregående steg
@@ -6000,15 +7081,13 @@ D_2gb_	asPolar
 gCBMYk	Autopilot (Raymarine)
 Iic-JR	Den här skärmen läser av status för din autopilot Raymarine Evolution (kursdator ACU-200, sensor EV-1): läge (standby, auto, wind, route), kurs, börvärde, avvikelse, rodervinkel, vind. Läsningen är alltid på, utan risk.
 Fmwr5O	Skärmen visar alltid den status som LÄSTS från nätverket, aldrig en antagen. Data som saknas visas som ”--”. Ett kommando är ”bekräftat” först när avläsningen av nätverket visar ändringen (högst 3 sekunder); annars visas det röda meddelandet ”kommandot inte bekräftat”: kontrollera autopiloten.
-geRaBH	Styrning (avstängd som standard): STANDBY med ett tryck; AUTO, WIND, ROUTE och STAGVÄNDNING genom att hålla intryckt i cirka 1 sekund; ±1 och ±10 med ett enkelt tryck. Ingenting skickas någonsin automatiskt: varken rutten, laylines eller ett larm skickar kommandon. Bara din egen handling på den här skärmen skickar ett kommando, om du inte själv slår på den valfria automatiken (se ”Automatik” i hjälpen).
+geRaBH	Styrning (avstängd som standard): STANDBY med ett tryck; AUTO, WIND, ROUTE och VÄNDNING genom att hålla intryckt i cirka 1 sekund; ±1 och ±10 med ett enkelt tryck. Ingenting skickas någonsin automatiskt: varken rutten, laylines eller ett larm skickar kommandon. Bara din egen handling på den här skärmen skickar ett kommando, om du inte själv slår på den valfria automatiken (se ”Automatik” i hjälpen).
 DGNoU7	Stagvändning: fungerar bara i WIND-läget. Appen räknar ut halsarna från den LÄSTA vinden (skenbar vindvinkel, färska data) och anger dem före sändningen: ”styrbords halsar → babords halsar” (eller tvärtom). Sedan skickar den ett samtidigt tryck på två knappar på manöverpanelen, så som du skulle göra: styrbords halsar → +1 och +10; babords halsar → −1 och −10. Autopiloten stagvänder och tar samma vindvinkel på den andra bogen. Om vinden inte kan läsas, eller ligger för nära båtens mittlinje (mindre än 15° eller mer än 165°), gråmarkeras knappen med orsaken. Stagvändningen är ”bekräftad” först när avläsningen visar de andra halsarna (upp till 30 sekunder, med förloppet visat); annars: ”stagvändningen inte bekräftad — kontrollera autopiloten”.
 qg7hBG	I WIND-läget ställs vindvinkeln bara in med ±1 och ±10 efter inkopplingen, som på manöverpanelen: appen har ingen direkt inmatning av en vinkel.
 UGygH3	Vilken väg: med en Raspberry Pi skickar appen kommandon via Signal K (tillägget signalk-autopilot). Utan Raspberry Pi, med enbart gatewayen YDWG-02, läser appen av autopiloten; direkt sändning till gatewayen går bara om den här versionen av appen kan skriva till den (annars säger skärmen det: endast läsning). I en webbläsare går endast läsning via Signal K, inte direkt avläsning av YDWG.
 wB8V5w	Inställningar i YDWG-02 för direkt sändning: servern i protokollet ”RAW” och porten i dubbelriktat läge (varken ”endast läsning” eller ”endast skrivning”), tomma sändningsfilter. Källadresser och ”fast packet”-fragment hanteras av appen; autopilotens adress hittas på bussen eller anges i inställningarna.
 Qg1OCJ	Från den här versionen kan Android-appen och Mac-appen skriva till gatewayen, men sändningen är avstängd tills du kryssar i ”Direkt sändning till YDWG-02” (efter varningen och testet vid bryggan). Av försiktighet godtar den inbyggda delen bara ramar i RAW-format (identifierare och 1 till 8 byte hexadecimalt) och högst 20 ramar per sekund; allt annat nekas med ett meddelande. Om autopiloten inte reagerar, kontrollera först att serverporten i YDWG-02 verkligen är dubbelriktad.
 xY7EO3	Begränsningar: kommandona bygger på Raymarine-meddelanden som inte är officiellt dokumenterade. Stagvändningen fungerar bara i WIND-läget och kan inte testas vid bryggan (se stycket ”Stagvändning”). ROUTE-läget följer plotterns aktiva navigering, inte appens rutt. Utan länk kan appen inte sätta autopiloten i standby: ta rodret eller använd manöverpanelen. Rodervinkelns tecken följer appens konvention (positivt = styrbord): kontrollera det vid bryggan.
--p98Xd	Testprocedur vid bryggan (knappen ”Test vid bryggan” på autopilotskärmen): motorn avstängd, vid bryggan, Raymarines manöverpanel framför dig. Steg: läs av status, STANDBY, AUTO, ±1, ±10, tillbaka till STANDBY. Kontrollera vid varje steg på panelen att autopiloten verkligen gjort det appen säger, och bocka sedan av. Styrning underway erbjuds först när testet är godkänt.
-qMEQqe	Logg: varje skickat kommando, dess bekräftelse eller misslyckande tidsstämplas (knappen ”Logg”, kan exporteras som CSV) och läggs, om en resa pågår, in i loggboken. I demoläget är autopiloten simulerad: ingenting skickas på nätverket.
 eQDRi8	Styrassistenter (råd)
 QK6fL6	Princip: assistenterna följer vinden, kursen och rodret som läses på nätverket, beräknar en korrigering av börvärdet och FÖRESLÅR den på ett kort (korrigering, orsak med siffror, knapparna ”Tillämpa” och ”Ignorera”). Ingenting skickas utan att du trycker (i rådläget; det avancerade alternativet beskrivs under ”Automatik”): ett tryck på ”Tillämpa” skickar EN knapptryckning på manöverpanelen (+1 eller +10, −1 eller −10), precis som om du tryckte själv, och sedan räknar assistenten om och föreslår nästa steg. För en korrigering på +7° trycker du alltså flera gånger på ”Tillämpa +1°”: appen skickar aldrig flera knapptryck för ett enda tryck. De är avstängda som standard och slås på var för sig.
 n6SqFW	De sex assistenterna. 1) Håll en sann vindvinkel (AUTO-läget): du låser den aktuella sanna vindvinkeln; appen jämnar ut den sanna vinden (10 till 60 s), beräknar den kurs som ger samma vinkel igen och föreslår korrigeringen när den utjämnade avvikelsen överstiger gränsen (5° som standard) under minsta varaktigheten (20 s). 2) Följ polaren: föreslår den sanna vindvinkel som ger bäst VMG på kryss eller undanvind (båtens importerade polar) och motsvarande korrigering; utan importerad polar är den inte tillgänglig och säger det. 3) Vindby och krängning: en vindby (kort vind jämfört med lång) eller en utjämnad krängning som är för stor för länge ger ett förslag att falla av (på kryss) eller lofva (på undanvind) N° och sedan gå tillbaka till utgångskursen; på undanvind närmar sig en avfallning en gipp, därför valet att lofva; alla riktningar kan ställas in. 4) Vindskift: varnar när den sanna vinden har vridit varaktigt (header eller lift) i AUTO-läget, eller när kursen har drivit i WIND-läget. 5) Styrkvalitet: kursavvikelsens standardavvikelse, antal och storlek på roderrörelserna per minut, gir, med ett omdöme; appen ställer inte in något på autopiloten. 6) Larm: kursavvikelse för länge, vinddata förlorade i WIND-läget, oväntad övergång till standby, länken bruten med autopiloten inkopplad; de skickar aldrig något.
@@ -6020,16 +7099,12 @@ ajNuU_	Skydd. Endast när autopiloten LÄSES i Auto-läget (aldrig standby, Wind
 akbdYy	Omedelbart stopp (tillbaka till råd, ljud- och bildvarning, anteckning i loggen) så snart: du rör en autopilotknapp i appen, eller börvärdet eller läget ändras från manöverpanelen; autopiloten går till standby eller byter läge; ett nödvändigt värde (kurs, börvärde, vind, fart) är äldre än 5 s; länken är bruten eller instabil; ett allvarligt larm är aktivt (man överbord, AIS-kollision, djup, ankring); appen går till bakgrunden eller skärmen låses (vid tvekan stoppar man); demonstrationen eller källan ändras; ett tryck bekräftas inte. En permanent lila banderoll ”AUTOMATIKEN AKTIV” (långsamt blinkande lampa) har den stora knappen ”STOPPA AUTOMATIKEN”. STANDBY är fortfarande den största knappen och Raymarines manöverpanel har företräde. Loggen (kan exporteras som CSV tillsammans med autopilotens) noterar varje automatiskt tryck (tid, orsak med siffror, börvärde före / efter) och varje stopp med orsak.
 8S8hS3	Om appen eller surfplattan stannar (batteri, krasch, skärmen släckt, Wi‑Fi borta): Raymarines autopilot BEHÅLLER sitt senaste börvärde och fortsätter att hålla det, utan korrigering; appen kan varken rätta den eller sätta den i standby. Vad appen INTE kan garantera: att ett tryck kommer fram (länken kan tappa eller fördröja meddelanden), att den genast märker ett avbrott (upp till 15 s beroende på källan), att den ser en fara (den tittar bara på de data den får) eller att den stoppar autopiloten vid problem. Det är inget säkerhetssystem: rorsman är fortfarande ansvarig och håller utkik. Rekommenderat prov: vid bryggan med motorn avstängd går det inte (ingen sann vind och ingen kurs som ändras); gör det alltså på öppet vatten, i svag vind, med en gräns på 5°, en hand nära STANDBY eller manöverpanelen; kontrollera att trycken verkligen bekräftas och att ett tryck på panelen stoppar automatiken, och höj först därefter gränsen.
 q84Zfe	Klimat ombord (Ruuvi-givare)
-5Y6z9D	Fliken ”Klimat” (sidomenyn på stor skärm, ”Mer” på mobilen) visar båtens planritning uppifrån, stäven uppåt och babord till vänster, med temperatur och fuktighet från varje Ruuvi-givare. Tryck på en givare för detaljer och kurvor (24 h, 7 d, 30 d). Med ”⋯” kan du ändra, lägga till, placera givarna genom att dra dem och exportera till CSV.
-vWBq7A	Källor, i prioritetsordning: 1) Cerbo GX (Venus OS 2.80 eller senare), läst via MQTT över WebSocket med adressen angiven i ”Båt och anslutning”: den vidarebefordrar BARA de Ruuvi den själv parkopplat, och Victron Energy uppger att Cerbos inbyggda Bluetooth inte är tillräckligt pålitligt för Ruuvi (USB-adapter rekommenderas); 2) direkt Bluetooth (Ruuvi-utsändningar, format 5 ”RAWv2”), om enheten tillåter det; 3) Signal K (sökvägar environment.inside.*). Källan som används visas för varje givare.
 O6T2dL	Val av källa (Inställningar › Klimat ombord › ”Givarnas källa”): ”Automatisk” (Cerbo om den svarar, annars Bluetooth), ”Endast Cerbo” eller ”Endast Bluetooth”. Varje givare kan tvinga en egen källa (”Ändra › Givarens källa”). Klimatskärmen visar vilken källa som faktiskt används och, för Bluetooth, signalen och åldern på senaste utsändningen. Signal K används bara i sista hand, om ett Signal K-givarnamn har angetts.
 RIYchF	Bluetooth på Android: ”Lyssna på Ruuvi” begär behörigheten ”Enheter i närheten” (Android 12 och senare; på Android 11 och äldre kräver Android platsåtkomst för all Bluetooth-sökning). Appen lyssnar passivt på utsändningarna, utan att någonsin ansluta till givaren, i strömsparläge. Den pausar när appen går i bakgrunden, utom när länken till gatewayen YDWG-02 är aktiv (förgrundstjänst). Om du nekar behörigheten visas ett meddelande; du kan ge den senare i appens Android-inställningar. På Mac och i webbläsare utan Web Bluetooth är Bluetooth-valet gråtonat.
 -RiiMk	Bluetooth-koppling: ”Sök givare” listar de Ruuvi som hörts (adress, temperatur, signal, ålder på senaste utsändningen). Känn igen en givare på temperaturen: den i kylen är kallast; du kan också hålla telefonen nära en givare och se signalen stiga. Tilldela var och en en befintlig givare eller en ny zon. Endast dataformat 5 (nyare Ruuvi) läses.
 0KofVC	Ett mätvärde äldre än 5 minuter räknas som saknat: rutan blir grå med ”Ingen mätning på…” och inget värde hittas på. En Ruuvi i ett kylskåp av metall (Faradays bur) sänder dåligt: placera den nära dörren eller packningen, eller i ett plastfack.
 OiwAep	Lufttryck: Ruuvi mäter även det. Det visas på varje ruta och i givarens detaljer, med 3-timmarstendensen så snart historiken täcker den tiden (skillnaden mellan senaste 5-minutersmedelvärdet och det för 3 timmar sedan). Knappen ”hPa” ritar kurvan, med skalan till höger. Det är trycket där givaren sitter, inte omräknat till havsnivå och inte kalibrerat: värdet kan skilja några hPa från en barometer eller väderrapport, men förändringen är användbar. Tryckhistoriken börjar med den här versionen.
 ftaI-u	Daggpunkt (Magnus formel, konstanter b = 17,62 och c = 243,12 °C): γ = ln(RH/100) + b·T/(c+T), Td = c·γ/(b−γ). En yta som är kallare än daggpunkten får kondens: det är den användbara indikatorn för mögel i hytten.
-I-GNda	Larm (Inställningar › Klimat ombord, eller ”⋯ › Ändra givaren”): kyl över 8 °C i 20 min, motorkölsvin över 70 °C, fukt i hytten över 70 % i 6 h, frost under 2 °C, batteri under 2,4 V, tyst givare i 30 min. Det är FÖRSLAG att anpassa till din båt; varje larm har en fördröjning och en hysteres för att undvika falsklarm och kan stängas av. Larmen är inte aktiva i demoläget. Det är ett beslutsstöd: det garanterar varken att maten håller eller att båten är säker.
-r0Lg_4	Historik: en punkt var 5:e minut i 7 dagar, sedan en punkt i timmen i 90 dagar (min, medel, max), sparat på den här enheten så länge appen körs (inget sparas när den är stängd). Den ingår i JSON-säkerhetskopian; CSV-exporten finns under ”⋯”. Ingen synkronisering med Raspberry Pi för närvarande.
 HUtoh2	Victron Energy via Bluetooth (energi utan Cerbo)
 S9FZjV	Vad det är till för: att läsa dina Victron Energy-enheter (SmartShunt, BMV, solcellsregulatorer MPPT, laddare, växelriktare…) direkt via Bluetooth, utan Cerbo GX. Mätvärdena matar samma data som Cerbo: batterimätare, larm, energiflödesschemat, egna skärmar och historiken fungerar som vanligt. Inställningar › Victron Energy-enheter via Bluetooth.
 P_GpMC	Var nyckeln finns: varje enhet krypterar sina annonser. I VictronConnect: anslut till enheten › kugghjulet (Settings) › Product info › Instant readout: slå på det om det är avslaget, sedan ”Show encryption data” och kopiera nyckeln på 32 tecken. Klistra in den i appen (mellanslag och kolon godtas). Enhetens firmware måste vara uppdaterad. Om nyckeln är fel (eller om du byter enhetens PIN-kod) visar appen ”Fel nyckel” och inga värden.
@@ -6058,7 +7133,6 @@ Df4h01	Begränsningar, utan överdrivna löften: krypteringen skyddar inte en en
 OtVNSP	— att välja —
 uJ95Ii	Antal nätter
 OPiZXv	Gå till kanal {n} och lämna ditt meddelande (position, typ, begärd hjälp, personer ombord).
-1v7Ejo	Beskriv din situation
 weaXxF	Minneslista: ersätter inte radioutbildning.
 CZvC3o	Medicinsk rådgivning
 vAHxRp	Begäran om bogsering
@@ -6070,12 +7144,10 @@ VN9v13	Jag vet inte
 utZlur	En fara för andras navigering
 y97MJu	Du svarade ”Jag vet inte”: för säkerhets skull förbereder appen MAYDAY (nöd). Finns ingen allvarlig och omedelbar fara, välj PAN PAN.
 7Ns8Y-	Anpassade VHF-meddelanden (Mayday, Pan Pan, Sécurité…)
-wJbW2Q	VHF-skärmen (radioikonen i sidhuvudet, bladet ”Mer” eller knappen ”VHF-meddelanden att läsa” på MOB) förbereder texten att läsa för: Mayday, Pan Pan, Sécurité, Mayday Relay, återkallelse av falsklarm, rutinanrop (hamn, sluss, bro, annat fartyg) och radioprov. Texten fylls i med båtens identitet, den aktuella positionen avläst direkt, antalet personer ombord och typen av nöd. Ett tomt fält visas som en tydlig lucka [anropssignal] med en länk för att fylla i det: ingenting hittas på.
 XBI0wd	Position: avläst direkt (grader och decimalminuter, UTC-tid för positionen). Om GPS:en inte är färsk står det ”position unknown” och en bäring och ett avstånd från en känd punkt föreslås: en gammal position visas aldrig som aktuell. Med aktiv MOB är meddelandet ”man överbord” förvalt och MOB-positionen hålls isär från den aktuella. Läsläget visar texten med mycket stora bokstäver, steg för steg, med bokstavering som tillval; den är läsbar även i rött tema.
 hWVuIh	Följd struktur (tal, kanal 16): MAYDAY ×3, THIS IS, båtens namn ×3, anropssignal, MMSI; sedan MAYDAY, namn, anropssignal, MMSI, position, typ av nöd, begärd hjälp, personer ombord, övrig information, OVER (ITU, Radioreglementet, art. 32; gov.uk, GMDSS VHF DSC för småbåtar; RYA). Pan Pan och Sécurité: PAN PAN eller SECURITE ×3, ALL STATIONS ×3, THIS IS, namn ×3, anropssignal, MMSI, meddelande, OVER (art. 33). Mayday Relay och återkallelse (”PLEASE CANCEL MY DISTRESS ALERT OF … UTC”): art. 32. Rutinanrop: Rec. ITU-R M.1171. De internationella uttrycken översätts aldrig; bara innehållet (FR, EN, NL, DE, ES).
 ZJLsE-	Begränsningar: formuleringshjälp som varken ersätter utbildning, operatörscertifikat eller båtens rutiner; appen sänder ingenting. Källorna skiljer sig något: ITU (art. 32) har inte ”THIS IS” i nödmeddelandet, appen följer ITU. I nöd är det första steget fortfarande DSC-larmet (rött lock, DISTRESS-knappen hålls in, cirka 5 s beroende på radio), sedan tal på kanal 16. Hamnkanaler hittas inte på: du skriver in dem själv. Nationella motsvarigheter (”ICI”, ”A VOUS”) har inte bekräftats av de lästa källorna: används inte.
 oKWeBL	Båtens dokument (skanningar, foton, utgångsdatum)
-P-SiKA	Fliken ”Dokument” (sidomenyn på stor skärm, ”Mer” på mobilen) samlar båtens och besättningens papper: nationalitetshandling eller registreringsbevis, försäkring, radiotillstånd, momsbevis, pass, behörighetsbevis, service av flotten, garantier… Kategorierna kan ändras. För att lägga till: fotografera, välj ur galleriet eller importera en bild eller PDF; ett dokument kan ha flera sidor. Efter fotografering eller import kan du på en beskärningsskärm placera dokumentets 4 hörn (automatisk kantidentifiering föreslås, aldrig garanterad: justera hörnen); appen rätar då upp perspektivet och ger en rektangulär sida, i färg, ”dokument” eller svartvitt. Det obeskurna originalet sparas så länge du inte väljer ”Ersätt originalet” (inställbart, utrymmet som används visas). ”Skanna” kedjar fotografering, beskärning och ”Nästa sida” för ett dokument med flera sidor; du kan också importera flera bilder på en gång, ändra miniatyrernas ordning genom att dra, ta om eller beskära en sida, ”Lägg till sidor” till ett befintligt dokument och exportera allt som en PDF.
 KhFT_R	Varje dokument har en titel, en kategori, berörd person eller utrustning, ett nummer, ett utfärdandedatum och ett utgångsdatum. En markering visar status: grön (giltigt), orange (mindre än 90 dagar kvar som standard), röd (mindre än 30 dagar eller utgånget); gränserna ställs in i Inställningar › Båtens dokument. Listan ”Att förnya” samlar dokument som snart går ut och fliken får en orange eller röd prick; en avisering visas vid start. Sökning, filter per kategori och sortering efter utgång finns.
 DEExsT	Helskärmsvisare med zoom (hjul, nyp, knappar, dubbeltryck för att passa in) och bläddring mellan sidor. ”Dela / exportera” öppnar delningsbladet på Android och sparar filen på Mac och i webbläsare: praktiskt för att skicka ett dokument till ett hamnkontor. PDF-filer visas i visaren på Mac och i webbläsare; på Android, använd ”Dela” för att öppna dem i en annan app.
 a2jgfO	Lagring: lokal IndexedDB-databas särskild för enheten (synkroniseras aldrig med Raspberry Pi), bilder i JPEG av god kvalitet (långsida 2400 px) för att förbli läsliga, även ett pass. Använt utrymme visas. Borttagning kräver bekräftelse. Valfritt kodlås: enkelt lokalt skärmskydd, INTE kryptering. Dokumenten finns i JSON-säkerhetskopian bara om du kryssar i ”Ta med identitet, besättning och dokument”. Direktfotografering beror på enheten: på Mac erbjuder appen filväljaren.
@@ -6110,7 +7182,6 @@ FRin5V	Ankomstformaliteter i ett nytt land
 l2YqP1	Från Dokument › ”Ankomstformaliteter”: välj avreseland, ankomstland och datum. Appen tar fram en anpassad checklista (före avfärd, immigration, tull och moms, flaggor, dokument att ha kopplade till fliken Dokument: finns, saknas eller utgånget), en besättningslista att exportera som PDF eller skriva ut, ett informationsblad att kopiera från när du fyller i officiella blanketter på nätet, och en knapp för att notera ”inreseformaliteter klara” i loggboken. Appen skickar INGENTING och ansluter inte till någon tjänst; officiella länkar öppnas i webbläsaren.
 I4nQsK	Första uppsättningen länder: Belgien, Nederländerna, Frankrike, Storbritannien, Kanalöarna (Jersey, Guernsey), Tyskland, Danmark, Irland, Spanien, Portugal, Norge, för en båt under belgisk flagg och en EU-besättning. Varje regel har en etikett ”bekräftad” (sedd i en officiell källa) eller ”att kontrollera” (inte bekräftad här: myndighetens länk finns). Kontrolldatum och källor står på bladet. Ett land som saknas ger en allmän checklista. Uppgifterna finns i en enda tabell (FORMAL.DATA) som är lätt att uppdatera.
 0Nt70e	Begränsningar och ärlighet: reglerna ändras och detta är ingen juridisk rådgivning; kontrollera med myndigheten före avfärd. Q-flagg: bekräftad för Storbritannien, Jersey och Guernsey, att kontrollera på andra håll. För flera länder (Nederländerna, Tyskland, Danmark, Irland, Spanien, Portugal, Norge) kunde reglerna för inresa sjövägen inte läsas på någon tillgänglig officiell sida: bladet säger det och hänvisar till myndigheten. Besättningslistan är en allmän mall efter IMO:s FAL-lista, ingen officiell blankett. Utskriften beror på enheten: på Android, gå via PDF.
-hxM6wN	Vaktschema
 DWr2vp	Har vakten nu
 ufHrdz	Vaktbyte om
 9nwZq_	Börjar om
@@ -6150,10 +7221,8 @@ hLzYM1	Raymarine Quantum-radar (Doppler)
 4V5ugN	Det som behövs ombord: radarn Quantum (Q24D) ansluten via Ethernet (Raymarines kabel och adaptrar RayNet till RJ45), en switch och en Raspberry Pi som kör en fri radarserver (Mayara) med Signal K:s radargränssnitt. Appen tar inte emot radarn själv: den läser bilden från den servern. Ange dess adress i Inställningar → Radar om den inte är samma som Signal K:s.
 HxhKuq	I demoläget fungerar allt utan radar: en simulerad bild (kust, bojar, AIS-mål med Doppler, regnby, sjöeko) visar skärmen, lagret på kartan, vaktzonen och reglagen. Bannern ”Demonstration” visas alltid.
 0OrcOw	Att läsa skärmen: upptill är kursen (eller norr, valbart), cirklarna visar avstånd, den prickade linjen är förstrecket. Doppler: mål som närmar sig är röda, mål som avlägsnar sig gröna (förklaring under bilden). Tryck på bilden: bäring och avstånd (EBL / VRM). AIS-mål och deras vektorer läggs över ekot för jämförelse.
-dxtny-	Vaktzon: välj en sektor och två avstånd; ett larm ljuder om ett eko stannar där flera antennvarv i rad (ett flyktigt eko utlöser inget). Lager på kartan: knappen ”📡”; genomskinligheten ställs in i Inställningar → Radar. Det finns inte i 3D-vyn.
 UxxiyA	Säkerhet: radarn sänder mikrovågor. Slå på sändning bara om ingen är nära antennen: håll in knappen; det visade läget är alltid det som avläses från radarn, aldrig antaget. Om länken bryts fryses bilden och gråas, med sin ålder.
 sbCMTs	Begränsningar: den fria serverns stöd för Quantum sköts av frivilliga och återstår att verifiera ombord; radarns Wi-Fi stöds inte (Ethernetkabel krävs); bilden i appen kan vara några sekunder försenad. Plottern förblir referensen och appen ersätter aldrig visuell utkik.
-oIwx46	Hamnbesök
 0qtSw3	Naturhamn
 PTCpF5	Svajboj
 xu7Fav	Allmän kaj
@@ -6164,7 +7233,6 @@ cs4ZJB	1 natt
 xO5Z3X	{1} nätter
 U185um	ingen natt
 Si-cln	1 besök
-StcGJ-	{1} besök
 ujBQIN	Pris per natt
 VA0sQt	Infart och tröskel
 iFz-Zx	Tidigare besök
@@ -6172,7 +7240,6 @@ Zkjptl	Sortera efter
 9qaipj	Nätter
 7I8LuH	Besök
 adsX4y	Inget hamnbesök. Det föreslås när en resa stannar, eller skapa det för hand.
-FxeJ7q	Nytt hamnbesök
 RgzDeX	Visa alla besök på kartan
 0WuWkN	Dina anteckningar stannar på enheten och kommer tillbaka när du närmar dig samma plats. De finns i säkerhetskopian.
 TBgSPz	Inställningar för hamnbesök
@@ -6468,7 +7535,6 @@ ML7Y38	En knop är en nautisk mil i timmen: distans (M) = fart (knop) × tid (ti
 TJE6Xm	Vid landkänningen är den döda räkningen som äldst och kusten närmast: förbered den innan du är där.
 SM7ZxK	Se även: ljudsignalerna
 lU3MSI	Sjökortsnavigering
-85c7BW	Navigera utan GPS
 M5XWbq	Hjälp vid ritningen: det uppdaterade officiella sjökortet och skepparens omdöme gäller. En uppskattad position är en uppskattning.
 oZRLNu	Bäringar
 EQE4IH	Död räkning
@@ -6516,9 +7582,8 @@ M9Q2ec	Ingen resa pågår: sparas i det här läget och i säkerhetskopian.
 JolnhJ	Navigera med död räkning
 IWFr4u	Räkningen avstämd mot observerad position.
 tzU0eq	storleksordning
-KR2_bX	Karta › ”Navigera utan GPS” (under ”⋯” på telefon) öppnar en hopfällbar panel med två flikar. ”Bäringar”: tryck på ett märke på kartan, mata in den avlästa bäringen (kompass eller sann: korrektionen för deviation och missvisning visas), linjen ritas; två eller tre linjer ger positionen och triangeln, som du kan spara som observerad position.
 1bc41z	”Död räkning”: från senaste GPS-position, en observerad position eller en punkt du trycker på kartan för appen fram en UPPSKATTAD position med den kurs, fart, avdrift och ström du anger (instrumentens kurs och fart föreslås, tillämpas aldrig automatiskt). Den ritas som en lila fyrkant med en osäkerhetscirkel som växer; osäkerheten är en inställbar storleksordning, ingen garanti. En ny observerad position stämmer av räkningen.
-58tQmo	När GPS:en tystnar i mer än en minut föreslår appen det här läget utan att någonsin öppna det själv. Observerade och uppskattade positioner sparas i den pågående resans logg och i JSON-säkerhetskopian. Allt fungerar offline. Hjälp vid ritningen: det uppdaterade officiella sjökortet, de nautiska publikationerna och skepparens omdöme gäller. Metoderna förklaras i Hjälp › Sjömanshandbok › Sjökortsnavigering.
+1JU_nu	När GPS:en varit tyst i över en minut föreslår appen det här läget men öppnar det aldrig själv. Observerade och döda räkningens positioner skrivs i loggen för pågående resa och i JSON-säkerhetskopian. Allt fungerar offline. Hjälp vid utsättning: det uppdaterade officiella sjökortet, de nautiska publikationerna och skepparens omdöme gäller. Metoderna förklaras i Minneslista › Navigation på sjökort.
 ImsF2C	Tilläggning i svag vind
 4Z5iOK	Tilläggning (kaj eller ponton)
 rzhj81	Fri kaj, lite vind och ström
@@ -7153,7 +8218,6 @@ N0aLcW	Mycket sakta fram mot linan, rorkulten mot bommen: båten lägger sig rak
 yMtem8	Rorkulten fullt bort från svänghållet, en bestämd stöt framåt.
 0evWFK	Åter framåt, rorkulten bort från svänghållet.
 hTaf1B	Hjälp med hamnmanövrer
-X4QTH0	Manövrer
 xDdVSl	Det är ett hjälpmedel, inte ofelbart: varje båt reagerar på sitt sätt och skepparen bestämmer.
 HOUioq	Frågor
 omBNlB	Rita scenen
@@ -7179,7 +8243,6 @@ aCaqdP	Y-bom
 d0zHiS	Pålplats
 ojvXn2	Dykdalber
 8KaV7j	Aktern mot kaj, mooring
-pG8HZt	Boj
 fIS0pS	Trångt utrymme
 YeCPGV	Vänteponton
 M1mmcf	Bommen på vilken sida?
@@ -7349,7 +8412,6 @@ rsliiH	i svag ström
 2_3YPx	Reservlösning: om du inte kan använda midskeppsknapen
 lwoeV7	Kort plats: se även fickparkeringsmanövrerna
 aWtgBJ	Ratt
-jyCP5N	Rorkult
 jGngrB	Ratt
 0l7dkV	Anvisningar för din ratt: vrid den åt angivet håll. Framåt går fören åt det hållet.
 xPJ8zb	Anvisningar för din rorkult: för den åt angivet håll. Framåt går fören åt motsatt håll.
@@ -7429,7 +8491,6 @@ H8n_Gq	Visa förslagen
 f5E95N	Min båt: inget angivet
 CqHbQd	{1}: nej
 F8rXEX	Beskriv din båt en gång: vissa manövrer beror på den.
-5x5j33	Beskriv min båt
 2Ikg2x	Använd senaste platsen
 QpCOPs	Sätt att beskriva situationen
 _qdjDp	Fler objekt
@@ -7443,16 +8504,79 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menyn ”Mer” › Manövrer (klassiskt utseende: överst i Inställningar): beskriv situationen med några frågor eller genom att rita scenen och välj sedan en manöver. Varje manöver är animerad, med steg, saker att se upp med och ”Om det misslyckas?”.
 vwe7BI	Det är beslutsstöd, inte instruktioner: varje båt reagerar på sitt sätt. Skisserna är ritade för hand och varje manöver visar sin granskningsstatus. Allt stannar på enheten och i säkerhetskopian.
+Mkz7K9	Ström: välj källa
+pY4FwQ	Strömkällan väljs i ”Inställningar › Tidvatten och strömmar”. Den används av sjökortet, av ”Väder › Ström” och av ruttplaneringen. Den använda källan står alltid på skärmen.
+nyFe8z	• Auto (förval): sjökortets atlas där den är pålitlig, sund och inlopp inräknade. På kort med låg pålitlighet Open-Meteo om nätet svarar, annars atlasen, märkt ”opålitlig här”.
+aH8dph	• Atlas: enbart tidvattenströmmen, rutnät på 1,5 till 3 km, utan uppkoppling, gäller tills sjökorten uppdateras nästa gång. Den tar varken hänsyn till vind eller vindstuvning.
+pGjUUH	• Open-Meteo: den totala strömmen, rutnät på cirka 8 km, högst 10 dagar (8 på sjökortet), med uppkoppling. Inte särskilt noggrann nära kuster och i trånga inlopp.
+c9-et-	En importerad GRIB-fil och demoläget går före detta val. Ett beslutsstöd: jämför med den officiella strömatlasen.
+2ivfyq	Vädret längs rutten: ström och tidvatten
+HuqjNg	Panelen ”Väder längs rutten” visar vind, vågor, dyning och ström på den plats och tid som valts i diagrammet eller med sjökortets tidsreglage. Vågperioden visas när prognosen anger den.
+eIVy5P	Under detaljerna: tidvattnet i närmaste hamn (högst 12 M) på de installerade sjökorten, med den bild som valts i instrumentraden (mätare, tolftedelar eller kurva), höjden, stigande eller fallande vatten, högvatten och lågvatten. Tryck på den för hamn, höjdernas nollnivå och källa.
+bJx7af	Instrumentraden visar bara aktuella data (eller den uppspelade resan): tidvattenrutan följer inte ruttberäkningen. Utan data säger den varför: ingen position, inget tidvattenkort här, ingen hamn inom 12 M eller vatten utan tidvatten.
+-p98Xd	Testprocedur vid bryggan (knappen ”Test vid bryggan” på autopilotskärmen): motorn avstängd, vid bryggan, Raymarines manöverpanel framför dig. Steg: läs av status, STANDBY, AUTO, ±1, ±10, tillbaka till STANDBY. Kontrollera vid varje steg på panelen att autopiloten verkligen gjort det appen säger, och bocka sedan av. Styrning underway erbjuds först när testet är godkänt.
+0IkZw0	Navigation
+3Pvl4y	Kartan visar din position och ditt spår, en kurslinje, en linje över grund (verklig kurs, med avdrift) och laylines (gränskurser mot lovart, beräknade med polaren). 3D-knappen lutar kartan i perspektiv och låter den följa båten (tillval, avstängt som standard). På mobilen har kartan bara tre små knappar (centrera på båten, ankring, ”⋯”); ”⋯” öppnar en rad längst ner med alla andra funktioner, och zoom görs med nyp. Laylines är kurser över grund: de tar hänsyn till uppmätt ström och uppskattad avdrift, med utjämnad vind. De siktar på ruttens nästa punkt; kartan visar när du ska stagvända (eller gippa) och tiden till märket, och en skuggad zon visar effekten av de senaste vindskiften. I Inställningar › Karta väljer du vinkeln (polar, verklig eller manuell), utjämningen, avdriften och perioden för vindskift. Det är uppskattningar: utan logg och kompass mäts inte strömmen.
 3spv7H	Appen innehåller inga sjökort: lägg till ett NOROHE-kort (norohe.com) eller din egen MBTiles-fil av bildtyp (PNG, JPEG eller WebP). Ett gammalt sjökort är inte ett uppdaterat sjökort. Bilderna används som bakgrund: väderroutingen läser varken land eller djup ur dem.
+53zmOr	På resans sida spelar ”Spela upp” upp seglingen på kartan: uppspelning, tidsreglage och hastigheterna ×1, ×10, ×60 eller ×300. 3D-vyn följer den uppspelade båten.
+58tQmo	När GPS:en tystnar i mer än en minut föreslår appen det här läget utan att någonsin öppna det själv. Observerade och uppskattade positioner sparas i den pågående resans logg och i JSON-säkerhetskopian. Allt fungerar offline. Hjälp vid ritningen: det uppdaterade officiella sjökortet, de nautiska publikationerna och skepparens omdöme gäller. Metoderna förklaras i Hjälp › Sjömanshandbok › Sjökortsnavigering.
+5Y6z9D	Fliken ”Klimat” (sidomenyn på stor skärm, ”Mer” på mobilen) visar båtens planritning uppifrån, stäven uppåt och babord till vänster, med temperatur och fuktighet från varje Ruuvi-givare. Tryck på en givare för detaljer och kurvor (24 h, 7 d, 30 d). Med ”⋯” kan du ändra, lägga till, placera givarna genom att dra dem och exportera till CSV.
+6EKjc4	I läget ”Avancerad” jämför avgångsplaneraren flera avgångstider och föreslår det bästa fönstret. En knapp för ruttväder (🌦) ritar vind, vågor, dyning och ström timme för timme längs rutten. Tre vyer: ”Routing”, ”Min rutt” och ”Härifrån”.
+7XN5HR	‹ till vänster i menyn: fäller in menyn så att MOB- och reseknapparna blir fria.
+8dR0gz	I ”Inställningar › Båt och anslutning › Kurs och missvisning” anger ”Typ av kurs som tas emot från båten” vad din kompass skickar: ”Automatisk” följer märkningen i NMEA 2000- / Signal K-meddelandet (utan märkning antas missvisande kurs); ”Missvisande” eller ”Sann” tvingar fram valet. Knappen ”Kontrollera mot min plotter…” jämför kursen på plottern med den appen räknar fram och ställer in valet åt dig.
 AFUvHB	Enkel: tre varianter (snabb, komfort, segling) utifrån start, mål och ”Via”-punkter.
+AamYVh	Batteriernas kapacitet (Ah), minsta reserv (%) och solpanelernas effekt ställs in i ”Inställningar › Båt och anslutning”, tillsammans med ”Larm för installationen” (batteri, diesel, färskvatten under en procentsats, för varm kyl). En Victron Energy Cerbo GX kan komplettera data (MQTT i det lokala nätet).
+CIIXV4	På resans sida (Loggbok). På Android öppnas filen i delningsmenyn (e-post, Drive…).
 HveoCG	Ange avgång, ankomst och ”Via”-punkter (tryck på kartan för att placera dem), avgångsdatum och marschfart; läget ”Enkel” eller ”Avancerad”. Appen beräknar tre varianter: ”Snabb”, ”Komfort” och ”Segling”, med Open-Meteos prognoser (gratis, utan nyckel) eller en importerad GRIB-fil, och din polar. Källa och modell väljs i ”Inställningar › Routing och väder”; resultatet anger källa, modell och nedladdningstid.
+I-GNda	Larm (Inställningar › Klimat ombord, eller ”⋯ › Ändra givaren”): kyl över 8 °C i 20 min, motorkölsvin över 70 °C, fukt i hytten över 70 % i 6 h, frost under 2 °C, batteri under 2,4 V, tyst givare i 30 min. Det är FÖRSLAG att anpassa till din båt; varje larm har en fördröjning och en hysteres för att undvika falsklarm och kan stängas av. Larmen är inte aktiva i demoläget. Det är ett beslutsstöd: det garanterar varken att maten håller eller att båten är säker.
+IvtDWu	Zooma och tryck på en boj, ett sjömärke, en fyr eller ett vrak för att öppna bladet. För att ta med ett område utan nät, lägg kartan över det, tryck på 💾 och välj detaljnivå: aktiva djup och djupkurvor sparas, inte OpenStreetMap-bakgrunden eller OpenSeaMap-märkena. Djupkurvorna (2 till 2000 m) beräknas på några sekunder när du zoomar.
+IynaHK	Justera med kortet synligt
+K0M1i5	Planritning: enkelt och avancerat läge
+KR2_bX	Karta › ”Navigera utan GPS” (under ”⋯” på telefon) öppnar en hopfällbar panel med två flikar. ”Bäringar”: tryck på ett märke på kartan, mata in den avlästa bäringen (kompass eller sann: korrektionen för deviation och missvisning visas), linjen ritas; två eller tre linjer ger positionen och triangeln, som du kan spara som observerad position.
+KXgfP8	”Rullning och stampning” visar din båt i 3D med en graderad krängningsbåge: tryck för att byta vy, dra för att vrida, nyp för att zooma. Krängningslarmet ställs in i ”Båt och anslutning” (25° som standard). ”3D-båt och väder” lägger till sol, moln, regn, vågor och vindflöde vid båtens position.
+KqzXd9	Rita en rutt: tryck på kartan för att sätta punkter, flytta dem med fingret, sedan ”Starta routingen”.
+Mc76lB	Välj vilken resa som visas: pågående, en tidigare resa eller planerade routningar.
 OwGZQr	Routingen är ett beslutsstöd som bygger på prognoser som kan slå fel. Den känner varken till isolerade faror, farleder, förbjudna områden eller trafiksepareringssystem (traffic separation schemes). Kontrollera alltid rutten i det officiella sjökortet.
+P-SiKA	Fliken ”Dokument” (sidomenyn på stor skärm, ”Mer” på mobilen) samlar båtens och besättningens papper: nationalitetshandling eller registreringsbevis, försäkring, radiotillstånd, momsbevis, pass, behörighetsbevis, service av flotten, garantier… Kategorierna kan ändras. För att lägga till: fotografera, välj ur galleriet eller importera en bild eller PDF; ett dokument kan ha flera sidor. Efter fotografering eller import kan du på en beskärningsskärm placera dokumentets 4 hörn (automatisk kantidentifiering föreslås, aldrig garanterad: justera hörnen); appen rätar då upp perspektivet och ger en rektangulär sida, i färg, ”dokument” eller svartvitt. Det obeskurna originalet sparas så länge du inte väljer ”Ersätt originalet” (inställbart, utrymmet som används visas). ”Skanna” kedjar fotografering, beskärning och ”Nästa sida” för ett dokument med flera sidor; du kan också importera flera bilder på en gång, ändra miniatyrernas ordning genom att dra, ta om eller beskära en sida, ”Lägg till sidor” till ett befintligt dokument och exportera allt som en PDF.
+PQm4bx	Begränsningar: GPS-noggrannheten (några meter) begränsar hur fin vakten kan vara; appen måste vara öppen och enheten ha ström (skärmen hålls tänd om ”Håll skärmen tänd” är på); på en mobil stoppar en släckt skärm eller en pausad app bevakningen och ljudet. När Raspberry Pi väl är installerad ombord kan den bevaka kontinuerligt. Precis som hos tillverkarna: det är ett stöd för vakthållningen, aldrig en garanti eller ett säkerhetssystem. Lämna inte båten utan utkik och kontrollera ankringen med bäringar. Efter ankringen: ”Ankaret upptaget” sparar en sammanfattning (tid, max vind, max avstånd, draggning) i loggboken; listan 🕘 behåller de senaste ankringarna.
 PekKp8	Routingens resultat (3 rutter, passageplan) visas här.
+PmBteV	Återstående tid till nästa punkt (märke, ruttpunkt, slutet på den beräknade rutten) är återstående distans delad med en fart. Vilken? Du väljer i ”Inställningar › Båt och anslutning › Ankomsttid”. Metoden som används står under siffran i rutan.
+Q4wmli	I ”Inställningar › Båt och anslutning” väljer du ”Datakälla”: YDWG-02 direkt (Wi-Fi från Yacht Devices-gatewayen, adress 192.168.4.1, port 1456) i Android- och Mac-appen, Signal K, eller demo för att prova utan båt. Anslut först till gatewayens Wi-Fi; prickarna högst upp blir gröna när ramar kommer in.
+QAhQuu	I ”Inställningar › Batterier och tankar” ställs varje batteri och varje tank som upptäckts på bussen in separat: namn, visning (ja / nej), uppgifter som visas (spänning, ström, laddning, temperatur, räckvidd), larm och, för en tank, volym.
+QDWQ8I	Ruttberäkningen är ett beslutsstöd som bygger på prognoser som kan vara fel. Dess data om djup och utprickning kan vara ofullständiga, och den känner inte till förbjudna områden. Den har ännu inte kontrollerats till sjöss. Kontrollera alltid rutten på det officiella sjökortet.
+S5N9-y	Liten flik › i vänstra kanten: öppnar menyn igen.
+Tp4yyF	Inställningarna är indelade i grupper: tryck på en rubrik för att öppna den (en grupp i taget). På stor skärm: lista till vänster med sökning, vald grupp till höger.
+TshW_Q	Om du medvetet anger en mindre tank än den verkliga (till exempel 140 L i stället för 150 L) för att ha marginal, ange den verkliga volymen i ”Inställningar › Energi ombord › Motor och bränsle” (eller per tank, i ”Batterier och tankar”): förbrukningen räknas på den verkliga volymen, medan återstående bränsle och räckvidd fortfarande räknas på den visade, försiktigare volymen. Räckvidden är en uppskattning (återstående ÷ tillförlitligt medel-L/h) och visas bara om medelvärdet är tillförlitligt. Beslutsstöd: ha alltid en reserv.
+U11ri8	Slå på de sjökort, djup eller djupkurvor du vill ta med (OpenStreetMap-bakgrunden och OpenSeaMap-märkena sparas inte), rama in området och tryck på 💾.
+U1kiw8	”Mer › Förslag” (på stor skärm: fliken ”Förslag”) används för att rapportera ett problem, föreslå en idé eller ställa en fråga. Utkastet stannar på enheten, även utan nät. ”Skicka” öppnar det privata formuläret på norohe.com i webbläsaren med din text: där slutför du sändningen (internet krävs). Bara appens version, plattformen och skärmbredden kan bifogas: varken position, båtens namn eller logg.
+WHBmPQ	Knappen ⚓ på kartan (eller ”Inställningar › Ankarvakt”) öppnar assistenten i tre steg. 1) ”Ankaret i botten”: tryck när ankaret når botten; appen sparar ANKARETS position (GPS-positionen förskjuten med avståndet för–GPS i kursens riktning; utan kurs används GPS-positionen), ekolodets djup (kan ändras) och tiden. 2) ”Utlagd kätting”: ställ in kättinglängden med −5 −1 +1 +5; förhållandet visas direkt. 3) ”Ankaret sitter”: bevakningen startar. Båtens inställningar (längd, för–GPS, bogrulle, kätting ombord) efterfrågas bara vid första ankringen. Läget ”enkel radie” finns kvar i ⚓-panelen.
+X2Q9GJ	Kartdjup
+X3K4AA	Lägg till en rad för hand med ”＋ Loggrad” (segelföring, anmärkning, foton, besättning). Resans sida visar kartan färgad efter fart, diagram och nyckeltal; export till GPX, CSV, Excel och PDF. Alla ändringar spåras i ”Ändringslogg (granskning)”, som inte kan raderas.
+X3ds1j	I ”Inställningar › Språk och utseende” erbjuder ”Utseende” valet ”Relief” (standard) eller ”Klassisk”: samma funktioner, inget går förlorat vid byte. Knappen ◐ högst upp växlar mellan dag, natt och rött nattläge (bevarar mörkerseendet).
+YJMvMF	Ett blinkande rött mål innebär kollisionsrisk: CPA (avståndet vid närmaste passage) och TCPA (tiden till den passagen) ligger inom dina gränser. Larmen ställs in i ”Inställningar › Karta › AIS-larm och visning”.
+_Mz2yy	Zooma in / ut (eller nyp med två fingrar).
 _ZVmGH	⚠️ Endast beslutsstöd. Routingen undviker land och bottnar grundare än djupgående + marginal enligt vägledande EMODnet-data (grovt rutnät, tidvattnet inte medräknat); den känner inte till andra faror: kontrollera alltid rutten på det officiella sjökortet och lägg till ”Via”-punkter för att gå runt kusterna.
+ar3KVK	Lutad 3D-vy som följer båten.
+boFhW5	Energi
+dxtny-	Vaktzon: välj en sektor och två avstånd; ett larm ljuder om ett eko stannar där flera antennvarv i rad (ett flyktigt eko utlöser inget). Lager på kartan: knappen ”📡”; genomskinligheten ställs in i Inställningar → Radar. Det finns inte i 3D-vyn.
+fCglTo	Centrera på båten.
 fEQcQ7	”SEELONCE MAYDAY”: bara stationen i nöd och den som leder får tala. ”SEELONCE FEENEE” (tystnaden slut) eller ”PRUDONCE” (delvis återupptagen trafik): nödläget är över.
+iFHdap	Allt sker PÅ KARTAN. Knappen ⚓ (eller ”Inställningar › Ankarvakt”) öppnar fliken Karta med assistentens panel ovanpå: en sidopanel till höger på Mac / surfplatta (från 1000 px bredd), ett hopfällbart blad nedtill (pil ▾) på mobilen. Kartan syns fortfarande med sina lager (bakgrunder, djup, sjömärken, AIS) och ramar in sig själv i varje steg så att båten och larmcirkeln syns (cirka 70 % av den fria ytan, aldrig under panelen); den ramar om ifall du ändrar kättingen eller båten hamnar utanför bilden. Skalenlig ritning: ankare, svängcirkel (heldragen), akterns cirkel (fint prickad), larmgräns (streckad, röd vid larm), kätting, båtens skrov riktat efter kursen, spår av positionerna, genomsvängd sektor, vindpil (om data är färska) och skalstock i meter. Vid larm blir cirkeln och båten röda, med en pil och avståndet utanför gränsen. Om du flyttar eller zoomar kartan för hand pausas den automatiska inramningen: ”Centrera på ankringen” återupptar den (även knappen ⌖). Du kan dra ankarsymbolen för att rätta dess läge (en bekräftelse begärs) och handtaget ◉ på den röda cirkeln för att ställa in kättingen. Utan nät visas kartan mot enfärgad bakgrund med cirkeln och skalan. Lämnar du fliken fortsätter vakten; indikatorn i Live tar dig tillbaka till kartan. ”Lätta ankar” stoppar vakten och ger kartan tillbaka sitt vanliga beteende. 3D-vy (valet ”Vy: 2D / 3D” i panelen, avstängt som standard): kartan visas i perspektiv, larmcirkeln och båten (skrov i volym, riktat efter kursen) syns hela i den fria ytan; dra för att vrida runt ankaret, nyp eller använd mushjulet för att zooma, ”Centrera” återställer vyn. Att flytta ankaret och radiehandtaget går bara i 2D (ett tryck på dem erbjuder att gå tillbaka till 2D). I 3D ersätts bakgrundskartan av en skalenlig vattenyta med rutnät (inga kartrutor); beräkningarna och larmet beror inte på visningen.
+iSzZtP	Energi
+jIEtU3	Du kan skapa, byta namn på, duplicera och anpassa dina profiler i ”Inställningar › Mätare”; ”Återställ” nollställer en inbyggd profil. På mobilen öppnar ”Mer ▾” den andra delen av ”Live”: nyckelvärden och rutor för vind, båt, motor och energi.
+mAYDkC	AIS-mål: visa eller dölj (grått = dolt).
+mG0Hd_	”YDWG-diagnostikkonsol” (i ”Inställningar › Båt och anslutning”) visar vad som faktiskt kommer från gatewayen: mottagna (R) och sända (T) råa ramar, upptäckta format, listan över mottagna PGN med räknare och ett omdöme. Ett PGN som saknas i listan sänds inte på bussen: kontrollera sensorn eller gatewayen, inte appen.
+mjLOuG	Mätarna visar i realtid data från NMEA 2000-nätet: vind, fart, kurs, djup, motor, energi, rullning och stampning. Svep åt vänster eller höger (eller använd ‹ ›) för att byta mätare. Data äldre än 15 sekunder visas som ”--” i stället för en gammal siffra.
+oj6_RS	Längst ner på skärmen finns fem val: ”Live”, ”Karta”, ”Loggbok”, ”Energi” och ”Mer”. ”Mer” öppnar ”Routing”, ”Väder”, ”Noteringar”, ”Statistik”, ”Hjälp” och ”Inställningar”. Pilen ‹ fäller ihop raden så att MOB- och reseknapparna blir fria.
+p-lv6g	Nedre menyn och Inställningar
+pG8HZt	Boj
 piqk6t	Varje beräknad rutt kontrolleras mot kända djup: delsträckor grundare än gränsen (djupgående plus marginal) eller som går över land listas i ”Resultat” med sina tider och ritas i rött på kartan. Saknas djupdata visar skärmen ”djupen inte kontrollerade”.
+qMEQqe	Logg: varje skickat kommando, dess bekräftelse eller misslyckande tidsstämplas (knappen ”Logg”, kan exporteras som CSV) och läggs, om en resa pågår, in i loggboken. I demoläget är autopiloten simulerad: ingenting skickas på nätverket.
+r0Lg_4	Historik: en punkt var 5:e minut i 7 dagar, sedan en punkt i timmen i 90 dagar (min, medel, max), sparat på den här enheten så länge appen körs (inget sparas när den är stängd). Den ingår i JSON-säkerhetskopian; CSV-exporten finns under ”⋯”. Ingen synkronisering med Raspberry Pi för närvarande.
 uFtbQi	Routingen är ett beslutsstöd: den bygger på prognoser som slår fel och känner varken till alla faror, förbjudna områden, trafiksepareringssystem (traffic separation schemes), vindkraftsparker eller militära områden och fiskeområden. Kontrollera varje rutt i officiellt sjökort och läs underrättelserna för sjöfarande (NAVTEX).
-l49s02	{1} dag av {2} förbrukade mer än vad som producerades (underskott att täcka med motorn eller landström).
-NguFkk	Förbr.
-wNgj_l	Djup lästa i dina sjökort (rutnät ≈ {1} m): djup < {2} m undviks, utprickade farleder följs nära avgång, delmål och ankomst (motor om vinden inte tillåter). Tidvatten räknas inte med, slussar och broar hanteras inte: kontrollera rutten mot bojarna och det officiella sjökortet.
-hqxrC5	Lägg till handling
+vWBq7A	Källor, i prioritetsordning: 1) Cerbo GX (Venus OS 2.80 eller senare), läst via MQTT över WebSocket med adressen angiven i ”Båt och anslutning”: den vidarebefordrar BARA de Ruuvi den själv parkopplat, och Victron Energy uppger att Cerbos inbyggda Bluetooth inte är tillräckligt pålitligt för Ruuvi (USB-adapter rekommenderas); 2) direkt Bluetooth (Ruuvi-utsändningar, format 5 ”RAWv2”), om enheten tillåter det; 3) Signal K (sökvägar environment.inside.*). Källan som används visas för varje givare.
+w7p1jP	🔎 Gå till en plats: skriv namnet på en hamn, stad eller ö så flyttas kartan dit. Utan internet hittar appen platser du redan sökt och namn från dina kort.
+wJbW2Q	VHF-skärmen (radioikonen i sidhuvudet, bladet ”Mer” eller knappen ”VHF-meddelanden att läsa” på MOB) förbereder texten att läsa för: Mayday, Pan Pan, Sécurité, Mayday Relay, återkallelse av falsklarm, rutinanrop (hamn, sluss, bro, annat fartyg) och radioprov. Texten fylls i med båtens identitet, den aktuella positionen avläst direkt, antalet personer ombord och typen av nöd. Ett tomt fält visas som en tydlig lucka [anropssignal] med en länk för att fylla i det: ingenting hittas på.
+x0OxGy	På en stor skärm (1000 px bred eller mer: Mac, surfplatta) flyttas navigeringen till vänster, varje flik ryms i fönstret utan att sidan rullas, och ”Inställningar” blir en lista med grupper till vänster (med sökning) och den valda gruppen till höger. På mobilen är bara en grupp i ”Inställningar” öppen åt gången.
+y6GT3J	Kartans väderlager (vind, byar, vågor, dyning, ström, lufttryck): ritas av appen, utan betaltjänst. En panel öppnas på kartan; när den är stängd visar en bricka prognosens tid. Rörliga partiklar eller fasta pilar (automatiskt: pilar på mobilen, i energisparläge, i det röda temat eller om ”minska rörelser” är på; animeringen pausas när kartan är dold, appen är i bakgrunden eller ankarvakten är aktiv). Tryck på kartan för att läsa värdet i punkten; tidsreglaget är detsamma som i fliken Väder.
+yMSRYY	En instrumentpanel är en profil: en lista med mätare och 4 till 6 nyckelvärden som visas stort. Sex profiler följer med: ”Standard”, ”Kryss”, ”Undanvind”, ”Motor”, ”Ankring” och ”Natt”. Tryck på namnet i den övre raden för att byta hela skärmen på en gång.

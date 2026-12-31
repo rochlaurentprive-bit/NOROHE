@@ -1,0 +1,24 @@
+// limites de courant : réglages, comparaison des départs, alertes (météo simulée)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const W=path.join(__dirname,'..','www');
+let DIR=235,SPD=13;
+const rep=url=>{const u=new URL(url),la=u.searchParams.get('latitude').split(','),lo=u.searchParams.get('longitude').split(','),vars=u.searchParams.get('hourly').split(','),nd=+u.searchParams.get('forecast_days')||7,t0=Math.floor(Date.now()/864e5)*86400,ts=Array.from({length:nd*24},(_,i)=>t0+i*3600);
+const val=v=>/speed_10m$/.test(v)?SPD:/gusts/.test(v)?SPD+6:/wind_direction/.test(v)?DIR:/direction/.test(v)?DIR:/height/.test(v)?1:/period/.test(v)?6:v==='pressure_msl'?1012:0;
+const L=la.map((a,i)=>({latitude:+a,longitude:+lo[i],utc_offset_seconds:0,hourly_units:{wind_speed_10m:'kn',ocean_current_velocity:'km/h'},hourly:Object.assign({time:ts},Object.fromEntries(vars.map(v=>[v,ts.map(()=>val(v))])))}));return JSON.stringify(L.length>1?L:L[0])};
+(async()=>{const s=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(W,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':'application/octet-stream');r.end(fs.readFileSync(f))});await new Promise(r=>s.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const c=await b.newContext({viewport:{width:1200,height:900},serviceWorkers:'block'});
+await c.route(u=>u.hostname!=='127.0.0.1',r=>{const u=r.request().url();if(!/(api|marine-api)\.open-meteo\.com/.test(u))return r.abort();r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:rep(u)})});
+await c.addInitScript(()=>{localStorage.setItem('cfg',JSON.stringify({src:'demo',lang:'fr',boat:'Albatros',rMode:'adv'}));localStorage.setItem('ackResp','1');localStorage.setItem('piInit','1')});
+let ko=0;const ok=(n,v)=>{console.log((v?'  ✓ ':'  ✗ ')+n);if(!v)ko++};
+const p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));await p.goto('http://127.0.0.1:'+s.address().port+'/?ui=2');await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(()=>{window.loadDepthGrid=async bb=>{const d=.01,rows=Math.ceil((bb.n-bb.s)/d)+1,cols=Math.ceil((bb.e-bb.w)/d)+1;return{bb,rows,cols,dLa:(bb.n-bb.s)/(rows-1),dLo:(bb.e-bb.w)/(cols-1),v:new Float32Array(rows*cols).fill(-30),cellNM:.6,fail:0}};U2.go('route')});
+ok('quatre réglages présents, sans limite par défaut',await p.evaluate(()=>['rCfMax','rCvC','rCvW','rSogMin'].map(i=>document.getElementById(i).value).join()==='0,0,15,0'));
+const lancer=()=>p.evaluate(async()=>{WP=[{lat:51.4,lon:2.0},{lat:51.4,lon:2.7}];wpChanged();const w=document.querySelector('#rWx');w.value='demo';const d=new Date(Date.now()+36e5);document.querySelector('#rT').value=toLocalInput(+d);document.querySelector('#wRange').value='12';await computeWindow();return{t:document.querySelector("#wRes").textContent,h:[...document.querySelectorAll('#wRes th')].map(e=>e.textContent)}});
+let r=await lancer();ok('sans limite : tableau sans colonne courant',r.h.length===6&&!r.t.includes('🌊'));
+await p.evaluate(()=>{for(const[i,v]of[['rCfMax','0.2'],['rCvC','0.2'],['rCvW','5'],['rSogMin','12']]){const e=document.getElementById(i);e.value=v;e.onchange()}});
+r=await lancer();console.log(r.h.join(' / '),r.t.slice(0,900),await p.evaluate(()=>[JSON.stringify(rtCurLim()),document.querySelector('#wStat').textContent,JSON.stringify(WIN.rows.slice(0,2).map(x=>x.cur&&{f:x.cur.face,b:x.cur.bad}))]));ok('avec limites : colonne « Courant de face » et repère',r.h.includes('Courant de face')&&r.t.includes('🌊'));
+ok('aucun départ conforme : c’est dit',r.t.includes('Aucun départ ne respecte toutes tes limites de courant'));
+const a=await p.evaluate(async()=>{await computePlan(false);return rtAlertes(plan.routes[plan.sel||0]).filter(x=>x.f==='Courant').map(x=>x.t)});ok('route calculée : alertes courant ('+a.length+')',a.length>0);console.log(a);
+ok('réglages retenus',await p.evaluate(()=>JSON.parse(localStorage.getItem('cfg')).curLim.face===0.2));
+await p.screenshot({path:'/tmp/cur.png'});await p.evaluate(()=>document.querySelector('#rCfMax').scrollIntoView({block:'center'}));await p.screenshot({path:'/tmp/cur2.png'});
+ok('aucune erreur',!err.length);if(err.length)console.log(err);
+console.log(ko?ko+' échec(s)':'tout réussi');await b.close();s.close();process.exit(ko?1:0)})();

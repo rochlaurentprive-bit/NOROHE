@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Mouillage assisté SUR la carte : démarrage → onglet Carte, cadrage automatique (zone libre, proportion du cercle), suspension / recentrage,
    glisser l'ancre et la poignée de rayon, alarme visible, levée de l'ancre, hors mouillage, 4 tailles d'écran, thèmes, hors ligne. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');

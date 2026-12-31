@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test du carnet d'escales — Playwright. Usage : NODE_PATH=$(npm root -g) node test/escales.js
    Hors ligne : toute requête non locale est abandonnée ; source « ydwg » sans réponse, données injectées à la main. */
 process.env.TZ = 'Europe/Brussels';

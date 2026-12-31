@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+require('./_hors-ligne');   // les vrais services ne doivent jamais répondre à la place des réponses simulées
 /* Test Playwright (mode démo, 390 × 844) : masque de profondeur simulé, vérification de la route, bandeau de recalcul. EMODnet est remplacé par une grille simulée. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
@@ -42,7 +44,7 @@ const WWW = path.join(__dirname, '..', 'www');
   // liste des tronçons : on injecte deux tronçons dans la route affichée (le calcul avec évitement n'en produit pas)
   await P.evaluate(() => { window.__gridOn = true; for (const k in gridCache) delete gridCache[k]; });
   await P.evaluate(() => { cfg.avoidLand = true; saveCfg(); const cr = plan.routes[0]; cr.shoals = [{ t0: cr.route[1].t, t1: cr.route[2].t, pts: [[47.5, -3.3], [47.5, -3.1], [47.5, -2.9]], minD: 1.5, land: false }, { t0: cr.route[3].t, t1: cr.route[4].t, pts: [[47.5, -2.9], [47.5, -2.7]], minD: 0, land: true }]; cr.thr = 2.8; plan.sel = 0; renderPlan(); });
-  assert(await P.evaluate(() => $('#rRes').textContent.includes('Tronçons sous 2.8 m') && $('#rRes').textContent.includes('terre') && $('#rRes').textContent.includes('1.5 m'))); ok('liste des tronçons sous le seuil affichée');
+  assert(await P.evaluate(() => $('#rRes').textContent.includes('Tronçons sous 2,8 m') && $('#rRes').textContent.includes('terre') && $('#rRes').textContent.includes('1,5 m'))); ok('liste des tronçons sous le seuil affichée');
   await P.evaluate(() => { document.querySelector('#rRes').scrollIntoView(); }); await P.screenshot({ path: '/tmp/route2.png' });
   await P.evaluate(() => { go('map'); fillMapSel().then(() => { $('#mapSel').value = 'plan'; drawMapSel(true) }) }); await pause(1500); await P.screenshot({ path: '/tmp/route3.png' }); ok('carte avec tronçons rouges (capture)');
 

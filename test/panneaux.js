@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Panneaux solaires (Énergie › Panneaux) : position du soleil sur des cas connus, géométrie des ombres, répartition parallèle / série, mesure au régulateur,
    plafond du régulateur, position inconnue, glisser à la souris et au doigt, 5 langues, 390 et 360 px, bureau, aucune requête extérieure, aucune erreur JavaScript.
    Captures dans $SHOTS (défaut /tmp/panneaux/shots). */
@@ -461,7 +462,7 @@ const KEYS = RAW.slice(RAW.indexOf('@@PANNEAUX-RAW-START\n') + 21, RAW.indexOf('
   await P.click('[data-pnx=ex]'); await pause(700); assert(await P.$('#pnxLat')); assert(!(await P.$('#pnxCv'))); ok('position inconnue : elle est demandée, aucun soleil inventé');
   await P.evaluate(() => { PNX.UI.ouvert.mes = true }); await P.fill('#pnxLat', '51.6'); await P.fill('#pnxLon', '3.9'); await P.click('[data-pnx=pos]'); await pause(900);
   t = await P.evaluate(() => $('#enBox').innerText); assert(/Aucune mesure du régulateur/.test(t) && /Cap inconnu|Soleil couché/.test(t) && /Panneau 1/.test(t)); ok('position saisie : calcul disponible ; aucune mesure affichée sans régulateur');
-  await P.evaluate(async () => { const tick = () => { skValue('electrical.solar.MPPT.panelPower', 90); skValue('electrical.batteries.s.voltage', 13.3); skValue('electrical.batteries.s.capacity.stateOfCharge', 0.7) }; tick(); window._tk = setInterval(tick, 2000); renderEnergy() }); await pause(1200);
+  await P.evaluate(async () => { const tick = () => { skValue('electrical.solar.MPPT.panelPower', 90); skValue('electrical.batteries.s.voltage', 13.3); skValue('electrical.batteries.s.capacity.stateOfCharge', 0.7) }; tick(); window._tk = setInterval(tick, 2000); renderEnergy() }); await P.waitForFunction(() => /total 90 W/.test(document.querySelector('#pnxMes')?.innerText.replace(/\s+/g, ' ')), null, { timeout: 10000 }).catch(() => {});   // la mesure s'affiche au rafraîchissement suivant ; l'absence reste une erreur, contrôlée ci-dessous
   const tot = await P.evaluate(() => [...document.querySelectorAll('#pnxMes .pnx-kv')].map(e => e.innerText.replace(/\s+/g, ' ')));
   assert(tot.some(s => /total 90 W/.test(s)), tot); const parts = tot.filter(s => /\(estimation\)/.test(s)).map(s => +/≈ (\d+) W/.exec(s)[1]); assert(parts.length === 2 && Math.abs(parts[0] + parts[1] - 90) <= 1, tot); ok('90 W mesurés répartis en ' + parts.join(' + ') + ' W, marqués « estimation »');
   assert(!(await P.evaluate(() => /limite du régulateur/.test($('#pnxAdv').innerText)))); 

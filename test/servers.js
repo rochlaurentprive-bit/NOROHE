@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Serveurs de secours : grille de profondeur en une requête (ERDDAP) avec repli sur le service REST ; bouées : serveurs Overpass interrogés en parallèle décalé. Tout est simulé. */
 const { chromium } = require('playwright'), assert = require('assert'), path = require('path');
 const URL = 'file://' + path.join(__dirname, '..', 'www', 'index.html'); let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };

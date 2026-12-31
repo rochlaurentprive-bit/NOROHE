@@ -1,0 +1,20 @@
+/* Routage : temps perdu à chaque changement d'amure, et limite de rafales du trajet « Confort » (vent fictif, vrai moteur et vraie polaire générique). */
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8'), a = src.indexOf('/*ROUTER-START*/'), b = src.indexOf('/*ROUTER-END*/'); assert(a > 0 && b > a);
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+const hav = (p, q) => { const s = Math.sin((q.lat - p.lat) * D2R / 2) ** 2 + Math.cos(p.lat * D2R) * Math.cos(q.lat * D2R) * Math.sin((q.lon - p.lon) * D2R / 2) ** 2; return 3440.065 * 2 * Math.asin(Math.sqrt(s)); };
+const { routeAll, rtAmure } = new Function('D2R', 'R2D', 'hav', src.slice(a, b) + ';return{routeAll,rtAmure}')(D2R, R2D, hav);
+let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); }, A = { lat: 51, lon: 2 }, B = { lat: 51.5, lon: 2 };
+assert.strictEqual(rtAmure({ hdg: 45, wd: 0 }), -rtAmure({ hdg: 315, wd: 0 })); assert.strictEqual(rtAmure({ hdg: 45, wd: 0, motor: true }), 0); assert.strictEqual(rtAmure({ lat: 1 }), 0); ok('amure : opposée de part et d’autre du vent, aucune au moteur ni au départ');
+const nord = () => ({ tws: 14, wdir: 0, gust: 18 }), R = v => routeAll([A, B], 0, 6, nord, { virement: v }), r0 = R(0), r2 = R(2), r15 = R(15);
+for (const r of [r0, r2, r15]) assert(!r.error && r.vir >= 1, 'au près plein nord, il faut virer au moins une fois');
+assert(r2.hours >= r0.hours - 1e-6 && r15.hours > r2.hours, 'durées ' + [r0, r2, r15].map(r => r.hours.toFixed(2))); assert(r15.vir <= r0.vir, 'virements ' + [r0, r2, r15].map(r => r.vir));
+ok('au près : 0, 2 et 15 min par virement donnent ' + [r0, r2, r15].map(r => r.hours.toFixed(2) + ' h (' + r.vir + ')').join(', '));
+assert.deepStrictEqual(routeAll([A, B], 0, 6, nord, {}).path.map(p => [p.lat, p.lon, p.t]), r0.path.map(p => [p.lat, p.lon, p.t])); ok('sans réglage : même route qu’avant');
+const trav = () => ({ tws: 14, wdir: 90, gust: 18 }), t0 = routeAll([A, B], 0, 6, trav, {}), t2 = routeAll([A, B], 0, 6, trav, { virement: 10 }); assert(Math.abs(t0.hours - t2.hours) < 1e-6 && t2.vir === 0); ok('vent de travers : aucun changement d’amure, durée inchangée');
+const via = routeAll([A, { lat: 51.2, lon: 2 }, B], 0, 6, (la) => ({ tws: 14, wdir: la < 51.2 ? 90 : 270 }), { virement: 12 }), via0 = routeAll([A, { lat: 51.2, lon: 2 }, B], 0, 6, (la) => ({ tws: 14, wdir: la < 51.2 ? 90 : 270 }), {});
+assert.strictEqual(via.vir, 1); assert(Math.abs((via.hours - via0.hours) - 0.2) < 0.02, 'écart ' + (via.hours - via0.hours)); ok('changement d’amure à un point « Via » : compté une fois, 12 min');
+const E = { lat: 51, lon: 3.4 }, raf = (la, lo) => ({ tws: 14, wdir: 180, gust: la < 51.08 && lo > 2.4 && lo < 3 ? 38 : 18 }), f = routeAll([A, E], 0, 6, raf, {}), c = routeAll([A, E], 0, 6, raf, { maxGust: 30 });
+assert(f.maxG > 30 && !c.error && !c.relaxed && c.maxG <= 30, 'rafales ' + f.maxG + ' / ' + c.maxG); assert(c.hours >= f.hours); ok(`rafales : la route directe en prend ${f.maxG} nds, « Confort » contourne la zone (${c.maxG} nds, ${f.hours.toFixed(1)} h → ${c.hours.toFixed(1)} h)`);
+const sans = routeAll([A, E], 0, 6, () => ({ tws: 14, wdir: 180 }), { maxGust: 30 }); assert(!sans.error && !sans.relaxed && sans.maxG === null); ok('prévision sans rafales : route calculée, rafale max inconnue (jamais inventée)');
+console.log(n + ' vérifications réussies');

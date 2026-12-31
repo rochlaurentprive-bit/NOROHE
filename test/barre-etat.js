@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test des barres du système Android (plugin natif simulé). Usage : NODE_PATH=$(npm root -g) node test/barre-etat.js
    Ne remplace pas un essai sur un appareil : le code Java n'est pas exécuté ici. */
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');

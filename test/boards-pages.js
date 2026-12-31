@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Écrans personnalisés : pages multiples nommées, navigation, panneau d'édition ancré. Captures dans $SHOTS (défaut /tmp/boards-relief/pages). */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = process.env.WWW || path.join(__dirname, '..', 'www'), OUT = process.env.SHOTS || '/tmp/boards-relief/pages'; fs.mkdirSync(OUT, { recursive: true });

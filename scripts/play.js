@@ -1,6 +1,7 @@
-// Compilation Google Play (voir .github/workflows/build-aab.yml). N'est jamais utilisé par l'APK du site.
+// Identifiant com.norohe.app, version et signature : Google Play (build-aab.yml) et APK du site (build-apk-site.yml).
 //   node scripts/play.js deps      avant « npm install » : passe la copie de travail à Capacitor 8 (API 36)
 //   node scripts/play.js android   après patch-android.js : identifiant, version et signature Play
+//   node scripts/play.js site      après patch-android.js : la même chose pour l'APK du site (Capacitor de package.json, PLAY_BUILD reste false)
 //   node scripts/play.js version   affiche versionCode et versionName
 // Les modifications ne sont faites que dans la copie de travail du serveur de compilation : rien n'est enregistré dans le dépôt.
 const fs = require('fs');
@@ -60,7 +61,7 @@ if (mode === 'version') {
   // Version Play : sans lien de soutien ni carte Windy (voir PLAY_BUILD dans www/index.html)
   write('www/index.html', sub(read('www/index.html'), /\bconst PLAY_BUILD=false;/, 'const PLAY_BUILD=true;', 'PLAY_BUILD dans www/index.html'));
   console.log('Capacitor 8 sélectionné pour cette compilation');
-} else if (mode === 'android') {
+} else if (mode === 'android' || mode === 'site') {
   const v = version();
   const gp = 'android/app/build.gradle';
   let g = read(gp);
@@ -82,7 +83,8 @@ if (mode === 'version') {
   let s = read(sp);
   for (const k of ['package_name', 'custom_url_scheme']) s = sub(s, new RegExp(`(<string name="${k}">)[^<]*`), `$1${APP_ID}`, k);
   write(sp, s);
-  const vars = read('android/variables.gradle');
-  if (!/targetSdkVersion\s*=\s*36\b/.test(vars) || !/compileSdkVersion\s*=\s*36\b/.test(vars)) fail('le projet Android ne vise pas l\'API 36');
-  console.log(`${APP_ID} versionCode ${v.code} versionName ${v.name}, API 36`);
-} else fail('usage : node scripts/play.js deps|android|version');
+  const vars = read('android/variables.gradle'), api = (vars.match(/targetSdkVersion\s*=\s*(\d+)/) || [])[1];
+  if (mode === 'site' && !/\bconst PLAY_BUILD=false;/.test(read('www/index.html'))) fail('PLAY_BUILD doit rester false pour le site');
+  if (mode === 'android' && (!/targetSdkVersion\s*=\s*36\b/.test(vars) || !/compileSdkVersion\s*=\s*36\b/.test(vars))) fail('le projet Android ne vise pas l\'API 36');
+  console.log(`${APP_ID} versionCode ${v.code} versionName ${v.name}, API ${api}`);
+} else fail('usage : node scripts/play.js deps|android|site|version');

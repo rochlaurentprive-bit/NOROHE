@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+require('./_hors-ligne');   // les vrais services ne doivent jamais répondre à la place des réponses simulées
 /* Test des photos : visionneuse partout, géolocalisation (EXIF / position du bateau / trace / main) et couche « Photos » de la carte.
    Usage : NODE_PATH=$(npm root -g) node test/photos.js [--shots dossier]    (Chrome : /usr/bin/google-chrome ; hors ligne, sans Raspberry)
    Les JPEG de test sont fabriqués octet par octet (APP1 / TIFF, gros- et petit-boutiste). */
@@ -322,7 +324,7 @@ const dismiss = p => p.keyboard.press('Escape');
     SPOTS.push('Notes : fenêtre « Modifier la note »');
     n = await p.locator('#nnPh img.ph[data-v]').count(); t(n === 4, 'modification de note : 4 vignettes');
     await p.locator('#nnPh img.ph[data-v]').first().click(); await p.waitForTimeout(400); t(await p.locator('.pvw').count() === 1, 'modification de note : la vignette ouvre la visionneuse');
-    await dismiss(p); await p.waitForTimeout(200); await p.evaluate(() => document.querySelector('#nEditM, .modal') && document.querySelector('#nEditM,.modal').remove());
+    await dismiss(p); await p.waitForTimeout(200); await p.click('#nnX'); await p.waitForTimeout(200); t(await p.locator('#nEditM').count() === 0, 'modification de note : « Fermer » ferme la fenêtre');
     // -- (e) nouvelle note, photos en attente
     await p.evaluate(async () => { nComp(true); const dt = new DataTransfer(); dt.items.add(await mkJpeg(null, '#C98A0B', 800, 600)); const i = document.querySelector('#nGal'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(400);
     SPOTS.push('Notes : nouvelle note, photos en attente');

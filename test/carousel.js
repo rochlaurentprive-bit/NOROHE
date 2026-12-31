@@ -1,3 +1,4 @@
+require('./_ui1');   // ancienne interface : avant tout lancement du navigateur
 // Carrousel des cadrans : les voisins ne dépassent jamais, même si la zone change de taille après coup
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let ok=0,ko=0;const T=(n,c)=>{c?ok++:ko++;console.log((c?'✓ ':'✗ ')+n)};
 const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));

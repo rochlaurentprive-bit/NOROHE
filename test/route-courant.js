@@ -1,0 +1,11 @@
+const fs=require('fs'),src=fs.readFileSync(require('path').join(__dirname,'..','www','index.html'),'utf8');
+const i=src.indexOf('function rtCourant('),j=src.indexOf('function rtAlertes(',i);
+const D2R=Math.PI/180,hav=(a,b)=>Math.hypot((b.lat-a.lat)*60,(b.lon-a.lon)*60*Math.cos(a.lat*D2R)),bearing=(a,b)=>(Math.atan2((b.lon-a.lon)*Math.cos(a.lat*D2R),b.lat-a.lat)/D2R+360)%360;
+eval(src.slice(i,j)+';globalThis.f=rtCourant');
+const R=(cu,cv,wd,ws,g)=>[{la:51,lo:1,t:0},{la:51,lo:1.1,t:3600000,cu,cv,wd,ws,g}],L={face:1.5,vc:1,vw:15,sog:3};
+const ok=(n,c)=>{console.log((c?'✓ ':'✗ ')+n);if(!c)process.exitCode=1};
+let o=f(R(-2,0,90,18,4),L);ok('route à l’est, courant vers l’ouest 2 nds : de face',o.pf.length&&Math.abs(o.face-2)<.01);ok('vent d’est, courant vers l’ouest : avec le vent, pas contre',!o.vc.p.length);
+o=f(R(-2,0,270,18,4),L);ok('vent d’ouest, courant vers l’ouest : courant contre vent',o.vc.p.length>0);
+o=f(R(2,0,90,18,7),L);ok('courant portant : pas de face, mais contre le vent d’est',!o.pf.length&&o.vc.p.length>0);
+o=f(R(0,0,270,25,2),L);ok('trop lent sur le fond',o.lent.p.length>0&&o.bad);
+o=f(R(-2,0,270,18,2),{face:0,vc:0,vw:15,sog:0});ok('sans limite : rien',!o.bad);

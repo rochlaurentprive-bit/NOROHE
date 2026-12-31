@@ -1,0 +1,131 @@
+name: Compiler l'APK du site (com.norohe.app)
+
+# APK proposé sur le site et dans les publications GitHub, depuis la 5.0. Signé avec la clé des secrets PLAY_* (la même que build-aab.yml).
+# Déclenchement manuel, ou appelé par release.yml. Ne publie rien : l'APK et son empreinte sont déposés en artefact « norohe-apk-site ».
+# Identifiant com.norohe.app : s'installe à côté de l'ancienne application (com.carnetdebord.app), sans toucher à ses données.
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Révision (0 à 9) : à augmenter seulement pour refaire le même build"
+        required: true
+        default: "0"
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Vérifier la présence des 4 secrets
+        env:
+          PLAY_KEYSTORE_B64: ${{ secrets.PLAY_KEYSTORE_B64 }}
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          missing=""
+          for n in PLAY_KEYSTORE_B64 PLAY_KEYSTORE_PASSWORD PLAY_KEY_ALIAS PLAY_KEY_PASSWORD; do
+            [ -n "${!n}" ] || missing="$missing $n"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Secrets GitHub manquants :$missing. Créez-les dans Settings > Secrets and variables > Actions (voir docs/play-store/PREPARATION.md)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Créer le projet Android
+        run: npx cap add android
+
+      - name: Ajouter le plugin natif, les permissions et l'icône
+        run: node scripts/patch-android.js
+
+      - name: Copier l'appli dans le projet Android
+        run: npx cap sync android
+
+      - name: Régler l'identifiant, la version et la signature
+        env:
+          PLAY_REVISION: ${{ inputs.revision }}
+        run: node scripts/play.js site
+
+      - name: Préparer la clé de téléversement (hors du dépôt)
+        env:
+          PLAY_KEYSTORE_B64: ${{ secrets.PLAY_KEYSTORE_B64 }}
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+        run: |
+          umask 077
+          if ! printf '%s' "$PLAY_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/play.jks"; then
+            echo "::error::PLAY_KEYSTORE_B64 n'est pas un texte base64 valide."; exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/play.jks" -storepass:env PLAY_KEYSTORE_PASSWORD -alias "$PLAY_KEY_ALIAS" > /dev/null; then
+            echo "::error::Impossible d'ouvrir la clé : vérifiez PLAY_KEYSTORE_B64, PLAY_KEYSTORE_PASSWORD et PLAY_KEY_ALIAS."; exit 1
+          fi
+
+      - name: Compiler l'APK signé
+        working-directory: android
+        env:
+          PLAY_KEYSTORE_FILE: ${{ runner.temp }}/play.jks
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          for i in 1 2 3; do
+            ./gradlew assembleRelease && break
+            echo "Tentative $i échouée (réseau ?), nouvelle tentative…"; sleep 20
+          done
+          test -f app/build/outputs/apk/release/app-release.apk
+
+      - name: Contrôler l'identifiant, la version et la signature, puis nommer le fichier
+        env:
+          PLAY_REVISION: ${{ inputs.revision }}
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          VER=$(node -p "require('./package.json').version")
+          CODE=$(node -p "JSON.parse(require('child_process').execSync('node scripts/play.js version')).code")
+          INFO=$("$BT/aapt" dump badging "$APK")
+          grep -q "^package: name='com.norohe.app' versionCode='$CODE' versionName='$VER (" <<< "$INFO" || { echo "::error::Identifiant ou version inattendus."; head -1 <<< "$INFO"; exit 1; }
+          if grep -q "application-debuggable" <<< "$INFO"; then echo "::error::APK de développement."; exit 1; fi
+          CERT=$("$BT/apksigner" verify --print-certs "$APK" | sed -n 's/.*certificate SHA-256 digest: *//p' | head -1 | tr 'A-F' 'a-f')
+          CLE=$(keytool -exportcert -keystore "$RUNNER_TEMP/play.jks" -storepass:env PLAY_KEYSTORE_PASSWORD -alias "$PLAY_KEY_ALIAS" | sha256sum | cut -d' ' -f1)
+          [ -n "$CERT" ] && [ "$CERT" = "$CLE" ] || { echo "::error::L'APK n'est pas signé avec la clé attendue."; exit 1; }
+          cp "$APK" "norohe-$VER.apk"
+          sha256sum "norohe-$VER.apk" | tee "norohe-$VER.apk.sha256"
+          echo "Certificat (SHA-256) : $CERT"
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play.jks"
+
+      - name: Déposer l'APK (artefact, rien n'est publié)
+        uses: actions/upload-artifact@v4
+        with:
+          name: norohe-apk-site
+          path: |
+            norohe-*.apk
+            norohe-*.apk.sha256
+          if-no-files-found: error

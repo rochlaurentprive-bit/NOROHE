@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Climat : Bluetooth basse consommation sur Android (plugin simulé BluetoothLe, mêmes formes que @capacitor-community/bluetooth-le 7.3.2 : résultats de balayage
    {device:{deviceId}, rssi, manufacturerData:{'1177':'hex'}}), couche générique BLEADV, choix de la source (auto / Cerbo / Bluetooth, par capteur),
    assistant d'association, permission refusée, pause en arrière-plan, plateformes sans Bluetooth (grisé), traductions. Captures dans $SHOTS. */

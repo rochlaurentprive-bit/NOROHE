@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test du tableau de quarts — Playwright. Usage : NODE_PATH=$(npm root -g) node test/quarts.js
    Hors ligne : toute requête non locale est abandonnée. */
 const { chromium } = require('playwright'), path = require('path');

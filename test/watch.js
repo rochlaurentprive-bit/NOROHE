@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+require('./_hors-ligne');   // les vrais services ne doivent jamais répondre à la place des réponses simulées
 /* Journal de bord réglementaire et assistant de quart : test en démo accélérée. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
@@ -9,13 +11,15 @@ const WWW = path.join(__dirname, '..', 'www');
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const U = 'http://127.0.0.1:' + srv.address().port + '/';
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
-  await c.addInitScript(() => { localStorage.setItem('cfg', JSON.stringify({ src: 'demo', demoSpeed: 20, lang: 'fr', logMin: 1, wDepth: 100 })); localStorage.setItem('ackResp', '1'); localStorage.setItem('piInit', '1'); });
+  await c.addInitScript(() => { localStorage.setItem('cfg', JSON.stringify({ src: 'demo', demoSpeed: 20, lang: 'fr', logMin: 1, wDepth: 100, startSec: 1e9 })); localStorage.setItem('ackResp', '1'); localStorage.setItem('piInit', '1'); });
+  // startSec : le trajet automatique de la démo (30 s simulées, 1,5 s réelle à ×20) partait parfois avant le contrôle « ni trajet ni quart »
   const P = await c.newPage(); P.errs = []; P.on('pageerror', e => P.errs.push(String(e))); P.on('dialog', d => d.accept());
   await P.goto(U); await pause(2500);
   assert(await P.evaluate(() => DEF.logMin === 60)); ok('intervalle de journal par défaut : 60 min');
   assert(await P.evaluate(() => { const g = [...document.querySelectorAll('#v-set>details.sg')].map(d => d.dataset.g); return g.includes('watch') && g.indexOf('watch') < g.indexOf('demo'); })); ok('groupe de réglages placé avant « Mode démo »');
   assert(await P.evaluate(() => $('#wlCard').classList.contains('hide'))); ok('carte Quart masquée sans trajet ni quart');
-  await P.evaluate(() => $('#btnRec').click()); await pause(800);
+  await P.evaluate(() => $('#btnRec').click());
+  await P.waitForFunction(() => !$('#wlCard').classList.contains('hide'), null, { timeout: 5000 });   // la carte se rafraîchit une fois par seconde
   assert(await P.evaluate(() => !$('#wlCard').classList.contains('hide') && !$('#wlLogRow').classList.contains('hide'))); ok('trajet en cours : carte Quart et bouton de ligne visibles');
   assert(await P.evaluate(() => cur.log.length === 1 && cur.log[0].kind === 'start' && cur.log[0].sail === '' && cur.log[0].d.trip === 0)); ok('ligne « départ » avec loch');
   await P.evaluate(() => { cfg.wOn = true; cfg.wHdg = Math.round((D.hdg + 180) % 360); cfg.wTol = 5; cfg.wTimer = 10; saveCfg(); WL.t0 = NOW(); });

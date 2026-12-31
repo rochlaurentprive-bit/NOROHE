@@ -1,3 +1,45 @@
+Iv1lpp	Orientamento della carta
+6NYeZZ	Direzione di marcia in alto
+J5ASCZ	Posizione della barca sullo schermo
+4uWmy8	A due terzi verso il basso
+G-BkLn	Ritorno alla barca dopo aver spostato la carta
+fqPmgl	Non tornare automaticamente
+FWkSYH	Il pulsante “Centra sulla barca” avvia l’inseguimento: la barca resta al suo posto e la carta scorre.
+l6cuTg	Ritorno alla barca tra {1} s
+oq_AE4	Ritorno automatico alla barca
+x4Vizz	Resta qui
+gFY03l	Carta: nord in alto
+RuUKLk	Carta: direzione di marcia in alto
+fQ5gxz	Barra
+HEIKnA	Regola la barra strumenti
+B3MSVH	Barra strumenti
+6ZaDK-	Tocca un dato per aggiungerlo o toglierlo. Tocca una casella della barra per sostituirlo.
+yeXISs	Tocca un dato per sostituire «{1}», o trascinalo nella barra.
+kicRfu	Tieni almeno un dato.
+JqQr_-	Non c’è più posto. Tocca prima nella barra la casella da sostituire.
+X50lO6	Indicatore
+S_u-qU	Dodicesimi
+ApWSvf	Curva
+VQP817	Marea: livello
+RAzFPc	Marea: dodicesimi
+-i8ouL	Marea: curva del giorno
+ug7tR5	La marea sale.
+98m76u	La marea scende.
+m9UOU5	Porto: {1}, a {2} M dalla barca.
+2fWfXS	Altezze sopra lo zero delle carte.
+spHOUG	Altezze sopra la minima bassa marea astronomica, calcolata da NOROHE (non è lo zero ufficiale).
+dympyv	Non sostituisce le tavole ufficiali.
+e04HOP	Nessun dato di marea qui: nelle carte installate non c’è un porto abbastanza vicino.
+8BSXce	Togli dalla barra
+xjo7GB	Ripristina la barra originale
+mTZGr7	Modelli
+l58vJl	Quadrante del vento
+hUooO3	Vento, 10 min
+o7FhQX	Fondale, 10 min
+4pfkBA	Nastro di prua
+pQUQeS	Mare e barca
+dkNOnL	Superficie
+8Dhd4b	Prossimo
 e_u7vM	Live
 pp5e2X	Plancia
 pEiZSx	Fluidità dello schermo
@@ -106,8 +148,44 @@ I__Eu8	mulino
 651_2Y	ciminiera
 _X4sDR	faro
 14qWYG	pala eolica
+1ufxLX	zona di tiro
+Aga0Cf	esercitazioni aeree
+O7DJ4H	esercitazioni di superficie
+5fh0MR	esercitazioni subacquee
+kYsB-L	caccia alle mine
+XzgXG4	zona di difesa nazionale
+ccRSHQ	Tocca per vedere tutte le fonti
+EWEVMQ	Profilo ufficiale: 11 m, fondo piatto di 90 m. Non è uno scandaglio: meno acqua vicino alle rive. Verifica gli avvisi in vigore.
+0ksfMq	Profilo ufficiale: 11 m, fondo piatto di 44 m. Non è uno scandaglio: meno acqua vicino alle rive. Verifica gli avvisi in vigore.
+lVB1P6	Consulta gli avvisi ai naviganti prima di attraversare.
 pqguVr	moschea
 W-oUcw	campanile
+4uzAGD	Zona di esercitazione militare
+UexOmT	Prateria marina
+XqrTlB	Alghe
+r3gKIR	Pesca con attrezzi fissi
+R4Kjih	Zona di pesca
+YJ-JpR	Zona di produzione
+bbAQ9Z	Zona di cavi
+i6LS3K	Zona di condotte
+vDHXVy	Zona di scarico
+nbMszW	Restrizione
+vN_s3Z	divieto di ancoraggio
+V9VHmb	divieto di pesca
+TyQaFM	divieto di pesca a strascico
+x_ZEUN	divieto d’ingresso
+NqAaFf	divieto di immersione
+z8vrpb	divieto di dragaggio
+dlDfWi	ancoraggio regolamentato
+cjr3HB	pesca regolamentata
+_oeN9d	ingresso regolamentato
+EJE1_U	velocità limitata
+YAIREI	ostriche e cozze
+S5GUOC	crostacei
+cVT3rd	pesci
+FFzHr4	parco eolico
+h6xZlb	riserva naturale
+F6n3zn	esplosivi
 Eo4YZt	Calcolo del routing in corso
 o56rgl	Lettura fondali delle tue carte…
 oUwTQq	Ricerca dei canali…
@@ -815,8 +893,7 @@ juV0e0	Temperatura motore
 35oXWe	Temp. motore
 9ARPX-	Pressione olio
 fCuJFy	Ore motore
-boFhW5	Energia
-iSzZtP	Energia ¦ Consumo motore e rifornimenti
+knTZVP	Energia
 m5x5yA	Maschera terra / mare…
 1iGmQV	Maschera terra / mare non disponibile: le zone sotto il livello del mare (polder) possono essere scambiate per acqua
 5kYGkV	Ripiego prudente attivo: le zone negative isolate dal mare aperto sono trattate come terra.
@@ -970,6 +1047,49 @@ yl9nFN	Rispetto del segnalamento disattivato: verifica da che lato passare ogni 
 ajEmLA	Segnalamento non verificato (offline o servizio non disponibile): controlla la carta ufficiale.
 XebN0H	Segnalamento OpenStreetMap considerato (cardinal marks, canali, isolated danger marks): indicativo, verifica la carta ufficiale.
 jrFafV	Impossibile rispettare il segnalamento in questo viaggio: rotta calcolata senza questa regola, controlla ogni segnale prima di seguirla.
+edhfHe	Segnalamento letto da OpenStreetMap e dalle tue carte installate: indicativo, verifica la carta ufficiale.
+9Xsft3	Servizio online non disponibile: schemi di separazione del traffico e segnalamento letti solo dalle carte installate, controlla la carta ufficiale.
+9Wnxbd	Rotta più veloce, velocità di crociera {1} kn. Terra, bassifondi e schemi di separazione considerati. Il segnalamento viene controllato dopo il calcolo: leggi il risultato.
+vW93sU	🔶 Alcuni percorsi passano un segnale dal lato sbagliato o troppo vicino: calcola la rotta di quella partenza per vedere quali.
+Hyf2GV	Segnalamento verificato solo in parte: calcola la rotta della partenza scelta per vedere i segnali da controllare.
+ipVB7X	cardinale North
+E172ZN	cardinale South
+xbUx9K	cardinale East
+gvXjvI	cardinale West
+BU44qs	cardinale, quadrante sconosciuto
+NX4tHA	isolated danger
+h8Xw-G	port-hand lateral
+Satpb5	starboard-hand lateral
+uKCh3R	lateral, lato sconosciuto
+FftN0v	special mark
+2oGn-A	a nord
+wvHkWa	a nord-est
+D1ZXht	a est
+-F_Xhi	a sud-est
+0aL2R2	a sud
+OPMgAn	a sud-ovest
+HQ2gAu	a ovest
+cp8WGW	a nord-ovest
+5sywaj	lasciato a sinistra
+lT_Quf	lasciato a dritta
+XE4-K_	Segnale passato dal lato sbagliato: {1}. La rotta passa a {2}, {3} del segnale, {4}.
+-nZDIA	Segnale passato troppo vicino: {1}. La rotta passa a {2}, {3} del segnale.
+sB8s_K	Lato da verificare: {1}, {4}. La rotta passa a {2}, {3} del segnale.
+L05fGq	Segnalamento non controllato per questa rotta, calcolata da una versione precedente: ricalcola prima di seguirla.
+QSMCS0	E altri {1} segnali da controllare: sono cerchiati sulla carta.
+dAarHF	Segnalamento non verificato per questa rotta: nessun dato sul segnalamento. Controlla ogni segnale sulla carta ufficiale.
+MqzA4q	Nessun segnale noto entro 1 NM da questa rotta: segnalamento non verificato.
+YoeTS3	Segnalamento non verificato per {1} NM, fuori dalle tue carte installate.
+Na91Un	Segnalamento verificato per questa rotta: {1} segnali noti entro 1 NM, tutti rispettati. Dati: {2}, da confermare sulla carta ufficiale.
+ghMr9H	dalle tue carte
+y31NEp	da OpenStreetMap e dalle tue carte
+nCfqmH	Vedi il risultato
+znGjJ4	Ricalcola il routing
+Ooc2NR	Routing calcolato
+7rPSyL	Segnalamento: {1} da rivedere, leggi il risultato
+7Uz1IF	Segnalamento da verificare, leggi il risultato
+lI1XaD	Punti modificati: i routing mostrati sono superati
+j4tcUf	Rotte mostrate senza controllo del segnalamento: ricalcola
 VBM0_Z	Schemi di separazione del traffico…
 WpI6Ec	Regole degli schemi di separazione disattivate: verifica tu gli attraversamenti.
 fpD_3R	Schemi di separazione del traffico non verificati (offline o servizio non disponibile): controlla la carta ufficiale.
@@ -994,6 +1114,16 @@ oXKsdt	Criterio
 TmubkA	previsioni aumentate del {1} %
 VvARYa	⭐ consigliato
 HB5wOv	⚡ il più rapido
+fu1HMf	Routing “Comfort”: raffiche max (nodi, 0 = nessun limite)
+ErJN45	Tempo perso per virata o strambata (minuti)
+ll6R5_	Profondità sconosciuta su una parte del viaggio, in mancanza di un altro passaggio: scandaglia e verifica sulla carta ufficiale prima di entrare.
+9zvXj7	Tratti di profondità sconosciuta
+XEwKnW	Raffiche max
+S75Cxy	Virate e strambate
+02Gi9y	Queste previsioni non contengono le raffiche: il limite di raffica non è stato applicato.
+Cw3vxd	Impossibile restare sotto {1} kn di vento, {2} kn di raffica e {3} m di onda per tutto il viaggio: limiti superati in alcuni punti.
+C5MB7h	Rapida: la più breve in tempo. Comfort: evita vento > {1} kn, raffiche > {2} kn e onde > {3} m. Vela: motore al minimo.
+DvlqcI	⚠️ supera i tuoi limiti ({1} kn, raffiche {2} kn, {3} m)
 nm0F41	⚠️ supera i tuoi limiti ({1} kn / {2} m)
 BkIB-B	… arriva oltre l’orizzonte delle previsioni. Tocca una riga per calcolare quella partenza.
 baBFEc	oltre le previsioni
@@ -1771,6 +1901,15 @@ DEn3pW	Cartelli e cippi
 hwMqNE	Opere di banchina
 ob1MlN	Porti e servizi
 cZCsBH	Cavi e condotte sottomarine
+MaFecg	Zone di ancoraggio
+jbjC_a	Divieto di ancoraggio
+sJ-XPh	Pesca e divieto di pesca
+fx1AOp	Acquacoltura
+4XyegR	Zone militari
+WfQBVa	Praterie marine
+rhGZPs	Turbine e parchi eolici
+eLkmfj	Punti cospicui a terra (campanili, serbatoi d’acqua, mulini)
+urPafR	Nascondere una famiglia cambia solo la visualizzazione: il routing continua a evitare le turbine eoliche.
 RaZPB1	Zone e canali
 s8nPfV	Mede, fanali, pericoli, pali, ponti e cavi aerei restano sempre visibili.
 DvRJW7	Tratteggio: profondità sconosciuta vicino alla costa. Consideralo come acqua bassa.
@@ -1994,6 +2133,7 @@ Q4y62_	Profondità minima da rispettare (metri, 0 = ignora)
 LHQPU6	Pescaggio + margine di sicurezza. Dati EMODnet (mari europei, risoluzione secondo la dimensione della zona), altezza riferita allo zero idrografico: da verificare su una carta nautica ufficiale.
 0pKw9l	Terra {1} e fondali < {2} m {3}
 wOeFM4	Terra e fondali < {1} m evitati (EMODnet, maglia ≈ {2} NM). Maglia grossolana: aggiungi punti “Via” vicino alle coste.
+WyJoN7	Profondità minima sul tracciato ≈ {1} m (fondali delle tue carte, da verificare).
 VXkFKr	Profondità minima sul tracciato ≈ {1} m (EMODnet, da verificare).
 a4KPDN	Profondità EMODnet non disponibili (fuori Europa, offline o servizio bloccato): il routing ignora la terra e i bassi fondali.
 CgE5M9	Il routing ignora la terra e i bassi fondali: verifica il tracciato.
@@ -2142,7 +2282,8 @@ _Iu8Ve	posizione rapida fallita:
 dRy06C	Tieni lo schermo acceso (Android)
 2ijZmx	Feedback aptico (leggera vibrazione al tocco)
 EZP9_w	Lingua
-0IkZw0	Navigazione
+wgt67K	Navigazione
+6XTJjX	Marineria
 dqW-hs	Backup
 HuIguX	Esporta tutto (JSON)
 zDwYYb	Cancella tutto
@@ -2546,6 +2687,7 @@ wU04gr	{1} documento/i d’identità sono collegati a questa persona. Cosa fare 
 vPv0OM	I documenti conservati restano nella scheda Documenti, sempre cifrati, senza persona associata.
 GzEBZC	Documenti d’identità
 Qp4Guv	Aggiungi un locale
+hqxrC5	Aggiungi un documento
 1IJb_b	Scansionato o importato, un documento d’identità è sempre conservato cifrato. Compare anche nella scheda Documenti (categoria Equipaggio), senza doppioni.
 SfHcI0	Salva prima la persona per aggiungere i suoi documenti d’identità.
 PMZXG5	Nessun documento d’identità per questa persona.
@@ -2629,7 +2771,7 @@ RU7CEo	Chiamata DSC di sicurezza (facoltativa)
 eNtRDE	Messaggio di sicurezza (canale 16)
 J3uhFO	Prima di rilanciare
 urGuT6	Rilancia solo un messaggio di soccorso che hai SENTITO e che non ha ricevuto risposta, o se la nave in pericolo non può trasmettere.
-HWFsgk	Annota nome, posizione, natura e ora UTC di ciò che hai sentito: compila i campi qui sotto.
+DU2p9T	Annota nome, posizione, natura e ora UTC di ciò che hai sentito: compila i campi.
 j3aW2N	Rilancio del soccorso (canale 16)
 VWZUvu	Annulla l’allarme DSC
 rPqRKp	Se la tua radio lo permette, annulla l’allarme DSC via DSC (vedi il manuale). In ogni caso, annulla anche a voce.
@@ -3240,6 +3382,7 @@ yG5S28	angolo vento reale
 hFBJzO	angolo vento apparente
 AnRVu1	prora
 Y5XQgH	Uomo in mare
+SCllUi	Uomo in mare: le manovre
 wde4RC	Posizione non disponibile
 tkTaqz	GPS telefono
 8eKjz0	ultima posizione nota
@@ -3330,6 +3473,148 @@ c7DBKL	Margine di sicurezza
 8mKXqv	Nessuno
 qFC1N5	Vento e onde +10 %
 1tXUBP	Vento e onde +20 %
+kkX_58	Confronto delle partenze in corso
+Y9hQok	Nessun passaggio tra questi punti sulla griglia delle profondità (circa 1 NM, troppo grossolana per i passaggi stretti). Installa la carta NOROHE della zona.
+yhn3F_	Fondali e canali letti nelle tue carte installate. Marea non considerata.
+n98Jjx	Nessuna carta NOROHE su questo tragitto: fondali letti a maglia larga (circa 1 NM), canali non seguiti.
+wNo3YZ	🔶 Partenza calcolata senza rispettare tutte le regole (segnalamento, schemi di separazione): controlla la rotta prima di seguirla.
+z6pPpY	Alcuni tragitti passano ancora su fondali troppo bassi, spesso vicino alla partenza o all’arrivo: calcola la rotta di questa partenza per vederli in rosso.
+XoF-Ig	Evita le zone vietate o regolamentate
+QHJzvw	Evita gli ancoraggi per navi
+thEM-E	Evita le zone di esercitazione militare
+CZBuuf	La rotta attraversa una zona vietata o regolamentata, perché non c’è altro passaggio o perché il canale segnalato passa di lì: verifica le condizioni d’accesso.
+9MOkyO	La rotta attraversa un ancoraggio per navi, perché non c’è altro passaggio o perché il canale segnalato passa di lì: vigilanza rafforzata.
+VrKedr	La rotta attraversa una zona di esercitazione militare, perché non c’è altro passaggio: consulta gli avvisi ai naviganti.
+C27Z3F	Zone vietate e ancoraggi non verificati: si leggono nelle carte NOROHE, e nessuna copre questo tragitto.
+PJ_P23	zona pericolosa di tiro
+_NXSSd	posa di mine
+HGiD69	militare
+5kz8bX	briccola
+i3q8AT	palo
+BFEIQF	palo
+pYsBO_	bitta
+SxUGd-	parabordo
+urjTp9	fisso
+zVCDZo	apribile
+_hXMND	ribaltabile
+DRCO8L	girevole
+QmWvJc	sollevabile
+vZfZfc	porto turistico
+CYcaiE	porto turistico senza servizi
+xMqZWW	riva destra della via d’acqua
+1Weqs1	riva sinistra della via d’acqua
+ZBNhBv	lato destro del canale
+3fluhH	lato sinistro del canale
+znCIF6	biforcazione del canale
+aIROyE	lato destro dell’entrata del porto
+ORwLf-	lato sinistro dell’entrata del porto
+SIy-z4	pericolo sulla riva destra
+rj6J4Z	pericolo sulla riva sinistra
+lmUixU	divieto
+l8dcBb	fine del divieto
+bKsztS	informazione
+jqRLKQ	obbligo
+6tu-Ai	raccomandazione
+WyYgLa	restrizione
+I4jrW_	avvertimento
+6pPoAj	avviso
+XjBHoy	nessun cartello sul posto
+tvCxB8	pannello
+0gMhhS	scivolo
+BArr0M	servizi
+qbUCrD	docce
+5cY6Fa	lavanderia
+MLvS8l	posto in banchina
+JdnBxi	posto per ospiti
+fcs6E6	carburante
+4PllNl	travel lift
+1_hR1f	cantiere nautico
+yfcWFq	resti sparsi
+P9rgMl	scafo visibile
+c4wxEZ	fondo insidioso
+1pCHLd	barriera galleggiante
+eZQdyW	allineamento
+Ut1UEu	segnali fissi
+5vT4sQ	zona ricreativa
+ymn_y0	diporto
+b-SQWi	ancoraggio
+29FRhk	registratore
+Tl2jye	registrazione remota
+AvxBQQ	boa per misure oceaniche
+_HpQ0f	cavo
+1gzQ0m	elettricità
+B5KA5e	trasmissione
+K4q2eh	fibra ottica
+SiEuFN	alimentazione
+XygcT5	container
+wxpvSi	chiusa
+BzBeJ8	barriera antinondazione
+NjED-5	altezza libera
+tkMD8Z	passaggio di ponte
+WjflPQ	a rotta libera
+zrmuXy	ufficio del porto
+1tozwG	battello di salvataggio
+IByN1x	battello di salvataggio al gavitello
+G3SKEk	prateria marina
+JeqS7D	canale a doppio senso
+D7Anni	canale a senso unico
+DKmevu	accosto vietato
+ztLU3I	ormeggio vietato
+MqNZ1f	ormeggio consentito
+ThXSYA	vietato produrre onde
+prmdhb	arresto obbligatorio
+RVrHah	altezza libera limitata
+S_ZKEx	contatto radio obbligatorio
+oIIQNk	informazioni via radio
+peIqsV	non passare a sinistra
+VOItv3	non passare a destra
+7eGw5N	passaggio consigliato a sinistra
+Pn3wXk	passaggio consigliato a destra
+LVwemg	unità da diporto ammesse
+hH_TZk	kitesurf
+he1ZpI	piccole barche
+IslgHM	zona di sicurezza
+AJT9Gl	produzione
+n-5u45	materiale di dragaggio
+DV8mO2	secca
+aci7AA	sorveglianza
+4uJl7n	traliccio
+iDghGb	frangiflutti galleggiante
+vwzjMd	luci
+jWIuAN	Prima di entrare nella zona pericolosa, contatta “Vliehors Range Control” su VHF 74 per sapere quali esercitazioni sono in corso.
+SmP9iO	Nella zona EHR 8 aerei e navi possono fare tiri d’artiglieria dal lunedì al giovedì dalle 07:00 alle 19:00 e il venerdì dalle 07:00 alle 15:00, ora locale.
+qA5G8j	Più settori che si sovrappongono. Il settore pericoloso dipende dalla direzione e dal luogo di tiro (5 postazioni possibili a Petten). Vedi gli avvisi ai naviganti.
+Wk_CHm	Zona di esercitazione dei cacciamine.
+QQpGPG	Zona pericolosa in mare del poligono di Fort Erfprins (Den Helder).
+EjZ2kY	Zona pericolosa in mare del poligono di Marnewaard. Limite segnato da dieci pali luminosi, vedi gli avvisi ai naviganti.
+ix0t0G	Area di esercitazione della marina reale olandese.
+kvGVia	Avvisi: VHF 25, 27 e 83. Batteria di tiro: VHF 1.
+1lVa3X	Poligono di tiro per siluri, navigazione permessa fuori dagli orari di esercitazione.
+4-AP9t	Zona di avvertimento, navigazione permessa fuori dagli orari di esercitazione.
+8xNlJH	Zona pericolosa, navigazione permessa fuori dagli orari di esercitazione.
+BiAeE7	Zona di tiro al bersaglio delle navi da guerra. La navigazione non è vietata: la nave sceglie un settore libero.
+Ngsgg6	Consulta gli avvisi ai naviganti prima di attraversare. Zona inserita nel piano marittimo nazionale.
+vhyHu0	Zone militari sulla rotta
+1tWr3u	Orari di passaggio stimati. Queste indicazioni vengono da OpenStreetMap e possono essere datate: verifica gli avvisi ai naviganti in vigore.
+jqVeyo	Orari
+z7F3lk	chiamare
+PcF_XN	Canali VHF (settori, porti, ponti, chiuse)
+QynGwh	Chiamate VHF sulla rotta
+I01D_s	Settore di traffico
+Tt6e7e	Porto di partenza
+uZUFWY	Porto di arrivo
+72b2fm	Punto di chiamata
+Hx1_Nf	Segnali di traffico
+Mc-ETQ	Piloti
+c-OReF	Mostra altro
+Pd3syj	Canale riservato da poco ai dati: da verificare.
+wViCdP	Per attraversare davanti a Rotterdam: annunciati alla boa MV venendo da sud, MN1 venendo da nord.
+m2FFe2	Orari stimati. Elenco incompleto fuori dai Paesi Bassi: se manca il canale non vuol dire che non ci sia nessuno da chiamare. Verifica nei documenti ufficiali e resta in ascolto sul 16.
+K8nVyu	Guardia costiera
+osdz0c	Fonti
+m312A2	Rapporto obbligatorio per le grandi navi. Per il diporto è consigliato l’ascolto: verifica le regole locali, soprattutto se percorri lo schema di separazione.
+4QlTwF	IMO
+DxHshz	Ascolto obbligatorio per ogni barca con VHF. L’annuncio dipende dalle dimensioni della barca: verifica le regole del settore.
 02A1Ek	🔎 Confronta le partenze
 hU7qJY	Calcola il routing con questa partenza
 _YGo4c	Durata
@@ -3459,6 +3744,7 @@ UktMyg	Evita la terra e le secche
 gq038f	Profondità caricate per la zona
 CgpRbl	Profondità non disponibili: routing senza evitamento
 ApW1AH	Evitamento disattivato
+lAaKtZ	Le profondità saranno lette nelle tue carte installate e completate online (EMODnet) se serve.
 bkcXRR	Le profondità saranno caricate al calcolo (EMODnet, o offline se scaricate).
 Cwgdt6	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i bassi fondali secondo le tue carte NOROHE o, in mancanza, i dati EMODnet (marea non considerata). Tiene conto dei canali, dei segnali cardinali, dei pericoli isolati e dei dispositivi di separazione noti, ma questi dati possono essere incompleti: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” se serve.
 y_vWU7	Margine di sicurezza sotto la chiglia (metri)
@@ -3812,6 +4098,9 @@ Rjk9s3	― Carica min
 yU5oFo	scala max {1} kWh
 _X7njQ	Cosa dicono i tuoi dati
 WEQBqb	{1} giorno su {2} ha consumato più di quanto prodotto.
+l49s02	{1} giorno su {2} ha consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
+wNgj_l	Fondali letti dalle tue carte (maglia ≈ {1} m): fondali < {2} m evitati, canali segnalati seguiti vicino a partenza, tappe e arrivo (motore se il vento non lo permette). Marea non considerata, chiuse e ponti non gestiti: controlla il tracciato con le boe e la carta ufficiale.
+NguFkk	Cons.
 Dl42qq	{1} giorni su {2} hanno consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
 s07s6o	Giornata serena: {1} Wh prodotti; giornata coperta: {2} Wh ({3} % in meno).
 EnXO39	Carica più bassa: {1} % il {2}.
@@ -4853,6 +5142,838 @@ DwrvSF	NOROHE usa due font liberi, incorporati nell’app: funzionano senza Inte
 6W3535	Scegli la lingua
 UOSTI5	lingua del dispositivo
 DzhXmk	Traduzione automatica, non ancora riletta da una persona madrelingua. Sono possibili errori, anche nei termini nautici.
+49RPJI	Pescaggio ripreso dal backup: {1} m. La profondità di sicurezza ne tiene conto.
+5pF4zt	Mantenuto il pescaggio di questo apparecchio: {1} m (backup: {2} m). La profondità di sicurezza usa il valore maggiore.
+DCEt_d	Pescaggio ripreso dal backup: {1} m (questo apparecchio indicava {2} m). La profondità di sicurezza usa il valore maggiore.
+tX6CW-	Il calcolo lascia i fondali delle tue carte vicino a {1}: completato con EMODnet.
+wRmQ8h	Nessuna rotta trovata con i soli fondali delle tue carte: completato con EMODnet.
+GYDk7R	Le tue carte coprono troppo poco questo tragitto: completato con EMODnet.
+oR-iur	Correnti (atlante delle tue carte quando c’è; altrimenti Open-Meteo, o Windy se la tua chiave le include)
+jrPTv8	Ottimizza rispetto alla corrente: passare dove e quando la corrente contraria è più debole
+prAfGS	corrente contraria: {1} kn al massimo
+h79Ocd	Corrente contraria massima (nodi, 0 = senza limite)
+urZSbX	Vento contro corrente: segnala da questa corrente (nodi, 0 = no)
+zgjdiM	Vento contro corrente: e da questo vento (nodi)
+ipLwyC	Velocità minima sul fondo (nodi, 0 = senza limite)
+YsHJk5	Corrente contraria fino a {1} kn vicino a {2} alle {3}: oltre il tuo limite di {4} kn.
+ok1sXs	Vento contro corrente per {1} NM da {2}, vicino a {3}: corrente fino a {4} kn, vento fino a {5} kn. Aspettati mare corto e ripido.
+rWcs39	Velocità sul fondo sotto {1} kn per {2} NM da {3}, vicino a {4}.
+9gQaxE	Nessuna corrente in queste previsioni su questo tragitto: i tuoi limiti di corrente non sono stati verificati.
+Q3ujNz	Nessuna partenza rispetta tutti i tuoi limiti di corrente: quella consigliata li supera di meno.
+PbfEzQ	Corrente contraria
+hB7JOh	🌊 supera i tuoi limiti di corrente
+TnHi9c	Da {1} a {2}
+cLAdfU	Tappe senza carta installata, quindi senza estratto: {1}.
+1mrfGl	Cerca la polare della mia barca ↗
+xMTM4v	Apre un altro sito (serve internet), che richiede un account per scaricare il file.
+FFQIFj	Carte nel PDF
+mjf5bP	Carte della rotta
+xjQare	Vista d’insieme
+Q3xF4y	Tappa {1}
+lVmlq0	Punti di attenzione sulla carta
+sTeCkj	Non usare per la navigazione
+gejkpn	Nessuna carta installata qui: sfondo semplificato
+CYUucp	Preparazione delle carte…
+agcVQY	E altri {1} punti: vedi l’elenco dei punti di attenzione.
+kRbqXo	Segnala corrente contraria da
+MpNoCi	Versione {1} disponibile ({2}) · {3}
+9QVghj	aggiornamento disponibile
+XqKPTy	È disponibile una carta più recente
+dl_x1G	Nuova interfaccia
+mwf6hP	Fondale
+aDXNOV	Fondale
+n_BEmL	Promemoria
+gvo-ew	Formalità
+-gcqkM	I tuoi quadri strumenti
+vlaFB0	La rotta più veloce
+y5MkuK	Immagine radar e bersagli AIS
+2-RafT	Telecomando del pilota
+M_KwIJ	Vento, marea, corrente, previsioni
+_j_0bJ	Temperatura e umidità a bordo
+SNE1s9	Miglia, ore, stagioni
+igJZHV	Preparare una manovra in porto
+M0oF58	Promemoria del velista
+bXmfQr	Documenti di barca ed equipaggio
+mF1Emy	Messaggi radio pronti da leggere
+h80TZQ	Schede e primi passi
+DlpZDh	Scrivi all’autore
+GxzYTU	Barca, connessioni, allarmi
+WZqI4B	tocca di nuovo per aprire “Altro”
+4TnOat	Uomo in mare, tieni premuto un secondo
+fDdSHa	Tema: giorno, notte, rosso
+I9nhPt	Nessun viaggio in corso
+-Ik3QY	Velocità demo
+n0giF0	Allarme successivo
+5bLWXa	Apri il pannello
+-Q5MEm	Riduci il pannello
+5l-1BJ	Azioni
+QUWeGa	Strumenti
+97FFK6	Vai a
+ZBdKt8	Angolo vento
+GclZM7	Pressione lunga: tutto il viaggio
+-z5VF7	Pressione lunga o Maiusc + C: tutto il viaggio
+TF1VH4	Termina misura
+MTULjC	Segnalamenti
+K20d6e	Segnalamenti e fanali
+dn6W0S	Livelli
+u0JDpL	Livelli e strumenti
+KOH8Xy	Carta e vista
+0owd91	Carte
+47Oaak	Scegli prima il viaggio da rivedere.
+hNqy3a	Comandi della carta
+z3i5Xg	Riduci
+FIt-19	Mappa OpenStreetMap
+XO3549	Fondali
+T4eoNp	Griglia latitudine e longitudine
+ar3t2B	Misura
+53gdOw	Strumenti
+FpIAij	Percorso
+B1_qQk	Posizione della barca sconosciuta
+3Veg2k	Profondità a colori
+QUb3Q6	Rivedi il viaggio mostrato
+BQdaTh	Senza GPS
+ak5-_M	Tutto il viaggio
+EY4zB8	Vedi tutto
+23tGfh	Vedi tutto il viaggio
+va9KZ4	Zoom +
+xIAbbJ	Zoom −
+Zh28pf	Ingrandisci
+KAKiAC	Come in Impostazioni ({1})
+c_9nyj	Come in Impostazioni ({1} kn · {2} m)
+uhglTu	Altri limiti, solo per il routing
+Ydr8qf	Altri limiti, solo per il meteo
+O3BqWu	Limiti di comfort
+9qjELK	Limite di comfort: vento max (nodi)
+n7sXHu	Limite di comfort: onde max (m)
+hZDfst	Servono alla rotta “Comfort” e alle finestre meteo favorevoli.
+zv2zoG	Salva le chiavi
+05WQSu	Chiavi salvate
+X9det5	Connessioni salvate
+lnfb8T	Salvato
+ECFdkm	Modifica annullata
+OfCoxZ	Valore rifiutato ({1}): resta il precedente
+6MTS4R	numero incompleto
+Z9czvi	campo vuoto
+w0P0TZ	tra {1} e {2}
+G28iqI	almeno {1}
+utWXkl	al massimo {1}
+hPGKZo	un MMSI ha 9 cifre
+ymkknr	Windy richiede una chiave: la fonte resta Open-Meteo finché non è salvata
+KjkTJ3	Meno
+ECVrXg	Angolo di bolina
+RRKkCY	Angolo secondo
+6uVdpW	Correggi la corrente
+Q7Ql66	Angolo di poppa
+BAfHqr	Bordi possibili dalla barca
+n_xrgO	Mostra layline
+6f10bd	Linea di prora
+Ub8ddv	Linea di rotta sul fondo
+zLoab9	Tutte le impostazioni layline
+S1C3MN	Layline nascoste
+z7Vpxs	Visibili nel viaggio in corso
+vXiy73	Vento o posizione assenti
+PaUux7	Verso il prossimo punto della rotta
+Vb47yL	Dalla barca, senza boa scelta
+4YBl1K	Isobate mostrate (metri)
+IU8zX8	Mostra isobate
+d3zjU5	Isobate calcolate dai dati EMODnet: indicative, altezza di marea non corretta.
+v565Me	Tutte le impostazioni carta
+gf7LOU	Isobate nascoste
+_AuEOJ	Le isobate cambiano sulla carta
+jsxT-F	Distanza di sicurezza (CPA)
+QqW5nY	Tempo al passaggio (TCPA)
+sVlGyf	Allarme collisione
+9KYxMY	Mostra il cerchio di sicurezza
+e5ODzE	Ignora bersagli lenti
+pETp6F	Bersagli AIS sulla carta
+_eGR8c	Tutte le impostazioni AIS
+aAxhmI	Il cerchio e i bersagli in allarme cambiano sulla carta durante la regolazione. Ogni modifica è salvata subito.
+LXjkqO	Solo un aiuto alla guardia: non sostituisce la vedetta.
+1JK7-B	Bersagli AIS nascosti
+aVRX8k	bersagli in allarme
+ewr6Qs	In allarme
+DsJGfu	Nessun bersaglio in allarme
+bkO6GG	Tocca la carta per mettere i punti, trascina un punto per spostarlo.
+dYOnRd	Trascina un punto per regolare
+tvlPL2	Distanza e rotta vera
+fPbkKa	Tocca la carta per aggiungere
+U1q4xK	Guardia attiva
+ffhsii	Fuori dal cerchio
+caVRBM	Ancora a
+38pXQP	nel cerchio
+dWDH6G	Il cerchio mostra la zona sorvegliata
+56bqDC	Ancora ara: limite superato
+nY6509	Margine
+zQIf6t	Ruota
+LJSjob	Le linee si muovono durante la regolazione
+gNkcvo	Tutte le impostazioni
+rLdWMT	Vedi passi e comandi
+9Q6yxR	Avviso e suono
+2DuwNi	Anche con il pannello chiuso
+xVzi_A	Layline
+z8HBPe	Allarmi AIS
+_xfT3Q	Reale
+Ouayx5	Fisso
+CoJR1b	Regola guardando la carta
+RFjKPR	Regola guardando la carta
+U1Egty	Guadagno, mare, pioggia
+WQynmt	Immagine
+wTTNe4	L’immagine cambia durante la regolazione.
+ELc7No	AIS disattivato
+5xzYPx	Passa a
+_SIpqM	Rotta sconosciuta: passaggio più vicino non calcolato
+JN-jma	Altri bersagli
+iNpjcd	Riduci l’elenco
+hT_FGA	{1} apparecchi Victron Energy ricevuti
+NaY2zg	{1} apparecchio Victron Energy ricevuto
+-oN8Tg	Apparecchi Victron Energy: {1} su {2} ricevuti
+3ywH9X	fittizi
+Kv_9fq	Imposta la capacità delle batterie in Impostazioni
+DWa-MM	{1} sensori ·
+GXqgeT	{1} sensore ·
+wfmczc	Motore sotto
+wZ93Bb	Meno vento
+MuWNE-	Più vento
+00dcYp	Mai
+OdZJNB	Ferma il calcolo
+272z73	Calcolo interrotto.
+DGp2jy	Nessuna rete: impossibile caricare il meteo. I tuoi punti restano; rilancia il calcolo quando torna la connessione.
+CwXZZu	Pescaggio e margine
+ZF4-7v	Terra e bassifondi
+mAkx3-	Evitati
+RNnA0t	Non evitati
+GblORf	Velocità di crociera
+MKHtwM	Vedi tutta la rotta
+ECGvaW	Aggiungi tappa per nome
+A90Eyq	Aiuto alla decisione: leggi i limiti
+ZoniST	Avanti
+UQy235	Indietro
+iS1I9X	Rotta modificata: rilancia il calcolo
+z8TlNt	Modifica rotta
+aQ1-fo	Nessun routing calcolato. Metti partenza e arrivo, poi avvia il calcolo.
+tRORCl	Vento incontrato
+AniF3l	Corsie di traffico
+mtogEw	Segnalamento
+XXlifF	Zone
+EM8h8q	Dati mancanti
+ZnKLt1	Da verificare
+N9WeRV	Tratti troppo poco profondi sul tracciato (in rosso sulla carta)
+sxXIwh	La rotta attraversa una zona di esercitazioni militari
+5rCM99	Dettaglio passo passo
+7GX_YE	Carta del vento
+9fdLB2	Rotta verso qui
+ZKmwvX	Regola i limiti in Impostazioni
+4W02BI	Qui
+Q5tQLr	Altrove
+iQ0UHB	dati fittizi
+J9c0gB	aggiornato
+H4jOTI	vento {1} > {2} kn
+8Y0ZGd	raffiche {1} > {2} kn
+9zxfIU	onde {1} m > {2} m
+C7RFsM	Luogo sconosciuto
+Eg2uVi	più tardi
+nNHUHY	Caricamento previsioni…
+gV94ZN	Previsioni non disponibili
+vGPMCI	Nessuna previsione salvata per questo luogo. Collegati una volta a Internet: poi resterà leggibile offline, con la sua età.
+mLNrzQ	Onda lunga ({1} s)
+H2T6JI	Forza
+1a1tTy	mare
+xdfxe7	Onde: nessun dato qui
+ggLSAz	Limiti di comfort superati
+MKM_JZ	Entro i tuoi limiti di comfort ({1} kn · {2} m)
+QoPaJB	Ora per ora
+IbUfw1	Medio (scuro), raffiche (chiaro)
+cQD4tq	Oltre i tuoi limiti di comfort ({1} kn · {2} m)
+NIdWT3	Acqua sotto la chiglia alla prossima bassa marea: {1} m alle {2}
+a3iXoH	Sotto il tuo margine di sicurezza: verifica sul posto.
+h6mfd0	Altezza d’acqua su 24 h, in metri
+MkR-q4	Stima. La linea tratteggiata indica adesso. Altezze in metri rispetto al livello medio del mare.
+3At_Jn	Tocca una barra o usa le frecce per leggerne il valore.
+dobCvT	Qui appariranno le tue statistiche
+ipNjsY	Si compilano da sole con i viaggi del tuo diario. Avvia un viaggio dalla schermata Live e terminalo all’arrivo.
+Sje_jC	Vai a Live
+uy2qmR	Guarda con viaggi demo
+x0zaaY	attivi
+vAe0jd	Nessuna navigazione nel periodo
+eeiwUm	Cambia periodo con le frecce o guarda tutte le navigazioni. Controlla anche i filtri.
+nvHCzA	Vedi tutte le navigazioni
+27Jmlz	{1} in mare
+zsgZhP	A vela {1} %, a motore {2} %
+xxxgAh	A vela {1} % · {2}
+kmWHjG	Motore {1} % · {2}
+ExKAHk	Nessuna durata registrata.
+7TFt6z	{1} misurate
+T9r_Zj	Nessuna misura di vento in questi viaggi: compare appena si riceve la banderuola durante un viaggio.
+VkvqPp	Velocità per viaggio
+SztW8K	ultimi 12
+qHEVj8	media {1} kn, massimo {2} kn
+E5__ZL	Barra: media
+PYsxE1	Tratto: massimo
+XJeJ25	Record del periodo
+CeLwVp	Nessuno scalo registrato nel periodo. Ti sarà proposto quando fermi un viaggio.
+F_q1Cu	Pioggia (3 h)
+TPCHtG	Nuvole
+rH6Qx7	Miglia per mese e stagione
+uvVmGZ	Quota a vela e a motore
+SVnru0	Velocità medie e massime
+toqMEf	I tuoi record
+_9kiV8	I tuoi scali
+X-hlYg	In mare
+w-ppo2	Vel. media
+KGCQOX	Più lungo
+hDeIJh	Distanza più lunga
+RKzCvg	Durata più lunga
+oZzUe0	Velocità più alta
+v4U12G	Vento più forte
+enRpDa	{1} viaggi
+xU8OrB	{1} viaggio
+QJcV7h	{1} visita
+yUcXT4	{1} luoghi
+T2AYrb	{1} luogo
+Zn4zAE	Ogni 3 h
+YvQhnb	Passo del modello
+tkQXgN	Riprova
+ZJTI6E	voci di bordo
+IENeG-	voce di bordo
+iy2AZ-	Il tuo diario è pronto
+AxxHHw	Tocca “Avvia un viaggio” prima di salpare. Il viaggio parte anche da solo appena la barca avanza.
+x3NIRs	Traccia, diario, foto e cifre del viaggio si trovano qui.
+kt-1G3	Viaggi precedenti
+ftxGLL	Esporta, stampa, elimina
+1Lr96I	Se chiudi il pannello, la bozza resta.
+eWjg6x	NOROHE propone il messaggio giusto
+aJycsB	16 soccorso e chiamata · 70 DSC
+AHQJ_O	Tutti i messaggi
+QF-eEc	Previsto il {1}
+wyyK0t	link
+Es_VVQ	link
+hgLjcT	Barca ed equipaggio
+tiEbqM	Inseriti una sola volta, nelle Impostazioni
+vWwYBw	Passare una frontiera in barca
+q_CV3_	pagine
+htIRjz	Originali
+oqfVgG	Apri a schermo intero
+5MKeOx	Preferiti
+LJoI7K	Funzioni
+qtJ5SS	Monoscafo
+3sYmdW	pozzetto a poppa
+nIkKNy	pozzetto centrale
+6C_C1T	Catamarano
+vhGWaf	due scafi
+Ks7o5k	Centro
+Du8ym2	Ponte centrale
+iyuECn	Cuccetta a V
+ib8Hz9	Letto doppio
+_xsCi1	Letto centrale
+jxUxjF	Due cuccette
+Gl1PHi	Letto trasversale
+1XxiWj	Cuccette a castello
+KnsEdg	A L
+I3r5ca	A U
+x73xj4	In linea
+5f8EvK	Nel corridoio
+Z7-C-f	Verso prua
+BcvCMt	Verso poppa
+2XDu84	Verso la fiancata
+KC5mXJ	Solo WC
+j3VgQo	WC e doccia
+gmD989	Solo doccia
+purex_	Macchine
+81TLYq	Saildrive
+piaO0l	Pozzetto
+4TiBWg	Una ruota
+J-uvWb	Due ruote
+6ywqkd	Corridoio
+zymPRV	Tavolo e panca
+SMQBT4	Officina
+REtSbI	Banco da lavoro
+apADLj	Panca
+1wzrf1	Tavolo
+b8Gzu8	Rettangolare
+V1pt6x	Rotondo
+HGjEow	A ribalta
+jZSdx8	Cuccetta
+jkZMKP	Doppia
+s1Bgzy	A punta
+Vv5J8B	Armadio
+GmyXOQ	Armadio appendiabiti
+_AXkxn	Stipetto
+FLIMLq	Gavone di poppa
+SAHAeO	Boccaporto
+UvvECX	Cala vele
+VfQedZ	Gavone
+2PmZzU	Gavitello
+FP6qh1	Spiaggetta
+YNoIVP	Gradini
+Q8jt36	Locali
+p1mGsE	Arredi
+KcBDQy	Stivaggio
+74PRQr	Al centro
+IhtQ4h	2 cabine e bagno
+nemF4x	Armatore
+DId526	Officina o cala
+3pL7jw	Panca dritta
+4IiEsO	foto
+gScW47	foto
+NIraAM	Emergenza
+djpN6e	Collegamenti
+ctFYGV	Mappe di sfondo
+S_rYNy	Bersagli
+2lAsx9	Assistente
+LIK3_O	MMSI da completare
+Gbsr6U	Ogni modifica è salvata subito.
+htgY8z	Indietro: {1}
+u1x0HD	Vedi in Live
+80USu4	Quadrante {1}
+nnuo6E	Modello del vento
+jA5GCs	Modello delle onde
+Uz8Mif	{1}. Tocca una barra o usa le frecce per leggerne il valore.
+s7y5vE	Fondo
+gBl4XE	Fondale
+X4QTH0	Manovre
+85c7BW	Navigare senza GPS
+1HyJBP	Passo
+jppEAR	Vela e motore
+oIwx46	Scali
+StcGJ-	{1} visite
+FxeJ7q	Nuovo scalo
+jyCP5N	Barra
+1v7Ejo	Descrivi la tua situazione
+2hedq7	Pagina {1} di {2} · scorri per cambiare
+qU8nQO	Forma dei divanetti
+ylAJ-l	Forma della cucina
+WTmg96	Carteggio, ci si siede rivolti
+vamO3I	Verso la murata
+BTmAYx	2 cabine, bagno
+NxEIW9	Officina, gavone
+xXWnnp	Disposizione dello scafo
+f6ceCA	Timone e tavolo
+yS0atM	Cala vele a prua
+tgm8eh	Cucina e corridoio
+g35uUQ	Cucina, corridoio
+8zVii8	Corridoio alla cabina di poppa
+NvVYng	Dotazioni
+A2XWzr	Cabina di poppa
+w4YYtR	Cabine di poppa
+OT48Ug	cabine
+7KxN1Q	cabina
+NcqZqm	Il tuo piano è stato ritoccato a mano. Ripartire da un modello sostituisce i locali. I tuoi sensori restano.
+I4lHlG	Questa zona è stata ritoccata a mano. Questa scelta la sostituisce. I tuoi sensori restano.
+b0oD_a	Tieni il mio piano
+uZ6VDJ	Sostituisci
+CgYb9H	Che barca hai?
+Dko0xH	Il piano iniziale e le domande successive dipendono da questo. Puoi cambiare più tardi senza perdere i sensori.
+ttJKhv	Numero di cabine
+K8RFY9	Il tuo piano è pronto
+v7vNr8	È già salvato. La modalità avanzata permette di spostare, ridimensionare, nominare e collegare i sensori.
+gR63zj	Affina in avanzato
+vIzPEI	Vedi Clima
+N0tcD2	Salta
+f8UQfe	Cambia
+5gUjke	Prua in alto, sinistra a sinistra
+C58_qR	Avanzamento
+5mAq5m	Modifica il piano
+gpRJNM	Aggiungi elemento
+XjDDBh	Prue in alto, sinistra a sinistra
+JfDm9W	Aggancio a scafo e paratie
+-8iDpq	Vedi tutta la barca
+pr1WGJ	Regolazione elemento
+xsSQxE	Cambia larghezza
+OyiIC4	Cambia lunghezza
+GHzPxF	Ruota di un quarto
+aNAVCk	Nessun posto libero: {a} copre {b}. Trascina l’elemento dove vuoi.
+41OuQG	{a} eliminato. Sensore da posizionare: {b}
+RLurkx	{a} eliminato
+u4odYB	Sensore da posizionare: {b}
+kr3i1P	{a} sostituisce {b} sull’altro lato
+yJ7o5v	Aggancio attivo: gli elementi aderiscono a scafo e paratie
+mvPc0W	Aggancio libero: gli elementi si posano dove vuoi
+Ndk_kH	10 cm in meno
+6NQrgq	10 cm in più
+7QG8vy	Sensori da posizionare
+AkJSC7	Tocca sul piano l’elemento dove si trova il sensore
+2R_0Hs	Elementi, da prua a poppa
+RjJB-G	Tocca un elemento per regolarlo
+LDpjNQ	Nome dell’elemento
+gRBGfk	Copre: {b}
+eVu_Nu	Lunghezza
+TltLE5	Larghezza
+b39E9Q	Sensore collegato
+uwC8Oi	Nessun sensore clima registrato
+ny99Aq	Tocca un elemento o trascinalo sul piano: si aggancia a scafo e paratie.
+Svl6PW	Ogni modifica è salvata subito
+53vfd-	La versione 5.0 cambia l’interfaccia di NOROHE. Per tornare alla vecchia: “Impostazioni › Lingua e aspetto”, disattiva “Nuova interfaccia”.
+MbVuU_	• Ovunque: il titolo della schermata in alto, il tema con un tocco, il MOB sempre visibile, una sola azione arancione per schermata.
+OzASbC	• “Live”: il profilo si sceglie da un elenco in alto; scorri per cambiare quadrante; sul telefono i valori sono sotto.
+L3Sjws	• “Carta”: una fascia di strumenti in alto; strumenti e livelli sono in “Livelli e strumenti”; alcune regolazioni si fanno guardando la carta.
+IfANI3	• “Routing”: due schede, “Preparare” e “Risultato”, accanto alla carta.
+DXjCA2	• “Giornale” e “Note”: l’azione principale (“Riga di log”, “Nuova nota”) è il pulsante arancione in basso.
+JVukO_	• “Pilota”: un grande “STANDBY” in basso; “Assistenti”, “Test in banchina” e “Diario” nel menu “…”.
+uJYxn4	• “Impostazioni”: un elenco di gruppi ordinati per tema, con ricerca.
+7M9Tp0	• “Piano della barca”: monoscafi con pozzetto a poppa o centrale e catamarani, in modalità semplice o avanzata.
+NDas1m	Cosa resta uguale: il testo dei messaggi VHF, gli allarmi e le soglie, i calcoli, i comandi del pilota e i tuoi dati.
+bl1vjM	Non ancora provato a bordo: la nuova interfaccia e il nuovo piano sono stati provati al computer, non in mare. In porto, prima di partire, verifica di trovare il MOB, gli allarmi e il pilota.
+x9DvJ5	APK scaricato dal sito (testo provvisorio): questa versione è firmata con una nuova chiave, Android non la installa sopra la vecchia. Nell’ordine: fai il backup (“Impostazioni › Backup” › “Esporta tutto (JSON)”) e controlla che il file ci sia; disinstalla la vecchia versione; installa la nuova; “Importa” il file. La disinstallazione cancella tutto ciò che non è nel backup: leggi prima la scheda “Backup: cosa contiene”.
+evdh_I	• La barra in alto: titolo della schermata, stato (viaggio e GPS; toccalo per i dettagli), tema e “MOB” (tieni premuto). Sugli schermi grandi si aggiungono “VHF” e “Aiuto”. Sulla carta la fascia strumenti sostituisce il titolo.
+umyVEF	• Il menu: in basso sul telefono in verticale, a sinistra altrove.
+SsOcMS	• “Altro” riunisce le altre schermate: “VHF”, “Aiuto”, “Promemoria”, “Documenti”, “Manovre”, “Clima” e le altre.
+q2NMOu	• Il tema, con un tocco: giorno, notte, guardia in rosso.
+5UULSE	• Tornare alla vecchia interfaccia: “Impostazioni › Lingua e aspetto”, disattiva “Nuova interfaccia”.
+Ml5Krr	In “Impostazioni › Carta” e “Impostazioni › Allarmi e visualizzazione AIS”, il pulsante “Regola guardando la carta” apre un pannello accanto alla carta. “Livelli e strumenti” dà accesso anche a “Layline” e “Allarmi AIS”.
+bMhaou	La carta cambia mentre regoli, e ogni modifica è salvata subito. Chiudi il pannello quando hai finito.
+UKejJD	Apri il piano con la matita nella schermata “Clima” o da “Impostazioni › Piano della barca”. Tre tipi: monoscafo con pozzetto a poppa, monoscafo con pozzetto centrale, catamarano. Puoi cambiare tipo più tardi senza perdere i sensori collegati.
+blXj7o	Modalità “Semplice”: parti da un modello e rispondi zona per zona, da prua a poppa, toccando una miniatura disegnata. “Salta” lascia da parte una zona: un piano incompleto resta valido.
+0nOolP	Modalità “Avanzato”: tocca un elemento per spostarlo, ridimensionarlo, ruotarlo, rinominarlo, duplicarlo o eliminarlo; “+” aggiunge locali, mobili e gavoni.
+xUTfdu	Passi da una modalità all’altra senza perdere nulla. Il salvataggio è immediato e “Annulla” torna indietro.
+rj8n9-	Se importi un backup su un dispositivo senza pescaggio inserito, si riprende quello del file. Se sono diversi, NOROHE tiene il valore maggiore per la profondità di sicurezza.
+SnBTJQ	Un messaggio dice cosa è stato fatto. Controlla poi in “Impostazioni › La mia barca”.
+9tlu5u	“Impostazioni › Backup” › “Esporta tutto (JSON)” scrive un file; “Importa” lo rilegge.
+zJtjVd	Contiene viaggi, note e foto, registro delle modifiche, check-list, manutenzione, rifornimenti, clima, apparecchi Victron Energy, pannelli, piano della barca, schermate personalizzate, scali, punti rilevati senza GPS, aiuto alle manovre e pescaggio. Identità, equipaggio e documenti ci sono solo se spunti la loro casella.
+woiWpd	Non contiene tutte le altre impostazioni (per esempio fonte dei dati e allarmi), né le carte salvate o aggiunte, né i file GRIB: annota le impostazioni prima di disinstallare. Conserva il file fuori dal dispositivo.
+IFARw7	Questa guida descrive la nuova interfaccia. Per tornare alla vecchia: “Impostazioni › Lingua e aspetto”, disattiva “Nuova interfaccia”; cambiando non si perde nulla. L’aspetto “Classico” usa sempre la vecchia interfaccia. Il pulsante del tema, in alto, passa con un tocco da giorno a notte e poi a guardia in rosso (preserva la visione notturna).
+vhxpxv	Sul telefono in verticale il menu in basso mostra “Live”, “Carta”, “Giornale”, “Energia” e “Altro”. “Altro” apre la griglia delle altre schermate; l’ultima aperta è cerchiata.
+eN3YSa	Su tablet, Mac, PC o telefono in orizzontale il menu è una colonna a sinistra. “Impostazioni” mostra l’elenco dei gruppi, con ricerca: sul telefono in verticale tocca un gruppo per aprirlo, poi “Impostazioni” per tornare; altrove il gruppo scelto compare a destra dell’elenco.
+dYz7Wr	Un cruscotto è un profilo: un elenco di quadranti e da 4 a 6 valori chiave in grande. Ci sono sei profili: “Standard”, “Bolina”, “Poppa”, “Motore”, “Ancoraggio” e “Notte”. Sceglilo nell’elenco in alto in “Live” per cambiare tutta la schermata in un colpo.
+qV0ifU	Puoi creare, rinominare, duplicare e personalizzare i tuoi profili in “Impostazioni › Quadranti”; “Reimposta” riporta un profilo di origine allo stato iniziale. Sul telefono i valori chiave e i riquadri vento, barca, motore ed energia sono sotto il quadrante: scorri “Live”.
+rNV04X	La carta mostra la tua posizione e la traccia, una linea di prora, una linea sul fondo (rotta reale, con lo scarroccio) e le layline (rotte limite di bolina, calcolate con la polare). In alto la fascia strumenti dà velocità sul fondo, rotta sul fondo, profondità e vento reale. Sul telefono restano tre pulsanti a destra: “Guardia all’ancora”, “Livelli e strumenti” e “Centra sulla barca” (pressione lunga: tutto il viaggio); lo zoom si fa con due dita. Sugli schermi grandi si aggiungono zoom, “Misura una distanza” e “Traccia una rotta”. “Livelli e strumenti” riunisce strumenti e livelli, tra cui “3D”, che inclina la carta e le fa seguire la barca (disattivato di default). Le layline sono rotte sul fondo: tengono conto della corrente misurata e di uno scarroccio stimato, con un vento mediato. Puntano al prossimo punto della rotta; la carta indica quando virare (o strambare) e il tempo alla boa, e una zona ombreggiata mostra l’effetto dei salti di vento recenti. In “Impostazioni › Carta”, o con “Regola guardando la carta”, scegli l’angolo (polare, angolo reale o manuale), la media, lo scarroccio e la durata dei salti. Sono stime: senza log né bussola la corrente non è misurata.
+hQRlWL	Tutto avviene SULLA CARTA. Il pulsante “Guardia all’ancora” (simbolo dell’ancora) apre un pannello: “Assistente di ancoraggio” avvia l’assistente, “Posiziona l’ancora” avvia la guardia con un raggio semplice. Il pannello è in basso sul telefono in verticale, a destra altrove; si può ridurre. La carta resta visibile con i suoi livelli e a ogni passo inquadra la barca e il cerchio di allarme. Disegno in scala: ancora, cerchio di rotazione (linea continua), cerchio di poppa (punteggiato fine), limite di allarme (tratteggiato, rosso in allarme), catena, scafo orientato sulla prora, traccia delle posizioni, freccia del vento (se il dato è recente) e scala in metri. In allarme cerchio e barca diventano rossi, con una freccia e la distanza di superamento. Se sposti o ingrandisci la carta a mano, l’inquadratura automatica va in pausa: “Ricentra sull’ancoraggio” la riprende. Puoi trascinare l’icona dell’ancora per correggerne la posizione (viene chiesta conferma) e la maniglia del cerchio rosso per regolare la catena. Senza rete la carta appare su fondo uniforme con il cerchio e la scala. Se cambi schermata, la guardia continua. “Salpa l’ancora” ferma la guardia. Vista 3D (disattivata di default): la carta passa in prospettiva; trascina per ruotare attorno all’ancora, pizzica o usa la rotella per lo zoom, “Ricentra” ripristina la vista. Spostare l’ancora e la maniglia del raggio è possibile solo in 2D. In 3D il fondo della carta è sostituito da un piano d’acqua quadrettato; calcoli e allarme non dipendono dalla visualizzazione.
+MoVZP6	Tracciare una rotta: “Livelli e strumenti” › “La mia rotta” (o il pulsante “Traccia una rotta” su schermo grande), tocca la carta per mettere i punti, spostali con il dito, poi “Avvia il routing”.
+6U8Ovc	Scegliere il viaggio mostrato (“Livelli e strumenti” › “Viaggi”): quello in corso, uno passato o i routing previsti.
+ARhmXX	Zoom: pizzica con due dita; i pulsanti + e − sono a destra su schermo grande e in “Livelli e strumenti”.
+5gU9Ty	Pulsante “Centra sulla barca”; una pressione lunga mostra tutto il viaggio.
+2a641X	“Livelli e strumenti” › “3D”: vista inclinata che segue la barca.
+2pAKGd	Sul telefono, “Altro” in basso a destra apre la griglia delle altre schermate; l’ultima aperta è cerchiata.
+08v86o	Su tablet, computer o telefono in orizzontale il menu è a sinistra, con “Impostazioni”.
+4OgRq6	Le impostazioni sono in gruppi, con ricerca: tocca un gruppo per aprirlo; su schermo grande compare a destra dell’elenco.
+ypmHbR	La scheda “Clima” (si apre da “Altro”) mostra il piano della barca visto dall’alto, prua in alto e sinistra a sinistra, con temperatura e umidità di ogni sensore Ruuvi. Tocca un sensore per dettagli e curve (24 h, 7 g, 30 g). La matita modifica il piano; “Menu del clima” permette di modificare, aggiungere e posizionare i sensori ed esportare in CSV.
+CFFnqW	Novità della versione 5.0
+0Wk_eC	La nuova interfaccia in un minuto
+Jyaknm	Piano della barca: semplice e avanzato
+oJnTJj	Pescaggio ripreso da un backup
+5TZUER	Backup: cosa contiene
+jtY4gU	I quadranti mostrano in diretta i dati della rete NMEA 2000: vento, velocità, prora, profondità, motore, energia, rollio e beccheggio. Scorri a sinistra o a destra per cambiare quadrante. Un dato vecchio di oltre 15 secondi appare come “--” invece di un numero superato.
+G0TM77	“Rollio e beccheggio” mostra la tua barca in 3D con un arco di sbandamento graduato: tocca per cambiare vista, trascina per ruotare, pizzica per lo zoom. L’allarme di sbandamento si regola in “La mia barca” (25° di default). “Barca 3D e meteo” aggiunge sole, nuvole, pioggia, onde e flusso del vento alla posizione della barca.
+49Wv-z	Ingrandisci e tocca una boa, un segnale, un faro o un relitto per aprirne la scheda. Per portare una zona senza rete, mettici sopra la carta, apri “Livelli e strumenti” › “Carte” e scegli il dettaglio: si salvano profondità e isobate attive, non il fondo OpenStreetMap né i segnali OpenSeaMap. Le isobate (da 2 a 2000 m) si calcolano in pochi secondi ingrandendo.
+rCgsF1	Un bersaglio rosso lampeggiante indica rischio di collisione: CPA (distanza minima di passaggio) e TCPA (tempo a quel passaggio) superano le tue soglie. Gli allarmi si regolano in “Impostazioni › Allarmi e visualizzazione AIS”.
+3qj_ja	Il pulsante dell’ancora sulla carta e poi “Assistente di ancoraggio” (o “Impostazioni › Guardia all’ancora”) apre l’assistente in tre passi. 1) “Ancora sul fondo”: premi quando l’ancora tocca il fondo; l’app registra la posizione dell’ANCORA (posizione GPS spostata della distanza prua–GPS lungo la prora; senza prora, la posizione GPS), la profondità dell’ecoscandaglio (modificabile) e l’ora. 2) “Catena filata”: regola la lunghezza con −5 −1 +1 +5; il rapporto appare in diretta. 3) “Ancora agguantata”: avvia la sorveglianza. I dati della barca (lunghezza, prua–GPS, musone, catena a bordo) sono chiesti solo al primo ancoraggio. La modalità “raggio semplice” resta nella scheda ⚓.
+UzdlV1	Limiti: la precisione del GPS (alcuni metri) limita la finezza della guardia; l’app deve restare aperta e il dispositivo alimentato (lo schermo resta acceso se “mantieni schermo acceso” è attivo); su un telefono, schermo spento o app sospesa fermano sorveglianza e suono. Il Raspberry Pi, installato a bordo, potrà sorvegliare di continuo. Come dicono i costruttori: è un aiuto alla guardia, mai una garanzia né un sistema di sicurezza. Non allontanarti dalla barca senza vedetta e verifica l’ancoraggio con i rilevamenti. Fine: “Ancora salpata” salva nel diario un riepilogo (durata, vento max, distanza max, aratura); l’elenco “Ancoraggi passati” conserva gli ultimi.
+KspXKj	Aggiungi una riga a mano con “Riga di log” (velatura, nota, foto, equipaggio). La scheda di un viaggio mostra la carta colorata per velocità, grafici e cifre chiave; export GPX, CSV, Excel e PDF dal pulsante “Esporta, stampa, elimina” della scheda. Ogni modifica è tracciata nel “Registro delle modifiche (audit)”, che non si può cancellare.
+66WJ3K	Nella scheda di un viaggio, “Rileggi” (pulsante orologio) ripercorre la navigazione sulla carta: riproduzione, cursore del tempo e velocità ×1, ×10, ×60 o ×300. La vista 3D segue la barca.
+tvhTlX	In “Avanzato”, il pianificatore di partenza confronta più orari e propone la finestra migliore. Lo strumento “Percorso” (in “Livelli e strumenti” della carta) mostra vento, onde, onda lunga e corrente ora per ora lungo la rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
+nFWxrV	Capacità delle batterie (Ah), riserva minima (%) e potenza dei pannelli si regolano in “Impostazioni › Energia, batterie e serbatoi”, con gli “Allarmi impianti” (batteria, gasolio, acqua dolce sotto una percentuale, frigo troppo caldo). Un Cerbo GX di Victron Energy può completare i dati (MQTT sulla rete locale).
+dbRwxA	In “Impostazioni › Connessioni e strumenti” scegli la “Fonte dei dati”: YDWG-02 diretto (Wi-Fi dell’apparecchio Yacht Devices, indirizzo 192.168.4.1, porta 1456) nell’app Android e Mac, Signal K, o demo per provare senza barca. Collegati prima al Wi-Fi dell’apparecchio. In alto, un punto verde nel riquadro di stato indica che il GPS è ricevuto; toccalo per vedere la fonte.
+tA9mk8	Se dichiari apposta il serbatoio più piccolo del vero (per esempio 140 L per 150 L) per avere un margine, indica la capacità reale in “Impostazioni › La mia barca › Motore e carburante” (o per serbatoio, in “Energia, batterie e serbatoi”): il consumo è calcolato sulla capacità reale, mentre carburante residuo e autonomia restano calcolati su quella mostrata, più prudente. L’autonomia è una stima (residuo ÷ L/h medio affidabile) e appare solo se la media è affidabile. Aiuto alla decisione: tieni sempre una riserva.
+vlDiKr	La “Console di diagnostica YDWG” (in “Impostazioni › Connessioni e strumenti”) mostra cosa arriva davvero dall’apparecchio: trame grezze ricevute (R) e inviate (T), formati rilevati, elenco dei PGN ricevuti con contatore e un verdetto. Un PGN assente dall’elenco non è trasmesso sul bus: controlla il sensore o il gateway, non l’app.
+3A72TS	“Altro › Suggerimenti” serve a segnalare un problema, proporre un’idea o fare una domanda. La bozza resta sul dispositivo, anche senza rete. “Invia” apre nel browser il modulo privato di norohe.com con il tuo testo: lì completi l’invio (connessione internet). Si possono allegare solo versione dell’app, piattaforma e larghezza dello schermo: né posizione, né nome della barca, né diario.
+SIw71I	Il tempo restante al prossimo punto (boa, punto di rotta, fine della rotta calcolata) è la distanza restante divisa per una velocità. Quale? La scegli in “Impostazioni › Prora e ora di arrivo”. Il metodo usato è scritto sotto la cifra del riquadro.
+yhjx5M	“Livelli e strumenti” › “Vai a”: scrivi il nome di un porto, di una città o di un’isola e la carta si sposta lì. Senza internet l’app ritrova i luoghi già cercati e i nomi nelle tue carte.
+uOfCf1	“Livelli e strumenti” › “Meteo”: livello meteo della carta (vento, raffiche, onde, onda lunga, corrente, pressione), disegnato dall’app, senza servizi a pagamento. Un pannello si apre sulla carta; chiuso, un’etichetta indica l’ora della previsione. Particelle animate o frecce fisse (automatico: frecce su telefono, in risparmio energetico, con tema rosso o se “riduci animazioni” è attivo; l’animazione va in pausa quando la carta è nascosta, l’app è in secondo piano o la guardia all’ancora è attiva). Tocca la carta per leggere il valore nel punto; il cursore del tempo è lo stesso della scheda Meteo.
+yQJUiW	“Livelli e strumenti” › “AIS”: mostra o nascondi (in grigio = nascosto).
+nvJ_Og	Attiva carte nautiche, profondità o isobate da portare (il fondo OpenStreetMap e i segnali OpenSeaMap non si salvano), inquadra la zona, poi apri “Livelli e strumenti” › “Carte”.
+7dAVW5	Nella scheda di un viaggio (Giornale), pulsante “Esporta, stampa, elimina”. Su Android il file si apre nel menu di condivisione (mail, Drive…).
+t2mBFz	Menu e Impostazioni
+-jC17d	Procedura di test in banchina (pulsante “Test in banchina” nel menu “…” della schermata Pilota): motore spento, ormeggiato, con la tastiera Raymarine sotto gli occhi. Passi: lettura dello stato, STANDBY, AUTO, ±1, ±10, ritorno in STANDBY. A ogni passo verifica sulla tastiera che il pilota abbia fatto ciò che l’app annuncia, poi spunta. Il comando in navigazione è proposto solo dopo il test convalidato.
+yR7_A9	Diario: ogni ordine inviato, la conferma o l’errore sono datati (pulsante “Diario” (menu “…” della schermata Pilota), esportabile in CSV) e, se un viaggio è in corso, aggiunti al diario di bordo. In modalità demo il pilota è simulato: nulla viene trasmesso in rete.
+vcwp-4	Fonti, in ordine di priorità: 1) il Cerbo GX (Venus OS 2.80 o successivo), letto in MQTT su WebSocket con l’indirizzo in “Connessioni e strumenti”: rilancia SOLO i Ruuvi che ha abbinato lui, e Victron Energy segnala che il Bluetooth integrato del Cerbo non è abbastanza affidabile per i Ruuvi (consigliato un adattatore USB); 2) Bluetooth diretto (annunci Ruuvi, formato 5 “RAWv2”), se il dispositivo lo permette; 3) Signal K (percorsi environment.inside.*). La fonte usata è indicata per ogni sensore.
+o1zLNL	Allarmi (Impostazioni › Clima a bordo, o “Menu del clima › Modifica questo sensore”): frigo sopra 8 °C per 20 min, vano motore sopra 70 °C, umidità in cabina sopra 70 % per 6 h, gelo sotto 2 °C, pila sotto 2,4 V, sensore muto da 30 min. Sono PROPOSTE da adattare alla tua barca; ogni allarme ha un ritardo e un’isteresi contro i falsi allarmi e si può disattivare. Gli allarmi non sono attivi in modalità demo. È un aiuto alla decisione: non garantisce né la conservazione degli alimenti né la sicurezza della barca.
+mVM4Ik	Storico: un punto ogni 5 minuti per 7 giorni, poi un punto all’ora per 90 giorni (minimo, media, massimo), salvato su questo dispositivo finché l’app è in funzione (da chiusa non registra nulla). È incluso nel backup JSON; l’export CSV è in “Menu del clima”. Per ora nessuna sincronizzazione con il Raspberry Pi.
+hNPqxW	La schermata VHF (da “Altro”, dall’icona radio della barra su schermo grande, o dal pulsante MOB “Messaggi VHF pronti da leggere”) prepara il testo per: Mayday, Pan Pan, Sécurité, Mayday Relay, annullamento di un falso allarme, chiamata di routine (porto, chiusa, ponte, altra nave) e prova radio. Il testo è compilato con l’identità della barca, la posizione attuale letta in diretta, le persone a bordo e la natura del pericolo. Un campo vuoto appare come spazio esplicito [nominativo] con un link per completarlo: nulla è inventato.
+HuEkaW	La scheda “Documenti” (si apre da “Altro”) riunisce le carte della barca e dell’equipaggio: certificato di immatricolazione, assicurazione, licenza radio, prova IVA, passaporti, patenti, revisione della zattera, garanzie… Categorie modificabili. Per aggiungere: fotografare, scegliere dalla galleria o importare un’immagine o un PDF; un documento può avere più pagine. Dopo lo scatto o l’importazione, una schermata di ritaglio permette di posizionare i 4 angoli del documento (rilevamento automatico dei bordi proposto, mai garantito: regola gli angoli); l’app raddrizza la prospettiva e rende una pagina rettangolare, a colori, “documento” o in bianco e nero. L’originale resta finché non scegli “Sostituisci l’originale” (regolabile, lo spazio occupato è indicato). “Scansiona” concatena scatto, ritaglio e “Pagina successiva” per documenti di più pagine; puoi anche importare più immagini insieme, riordinare le miniature trascinandole, rifare o ritagliare una pagina, “Aggiungi pagine” a un documento ed esportare tutto in un solo PDF.
+7Phem8	Zona di guardia: scegli un settore e due distanze; un allarme suona se un’eco vi resta per più giri d’antenna di fila (un’eco fugace non fa scattare nulla). Livello sulla carta: pulsante “📡 Vedi sulla carta”; la trasparenza si regola in Impostazioni → Radar. Non è disponibile in vista 3D.
+KC3zOA	Carta › “Navigare senza GPS” (strumento “Senza GPS” di “Livelli e strumenti”) apre un pannello richiudibile con due schede. “Rilevamenti”: tocca un punto cospicuo sulla carta, inserisci il rilevamento letto (bussola o vero: la correzione di deviazione e declinazione è mostrata) e si traccia la retta; due o tre rette danno il punto e il “cappello”, che puoi salvare come punto osservato.
+ZJs8lX	banchina
+JXCO4q	da posizionare
+AmdrF_	Cerchio arancione: da verificare
+JIDgYY	Cerchio rosso: segnale non rispettato
+EZLs0_	Il segnalamento non indica chiaramente da che lato passare. Verifica sulla carta ufficiale prima di seguire la rotta.
+RxnOx7	Non seguire la rotta in questo punto: aggiungi una tappa dal lato giusto, poi ricalcola.
+iXfLVj	Altre azioni
+L_nD4d	Spiegazione
+UBNRox	Confronta, esporta
+RL5Jxo	Al periodo in corso
+xBE-Q4	Non confrontare
+XSfTYX	Con il periodo precedente
+CjoWQx	Stesso periodo, un anno prima
+p0ak0N	Esporta
+KDQCqq	Tabella (CSV)
+ifRNAd	Documento (PDF)
+wRN_j2	Torna a quest’anno
+eDtXPn	Vedi solo quest’anno
+TiqoAd	Vedi tutte le stagioni
+L7GUzg	Esporta tabella (CSV)
+CKub39	Fonte, pila e segnale
+k3JV_e	Cerca nel promemoria
+9_Gfhy	Salvare tutto?
+dKQwHX	Identità della barca, equipaggio e documenti non sono spuntati: non sarebbero nel file. Per cambiare dispositivo o app, includili.
+3Ptjl1	Includi tutto
+m0mSwQ	Esporta senza
+pLPI3J	Ripristinato
+ITLG86	{1} viaggio/i, {2} nota/e, {3} foto, {4} rifornimento/i.
+PoJmDZ	Fonte dei dati, allarmi, soglie, rotta e polare tornano al riavvio.
+D0IWyM	Non ripristinati: la memoria è piena. Libera spazio in “Archiviazione e carte offline” e riprova.
+vvqQJz	Impostazioni: non in questo file
+VcDG58	Viene da una versione precedente. Prima di partire controlla la fonte dei dati, gli allarmi e le soglie, e la guardia all’ancora.
+vOFyv-	Identità, equipaggio e documenti: non ripristinati
+oOeoN_	Questa parte è protetta: riprova con la frase segreta giusta.
+w2t97s	Non sono in questo file. Nella vecchia app spunta di includere identità, equipaggio e documenti, poi esporta di nuovo.
+ndt-B3	Chiavi da reinserire
+JWjBO3	Per sicurezza, il comando va riattivato nelle Impostazioni.
+h4z_Ry	Il codice schermo non è ripreso: ricrealo se ne vuoi uno.
+ahb9Z5	Carte e file GRIB
+rMVR1r	Non sono mai nel backup. L’elenco di quelli da riscaricare ti aspetta in “Archiviazione e carte offline”.
+IhgGG3	Non sono mai nel backup: riscaricali se ne avevi.
+MqNJmg	Backup ripristinato
+GPWxIh	Carte da riscaricare
+v4JLei	Vai a questa zona
+gPH1nA	Apri le carte
+y4ZbvP	Fatto, rimuovi l’elenco
+r_HGdZ	Vieni dalla versione 4? Ripristina il backup
+MsVT5Z	NOROHE 5 si installa accanto alla vecchia app: nulla viene cancellato.
+I71VKo	Nella vecchia app: Impostazioni, “Identità barca ed equipaggio”, spunta di includerli. Poi “Backup”, “Esporta tutto”, e tieni il file su questo dispositivo.
+9YcBGS	Qui: tocca “Scegli il mio backup” e prendi quel file.
+7P51du	Controlla la fonte dei dati, gli allarmi e i tuoi viaggi. Poi disinstalla la vecchia app, per non avere due guardie insieme.
+7IwOES	Scegli il mio backup
+0aRUrJ	No, inizio
+V2dNV1	Più tardi: Impostazioni, “Backup”, “Importa”.
+Tt18o-	Il file contiene viaggi, note, foto, rifornimenti, manutenzione, rotta, schermate, impostazioni, allarmi e piano della barca. Carte, profondità e file GRIB non ci sono: li riscarichi dopo.
+hL8cgV	Riavvia NOROHE
+ugVZfG	da regolare
+ytYL33	Tocca la carta per mettere o spostare un punto
+grJ1SE	Media / raffica
+1Xk6-i	Forza del vento incontrato
+0sBvKu	Forza da 0 a 2
+vpjD7R	Forza 3
+t5i46P	Forza 4
+uJi6e8	Forza 5
+uZi8Dq	Forza 6
+nGQ7mi	Forza 7 e oltre
+b2pChS	Scrivi una nota
+j5nl-I	A sinistra
+nFYYb_	A dritta
+ukBrOd	Scafo di sinistra
+Q0sq9H	Scafo di dritta
+62xFGK	Stessa disposizione a dritta
+m61_OD	Come a sinistra
+6vOVvX	Stesso elemento a sinistra
+AuXJaJ	Stesso elemento a dritta
+iK8a7g	Speculare a sinistra
+7yNDve	Speculare a dritta
+hxM6wN	Tabella delle guardie
+9Flzx5	Profondità richiesta ovunque: {1} m (pescaggio e margine), senza la marea. Nessuna rotta proposta.
+BeldyN	La rotta costeggia una zona di separazione del traffico, vietato dalla regola 10, per {1} NM verso {2}. Non seguirla lì senza correggerla.
+rkWgl8	La rotta risale una corsia di traffico contromano per {1} NM verso {2}. Non seguirla lì senza correggerla.
+PIfgD3	La rotta taglia una corsia di traffico in diagonale, non ad angolo retto, per {1} NM verso {2}. Correggi questo tratto prima di seguirla.
+rg2vxI	La rotta esce dal canale segnalato verso {1}, in mancanza di altro passaggio: controlla il tratto sulla carta prima di seguirla.
+5ya0S8	La rotta passa troppo vicino a un segnale o dal lato sbagliato verso {1}, in mancanza di altro passaggio: controlla il tratto sulla carta.
+uHZ3zF	La rotta entra in uno schema di separazione del traffico verso {1}, in mancanza di altro passaggio: controlla il tratto sulla carta.
+bChZ4C	La rotta passa in un parco eolico o molto vicino verso {1}, in mancanza di altro passaggio: verifica le condizioni di accesso.
+h2zh7w	La rotta entra in una zona vietata o regolamentata verso {1}, in mancanza di altro passaggio: verifica le condizioni di accesso.
+C52eSm	La rotta attraversa la zona vietata o regolamentata « {1} » per {2} NM verso {3}. Non seguirla lì senza aver verificato che l’accesso sia consentito.
+r-9IGl	Chiusura indicata dalla carta: {1}.
+kO0T7G	Apertura indicata dalla carta: {1}.
+fALJpV	Per prudenza, NOROHE la considera chiusa tutto l’anno, qualunque sia la data.
+Zn8KG4	Zone vietate non verificate: la lettura delle carte non è riuscita. Controlla tutto il percorso sulla carta ufficiale.
+Gie7T9	Zone vietate non verificate su {1} NM del percorso, verso {2}: lì non è installata alcuna carta NOROHE. Controlla questo tratto sulla carta ufficiale.
+3rUb_z	Zone vietate non verificate per intero su alcuni percorsi: calcola la rotta di quella partenza per vedere dove.
+bR81WL	senza nome
+3QmtRL	Nessuna rotta con le sole carte installate: calcolo ripetuto con i servizi online (fondali EMODnet).
+cV6xdw	Le carte installate non danno i fondali ovunque su questo percorso, verso {1}: calcolo ripetuto con i servizi online (fondali EMODnet).
+1ggi63	Le carte installate coprono troppo poco la zona di questo percorso: calcolo ripetuto con i servizi online (fondali EMODnet).
+7ArauA	Comfort dà la stessa rotta di Veloce: le previsioni restano entro i tuoi limiti su tutto il percorso (vento fino a {1} nodi, onde fino a {2} m).
+sDXNJJ	Comfort dà la stessa rotta di Veloce: il calcolo non ha trovato un altro tracciato che rispetti meglio i tuoi limiti (vento fino a {1} nodi per {2}, onde fino a {3} m per {4} m). Cambiare l’ora di partenza può aiutare.
+lNWhg4	Vela dà la stessa rotta di Veloce: il motore non serve mai.
+RHPReX	Vela dà la stessa rotta di Veloce: il motore serve solo dove la vela non basta o in un passaggio obbligato, cioè {1}.
+UWw_8x	La rotta passa su fondali sconosciuti verso {1}, in mancanza di altro passaggio: scandaglia e verifica sulla carta ufficiale.
+EWIVw7	La rotta passa su un bassofondo, con meno di 2 m di margine, verso {1}, in mancanza di altro passaggio: verifica la marea.
+oTxRLU	La rotta passa troppo vicino a terra o a un fondale insufficiente verso {1}, in mancanza di altro passaggio: controlla il tratto sulla carta.
+IGuAhf	E altri {1} passaggi in rosso sulla carta.
+MNelRL	La rotta tocca terra verso {1}: non seguirla lì senza correggerla.
+MeRYYU	La rotta passa su un fondale insufficiente ({2} m) verso {1}: non seguirla lì senza verificare.
+3ELNOb	La rotta segue una corsia di traffico per {1} NM, nel senso giusto: non devi intralciare le navi che la seguono.
+yMmHl2	In “Impostazioni › Energia, batterie e serbatoi” ogni batteria e serbatoio rilevato sul bus si regola a parte: nome, visualizzazione (sì / no), dati mostrati (tensione, corrente, carica, temperatura, autonomia), allarme e, per un serbatoio, capacità.
+B_CbpH	In “Impostazioni › Prora e ora di arrivo”, “Tipo di prora ricevuta dalla barca” dice cosa invia la bussola: “Automatico” segue l’etichetta del messaggio NMEA 2000 / Signal K (senza etichetta, si assume magnetica); “Magnetico” o “Vero” la impone. Il pulsante “Verifica con il mio plotter…” confronta la prora sul plotter con quella dedotta dall’app e regola l’opzione per te.
+UCaPze	Ripristino incompleto. Il tuo file è valido: conservalo. Libera spazio in «Archiviazione e carte offline», poi importalo di nuovo.
+x9SbaC	La rotta corre per {1} NM con meno di 2 m di margine sopra la soglia. Fondale minimo: {2} m verso {3}. Verifica la marea.
+9USZnj	La rotta costeggia il canale segnalato all’esterno delle boe per {1} NM verso {2}: controlla questo tratto sulla carta prima di seguirla.
+mgieaV	La rotta esce dal canale segnalato tra le boe {1}, verso {2}, poi vi rientra: controlla il tratto sulla carta.
+0hGILF	Allarmi e soglie non ripristinati
+ueJXGQ	Valore illeggibile nel file: {1}. Controllali prima di partire.
+P_yylF	Elementi illeggibili
+mEYN2h	{1} ignorati, il resto è tornato.
+8OTiEt	Ripristino incompleto. Conserva il file, riavvia NOROHE e importalo di nuovo.
+DGYEsg	Andatura
+wYtEQJ	A motore, randa issata
+db1IgR	Barre: vento medio in nodi. Linea: raffiche. In basso: altezza delle onde. Fondo grigio: notte.
+y97v4J	Bolina larga
+tc8Le4	Rotta {1}, vento {2}
+f-NQkZ	Cielo sereno
+2-yavH	Cielo non fornito
+x8dOK8	Resoconto di rotta
+DTsugb	Tramonto della luna
+66c2Y3	Tramonto
+C7Zd5i	Corr.
+6zqrm5	Corrente contraria, {1} kn
+zq7gB0	Corrente non fornita
+T8P2zp	Corrente, verso {1}
+n5o62T	Coperto
+Pc8MUT	Cono nero, punta in basso
+7lz9It	Falce calante
+p84ZE9	Ultimo quarto
+BVe-PW	Prova a motore
+qz3KJ5	Luci di via e di poppa
+ZADGOU	Luci di via, di poppa e di testa d’albero
+ARUKJm	Gibbosa crescente
+qqFQEd	Gibbosa calante
+yI-N8e	Trascina per girare intorno
+Fy86G0	Scorri sul grafico per cambiare l’ora.
+MCjbFa	Lasco
+f9Z4Ap	Altezza di sole e luna, con la rotta
+f36U88	Ora della rotta
+CL7FOA	La luna non sorge prima delle {1}
+HRPJ21	La rotta
+T6RYU5	Traverso largo
+cQGKJZ	Impossibile preparare il PDF.
+eiWQRE	Sorgere della luna
+BfdQMj	Alba
+Uvstnp	Righe grigie: notte
+vjtZiJ	Luna sorta, illuminata al {1}%
+ZujDQh	Mare, m
+P-aIlA	NM
+r1Zify	Luna nuova
+7qFPQp	Nuvoloso
+bPzl3g	Buio pesto dalle {1} alle {2}
+1EFtLL	Buio pesto fino all’arrivo
+DAFp-N	Buio pesto fino alle {1}
+NhiZ58	Notte, luna al {1}%
+3F1PyG	Notte, senza luna
+Tk06LC	Condividi il PDF
+cGZYS8	Nessuna notte buia durante la rotta
+Hd61Zv	Punto blu: da dove viene il vento. Punto verde: dove va la corrente. Indice arancione: rotta.
+J0v5MI	Luna piena
+zIMEyZ	Tutta la tela
+8jHGI3	Falce crescente
+Zoby0N	Primo quarto
+ySFzgz	Preparazione del PDF…
+beimMW	Preparazione del resoconto…
+grq0iQ	Previsione calcolata prima della partenza. Fanno fede la carta ufficiale, i documenti nautici e lo skipper.
+9WjiU3	Raffiche non fornite per tutta la rotta o una parte.
+e7Yfu8	Raffiche a {1} kn
+KiOmze	Riproduci la traversata
+8jyru9	Note del calcolo
+JNUR16	Ancora da fare
+y6Mi-2	Il calcolo non segnala nulla di particolare.
+WHVk6N	Senza luna
+YzO9M5	Situazione all’ora scelta
+Oh0WCd	Sole
+6cjsoA	Sole e luna
+n8LUdr	Tutta la rotta
+qEG59O	Traccia su sfondo semplificato, non per navigare
+2fme4u	Linea del grafico: raffiche.
+Xr6rwh	Traverso
+UyrQT1	VHF lungo la rotta
+D0D3fB	Onde non fornite
+VUVWFk	Onde non fornite.
+AA-oVN	Onde a {1} m
+xbwpNG	Ascolto sul 16 per tutta la rotta. Canali da confermare nei documenti ufficiali.
+6EaqmS	Poppa piena
+knFle6	Vento e corrente in nodi, onde e mare lungo in metri. Le frecce indicano dove vanno vento, mare e corrente, nord in alto. Icona dell’andatura: prua in alto, freccia blu per il vento, tratto arancione per la randa.
+Fj8OND	Vento non fornito.
+g6MtFd	Vento {1}, a {2}°
+73ltzu	Vento a {1} kn
+kodKqc	Vento, kn
+tnkzf_	Vento, raffiche e mare
+OZxdvW	Velatura, sbandamento e terzaroli: una stima dal vento previsto, da adattare alla tua barca.
+qqB_72	oltre il tuo limite di {1}
+PyurhX	sin
+eDlC6t	durata
+C0YUJY	dalla partenza
+K_7RIa	non fornito
+zP_utr	raffica massima
+OBKHxe	mani
+N0U20x	dr
+TFeuFT	onde massime
+BYrB2y	vento massimo
+8e2CRH	vele a farfalla
+a7bTRT	{1} NM percorse, {2} da fare
+55TABB	Da sorvegliare
+A48o6_	Da tenere d’occhio (segue)
+NsPfzb	Schiarite
+9HIuCO	Stanca
+GVvhX5	illuminata al {1}%
+TDxTaI	stanca
+jw3l6l	Corrente: modello a 8 km, spesso sottostimata vicino alla costa e nei passaggi stretti. Affidati all’atlante ufficiale.
+w9mPHp	Celle in vista: {1} richieste, {2} ricevute, {3} senza valore.
+O0eZN4	Nessuna cella di mare in vista: riduci lo zoom.
+D36RDW	Nessuna corrente prevista per quest’ora.
+yUlRbS	Nessun dato di corrente qui (estuario, acque interne o troppo vicino alla costa).
+_-RsRy	Corrente ricevuta, ma troppo vicino a terra per tracciare una freccia.
+LOLtTR	Offline o servizio irraggiungibile: correnti non caricate qui.
+EfTEaa	Lettura della linea di costa…
+DJvGft	Modello 8 km: sottostima sotto costa, vedi l’atlante ufficiale.
+Jqdl1W	Torna alla navigazione in corso
+uwvA38	Periodo (s)
+fLKd5N	Periodo {1}
+MfTR8B	Sotto l’altezza di onde e mare lungo: il loro periodo in secondi.
+Km0MIv	Confortevole
+Qye1Z4	Mosso
+GyCmay	Scomodo
+NjeCoM	Duro
+_Hoc9P	stima, non ancora provata in mare
+nrd8rb	Comfort: stima, non ancora provata in mare.
+Tr7HFE	Sotto l’andatura: comfort in mare (Confortevole, Mosso, Scomodo, Duro), in base ad altezza, periodo e angolo delle onde. Stima, non ancora provata in mare.
+3L061_	Solo marea: né vento né sovralzo.
+6BuxiS	Affidabilità {1}
+NUTod_	Non confrontato
+MTzpMF	Non confrontato con una previsione ufficiale.
+BV8cxF	Scarto mediano dalla previsione ufficiale: {1} min e {2} cm.
+yYH8nM	Stanca piatta o doppia: l’ora è imprecisa.
+Hvda0U	Controllo su quattro mesi, non su un anno.
+H5rvSH	Il voto misura lo scarto dalla previsione ufficiale, non dal mare.
+0fCGWW	Fonte: atlante di marea della carta.
+NzgWVs	atlante di marea della carta
+H7qmz8	Altrove: Open-Meteo.
+GT1XfS	Cosa fare di questo punto?
+OvDXdV	＋ Tappa
+_4ELft	Arrivo qui
+kIt4pF	Partenza qui
+GogXyl	prua misurata
+5x5j33	Descrivi la mia barca
+UkVx-r	+ Barca vicina
+kgToDY	+ Vento
+FXyvOM	+ Corrente
+CPyl0B	Mancano circa
+gp4mj1	: prevedi
+N1l27f	{1} h di motore
+ktoCbm	in più, oppure riduci il consumo di circa
+AM6auj	A prua
+G6TIre	A poppa
+0ncpqR	modello {1}
+HX-Ivi	Marea: porti della carta (riquadro «Marea» della barra strumenti, senza connessione); scheda Meteo › Marea: modello Open-Meteo, online. Correnti: scegli la fonte qui sotto. Indicativo: non sostituisce le tavole di marea.
+nUn-pz	Nessuna carta di marea qui
+B8EHE4	Nessun porto entro 12 M
+LSTEq2	Acque senza marea
+zbecMU	Nessun dato di corrente qui
+A1zLUi	Atlante: solo marea, maglia da 1,5 a 3 km, senza vento né sovralzo.
+snAShl	Atlante poco affidabile qui.
+pAOF_7	Fonte delle correnti
+ItNsix	Auto: atlante della carta dove è affidabile; altrove Open-Meteo, se la rete risponde.
+OS75nE	Atlante: sempre l’atlante della carta, senza connessione. Solo marea.
+7PonCi	Open-Meteo: corrente online, maglia di circa 8 km.
+xWvErb	poco affidabile qui
+u7XeSS	Nessun atlante delle correnti qui.
+1z9IzS	Fonte: Open-Meteo.
+PDIeiA	Atlante: solo marea
+OPttCZ	Cambia fonte
+l78tx1	Ora per ora su 24 h: la freccia indica la direzione verso cui va la corrente (nodi, ora locale).
+idrl7c	Correnti del routing: atlante di marea della carta.
+w9rc4T	Correnti del routing: Open-Meteo.
+Q9iRq5	Atlante poco affidabile su una parte del percorso.
+eLEuJt	Nessun dato di corrente su una parte del percorso.
+jDpeHj	Caricamento correnti…
+D1ID9U	Correnti non disponibili
+d1BAEg	Quota correnti di oggi esaurita.
+yx4LW-	Costa non verificata qui (offline): le frecce possono toccare terra.
+RWm7jQ	Corrente dettagliata non disponibile: rotta calcolata con la corrente sulla griglia larga.
 cW1V_u	freshWater
 Fv89Hu	rollio
 KgX2s9	Zero idrografico
@@ -4892,6 +6013,9 @@ vrdN48	ArrowLeft
 P1RN9Z	rB
 CI4vRE	https://overpass.private.coffee/api/interpreter
 _e2dmf	arome
+XdcnY6	APK scaricato dal sito: la versione 5 è una nuova app che si installa accanto alla vecchia senza cancellare nulla. Nell’ordine: nella vecchia, in “Impostazioni”, spunta di includere identità, equipaggio e documenti, poi “Backup” › “Esporta tutto (JSON)”; installa la versione 5 e ripristina il file al primo avvio; controlla la fonte dei dati e gli allarmi, che la versione 4 non mette nel backup; poi disinstalla la vecchia, per non avere due guardie insieme.
+OEd5ko	Contiene tutto ciò che hai inserito: viaggi, note e foto, registro delle modifiche, check-list, manutenzione, rifornimenti, energia, clima, pannelli, piano della barca, schermate, scali, rotta, punti rilevati, polare, aiuto alle manovre e tutte le impostazioni: fonte dei dati, allarmi e soglie. Identità, equipaggio e documenti ci sono solo se accetti di includerli: NOROHE lo chiede prima di esportare. Proteggili con una frase segreta.
+Cvqnvw	Non contiene carte, profondità né file GRIB, troppo grandi: dopo il ripristino, “Archiviazione e carte offline” te ne dà l’elenco per riscaricarli. Le chiavi Windy e Victron ci sono solo nella parte protetta dalla tua frase segreta. Il comando del pilota va sempre riattivato. Un backup fatto con la versione 4 non contiene le impostazioni: controlla la fonte dei dati e gli allarmi. Conserva il file fuori dal dispositivo.
 i1Sna7	Novità della versione 4.0: NOROHE
 Ea4QPD	L’app ora si chiama NOROHE (prima “Carnet de bord”), su smartphone, tablet e Mac. I tuoi viaggi, le impostazioni e i backup sono conservati: cambia solo il nome.
 U4ZIfZ	• Schermate personalizzate: costruttore di cruscotti, libreria di quadranti ordinata per dato e per forma, grafici nel tempo (vento, profondità, barometro…), strumenti da regata.
@@ -4909,19 +6033,12 @@ XpDxcH	• “Routing”: pescaggio più margine, evitamento della terra e dei b
 mfp5rR	• “Meteo”: maree, correnti e acqua sotto la chiglia (dati di modello). “Energia”: batterie e serbatoi impostati uno per uno. Polari apprese dalle tue vere navigazioni.
 yiQ03L	• App per Mac, console di diagnostica YDWG-02 e banner di errore all’avvio.
 q-b_o_	Interfaccia: tema, schede, grande schermo
-X3ds1j	In “Impostazioni › Lingua e aspetto”, “Aspetto” propone “Rilievo” (predefinito) o “Classico”: stesse funzioni, cambiando non si perde nulla. Il pulsante ◐ in alto passa tra giorno, notte e guardia rossa (preserva la visione notturna).
 eL7bfe	“Fluidità dello schermo”: “Risparmio · quadranti 1 volta al secondo”, “Normale · quadranti 5 volte al secondo” (predefinito) o “Fluida · quadranti 10 volte al secondo”. Più fluida = lancette più vivaci, batteria un po’ più sollecitata; i dati ricevuti dalla barca sono sempre elaborati al loro arrivo.
-oj6_RS	Il fondo dello schermo ha cinque voci: “Live”, “Carta”, “Logbook”, “Energia” e “Altro”. “Altro” apre “Routing”, “Meteo”, “Note”, “Statistiche”, “Guida” e “Impostazioni”. La freccia ‹ ripiega la barra per liberare i pulsanti MOB e viaggio.
-x0OxGy	Su un grande schermo (1000 px di larghezza o più: Mac, tablet) la navigazione passa a sinistra, ogni scheda sta nella finestra senza scorrere la pagina, e “Impostazioni” diventa un elenco di gruppi a sinistra (con ricerca) e il gruppo scelto a destra. Sul telefono è aperto un solo gruppo di “Impostazioni” alla volta.
 EjDwmU	“Feedback aptico (vibrazione)”: “Disattivato”, “Leggero”, “Medio” o “Forte”. L’allerta MOB vibra sempre alla massima potenza.
 K_67mU	Live: quadranti e viste 3D
-mjLOuG	I quadranti mostrano in diretta i dati della rete NMEA 2000: vento, velocità, prora, profondità, motore, energia, rollio e beccheggio. Scorri a sinistra o a destra (o usa ‹ ›) per cambiare quadrante. Un dato più vecchio di 15 secondi mostra “--” anziché un numero scaduto.
 5c35lQ	Il quadrante del vento mostra l’apparente e il reale, con gli archi rosso e verde dell’angolo morto di bolina (40° per impostazione). Il quadrante della velocità dà velocità al fondo, sull’acqua, VMG e corrente. Il motore diventa rosso oltre 95 °C.
-KXgfP8	“Rollio e beccheggio” mostra la tua barca in 3D con un arco di sbandamento graduato: tocca per cambiare vista, trascina per ruotare, pizzica per ingrandire. L’allerta di sbandamento si regola in “Barca e connessione” (25° per impostazione). “Barca 3D e meteo” aggiunge sole, nuvole, pioggia, onde e flusso del vento nella posizione della barca.
 GQGBgs	Scegli e ordina i quadranti in “Impostazioni › Quadranti › Configura i quadranti”: tieni premuta la maniglia ⠿ e trascina. Il pulsante MOB va tenuto premuto un secondo: la posizione viene registrata, l’allarme suona e compare la rotta per tornare.
 8tS3x0	Cruscotti e profili
-yMSRYY	Un cruscotto è un profilo: un elenco di quadranti e da 4 a 6 valori chiave mostrati in grande. Sono forniti sei profili: “Standard”, “Bolina”, “Poppa”, “Motore”, “Ancoraggio” e “Notte”. Tocca il suo nome nella barra in alto per cambiare tutta la schermata in un colpo.
-jIEtU3	Puoi creare, rinominare, duplicare e personalizzare i tuoi profili in “Impostazioni › Quadranti”; “Reimposta” riporta un profilo originale com’era. Sul telefono, “Altro ▾” apre il secondo pannello di “Live”: valori chiave, riquadri vento, barca, motore ed energia.
 _iyNIg	Il passaggio automatico cambia profilo da solo: “Motore” quando il motore gira (oltre 300 giri/min) e la barca avanza, “Ancoraggio” quando la guardia è attiva, “Bolina” o “Poppa” secondo l’angolo del vento reale (meno di 70° o più di 110°). Aspetta 60 s di condizione stabile e rispetta 5 minuti dopo una scelta manuale.
 FNuVhd	Prora stabilizzata da fermo
 H5GhJM	Da fermo la bussola si muove di 1-2° senza che la barca ruoti e la rotta al fondo non ha più senso. L’app quindi smorza la prora e ignora le variazioni inferiori a 2° da fermo; la rotta al fondo è bloccata sotto 0,8 nodi.
@@ -4933,42 +6050,35 @@ vV2SLD	Più pagine con un nome: creale con “+ Nuova pagina” in fondo alla ba
 bSkJ72	Grafici nel tempo: la cronologia di ogni misura usata (o già in registrazione) è tenuta in memoria, anche quando la schermata non è visibile: 1 s su 30 minuti, 10 s su 24 h, 5 min su 48 h (min, media e massimo per passo). Viene ricaricata dalla traccia del viaggio in corso quando possibile; il barometro 48 h sopravvive ai riavvii, il resto riparte da zero. Durate 5 min, 15 min, 1 h, 6 h, 24 h, 48 h: pulsante durata, rotella o pizzico. Un cursore (passaggio o tocco) mostra i valori. I buchi nei dati restano vuoti: nessuna interpolazione. “Grafico del vento”: direzione e forza del vento reale, media mobile, raffiche e salti di vento individuati (scostamento di almeno 8° dalla media nella durata); “Profilo del fondo”: profondità con pescaggio e soglia di allarme, zona pericolosa in rosso; barometro: un calo di più di 1 hPa all’ora su 30 minuti è segnato in rosso. L’animazione segue la fluidità scelta, si ferma fuori schermo e si riduce in modalità “Risparmio” o se il sistema chiede meno animazioni.
 UQV4eE	Regata (stime, un aiuto alla decisione): “Partenza e cronometro” dà il conto alla rovescia 5-4-1-0; al segnale dei 4 minuti o del minuto, “Sync” arrotonda il tempo rimanente al minuto intero. “Linea di partenza”: segna il pin e la barca comitato nella posizione della barca o al centro della carta; l’app dà la distanza dalla linea (negativa se superata), il bias (l’estremità più sopravvento = favorita, calcolata con il vento reale medio su 5 minuti) e il tempo da bruciare = tempo rimanente meno tempo per raggiungere la linea alla velocità e alla prora attuali. Il salto buono / scarso confronta il vento attuale con la media di 10 minuti secondo le mure; il tempo alla layline e fino alla boa riprende le layline della carta. Questi valori sono stime: non sostituiscono né il regolamento di regata né la vedetta.
 4wEsWh	Sfondi di carta, segnali, profondità e isobate si scelgono in “Impostazioni › Carta”: “OpenStreetMap” o “Nessuno sfondo (offline)”, più i segnali OpenSeaMap e le profondità EMODnet (tocca la carta per leggere la profondità). Puoi anche aggiungere le tue carte (file MBTiles), comprese le carte NOROHE.
-3Pvl4y	La carta mostra la tua posizione e la tua traccia, una linea di prora, una linea al fondo (rotta reale, con lo scarroccio) e le layline (prore limite al vento, calcolate con la polare). Il pulsante 3D inclina la carta in prospettiva e le fa seguire la barca (opzione, disattivata per impostazione). Su smartphone la carta tiene solo tre piccoli pulsanti (centra sulla barca, ancoraggio, “⋯”); “⋯” apre in basso una barra con tutte le altre funzioni, e lo zoom si fa pizzicando. Le layline sono rotte al fondo: tengono conto della corrente misurata e di uno scarroccio stimato, con un vento smorzato. Puntano al prossimo punto della rotta; la carta indica quando virare (o strambare) e il tempo fino alla boa, e una zona ombreggiata mostra l’effetto dei salti di vento recenti. In Impostazioni › Carta scegli l’angolo (polare, angolo reale o manuale), lo smorzamento, lo scarroccio e la durata dei salti. Sono stime: senza log né bussola la corrente non è misurata.
-IvtDWu	Ingrandisci e tocca una boa, una meda, un fanale o un relitto per aprirne la scheda. Per portare con te una zona senza rete, mettici sopra la carta, tocca 💾 e scegli il livello di dettaglio: vengono salvate le profondità e le isobate attive, non lo sfondo OpenStreetMap né i segnali OpenSeaMap. Le isobate (da 2 a 2000 m) si calcolano in pochi secondi ingrandendo.
 PKe8nX	Sfondi, segnalamenti, profondità e isobate sono indicativi (maglia grossolana, marea non corretta): non usarli mai per superare un basso fondale o entrare in un porto.
 vjNmzw	AIS e allarmi AIS
 1Izlr0	Un triangolo è un bersaglio in movimento (punta = prora, linea tratteggiata = rotta su 6 min): giallo per la classe A (navi), ciano per la classe B (diporto). Un rombo è un bersaglio fermo. Tocca un bersaglio per la sua scheda; ☆ lo mette tra i preferiti (massimo 10).
-YJMvMF	Un bersaglio rosso lampeggiante presenta un rischio di collisione: il CPA (distanza al punto di massimo avvicinamento) e il TCPA (tempo a quel punto) rientrano nelle tue soglie. Gli allarmi si regolano in “Impostazioni › Carta › Allarmi e visualizzazione AIS”.
 lqIozF	Valori predefiniti: allarme collisione attivo, CPA 0,5 NM, TCPA 12 min, bersagli più lenti di 1 nodo ignorati, silenzio di 10 min dopo “Silenzio”. Puoi anche attivare un allarme di prossimità, un allarme bersaglio perso, inserire il tuo MMSI (evita l’allarme con te stesso) e scegliere la lunghezza del vettore di rotta. I segnali di emergenza AIS (MOB, EPIRB, SART) avvisano sempre.
 WQZNpr	L’AIS è solo un aiuto alla guardia: non tutte le barche trasmettono e un bersaglio può sparire. Non sostituisce la vedetta.
 5xPVIK	Posiziona l’ancora virtuale dal pulsante ⚓ della carta o da “Impostazioni › Guardia all’ancora”. L’app traccia un cerchio di brandeggio attorno all’ancora, registra la deriva e suona se la barca ne esce, se il vento gira troppo o se si perde il GPS.
 65Um04	Valori predefiniti: raggio 40 m (da 10 a 500 m), allarme di salto di vento a 40° (attivo), allarme di profondità insufficiente disattivato (2,5 m). L’uscita dal cerchio (3 posizioni consecutive fuori) e la perdita del GPS (oltre 60 s) suonano sempre. La guardia sopravvive a un riavvio dell’app.
 LmsYCF	Con “Impostazioni › Guardia all’ancora” puoi spostare l’ancora davanti alla barca della lunghezza della catena. La guardia è un aiuto: non sostituisce una vedetta.
-iFHdap	Tutto avviene SULLA CARTA. Il pulsante ⚓ (o “Impostazioni › Guardia all’ancora”) apre la scheda Carta con il pannello dell’assistente sopra: pannello laterale destro su Mac / tablet (da 1000 px di larghezza), pannello in basso richiudibile (freccia ▾) sul telefono. La carta resta visibile con i suoi strati (sfondi, profondità, segnalamenti, AIS) e si inquadra da sola a ogni passo per mostrare la barca e il cerchio di allarme (circa il 70 % della zona libera, mai sotto il pannello); si reinquadra se cambi la catena o se la barca esce dall’inquadratura. Disegno in scala: ancora, cerchio di brandeggio (linea continua), cerchio di poppa (puntinato fine), limite di allarme (tratteggiato, rosso in allarme), catena, scafo della barca orientato sulla prora, traccia delle posizioni, settore percorso, freccia del vento (se il dato è recente) e scala in metri. In allarme il cerchio e la barca diventano rossi con una freccia e la distanza di superamento. Se sposti o ingrandisci la carta a mano, l’inquadratura automatica va in pausa: “Ricentra sull’ancoraggio” la riprende (anche il pulsante ⌖). Puoi trascinare l’icona dell’ancora per correggerne la posizione (viene chiesta conferma) e la maniglia ◉ del cerchio rosso per regolare la catena. Senza rete la carta appare su fondo uniforme con il cerchio e la scala. Se lasci la scheda, la guardia continua; l’indicatore di Live riporta alla carta. “Salpa l’ancora” ferma la guardia e restituisce alla carta il comportamento abituale. Vista 3D (opzione “Vista: 2D / 3D” del pannello, disattivata per impostazione): la carta passa in prospettiva, il cerchio di allarme e la barca (scafo in volume, orientato sulla prora) restano interi nella zona libera; trascina per ruotare attorno all’ancora, pizzica o usa la rotella per ingrandire, “Ricentra” ripristina la vista. Lo spostamento dell’ancora e la maniglia del raggio sono riservati alla vista 2D (un tocco su di essi propone di tornare in 2D). In 3D lo sfondo della carta è sostituito da uno specchio d’acqua quadrettato in scala (senza tessere); i calcoli e l’allarme non dipendono dalla visualizzazione.
-WHBmPQ	Il pulsante ⚓ della carta (o “Impostazioni › Guardia all’ancora”) apre l’assistente in tre passi. 1) “Ancora sul fondo”: premi quando l’ancora tocca il fondo; l’app registra la posizione dell’ANCORA (posizione GPS spostata della distanza prua–GPS lungo la prora; senza prora, la posizione GPS), la profondità dell’ecoscandaglio (modificabile) e l’ora. 2) “Catena filata”: regola la lunghezza della catena con −5 −1 +1 +5; il rapporto si vede in diretta. 3) “Ancora agguantata”: avvia la sorveglianza. Le impostazioni della barca (lunghezza, prua–GPS, musone di prua, catena a bordo) sono chieste solo al primo ancoraggio. La modalità “raggio semplice” resta disponibile nella scheda ⚓.
 ktu8uv	Formule (catena tesa, caso più sfavorevole). h = profondità + altezza del musone di prua. Sviluppo orizzontale = √(catena² − h²). Rapporto = catena ÷ h. Raggio di brandeggio (antenna GPS) = sviluppo + distanza prua–GPS. Raggio della poppa = sviluppo + lunghezza della barca. Limite di aratura = raggio di brandeggio + margine (10 m predefiniti, o la precisione del GPS se nota e maggiore). Esempio: profondità 6 m, musone 1 m, catena 35 m, prua–GPS 9 m: sviluppo √(35² − 7²) = 34,29 m; brandeggio 43,29 m; limite 53,29 m; rapporto 5,0. Opzione “senza profondità”: raggio = catena + prua–GPS. Se la catena è più corta di h non tocca il fondo: bisogna filarne di più.
 Az0Brn	Riferimenti di rapporto (usi del diporto, non una regola): circa 3:1 con tempo calmo, 5:1 usuale, 7:1 con vento forte. Scegli il rapporto desiderato nelle impostazioni; l’app ti dà la lunghezza di catena corrispondente. Più catena riduce lo sforzo sull’ancora ma allarga il cerchio di brandeggio: verifica lo spazio disponibile, i vicini e i pericoli.
 lwpMzq	Marea: se l’app conosce la marea (modello Open-Meteo, indicativo), calcola anche la catena da filare per mantenere il tuo rapporto alla prossima alta marea, il raggio di brandeggio con la bassa marea (meno acqua: sviluppo maggiore) e l’acqua sotto la chiglia attesa. Sono stime di modello, riferite al livello medio del mare: da confrontare con le tavole di marea. Raymarine non tiene conto della marea; qui interviene solo in queste stime, non nel calcolo del limite di aratura, che segue la profondità che imposti (regolala se serve).
 sT2HNv	Allarmi (regolabili in “Impostazioni › Guardia all’ancora”): aratura (oltre il limite per N secondi di seguito, 20 s predefiniti, per ignorare un salto del GPS) con preallarme al 90 %; aratura lenta (la distanza media aumenta costantemente su ~30 min pur restando nel cerchio); GPS perso o posizione bloccata (“non sto più sorvegliando”); profondità sotto la chiglia insufficiente; salto di vento (la barca girerà dall’altra parte); vento oltre una soglia; bersaglio AIS nella zona di poppa. Sirena forte ripetuta e vibrazione (volume regolabile). Puoi correggere la profondità, la lunghezza della catena, il margine e la posizione dell’ancora (trascinala sulla carta, oppure “ricentra sull’arco osservato”: stima del centro adattando un cerchio alle posizioni, proposta solo con abbastanza punti e arco).
 WDHBmd	Arresto della guardia quando salpi: premi “Salpa l’ancora” poi “Conferma: ancora salpata” (pannello di ancoraggio, sulla carta), oppure “Sì, ferma la guardia” nella domanda “Hai salpato l’ancora?” che compare appena la barca esce dal limite o si allontana a 1,5 nodi o più. Avviare un viaggio a mano (“Avvia un viaggio”, scheda di partenza) ferma anche la guardia; l’avvio automatico di un viaggio non la ferma. Arresto automatico: solo dopo che l’allarme di aratura ha suonato, e se la barca mantiene almeno 3 nodi di velocità al fondo per 2 minuti di seguito (regolabile, disattivabile in “Impostazioni › Guardia all’ancora”); un pulsante “Riprendi la guardia” resta visibile 5 minuti in caso di errore.
-PQm4bx	Limiti: la precisione del GPS (alcuni metri) limita la finezza della guardia; l’app deve restare aperta e il dispositivo alimentato (lo schermo resta acceso se è attivo “tieni lo schermo acceso”); su un telefono, uno schermo spento o un’app sospesa fermano la sorveglianza e il suono. Il Raspberry Pi, una volta installato a bordo, potrà sorvegliare in continuo. Come per i costruttori: è un aiuto alla guardia, mai una garanzia né un sistema di sicurezza. Non allontanarti dalla barca senza una vedetta e verifica l’ancoraggio con i rilevamenti. Fine dell’ancoraggio: “Ancora salpata” salva un riepilogo (durata, vento max, distanza max, aratura) nel giornale di bordo; l’elenco 🕘 conserva gli ultimi ancoraggi.
 cHCJcW	Logbook e giornale di bordo automatico
 F6pjDj	Un viaggio parte da solo quando la barca avanza (30 s a più di 1,5 nodi) e termina quando si ferma (5 min sotto 0,5 nodi), oppure a mano con “Avvia un viaggio”. Queste soglie si regolano in “Impostazioni › Registrazione automatica”.
 NpBCt5	Durante un viaggio si aggiunge una riga di giornale ogni 60 minuti (30, 60 o 120 min in “Giornale di bordo e guardia”) e a ogni evento rilevato: virata, strambata, motore avviato o fermato, nuova forza del vento (Beaufort), variazione del barometro. Ogni riga conserva posizione, prora, velocità, vento, barometro e profondità.
-X3K4AA	Aggiungi una riga a mano con “＋ Riga di log” (velatura, nota, foto, equipaggio). La scheda di un viaggio mostra la carta colorata per velocità, grafici e cifre chiave; esportazioni GPX, CSV, Excel e PDF. Ogni modifica è tracciata nel “Registro delle modifiche (audit)”, che non può essere cancellato.
 igCh46	Scheda di partenza: a ogni viaggio l’app propone di compilare ciò che la barca non fornisce da sola: comandante, persone a bordo, partenza, destinazione e porto di ripiego, meteo e marea consultate, controlli di sicurezza, persona avvisata a terra. Partenza manuale: la scheda si apre prima di partire (resta possibile “Avvia senza la scheda”). Partenza automatica: un banner “Scheda di partenza da compilare” compare su “Live” e in “Logbook”, senza bloccare nulla. La scheda resta modificabile durante e dopo il viaggio (modifiche tracciate nell’audit) e compare in testa al dettaglio, nel PDF, nel CSV e in Excel. Impostazioni › Giornale di bordo e guardia: chiedere o no la scheda, campi obbligatori, porto base, equipaggio abituale. In modalità demo la partenza manuale non chiede la scheda.
 E6JJRE	“Registra nel giornale” (scheda “Meteo”, e pannello della carta quando è caricato il meteo della zona) salva nella scheda del viaggio in corso, o in una bozza ripresa dalla scheda successiva, la previsione realmente mostrata: fonte (Windy o GRIB importati), luogo, ora di consultazione, vento min–max e direzione, raffiche, onde, pioggia e pressione quando ci sono, da adesso fino all’arrivo stimato (altrimenti 12 h). Durante un viaggio, a ogni clic si aggiunge al giornale una riga “Meteo consultata”. Fondamento: regio decreto belga del 28 giugno 2019 (art. 3.74 e 6.1), division 240 francese (art. 240-1.02, 240-1.03, 240-2.05), SOLAS V/34; questi testi non impongono un elenco di campi. Secondo la tua bandiera e le acque frequentate; non è un parere legale. I dati della scheda restano sul dispositivo (e sul tuo Raspberry Pi se la sincronizzazione è attiva); la nota medica non ne esce mai.
 f0w-xR	Assistente di guardia
 8hz-Qf	In “Impostazioni › Giornale di bordo e guardia”, l’assistente di guardia aggiunge un timer di vedetta (giro d’orizzonte ogni 10, 15, 20 o 30 min; senza conferma entro 2 min l’allarme passa al banner) e consegne: prora da tenere, profondità minima, vento massimo, calo del barometro.
 BgQ5aD	Ogni consegna è facoltativa: prora con tolleranza ± 15°, allarme barometro a 3 hPa in 3 h. Il pulsante del cambio guardia annota il nuovo capoguardia nel giornale. È un aiuto alla decisione: non sostituisce né la vedetta né il giornale di bordo cartaceo regolamentare.
 MsBUg7	Replay del viaggio
-53zmOr	Nella scheda di un viaggio, “Rivedi” ripercorre la navigazione sulla carta: riproduzione, cursore del tempo e velocità ×1, ×10, ×60 o ×300. La vista 3D segue la barca riprodotta.
 m_yKEl	Il replay non modifica mai i dati in diretta. Su mobile la barra di riproduzione resta fissa in basso allo schermo.
 LCN7Oj	Scegli la partenza e l’arrivo (il nome di un luogo, delle coordinate o un punto sulla carta) e l’ora. In “Semplice” l’app calcola una sola rotta, la più rapida, tenendo conto di terra, bassifondi, schemi di separazione e segnalamento. In “Avanzata” regoli tutto: punti “Via”, fonte e modello meteo, motore, limiti di vento e di onde e fino a tre rotte da confrontare.
 KRXGfS	Il routing evita la terra e i fondali inferiori al pescaggio più il margine (1,8 m e 1 m predefiniti). Sotto i 5 nodi di vento si ipotizza la barca a motore al 75 % della velocità di crociera; con mare di prua la velocità cala dell’8 % per metro d’onda. La corrente si aggiunge se la casella è selezionata.
 bDByEE	Con le carte NOROHE installate, il routing legge le loro profondità, più fini; altrove usa i dati EMODnet. Segue i canali segnalati alla partenza, ai punti “Via”, all’arrivo e nei passaggi stretti, aggira i segnali cardinali, i pericoli isolati e i parchi eolici, e rispetta i dispositivi di separazione del traffico (mai contromano, attraversamento ad angolo retto). Queste regole si attivano o si disattivano nella schermata del routing.
-6EKjc4	In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
-QDWQ8I	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
+hTbkuL	Ogni virata o strambata costa tempo nel calcolo (2 minuti predefiniti, regolabile in “Avanzata”): la rotta evita i bordi inutili. “Comfort” evita, quando è possibile, vento, raffiche e onde oltre i tuoi limiti.
+kll6r_	Una profondità sconosciuta non è mai considerata sicura: la rotta la aggira. Se non c’è un altro passaggio la attraversa, la mostra in arancione sulla carta e indica orari e lunghezza. In un porto o in un bacino senza batimetrie, verifica di persona.
+bM8F9-	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti. Legge le zone vietate, gli ancoraggi delle navi e le zone militari nelle carte NOROHE installate: senza carta non le verifica. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
 DzQMgJ	Verifica della rotta e maschera terra / mare
 yloTAM	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
 maQWnS	La maschera terra / mare è chiesta al servizio EMODnet; se non è disponibile, un ripiego prudente tratta le zone negative isolate dal mare aperto come terra, e la schermata lo dice. Durante un viaggio, se ti scosti di oltre 2 NM dalla rotta o se il vento reale si scosta a lungo dalla previsione, un banner propone “Ricalcola dalla mia posizione”.
@@ -4982,9 +6092,7 @@ XftMSd	Previsioni: Open-Meteo è la fonte predefinita (gratuita, senza chiave, p
 eDy74J	Quota e offline: l’app interroga solo quando serve (zona e modello tenuti in memoria da 3 a 6 h), conta le chiamate del giorno in “Impostazioni › Diagnostica” e si ferma correttamente alla quota gratuita. Offline le ultime previsioni restano visibili con la loro età; oltre 6 h sono segnate come scadute: non fidartene per decidere.
 huo1F7	“Energia › Live”: uno schema animato mostra i flussi tra pannelli, MPPT, banchina 230 V, caricabatterie, alternatore, batterie e utenze; sotto, quadranti di carica, tensione, corrente, autonomia, solare, consumo, gasolio, acqua dolce, acque grigie e nere.
 1YXJyb	“Energia › Analisi”: giorno, settimana, mese, trimestre, anno o stagione con ‹ ›; produzione, consumo, bilancio, ore motore e osservazioni scritte; “Confronta” mette due periodi affiancati; esportazioni CSV e PDF. “Energia › Traversata”: indica durata, carica e consumo, l’app dice se la riserva tiene e quante ore di motore aggiungere; “Sorveglia questa traversata” avvisa se la riserva non sarà rispettata.
-AamYVh	Capacità delle batterie (Ah), riserva minima (%) e potenza dei pannelli si regolano in “Impostazioni › Barca e connessione”, con gli “Allarmi impianti” (batteria, gasolio, acqua dolce sotto una percentuale, frigo troppo caldo). Un Cerbo GX di Victron Energy può completare i dati (MQTT sulla rete locale).
 yjWAnl	Batterie e serbatoi, uno per uno
-QAhQuu	In “Impostazioni › Batterie e serbatoi” ogni batteria e ogni serbatoio rilevato sul bus si regola a parte: nome, visualizzazione (sì / no), informazioni mostrate (tensione, corrente, carica, temperatura, autonomia), allarme e, per un serbatoio, capacità.
 _uCo36	L’allarme si imposta in percentuale (e in volt per una batteria). Inserisci la capacità in litri di un serbatoio per vederne il livello in litri anziché in %. I nomi scelti valgono ovunque: quadranti, elenco “Energia”, allarmi.
 UTTlsq	La polare dà la velocità che la tua barca tiene secondo l’angolo e la forza del vento reale. Serve per il routing, le layline e il rendimento polare. Può essere importata, generica (dalla velocità di crociera) o appresa, in “Impostazioni › Polare della barca”.
 UhA2kk	La polare appresa conserva, per ogni casella vento × angolo, il 90° percentile delle velocità misurate a vela (30 campioni per casella per impostazione). “Usa la polare appresa” la mescola con quella vecchia, che “Torna alla polare precedente” ripristina; “Analizza i miei viaggi registrati” impara dai viaggi già fatti.
@@ -4994,7 +6102,6 @@ o2JRJK	Note, Statistiche, check-list e manutenzione
 7YXM35	Foto: toccare una miniatura (giornale del viaggio, note, finestre di modifica) apre la foto in grande: a tutto schermo, scorri per passare alla foto successiva o precedente, pizzica o tocca due volte per ingrandire, scorri verso il basso o Esc per chiudere; la didascalia indica la data, il testo della nota o della voce, il viaggio e la posizione, con “Vedi sulla carta”, la condivisione e l’eliminazione. Ogni foto può essere geolocalizzata. Scattata con la fotocamera dall’app, riceve la posizione della barca in quell’istante (o quella del telefono), solo se è aggiornata, mai una vecchia. Importata dalla galleria, riceve le coordinate GPS dai metadati EXIF se esistono (la data di scatto EXIF diventa allora la sua data); altrimenti, se la data cade durante un viaggio registrato, l’app propone la posizione della barca a quell’ora secondo la traccia. La provenienza è sempre indicata; “Posiziona sulla carta” o “Correggi la posizione” (tocca la carta o trascina la puntina) e “Rimuovi la posizione” permettono di cambiarla. Attenzione: alcuni telefoni e selettori di file Android tolgono la posizione dalle foto condivise (impostazione “rimuovi la posizione” o comportamento del sistema): l’app allora non può recuperarla, posiziona la foto a mano. Le foto geolocalizzate compaiono sulla carta come puntine rotonde (strato “Foto”: pastiglia della carta o Impostazioni › Carta; filtro tutte, viaggio mostrato o viaggio in corso), raggruppate con un contatore quando si sovrappongono: tocca un grappolo per ingrandire o aprirlo, una puntina per l’anteprima, poi la miniatura per il visualizzatore. Durante la guardia all’ancora la carta non mostra le foto. Privacy: le posizioni restano sul dispositivo come il resto del giornale; l’immagine salvata viene ricodificata dall’app e non contiene più alcuna coordinata EXIF; la condivisione allega la posizione al messaggio solo se spunti l’opzione.
 _aibVh	“Statistiche”: scegli Totale, Stagione, Mese, Settimana o Giorno (‹ › per navigare), filtra per tipo di navigazione (vela, mista, motore) o per equipaggio. La stagione va dal 1° aprile al 31 ottobre per impostazione. I viaggi dimostrativi sono esclusi.
 N5Ob1a	Impostazioni e connessione alla barca
-Q4wmli	In “Impostazioni › Barca e connessione” scegli la “Fonte dei dati”: YDWG-02 diretto (Wi-Fi del box Yacht Devices, indirizzo 192.168.4.1, porta 1456) nell’app Android e nell’app Mac, Signal K, oppure demo per provare senza barca. Collegati prima al Wi-Fi del box; le spie in alto diventano verdi quando arrivano le trame.
 F24iej	Il GPS del telefono può integrare o sostituire quello della barca (impostazione “Fonte GPS (posizione, velocità e rotta fondo)”, “Automatica” di default). “Prova lo YDWG” verifica la connessione. Anche le chiavi Windy, la lingua e la copia di sicurezza (“Backup”) sono in “Impostazioni”; il pulsante “Apri l’aiuto e il promemoria del marinaio” riapre questo aiuto.
 NOfesj	Versione macOS
 Bm6cP3	L’app esiste per Mac (Apple Silicon): è la stessa app in una finestra dedicata, con un collegamento diretto allo YDWG-02. La navigazione è una colonna a sinistra, ogni scheda sta nella finestra e “Impostazioni” è un elenco con ricerca.
@@ -5004,10 +6111,7 @@ wJoKc1	L’app per Mac è compilata a tua cura e non è firmata da Apple: al pri
 etfYyf	“Energia › Carburante” calcola, per ogni uscita a motore, le ore motore, i litri consumati, i L/h e i litri per miglio. Il tempo motore viene dal contaore della rete se esiste, altrimenti dal tempo trascorso sopra la soglia di regime (300 giri/min per impostazione). I litri vengono, nell’ordine, dal tuo inserimento, dal consumo istantaneo del motore se trasmesso, o dalla variazione dell’indicatore (livello in % × capacità).
 iCHTns	Un indicatore di serbatoio è impreciso: si muove con lo sbandamento e il mare corto, e la sua risoluzione è di alcuni %. L’app prende quindi la mediana delle misure su circa 60 secondi alla partenza e all’arrivo, e segna un’uscita come “approssimativa” quando la variazione è sotto il 3 % della capacità o il motore ha girato meno di 20 minuti. Un netto aumento del livello (più del 5 %) è visto come un rifornimento, non come un consumo negativo. Senza indicatore né capacità, il valore è “non disponibile”: nulla è inventato, puoi inserirlo a mano.
 ZZdAZP	Il metodo dei pieni è il riferimento: con “Segna un pieno” (data, litri aggiunti, ore al contaore, pieno completo sì o no, prezzo al litro), il consumo tra due pieni completi è uguale ai litri aggiunti divisi per le ore motore trascorse. Non dipende né da un indicatore né dallo sbandamento, e serve a controllare l’indicatore: oltre il 10 % di scarto, verifica la capacità reale o la taratura. La media di stagione è ponderata (totale dei litri ÷ totale delle ore), non la media dei L/h.
-TshW_Q	Se dichiari di proposito il serbatoio più piccolo della sua dimensione reale (per esempio 140 L invece di 150 L) per tenere un margine, indica la vera capacità in “Impostazioni › Energia di bordo › Motore e carburante” (o per serbatoio, in “Batterie e serbatoi”): il consumo è calcolato sulla capacità reale, mentre il carburante residuo e l’autonomia restano calcolati sulla capacità indicata, più prudente. L’autonomia è una stima (residuo ÷ L/h medio affidabile) e compare solo se questa media è affidabile. Un aiuto alla decisione: tieni sempre una riserva.
-mG0Hd_	“Console di diagnostica YDWG” (in “Impostazioni › Barca e connessione”) mostra ciò che arriva davvero dal box: trame grezze ricevute (R) e trasmesse (T), formati rilevati, elenco dei PGN ricevuti con il loro contatore e un verdetto. Un PGN assente dall’elenco non è trasmesso sul bus: controlla il sensore o il gateway, non l’app.
 ub1Tj9	Se si verifica un errore nei primi 20 secondi dopo l’apertura dell’app, un banner rosso “Erreur au démarrage” (errore all’avvio) mostra il messaggio e la riga interessata: mandane uno screenshot. “Diagnostica e log” riassume versione, fonte ed errori; “Registra il log” produce un log tecnico da condividere (le chiavi Windy non ci sono).
-U1kiw8	“Altro › Suggerimenti” (su grande schermo: scheda “Suggerimenti”) serve per segnalare un problema, proporre un’idea o fare una domanda. La bozza resta sul dispositivo, anche senza rete. “Invia” apre il modulo privato di norohe.com nel browser, con il tuo testo: è lì che completi l’invio (serve Internet). Possono essere allegate solo la versione dell’app, la piattaforma e la larghezza dello schermo: né posizione, né nome della barca, né giornale.
 H0DTxt	Ciò che non è verificato in condizioni reali
 cLT7Rm	I servizi online non sono mai stati chiamati durante lo sviluppo: Open-Meteo (maree e correnti) ed EMODnet (profondità, maschera terra / mare) sono convalidati solo sul formato della risposta e su dati dimostrativi. Nulla è stato provato su iPhone. Nella 3.0 non esiste alcun telecomando del pilota automatico.
 ohXbqf	La ricezione dei dati dello YDWG-02 (vento, prora, GPS, batterie) è stata constatata su un Mac e su un telefono Android; l’app per Mac non è firmata da Apple. Controlla i primi valori reali (maree, profondità) con i documenti ufficiali.
@@ -5016,12 +6120,10 @@ U8a3ei	Questa app è un aiuto alla decisione: non garantisce la sicurezza né de
 cBsQgR	Tieni sempre un mezzo di navigazione di riserva (carta cartacea, bussola, VHF) e verifica il meteo ufficiale prima di partire.
 TDmiSU	Prora vera, prora magnetica e declinazione
 838-OM	Una bussola misura il nord magnetico; una carta, un GPS (rotta al fondo) e il vento calcolato ragionano rispetto al nord vero. La differenza tra i due è la declinazione (o variazione): positiva a Est, negativa a Ovest. Prora vera = prora magnetica + declinazione.
-8dR0gz	In “Impostazioni › Barca e connessione › Prora e declinazione”, “Tipo di prora ricevuta dalla barca” dice cosa invia la tua bussola: “Automatico” segue l’etichetta del messaggio NMEA 2000 / Signal K (e, senza etichetta, presume una prora magnetica); “Magnetico” o “Vero” lo impongono. Il pulsante “Verifica con il mio plotter…” confronta la prora mostrata sul tuo plotter con quella che l’app deduce e regola l’opzione per te.
 73_7qn	“Mostra prore e rilevamenti in” sceglie cosa leggi: °T (vero) o °M (magnetico), per allinearti con il tuo plotter. Ogni prora, rotta al fondo, rilevamento, direzione del vento o del mare porta il suo suffisso. Gli angoli relativi alla barca (angolo del vento, sbandamento, timone) non ne hanno. Internamente tutto è calcolato in vero (vento, corrente, layline, MOB, ancoraggio, routing): cambiare la visualizzazione non cambia alcun calcolo.
 xQ0ccd	La declinazione viene, nell’ordine: (1) dalla rete della barca se la trasmette (PGN 127258 o 127250), se è recente (meno di 10 min) e plausibile (meno di 15° di scarto dal modello); (2) dal modello magnetico WMM2025 integrato (offline, valido da 2025.0 a 2030.0, a partire dall’ultima posizione nota); (3) dal valore che inserisci. L’impostazione “Fonte della declinazione” può anche forzarne una. Senza alcuna declinazione, una prora magnetica è mostrata “°M *” (riferimento magnetico, non corretto) e i valori che ne dipendono portano lo stesso segno: l’app non li presenta mai come veri.
 SYx6EE	Fuori dalla validità del modello (prima del 2025.0 o dopo il 2030.0) il valore è estrapolato e segnalato: aggiorna l’app. Il giornale registra la prora vera e la declinazione usata con ogni voce; i vecchi viaggi, senza questa informazione, sono segnati “riferimento ignoto”. È un aiuto alla decisione: in caso di dubbio, verifica sulla carta cartacea e sulla bussola di rotta.
 S83vSD	Ora di arrivo e tempo rimanente
-PmBteV	Il tempo rimanente fino al prossimo punto (boa, waypoint, fine della rotta calcolata) è la distanza rimanente divisa per una velocità. Quale? Lo scegli in “Impostazioni › Barca e connessione › Ora di arrivo”. Il metodo usato è scritto sotto la cifra del riquadro.
 oz3EuU	VMC smorzata (predefinita): la VMC è la velocità realmente guadagnata verso il punto (velocità al fondo × coseno dell’angolo tra la tua rotta e il rilevamento del punto). Si fa la media su 5-30 minuti (10 per impostazione): l’ora di arrivo resta stabile durante le virate, le onde e le raffiche. Nei primi minuti dopo un cambio di punto, l’app mostra la VMC istantanea e lo dice. VMC istantanea: reagisce subito, ma salta a ogni virata. Velocità al fondo (SOG): non tiene conto della prora, quindi è troppo ottimista appena non vai dritto sul punto, soprattutto di bolina. Secondo il routing: tempo rimanente della rotta calcolata (orari previsti dei punti), a condizione che una rotta esista, che tu ne sia a meno di 3 NM e che nessuna rotta manuale sia attiva; altrimenti subentra la VMC smorzata e lo indica.
 aDy0oo	Quando ti allontani dal punto (VMC negativa o nulla), il riquadro mostra “--” e “ti stai allontanando dal punto”: non si inventa alcun tempo. Da fermo mostra “da fermo”. Anche il tempo rimanente di un “uomo in mare” segue questa impostazione (velocità al fondo, altrimenti VMC istantanea). Fonte del vocabolario: il glossario B&G definisce la VMC come il VMG verso un waypoint e precisa che il “VMG” di un GPS è in realtà una VMC (bandg.com/glossary). Le pagine di aiuto Raymarine e Garmin consultate elencano il “tempo al waypoint” senza darne la formula: non presumere che il tuo plotter usi lo stesso metodo dell’app; è proprio per questo che esiste la scelta. È una stima: il vento, la corrente e il mare cambiano, verificala regolarmente.
 wsSvD1	VMG al vento: velocità sull’acqua o al fondo?
@@ -5032,20 +6134,11 @@ Ykj7SP	Un GPS immobile non è mai perfettamente immobile: la sua posizione “tr
 1ZZ1cZ	Il filtro combina quattro protezioni. (1) Velocità al fondo smorzata: sotto la soglia (0,3 nodi predefiniti, regolabile in “Registrazione automatica”) la barca è ferma. (2) Spostamento netto: finché la posizione smorzata non si allontana più dell’incertezza del GPS (15 m predefiniti, regolabile, aumentata se il rumore misurato è maggiore) dal punto in cui la barca si è fermata, non si conta nulla; poi si conta lo spostamento da quel punto, quindi la velocità al fondo moltiplicata per il tempo. (3) Punti anomali: un salto la cui velocità implicita supera il doppio della velocità plausibile (per esempio 2 NM in pochi secondi) è scartato. (4) All’ancora: una barca che gira attorno alla sua ancora non conta distanza, e durante la guardia all’ancora non si aggiunge distanza. Se il GPS non riceve più per oltre 2 minuti (galleria, cavo scollegato), il tratto è tracciato in linea retta e segnalato. Da fermo l’app registra solo un punto al minuto (invece di uno ogni 10 s): niente più nuvola di punti attorno all’ancora. L’allarme di ancoraggio non cambia.
 1a1mG7	Il dettaglio di un viaggio mostra la distanza sul fondo, la distanza sull’acqua (log) quando è registrata la velocità sull’acqua, il tempo in rotta e il tempo da fermo. La velocità media è la distanza divisa per il tempo in rotta (e non per la durata totale, che comprendeva le notti all’ancora). I vecchi viaggi non sono modificati d’ufficio: il loro dettaglio propone “Ricalcola la distanza (filtro del rumore)”. Il vecchio valore resta visibile e “Ripristina il vecchio valore” riporta allo stato originale; i punti registrati non vengono mai cambiati. Limiti: una deriva più lenta della soglia di velocità (0,3 nodi predefiniti) è contata come sosta; il filtro non rileva una velocità al fondo sbagliata ma plausibile. Sono stime, un aiuto alla decisione.
 vKojNW	La carta: i pulsanti
-w7p1jP	🔎 Vai a un luogo: scrivi il nome di un porto, di una città o di un’isola e la carta si sposta lì. Senza Internet l’app ritrova i luoghi già cercati e i nomi presenti nelle tue carte.
-KqzXd9	Tracciare una rotta: tocca la carta per mettere i punti, spostali con il dito, poi “Avvia il routing”.
-Mc76lB	Scegli il viaggio mostrato: in corso, un vecchio viaggio o i routing previsti.
-_Mz2yy	Zoom avanti / indietro (o pizzica con due dita).
-fCglTo	Ricentra sulla barca.
-y6GT3J	Strato meteo della carta (vento, raffiche, onde, onda lunga, corrente, pressione): disegnato dall’app, senza servizi a pagamento. Si apre un pannello sulla carta; chiuso, una pastiglia indica l’ora della previsione. Particelle animate o frecce fisse (automatico: frecce sul telefono, in risparmio energetico, nel tema rosso o se è attivo “riduci le animazioni”; l’animazione va in pausa quando la carta è nascosta, l’app è in secondo piano o la guardia all’ancora è attiva). Tocca la carta per leggere il valore nel punto; il cursore del tempo è lo stesso della scheda Meteo.
 yUb7LO	Ricarica automatica: con “Meteo della zona mostrata”, quando esci dalla zona caricata o ingrandisci molto, la zona viene ricaricata da sola con una griglia più fine (circa un secondo dopo il tuo gesto). I dati non sono ricaricati a ogni zoom: la visualizzazione è interpolata tra i punti della griglia.
-mAYDkC	Bersagli AIS: mostra o nascondi (in grigio = nascosti).
-ar3KVK	Vista 3D inclinata che segue la barca.
 AyfI-j	Info su boe, mede, relitti
 6iKyLh	Attiva “Boe e fanali marittimi” (Impostazioni › Carta), ingrandisci, poi tocca una boa, una meda, un fanale o un relitto.
 iz5dTc	Compare una scheda: tipo, nome, categoria, colore, caratteristiche del fanale, stato del relitto. Sparisce da sola dopo 15 s, oppure toccala per chiuderla.
 Fn-n38	Le informazioni vengono da OpenStreetMap / OpenSeaMap (serve la connessione): sono indicative e a volte incomplete. Verifica sempre sulla carta nautica ufficiale.
-U11ri8	Attiva le carte nautiche, profondità o isobate da portare con te (lo sfondo OpenStreetMap e i segnalamenti OpenSeaMap non si salvano), inquadra la zona, poi tocca 💾.
 U21SsH	Scegli il livello di dettaglio: l’app indica il numero di tessere e la dimensione (massimo 4000 tessere); tocca “Scarica questa zona”.
 lfzinx	La barra si riempie. Senza connessione le carte salvate appaiono automaticamente. Scarica in porto, con il Wi-Fi.
 hdgNxH	Le profondità (routing che evita terra e bassi fondali, misura al tocco) sono salvate con la zona se la casella è spuntata. Per liberare spazio: Impostazioni › Archiviazione e carte offline › Svuota (carte, profondità, GRIB).
@@ -5062,7 +6155,6 @@ UW2XnS	Uomo in mare (MOB)
 PLJjcf	Tieni premuto il pulsante MOB per circa 1 secondo: un semplice sfioramento non fa nulla (niente allarmi per errore).
 Q5_xjf	L’anello si riempie; alla fine la posizione viene registrata e il telefono vibra alla massima potenza.
 B6PBo7	Il punto MOB, la rotta e la distanza per tornarci sono mostrati sulla carta; tutto è annotato nel giornale.
-l58vJl	Quadrante del vento
 uBerpp	Barra della bussola animata: la prora della barca sopra il quadrante.
 AcaM9n	Angoli del vento negli angoli in alto: apparente (blu) a sinistra, reale a destra.
 BuiTx7	Velocità del vento negli angoli in basso, dello stesso colore della loro freccia.
@@ -5077,7 +6169,6 @@ IMJkEn	Puoi limitare vento e onde massimi e privilegiare il comfort, la rapidit�
 sM_X5O	Esporta il giornale
 pJypH3	Excel (.xlsx), senza foto: 3 fogli — Riepilogo, Giornale (tutte le misure per voce) e Traccia.
 RIEx5D	PDF (A4 orizzontale), senza foto: riepilogo del viaggio poi una riga per voce; le allerte MOB sono evidenziate in rosso.
-CIIXV4	Nella scheda di un viaggio (Logbook). Su Android il file si apre nel menu di condivisione (mail, Drive…).
 PNHueN	Meteo GRIB offline
 ivvjg6	Scarica un file GRIB (vento, onde…) da un fornitore, per esempio Great Circle (Genval), Windy, Saildocs o NOAA.
 18rMIy	Importalo in Impostazioni › Meteo GRIB (GRIB 1 e 2). Resta salvato sul telefono.
@@ -5087,10 +6178,6 @@ IBWHMh	Check-list pronte all’uso: prima della partenza, all’arrivo e control
 vVqZBK	Controllo periodico: la voce mostra “tra X giorni / ore motore” (verde), “presto” (arancione) o “in ritardo” (rosso). ✓ registra la data e le ore motore.
 m1mGTZ	Interruttore 🔔: promemoria delle scadenze (notifica il giorno stesso) e invito alla check-list alla partenza e all’arrivo di un viaggio. Disattivabile in qualsiasi momento.
 mYZ8TA	Scheda Manutenzione: registra ogni intervento (data, ore motore, costo, ricambi) e fissa la prossima scadenza in mesi, giorni o ore motore. Esportazione Excel.
-p-lv6g	Menu in basso e Impostazioni
-7XN5HR	‹ a sinistra del menu: richiude il menu per liberare i pulsanti MOB e viaggio.
-S5N9-y	Piccola linguetta › sul bordo sinistro: riapre il menu.
-Tp4yyF	Le Impostazioni sono in gruppi: tocca un titolo per aprirlo (un solo gruppo alla volta). Su grande schermo: elenco a sinistra con ricerca, gruppo scelto a destra.
 Lv-ea8	Feedback aptico regolabile (disattivato, leggero, medio, forte); l’allerta MOB vibra sempre al massimo.
 bKq1YN	Questa app è un aiuto: non sostituisce né le carte nautiche ufficiali aggiornate (SHOM, UKHO, idrografia nazionale…), né gli strumenti di navigazione, né il giudizio dello skipper.
 2wY2Bg	Le mappe di sfondo (OpenStreetMap), i segnalamenti OpenSeaMap e le profondità EMODnet sono indicativi: maglia grossolana, dati a volte vecchi, altezze d’acqua non corrette dalla marea. Non usarli mai per superare un basso fondale o entrare in un porto.
@@ -5386,7 +6473,6 @@ QbJaUn	Testa d’albero (bianco): 225°, da prua fino a 22,5° a poppavia del tr
 HQfHOk	Fanali laterali: verde a dritta, rosso a sinistra, 112,5° ciascuno. Poppa (bianco): 135°.
 7Fk9Vj	Portata minima per una barca sotto i 12 m: testa d’albero 2 miglia, laterali 1 miglio, poppa e fanali a tutto orizzonte 2 miglia. Da 12 a meno di 20 m: 3, 2 e 2.
 DPoGPy	Sotto i 20 m, i fanali laterali e di poppa possono essere riuniti in un fanale in testa d’albero. Altrimenti, in opzione: rosso sopra verde in testa d’albero, mai insieme a quel fanale.
-jppEAR	Vela e motore
 0njFb2	Vele issate ma motore ingranato: sei una nave a propulsione meccanica. Fanali di una nave a motore; di giorno, un cono con la punta in basso, a prua.
 5X-dxe	Sotto i 12 m: bastano un fanale bianco a tutto orizzonte e i fanali laterali. Sotto i 7 m e massimo 7 nodi: il bianco a tutto orizzonte (e i laterali se possibile).
 ghYcNa	A motore di 50 m e oltre
@@ -5465,13 +6551,10 @@ fGlaJZ	Sizigie
 jeSxCq	Quadratura
 715I6v	quadratura
 KiQNBe	sizigie
-X2Q9GJ	Fondale
 _D5Nj1	Margine sotto chiglia
 Xt7g-K	Max: mezza marea
 DKmFDX	Stanca: 0
 lciEGk	Senso inverso
-s7y5vE	Fondo
-gBl4XE	Fondale
 WPK-m_	Prua verso la corrente
 NAm2Zx	Riflusso uscente
 mnS5H_	Banco
@@ -5491,7 +6574,6 @@ hF8lVX	Vedi il tracciato
 QsDSG_	Suono
 _Hgb3k	Riconoscere
 cukcrz	Cosa annuncia
-55TABB	Da sorvegliare
 _vvwQK	Cosa spesso succede dopo
 21wVqB	Valori e tempi indicativi.
 b135jx	Nube
@@ -5769,7 +6851,6 @@ SPDLq8	Attorno all’ancora, la barca gira con il vento e la corrente. Il cerchi
 gzYm5x	L’app ha una guardia all’ancora (impostazioni, “Guardia all’ancora”): aiuta, non sostituisce la vedetta.
 Nmfx29	Geometria (limite superiore); Transport Western Australia, “Anchors” (spazio di rotazione)
 Xt2elT	Promemoria. Ogni barca e ogni equipaggio ha il suo metodo: si sceglie e si ripete in allenamento, prima di averne bisogno. Disegni e traiettorie schematici, fatti a mano.
-1HyJBP	Passo
 TpzXg3	Inizio: cade la persona
 mCV3W_	Avvia
 TJPpRx	Passo precedente
@@ -6007,8 +7088,6 @@ UGygH3	Per quale via: con un Raspberry Pi, l’app invia gli ordini tramite Sign
 wB8V5w	Impostazioni dello YDWG-02 per l’invio diretto: server in protocollo “RAW” e porta in modalità bidirezionale (né “sola lettura” né “sola scrittura”), filtri di emissione vuoti. Gli indirizzi sorgente e i frammenti “fast packet” sono gestiti dall’app; l’indirizzo del pilota è rilevato sul bus o inserito nelle impostazioni.
 Qg1OCJ	Da questa versione, l’app Android e l’app Mac sanno scrivere sul gateway, ma l’invio resta disattivato finché non spunti “Invio diretto allo YDWG-02” (dopo l’avviso e il test in banchina). Per prudenza, la parte nativa accetta solo trame in formato RAW (identificativo e da 1 a 8 byte in esadecimale) e al massimo 20 trame al secondo; tutto il resto è rifiutato con un messaggio. Se il pilota non reagisce, verifica prima che la porta del server dello YDWG-02 sia bidirezionale.
 xY7EO3	Limiti: questi comandi si basano su messaggi Raymarine non documentati ufficialmente. La virata funziona solo in modo VENTO e non si può provare in banchina (vedi il paragrafo “Virata”). Il modo ROTTA segue la navigazione attiva del chartplotter, non la rotta dell’app. Senza collegamento, l’app non può mettere il pilota in standby: prendi il timone o usa la tastiera. Il segno dell’angolo del timone segue la convenzione dell’app (positivo = dritta): verificalo in banchina.
--p98Xd	Procedura di test in banchina (pulsante “Test in banchina” della schermata Pilota): motore spento, in banchina, tastiera Raymarine sotto gli occhi. Passi: lettura dello stato, STANDBY, AUTO, ±1, ±10, ritorno in STANDBY. A ogni passo, verifica sulla tastiera che il pilota abbia fatto ciò che l’app annuncia, poi spunta. Il comando in navigazione è proposto solo dopo la convalida del test.
-qMEQqe	Registro: ogni ordine inviato, la sua conferma o il suo fallimento sono marcati con l’ora (pulsante “Diario”, esportabile in CSV) e, se è in corso un viaggio, aggiunti al giornale di bordo. In modalità demo il pilota è simulato: nulla viene emesso sulla rete.
 eQDRi8	Assistenti al timone (consiglio)
 QK6fL6	Principio: gli assistenti osservano il vento, la prora e il timone letti sulla rete, calcolano una correzione della consegna e te la PROPONGONO su una scheda (correzione, motivo con cifre, pulsanti “Applica” e “Ignora”). Nulla viene inviato senza il tuo tocco (in modalità consiglio; l’opzione avanzata è descritta in “Automatismo”): un tocco su “Applica” invia UN tasto della tastiera (+1 o +10, −1 o −10), esattamente come se lo premessi tu, poi l’assistente ricalcola e propone il seguito. Per una correzione di +7° tocchi quindi più volte “Applica +1°”: l’app non invia mai più tasti per un solo tocco. Sono disattivati per impostazione e ciascuno si attiva separatamente.
 n6SqFW	I sei assistenti. 1) Tenere un angolo di vento reale (modo Auto): blocchi l’angolo del vento reale attuale; l’app smorza il vento reale (da 10 a 60 s), calcola la prora che lo ristabilirebbe e propone la correzione quando lo scarto smorzato supera la soglia (5° per impostazione) da almeno la durata minima (20 s). 2) Seguire la polare: propone l’angolo del vento reale di miglior VMG di bolina o alle portanti (polare della barca importata) e la corrispondente correzione; senza polare importata non è disponibile e lo dice. 3) Raffica e sbandamento: una raffica (vento breve contro vento lungo) o uno sbandamento smorzato troppo forte e prolungato fa proporre di poggiare (di bolina) o di orzare (alle portanti) di N°, poi di ritornare alla prora iniziale; alle portanti, poggiare avvicina alla strambata, da cui la scelta di orzare; tutti i versi sono regolabili. 4) Salto di vento: avvisa quando il vento reale è girato stabilmente (salto scarso o buono) in modo Auto, o quando la prora è andata alla deriva in modo Vento. 5) Qualità di timoneria: scarto tipo dello scarto di prora, numero e ampiezza dei movimenti del timone al minuto, imbardata, con un giudizio; l’app non regola nulla sul pilota. 6) Allarmi: scarto di prora troppo a lungo, perdita del dato del vento in modo Vento, passaggio inatteso in standby, collegamento perso con pilota inserito; non inviano mai nulla.
@@ -6020,16 +7099,12 @@ ajNuU_	Protezioni. Solo quando il pilota è LETTO in modo Auto (mai in standby, 
 akbdYy	Arresto immediato (ritorno al consiglio, avviso sonoro e visivo, traccia nel registro) non appena: tocchi un comando del pilota nell’app, o la consegna o il modo cambiano dalla tastiera; il pilota passa in standby o cambia modo; un dato necessario (prora, consegna, vento, velocità) ha più di 5 s; il collegamento è perso o instabile; è attivo un allarme grave (uomo a mare, collisione AIS, profondità, ancoraggio); l’app va in secondo piano o lo schermo si blocca (nel dubbio ci si ferma); la dimostrazione o la fonte cambia; un tasto non è confermato. Una fascia viola permanente “AUTOMATISMO ATTIVO” (spia a lampeggio lento) porta il grande pulsante “ARRESTA L’AUTOMATISMO”. STANDBY resta il pulsante più grande e la tastiera Raymarine resta prioritaria. Il registro (esportabile in CSV con quello del pilota) annota ogni tasto automatico (ora, motivo con cifre, consegna prima / dopo) e ogni arresto con la sua causa.
 8S8hS3	Se l’app o il tablet si ferma (batteria, blocco, schermo spento, Wi‑Fi interrotto): il pilota Raymarine CONSERVA l’ultima consegna e continua a tenerla, senza correzione; l’app non può né correggerlo né metterlo in standby. Ciò che l’app NON può garantire: che un tasto arrivi (il collegamento può perdere o ritardare messaggi), che rilevi subito un’interruzione (fino a 15 s secondo la fonte), che veda un pericolo (guarda solo i dati che riceve), né che fermi il pilota in caso di problema. Non è un sistema di sicurezza: il timoniere resta responsabile e mantiene la vedetta. Prova consigliata: in banchina a motore spento è impossibile (non c’è vento reale né una prora che evolve); falla quindi in acque libere, con vento debole, con un limite di 5°, una mano vicino a STANDBY o alla tastiera; verifica che i tasti siano confermati, che premendo un tasto della tastiera l’automatismo si arresti, e solo dopo aumenta il limite.
 q84Zfe	Clima a bordo (sensori Ruuvi)
-5Y6z9D	La scheda “Clima” (menu laterale su schermo grande, “Altro” su smartphone) mostra il piano della barca visto dall’alto, prua in alto e lato sinistro a sinistra, con temperatura e umidità di ogni sensore Ruuvi. Tocca un sensore per vederne il dettaglio e i grafici (24 h, 7 g, 30 g). “⋯” permette di modificare, aggiungere, posizionare i sensori trascinandoli, esportare in CSV.
-vWBq7A	Fonti, in ordine di priorità: 1) il Cerbo GX (Venus OS 2.80 o superiore), letto via MQTT su WebSocket con l’indirizzo inserito in “Barca e connessione”: ritrasmette SOLO i Ruuvi che ha abbinato lui stesso, e Victron Energy segnala che il Bluetooth integrato del Cerbo non è abbastanza affidabile per i Ruuvi (consigliato un adattatore USB); 2) il Bluetooth diretto (annunci Ruuvi, formato 5 “RAWv2”), se il dispositivo lo permette; 3) Signal K (percorsi environment.inside.*). La fonte usata è indicata per ogni sensore.
 O6T2dL	Scelta della fonte (Impostazioni › Clima a bordo › “Fonte dei sensori”): “Automatica” (Cerbo se risponde, altrimenti Bluetooth), “Solo Cerbo” o “Solo Bluetooth”. Ogni sensore può imporre la propria fonte (“Modifica › Fonte di questo sensore”). La schermata Clima indica la fonte realmente usata e, in Bluetooth, il segnale e l’età dell’ultimo annuncio. Signal K serve solo come ultima risorsa, se è inserito un nome di sensore Signal K.
 RIYchF	Bluetooth su Android: “Ascolta i Ruuvi” chiede l’autorizzazione “Dispositivi nelle vicinanze” (Android 12 e successivi; su Android 11 e precedenti, Android richiede la posizione per qualsiasi scansione Bluetooth). L’app ascolta passivamente gli annunci, senza mai connettersi al sensore, a basso consumo. Va in pausa quando l’app passa in secondo piano, salvo se il collegamento con il gateway YDWG-02 è attivo (servizio in primo piano). Se rifiuti il permesso, un messaggio lo segnala; puoi concederlo più tardi nelle impostazioni Android dell’app. Su Mac e in un browser senza Web Bluetooth, la scelta Bluetooth è disattivata.
 -RiiMk	Associazione Bluetooth: “Cerca i sensori” elenca i Ruuvi sentiti (indirizzo, temperatura, segnale, età dell’ultimo annuncio). Per riconoscere un sensore, guarda la temperatura: quello nel frigo è il più freddo; avvicina anche il telefono a un sensore per vedere il segnale salire. Assegna ciascuno a un sensore esistente o a una nuova zona. Viene letto solo il formato dati 5 (quello dei Ruuvi recenti).
 0KofVC	Una misura più vecchia di 5 minuti è considerata assente: il riquadro diventa grigio con “Nessuna misura da…” e nessun valore viene inventato. Un Ruuvi messo in un frigo metallico (gabbia di Faraday) trasmette male: mettilo vicino allo sportello o alla guarnizione, o in uno scomparto di plastica.
 OiwAep	Pressione atmosferica: i Ruuvi misurano anche quella. Appare su ogni riquadro e nel dettaglio del sensore, con la tendenza su 3 ore appena lo storico copre questo periodo (differenza tra l’ultima media di 5 minuti e quella di 3 ore prima). Il pulsante “hPa” ne traccia il grafico, con la sua scala a destra. È la pressione misurata dove si trova il sensore, non ridotta al livello del mare e non tarata: può differire di qualche hPa da quella di un barometro o di un bollettino, ma la sua variazione resta utilizzabile. Lo storico della pressione inizia da questa versione.
 ftaI-u	Punto di rugiada (formula di Magnus, costanti b = 17,62 e c = 243,12 °C): γ = ln(HR/100) + b·T/(c+T), Td = c·γ/(b−γ). Una superficie più fredda del punto di rugiada si copre di condensa: è l’indicatore utile per la muffa in cabina.
-I-GNda	Allarmi (Impostazioni › Clima a bordo, o “⋯ › Modifica questo sensore”): frigo sopra 8 °C per 20 min, sentina motore sopra 70 °C, umidità di cabina sopra 70 % per 6 h, gelo sotto 2 °C, pila sotto 2,4 V, sensore muto da 30 min. Sono PROPOSTE, da adattare alla tua barca; ogni allarme ha un ritardo e un’isteresi per evitare falsi allarmi, e si può disattivare. Gli allarmi non sono attivi in modalità demo. È un aiuto alla decisione: non garantisce né la conservazione degli alimenti né la sicurezza della barca.
-r0Lg_4	Storico: un punto ogni 5 minuti per 7 giorni, poi un punto all’ora per 90 giorni (minimo, media, massimo), salvato su questo dispositivo finché l’app è in funzione (niente viene registrato quando è chiusa). È incluso nel salvataggio JSON; l’esportazione CSV è in “⋯”. Per ora nessuna sincronizzazione con il Raspberry Pi.
 HUtoh2	Victron Energy via Bluetooth (energia senza Cerbo)
 S9FZjV	A cosa serve: leggere i tuoi apparecchi Victron Energy (SmartShunt, BMV, regolatori solari MPPT, caricabatterie, inverter…) direttamente via Bluetooth, senza Cerbo GX. Le misure alimentano gli stessi dati del Cerbo: indicatori di batteria, allarmi, schema dei flussi di energia, schermate personalizzate e cronologia funzionano senza cambiamenti. Impostazioni › Apparecchi Victron Energy via Bluetooth.
 P_GpMC	Dove trovare la chiave: ogni apparecchio cifra i suoi annunci. In VictronConnect collegati all’apparecchio › ingranaggio (Settings) › Product info › Instant readout: attivalo se è disattivato, poi “Show encryption data” e copia la chiave di 32 caratteri. Incollala nell’app (spazi e due punti accettati). Il firmware dell’apparecchio deve essere aggiornato. Se la chiave è errata (o se cambi il codice PIN dell’apparecchio), l’app mostra “Chiave errata” e nessun valore.
@@ -6058,7 +7133,6 @@ Df4h01	Limiti, senza promesse eccessive: la cifratura non protegge un dispositiv
 OtVNSP	— da scegliere —
 uJ95Ii	Numero di notti
 OPiZXv	Passa sul canale {n} e dai il tuo messaggio (posizione, natura, assistenza richiesta, persone a bordo).
-1v7Ejo	Descrivi la tua situazione
 weaXxF	Promemoria: non sostituisce la formazione radio.
 CZvC3o	Consulto medico
 vAHxRp	Richiesta di rimorchio
@@ -6070,12 +7144,10 @@ VN9v13	Non lo so
 utZlur	Un pericolo per la navigazione altrui
 y97MJu	Hai risposto “Non lo so”: per prudenza l’app prepara il MAYDAY (soccorso). Se non c’è pericolo grave e immediato, scegli PAN PAN.
 7Ns8Y-	Messaggi VHF personalizzati (Mayday, Pan Pan, Sécurité…)
-wJbW2Q	La schermata VHF (icona radio nell’intestazione, foglio “Altro” o pulsante “Messaggi VHF pronti da leggere” del MOB) prepara il testo da leggere per: Mayday, Pan Pan, Sécurité, Mayday Relay, annullamento di un falso allarme, chiamata ordinaria (porto, chiusa, ponte, altra nave) e prova radio. Il testo è compilato con l’identità della barca, la posizione attuale letta in diretta, il numero di persone a bordo e la natura del pericolo. Un campo vuoto appare come uno spazio esplicito [nominativo] con un link per completarlo: non si inventa nulla.
 XBI0wd	Posizione: letta in diretta (gradi e minuti decimali, ora UTC del punto). Se il GPS non è aggiornato, il testo indica “posizione sconosciuta” e propone un rilevamento e una distanza da un punto noto: una vecchia posizione non viene mai presentata come attuale. Con un MOB attivo è preselezionato il messaggio “uomo in mare” e la posizione del MOB è distinta da quella attuale. La modalità lettura mostra il testo a caratteri molto grandi, passo per passo, con lo spelling fonetico opzionale; resta leggibile nel tema rosso.
 hWVuIh	Struttura seguita (voce, canale 16): MAYDAY ×3, THIS IS, nome della barca ×3, nominativo, MMSI; poi MAYDAY, nome, nominativo, MMSI, posizione, natura del pericolo, assistenza richiesta, persone a bordo, altre informazioni, OVER (ITU, Regolamento delle radiocomunicazioni, art. 32; gov.uk, GMDSS VHF DSC per piccole imbarcazioni; RYA). Pan Pan e Sécurité: PAN PAN o SECURITE ×3, ALL STATIONS ×3, THIS IS, nome ×3, nominativo, MMSI, messaggio, OVER (art. 33). Mayday Relay e annullamento (“PLEASE CANCEL MY DISTRESS ALERT OF … UTC”): art. 32. Chiamata ordinaria: Rec. ITU-R M.1171. Le formule internazionali non vengono mai tradotte; si traduce solo il contenuto (FR, EN, NL, DE, ES).
 ZJLsE-	Limiti: aiuto alla formulazione, non sostituisce né la formazione, né il certificato di operatore, né la procedura di bordo; l’app non trasmette nulla. Le fonti divergono leggermente: l’ITU (art. 32) non mette “THIS IS” nel messaggio di soccorso, l’app segue l’ITU. In un’emergenza il primo gesto resta l’allarme DSC (coperchio rosso, tasto DISTRESS tenuto premuto, circa 5 s secondo la radio), poi la voce sul canale 16. I canali dei porti non vengono inventati: li inserisci tu. Gli equivalenti nazionali (“ICI”, “A VOUS”) non sono confermati dalle fonti consultate: non usati.
 oKWeBL	Documenti di bordo (scansioni, foto, scadenze)
-P-SiKA	La scheda “Documenti” (menu laterale su schermo grande, “Altro” su smartphone) raccoglie le carte della barca e dell’equipaggio: licenza di navigazione o certificato di registrazione, assicurazione, licenza radio, prova IVA, passaporti, patenti e certificati, revisione della zattera, garanzie… Categorie modificabili. Per aggiungere: fotografare, scegliere dalla galleria o importare un’immagine o un PDF; un documento può avere più pagine. Dopo lo scatto o l’importazione, una schermata di ritaglio permette di posizionare i 4 angoli del documento (rilevamento automatico dei bordi proposto, mai garantito: regola gli angoli); l’app raddrizza poi la prospettiva e restituisce una pagina rettangolare, a colori, “documento” o in bianco e nero. L’originale non ritagliato è conservato finché non scegli “Sostituisci l’originale” (regolabile, lo spazio occupato è indicato). “Scansiona” concatena scatto, ritaglio e “Pagina successiva” per un documento di più pagine; puoi anche importare più immagini insieme, riordinare le miniature trascinandole, riprendere o ritagliare una pagina, “Aggiungi pagine” a un documento esistente ed esportare tutto in un unico PDF.
 KhFT_R	Ogni documento ha un titolo, una categoria, la persona o l’apparato interessato, un numero, una data di emissione e una data di scadenza. Un pallino indica la scadenza: verde (valido), arancione (a meno di 90 giorni di default), rosso (a meno di 30 giorni o scaduto); le soglie si regolano in Impostazioni › Documenti di bordo. L’elenco “Da rinnovare” raccoglie i documenti prossimi alla scadenza e la scheda ha un punto arancione o rosso; all’avvio compare una notifica. Sono disponibili ricerca, filtro per categoria e ordinamento per scadenza.
 DEExsT	Visualizzatore a schermo intero con zoom (rotella, pizzico, pulsanti, doppio tocco per adattare) e navigazione tra le pagine. “Condividi / esporta” apre il foglio di condivisione su Android e salva il file su Mac e browser: utile per inviare un documento a una capitaneria. I PDF si vedono nel visualizzatore su Mac e browser; su Android, usa “Condividi” per aprirli in un’altra app.
 a2jgfO	Archiviazione: database IndexedDB locale dedicato sul dispositivo (mai sincronizzato con il Raspberry Pi), immagini in JPEG di buona qualità (lato lungo 2400 px) per restare leggibili, anche un passaporto. Lo spazio occupato è indicato. L’eliminazione chiede conferma. Blocco facoltativo con codice: semplice protezione locale dello schermo, NON una cifratura. I documenti sono nel backup JSON solo se spunti “Includi identità, equipaggio e documenti”. Lo scatto diretto dipende dal dispositivo: su Mac, l’app propone il selettore di file.
@@ -6110,7 +7182,6 @@ FRin5V	Formalità di arrivo in un nuovo paese
 l2YqP1	Da Documenti › “Formalità di arrivo”: scegli il paese di partenza, il paese di arrivo e la data. L’app produce una lista di controllo personalizzata (prima della partenza, immigrazione, dogana e IVA, bandiere, documenti da avere collegati alla scheda Documenti: presente, mancante o scaduto), una lista equipaggio da esportare in PDF o stampare, una scheda di informazioni da copiare per compilare i moduli ufficiali online e un pulsante per annotare “formalità di ingresso espletate” nel giornale. L’app NON invia nulla e non si collega a nessun servizio; i link ufficiali si aprono nel browser.
 I4nQsK	Primo gruppo di paesi: Belgio, Paesi Bassi, Francia, Regno Unito, Isole del Canale (Jersey, Guernsey), Germania, Danimarca, Irlanda, Spagna, Portogallo, Norvegia, per una barca battente bandiera belga e un equipaggio UE. Ogni regola ha un’etichetta “confermato” (vista su una fonte ufficiale) o “da verificare” (non confermata qui: viene fornito il link dell’autorità). La data di verifica e le fonti figurano sulla scheda. Un paese assente dà una lista di controllo generica. I dati sono in un’unica tabella (FORMAL.DATA) facile da aggiornare.
 0Nt70e	Limiti e onestà: le regole cambiano e questo non è un parere legale; verifica presso l’autorità prima di partire. Bandiera Q: confermata per Regno Unito, Jersey e Guernsey, da verificare altrove. Per diversi paesi (Paesi Bassi, Germania, Danimarca, Irlanda, Spagna, Portogallo, Norvegia) le regole di ingresso via mare non è stato possibile leggerle su una pagina ufficiale accessibile: la scheda lo dice e rimanda all’autorità. La lista equipaggio è un modello generico ispirato alla lista FAL dell’IMO, non un modulo ufficiale. La stampa dipende dal dispositivo: su Android, passa dal PDF.
-hxM6wN	Tabella delle guardie
 DWr2vp	Di guardia adesso
 ufHrdz	Cambio tra
 9nwZq_	Inizio tra
@@ -6150,10 +7221,8 @@ hLzYM1	Radar Raymarine Quantum (Doppler)
 4V5ugN	Cosa serve a bordo: il radar Quantum (Q24D) collegato via Ethernet (cavo e adattatori RayNet-RJ45 di Raymarine), uno switch e un Raspberry Pi che fa girare un server radar libero (Mayara) con l’interfaccia radar di Signal K. L’app non riceve il radar da sola: legge l’immagine fornita da questo server. Inserisci il suo indirizzo in Impostazioni → Radar se non è quello di Signal K.
 HxhKuq	In modalità demo tutto funziona senza radar: un’immagine simulata (costa, boe, bersagli AIS con il loro Doppler, groppo di pioggia, echi di mare) mostra la schermata, lo strato sulla carta, la zona di guardia e i comandi. La scritta “Dimostrazione” è sempre visibile.
 0OrcOw	Lettura della schermata: in alto c’è la prora (o il nord, a scelta), i cerchi danno la distanza, la linea tratteggiata è la linea di fede. Doppler: i bersagli che si avvicinano sono in rosso, quelli che si allontanano in verde (legenda sotto l’immagine). Tocca l’immagine: rilevamento e distanza (EBL / VRM). I bersagli AIS e il loro vettore si sovrappongono all’eco per il confronto.
-dxtny-	Zona di guardia: scegli un settore e due distanze; un allarme suona se un’eco vi resta per diversi giri d’antenna di seguito (un’eco fugace non fa scattare nulla). Strato sulla carta: pulsante “📡”; la trasparenza si regola in Impostazioni → Radar. Non è disponibile nella vista 3D.
 UxxiyA	Sicurezza: il radar emette microonde. Passa in trasmissione solo se nessuno è vicino all’antenna: pressione prolungata sul pulsante, lo stato mostrato è sempre quello letto sul radar, mai presunto. Se il collegamento si perde, l’immagine si ferma e diventa grigia con la sua età.
 sbCMTs	Limiti: il supporto del Quantum da parte del server libero è curato da volontari ed è ancora da convalidare a bordo; il Wi-Fi del radar non è supportato (cavo Ethernet obbligatorio); l’immagine nell’app può avere qualche secondo di ritardo. Il chartplotter resta il riferimento e l’app non sostituisce mai la vedetta visiva.
-oIwx46	Scali
 0qtSw3	Ancoraggio libero
 PTCpF5	Boa
 xu7Fav	Banchina pubblica
@@ -6164,7 +7233,6 @@ cs4ZJB	1 notte
 xO5Z3X	{1} notti
 U185um	senza notti
 Si-cln	1 visita
-StcGJ-	{1} visite
 ujBQIN	Prezzo a notte
 VA0sQt	Accesso e soglia
 iFz-Zx	Scali precedenti
@@ -6172,7 +7240,6 @@ Zkjptl	Ordina per
 9qaipj	Notti
 7I8LuH	Visite
 adsX4y	Nessuno scalo. Ti sarà proposto alla fine di un viaggio, oppure crealo a mano.
-FxeJ7q	Nuovo scalo
 RgzDeX	Vedi tutti gli scali sulla carta
 0WuWkN	Le tue note restano sul dispositivo e ricompaiono quando ti avvicini allo stesso posto. Sono nel backup.
 TBgSPz	Impostazioni degli scali
@@ -6468,7 +7535,6 @@ ML7Y38	Un nodo è un miglio all’ora: distanza (miglia) = velocità (nodi) × t
 TJE6Xm	L’atterraggio è il momento in cui la stima è più vecchia e la costa più vicina: preparalo prima di esserci.
 SM7ZxK	Vedi anche: i segnali sonori
 lU3MSI	Navigazione sulla carta
-85c7BW	Navigare senza GPS
 M5XWbq	Aiuto al tracciato: fanno fede la carta ufficiale aggiornata e il giudizio del comandante. Una posizione stimata è una stima.
 oZRLNu	Rilevamenti
 EQE4IH	Stima
@@ -6516,9 +7582,8 @@ M9Q2ec	Nessun viaggio in corso: conservato in questa modalità e nel backup.
 JolnhJ	Naviga in stima
 IWFr4u	Stima ricalibrata sul punto osservato.
 tzU0eq	ordine di grandezza
-KR2_bX	Carta › “Navigare senza GPS” (in “⋯” sul telefono) apre un pannello richiudibile a due schede. “Rilevamenti”: tocca un punto cospicuo sulla carta, inserisci il rilevamento letto (bussola o vero: è mostrata la correzione di deviazione e declinazione), la retta si traccia; due o tre rette danno il punto e il “cappello”, che puoi salvare come punto osservato.
 1bc41z	“Stima”: a partire dall’ultimo punto GPS, da un punto osservato o da un punto toccato sulla carta, l’app fa avanzare un punto STIMATO con prora, velocità, scarroccio e corrente che inserisci (prora e velocità degli strumenti sono proposte, mai applicate d’ufficio). È disegnato come un quadrato viola con un cerchio di dubbio che cresce; questo dubbio è un ordine di grandezza regolabile, non una garanzia. Un nuovo punto osservato ricalibra la stima.
-58tQmo	Quando il GPS tace per più di un minuto, l’app propone questa modalità senza mai aprirla da sola. I punti osservati e stimati vanno nel giornale del viaggio in corso e nel backup JSON. Tutto funziona offline. Aiuto al tracciato: fanno fede la carta ufficiale aggiornata, i documenti nautici e il giudizio del comandante. I metodi sono spiegati in Aiuto › Promemoria del marinaio › Navigazione sulla carta.
+1JU_nu	Quando il GPS tace da oltre un minuto, l’app propone questa modalità senza mai aprirla da sola. I punti osservati e stimati vanno nel diario del viaggio in corso e nel backup JSON. Tutto funziona offline. Aiuto al carteggio: fanno fede la carta ufficiale aggiornata, le pubblicazioni nautiche e il giudizio dello skipper. I metodi sono spiegati in Promemoria › Navigazione su carta.
 ImsF2C	Accostare con vento debole
 4Z5iOK	Ormeggiare (banchina o pontile)
 rzhj81	Banchina libera, poco vento e poca corrente
@@ -7153,7 +8218,6 @@ N0aLcW	Avanti adagissimo contro questa cima, barra verso il finger: la barca si 
 yMtem8	Barra tutta dal lato opposto alla rotazione, colpo deciso avanti.
 0evWFK	Tornare avanti, barra dal lato opposto alla rotazione.
 hTaf1B	Aiuto alle manovre in porto
-X4QTH0	Manovre
 xDdVSl	È un aiuto, non è infallibile: ogni barca reagisce a modo suo e decide lo skipper.
 HOUioq	Domande
 omBNlB	Disegna la scena
@@ -7179,7 +8243,6 @@ aCaqdP	Finger
 d0zHiS	Box con pali
 ojvXn2	Briccole
 8KaV7j	Di poppa su corpo morto
-pG8HZt	Gavitello
 fIS0pS	Spazio stretto
 YeCPGV	Pontile d’attesa
 M1mmcf	Finger da quale lato?
@@ -7349,7 +8412,6 @@ rsliiH	con corrente debole
 2_3YPx	Soluzione di ripiego: se non puoi usare la galloccia a mezza nave
 lwoeV7	Posto corto: guarda anche le manovre di parcheggio
 aWtgBJ	Ruota del timone
-jyCP5N	Barra
 jGngrB	Ruota
 0l7dkV	Indicazioni date per la tua ruota: girala dal lato indicato. A marcia avanti, la prua va da quel lato.
 xPJ8zb	Indicazioni date per la tua barra: spingila dal lato indicato. A marcia avanti, la prua va dal lato opposto.
@@ -7429,7 +8491,6 @@ H8n_Gq	Vedi le proposte
 f5E95N	La mia barca: nulla di indicato
 CqHbQd	{1}: no
 F8rXEX	Descrivi la tua barca una volta: certe manovre ne dipendono.
-5x5j33	Descrivi la mia barca
 2Ikg2x	Riprendi l’ultimo posto
 QpCOPs	Modo di descrivere la situazione
 _qdjDp	Altri oggetti
@@ -7443,17 +8504,79 @@ m3PFFg	C04
 mnPDg-	C07
 8f98jr	Menu “Altro” › Manovre (aspetto classico: in cima alle Impostazioni): descrivi la situazione con qualche domanda o disegnando la scena, poi scegli una manovra. Ognuna è animata, con i suoi passi, i punti di attenzione e “E se va male?”.
 vwe7BI	Sono aiuti alla decisione, non istruzioni: ogni barca reagisce a modo suo. Gli schemi sono disegnati a mano e ogni manovra mostra il suo stato di rilettura. Tutto resta sul dispositivo e nel backup.
+Mkz7K9	Correnti: scegliere la fonte
+pY4FwQ	La fonte delle correnti si sceglie in “Impostazioni › Maree e correnti”. Vale per la carta, per “Meteo › Corrente” e per il routing. La fonte usata è sempre scritta sullo schermo.
+nyFe8z	• Auto (predefinito): l’atlante della carta dove è affidabile, passaggi compresi. Sulle carte poco affidabili, Open-Meteo se la rete risponde, altrimenti l’atlante, segnato “poco affidabile qui”.
+aH8dph	• Atlante: la sola corrente di marea, maglia da 1,5 a 3 km, senza connessione, valido fino al prossimo aggiornamento delle carte. Non tiene conto né del vento né del sovralzo.
+pGjUUH	• Open-Meteo: la corrente totale, maglia di circa 8 km, al massimo 10 giorni (8 sulla carta), con connessione. Poco precisa vicino alle coste e nei passaggi.
+c9-et-	Un file GRIB importato e la modalità demo hanno la precedenza su questa scelta. Aiuto alla decisione: confronta con l’atlante ufficiale delle correnti.
+2ivfyq	Meteo del percorso: corrente e marea
+HuqjNg	Il pannello «Meteo lungo la rotta» mostra vento, onde, mare lungo e corrente nel punto e all’ora scelti sul grafico o con il cursore del tempo della carta. Il periodo delle onde è scritto quando la previsione lo fornisce.
+eIVy5P	Sotto il dettaglio: la marea del porto più vicino (al massimo 12 M) delle carte installate, con il disegno scelto nella barra strumenti (indicatore, dodicesimi o curva), l’altezza, marea che sale o scende, alta e bassa marea. Toccala per il porto, lo zero delle altezze e la fonte.
+bJx7af	La barra strumenti mostra solo i dati in diretta (o il tragitto riletto): il riquadro della marea non segue il routage. Senza dati dice perché: nessuna posizione, nessuna carta di marea qui, nessun porto entro 12 M o acque senza marea.
+-p98Xd	Procedura di test in banchina (pulsante “Test in banchina” della schermata Pilota): motore spento, in banchina, tastiera Raymarine sotto gli occhi. Passi: lettura dello stato, STANDBY, AUTO, ±1, ±10, ritorno in STANDBY. A ogni passo, verifica sulla tastiera che il pilota abbia fatto ciò che l’app annuncia, poi spunta. Il comando in navigazione è proposto solo dopo la convalida del test.
+0IkZw0	Navigazione
+3Pvl4y	La carta mostra la tua posizione e la tua traccia, una linea di prora, una linea al fondo (rotta reale, con lo scarroccio) e le layline (prore limite al vento, calcolate con la polare). Il pulsante 3D inclina la carta in prospettiva e le fa seguire la barca (opzione, disattivata per impostazione). Su smartphone la carta tiene solo tre piccoli pulsanti (centra sulla barca, ancoraggio, “⋯”); “⋯” apre in basso una barra con tutte le altre funzioni, e lo zoom si fa pizzicando. Le layline sono rotte al fondo: tengono conto della corrente misurata e di uno scarroccio stimato, con un vento smorzato. Puntano al prossimo punto della rotta; la carta indica quando virare (o strambare) e il tempo fino alla boa, e una zona ombreggiata mostra l’effetto dei salti di vento recenti. In Impostazioni › Carta scegli l’angolo (polare, angolo reale o manuale), lo smorzamento, lo scarroccio e la durata dei salti. Sono stime: senza log né bussola la corrente non è misurata.
 3spv7H	L’applicazione non include nessuna carta: aggiungi una carta NOROHE (norohe.com) o un tuo file MBTiles “immagine” (PNG, JPEG o WebP). Una carta vecchia non è una carta aggiornata. Queste immagini fanno solo da sfondo: il routing non vi legge né la terra né le profondità.
+53zmOr	Nella scheda di un viaggio, “Rivedi” ripercorre la navigazione sulla carta: riproduzione, cursore del tempo e velocità ×1, ×10, ×60 o ×300. La vista 3D segue la barca riprodotta.
+58tQmo	Quando il GPS tace per più di un minuto, l’app propone questa modalità senza mai aprirla da sola. I punti osservati e stimati vanno nel giornale del viaggio in corso e nel backup JSON. Tutto funziona offline. Aiuto al tracciato: fanno fede la carta ufficiale aggiornata, i documenti nautici e il giudizio del comandante. I metodi sono spiegati in Aiuto › Promemoria del marinaio › Navigazione sulla carta.
+5Y6z9D	La scheda “Clima” (menu laterale su schermo grande, “Altro” su smartphone) mostra il piano della barca visto dall’alto, prua in alto e lato sinistro a sinistra, con temperatura e umidità di ogni sensore Ruuvi. Tocca un sensore per vederne il dettaglio e i grafici (24 h, 7 g, 30 g). “⋯” permette di modificare, aggiungere, posizionare i sensori trascinandoli, esportare in CSV.
+6EKjc4	In “Avanzata” il pianificatore di partenza confronta più orari di partenza e propone la finestra migliore. Un pulsante del meteo del percorso (🌦) traccia vento, onde, onda lunga e corrente ora per ora lungo la tua rotta. Tre viste: “Routing”, “Il mio tracciato” e “Da qui”.
+7XN5HR	‹ a sinistra del menu: richiude il menu per liberare i pulsanti MOB e viaggio.
+8dR0gz	In “Impostazioni › Barca e connessione › Prora e declinazione”, “Tipo di prora ricevuta dalla barca” dice cosa invia la tua bussola: “Automatico” segue l’etichetta del messaggio NMEA 2000 / Signal K (e, senza etichetta, presume una prora magnetica); “Magnetico” o “Vero” lo impongono. Il pulsante “Verifica con il mio plotter…” confronta la prora mostrata sul tuo plotter con quella che l’app deduce e regola l’opzione per te.
 AFUvHB	Semplice: tre varianti (rapido, comfort, a vela) a partire da una partenza, un arrivo e punti “Via”.
+AamYVh	Capacità delle batterie (Ah), riserva minima (%) e potenza dei pannelli si regolano in “Impostazioni › Barca e connessione”, con gli “Allarmi impianti” (batteria, gasolio, acqua dolce sotto una percentuale, frigo troppo caldo). Un Cerbo GX di Victron Energy può completare i dati (MQTT sulla rete locale).
+CIIXV4	Nella scheda di un viaggio (Logbook). Su Android il file si apre nel menu di condivisione (mail, Drive…).
 HveoCG	Indica partenza, arrivo e punti “Via” (tocca la carta per metterli), la data di partenza e la velocità di crociera; modalità “Semplice” o “Avanzata”. L’app calcola tre varianti: “Rapido”, “Comfort” e “A vela”, con le previsioni Open-Meteo (gratuite, senza chiave) o un file GRIB importato, e la tua polare. La fonte e il modello si scelgono in “Impostazioni › Routing e meteo”; il risultato indica la fonte, il modello e l’ora di download.
+I-GNda	Allarmi (Impostazioni › Clima a bordo, o “⋯ › Modifica questo sensore”): frigo sopra 8 °C per 20 min, sentina motore sopra 70 °C, umidità di cabina sopra 70 % per 6 h, gelo sotto 2 °C, pila sotto 2,4 V, sensore muto da 30 min. Sono PROPOSTE, da adattare alla tua barca; ogni allarme ha un ritardo e un’isteresi per evitare falsi allarmi, e si può disattivare. Gli allarmi non sono attivi in modalità demo. È un aiuto alla decisione: non garantisce né la conservazione degli alimenti né la sicurezza della barca.
+IvtDWu	Ingrandisci e tocca una boa, una meda, un fanale o un relitto per aprirne la scheda. Per portare con te una zona senza rete, mettici sopra la carta, tocca 💾 e scegli il livello di dettaglio: vengono salvate le profondità e le isobate attive, non lo sfondo OpenStreetMap né i segnali OpenSeaMap. Le isobate (da 2 a 2000 m) si calcolano in pochi secondi ingrandendo.
+IynaHK	Regola guardando la carta
+K0M1i5	Piano della barca: semplice e avanzato
+KR2_bX	Carta › “Navigare senza GPS” (in “⋯” sul telefono) apre un pannello richiudibile a due schede. “Rilevamenti”: tocca un punto cospicuo sulla carta, inserisci il rilevamento letto (bussola o vero: è mostrata la correzione di deviazione e declinazione), la retta si traccia; due o tre rette danno il punto e il “cappello”, che puoi salvare come punto osservato.
+KXgfP8	“Rollio e beccheggio” mostra la tua barca in 3D con un arco di sbandamento graduato: tocca per cambiare vista, trascina per ruotare, pizzica per ingrandire. L’allerta di sbandamento si regola in “Barca e connessione” (25° per impostazione). “Barca 3D e meteo” aggiunge sole, nuvole, pioggia, onde e flusso del vento nella posizione della barca.
+KqzXd9	Tracciare una rotta: tocca la carta per mettere i punti, spostali con il dito, poi “Avvia il routing”.
+Mc76lB	Scegli il viaggio mostrato: in corso, un vecchio viaggio o i routing previsti.
 OwGZQr	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. Non conosce né i pericoli isolati, né i canali, né le zone vietate, né i dispositivi di separazione del traffico. Verifica sempre la rotta sulla carta ufficiale.
+P-SiKA	La scheda “Documenti” (menu laterale su schermo grande, “Altro” su smartphone) raccoglie le carte della barca e dell’equipaggio: licenza di navigazione o certificato di registrazione, assicurazione, licenza radio, prova IVA, passaporti, patenti e certificati, revisione della zattera, garanzie… Categorie modificabili. Per aggiungere: fotografare, scegliere dalla galleria o importare un’immagine o un PDF; un documento può avere più pagine. Dopo lo scatto o l’importazione, una schermata di ritaglio permette di posizionare i 4 angoli del documento (rilevamento automatico dei bordi proposto, mai garantito: regola gli angoli); l’app raddrizza poi la prospettiva e restituisce una pagina rettangolare, a colori, “documento” o in bianco e nero. L’originale non ritagliato è conservato finché non scegli “Sostituisci l’originale” (regolabile, lo spazio occupato è indicato). “Scansiona” concatena scatto, ritaglio e “Pagina successiva” per un documento di più pagine; puoi anche importare più immagini insieme, riordinare le miniature trascinandole, riprendere o ritagliare una pagina, “Aggiungi pagine” a un documento esistente ed esportare tutto in un unico PDF.
+PQm4bx	Limiti: la precisione del GPS (alcuni metri) limita la finezza della guardia; l’app deve restare aperta e il dispositivo alimentato (lo schermo resta acceso se è attivo “tieni lo schermo acceso”); su un telefono, uno schermo spento o un’app sospesa fermano la sorveglianza e il suono. Il Raspberry Pi, una volta installato a bordo, potrà sorvegliare in continuo. Come per i costruttori: è un aiuto alla guardia, mai una garanzia né un sistema di sicurezza. Non allontanarti dalla barca senza una vedetta e verifica l’ancoraggio con i rilevamenti. Fine dell’ancoraggio: “Ancora salpata” salva un riepilogo (durata, vento max, distanza max, aratura) nel giornale di bordo; l’elenco 🕘 conserva gli ultimi ancoraggi.
 PekKp8	Il risultato del routing (3 rotte, piano di navigazione) comparirà qui.
+PmBteV	Il tempo rimanente fino al prossimo punto (boa, waypoint, fine della rotta calcolata) è la distanza rimanente divisa per una velocità. Quale? Lo scegli in “Impostazioni › Barca e connessione › Ora di arrivo”. Il metodo usato è scritto sotto la cifra del riquadro.
+Q4wmli	In “Impostazioni › Barca e connessione” scegli la “Fonte dei dati”: YDWG-02 diretto (Wi-Fi del box Yacht Devices, indirizzo 192.168.4.1, porta 1456) nell’app Android e nell’app Mac, Signal K, oppure demo per provare senza barca. Collegati prima al Wi-Fi del box; le spie in alto diventano verdi quando arrivano le trame.
+QAhQuu	In “Impostazioni › Batterie e serbatoi” ogni batteria e ogni serbatoio rilevato sul bus si regola a parte: nome, visualizzazione (sì / no), informazioni mostrate (tensione, corrente, carica, temperatura, autonomia), allarme e, per un serbatoio, capacità.
+QDWQ8I	Il routing è un aiuto alla decisione, basato su previsioni che possono sbagliare. I suoi dati di profondità e segnalamento possono essere incompleti e non conosce le zone vietate. Non è ancora stato verificato in mare. Verifica sempre la rotta sulla carta ufficiale.
+S5N9-y	Piccola linguetta › sul bordo sinistro: riapre il menu.
+Tp4yyF	Le Impostazioni sono in gruppi: tocca un titolo per aprirlo (un solo gruppo alla volta). Su grande schermo: elenco a sinistra con ricerca, gruppo scelto a destra.
+TshW_Q	Se dichiari di proposito il serbatoio più piccolo della sua dimensione reale (per esempio 140 L invece di 150 L) per tenere un margine, indica la vera capacità in “Impostazioni › Energia di bordo › Motore e carburante” (o per serbatoio, in “Batterie e serbatoi”): il consumo è calcolato sulla capacità reale, mentre il carburante residuo e l’autonomia restano calcolati sulla capacità indicata, più prudente. L’autonomia è una stima (residuo ÷ L/h medio affidabile) e compare solo se questa media è affidabile. Un aiuto alla decisione: tieni sempre una riserva.
+U11ri8	Attiva le carte nautiche, profondità o isobate da portare con te (lo sfondo OpenStreetMap e i segnalamenti OpenSeaMap non si salvano), inquadra la zona, poi tocca 💾.
+U1kiw8	“Altro › Suggerimenti” (su grande schermo: scheda “Suggerimenti”) serve per segnalare un problema, proporre un’idea o fare una domanda. La bozza resta sul dispositivo, anche senza rete. “Invia” apre il modulo privato di norohe.com nel browser, con il tuo testo: è lì che completi l’invio (serve Internet). Possono essere allegate solo la versione dell’app, la piattaforma e la larghezza dello schermo: né posizione, né nome della barca, né giornale.
+WHBmPQ	Il pulsante ⚓ della carta (o “Impostazioni › Guardia all’ancora”) apre l’assistente in tre passi. 1) “Ancora sul fondo”: premi quando l’ancora tocca il fondo; l’app registra la posizione dell’ANCORA (posizione GPS spostata della distanza prua–GPS lungo la prora; senza prora, la posizione GPS), la profondità dell’ecoscandaglio (modificabile) e l’ora. 2) “Catena filata”: regola la lunghezza della catena con −5 −1 +1 +5; il rapporto si vede in diretta. 3) “Ancora agguantata”: avvia la sorveglianza. Le impostazioni della barca (lunghezza, prua–GPS, musone di prua, catena a bordo) sono chieste solo al primo ancoraggio. La modalità “raggio semplice” resta disponibile nella scheda ⚓.
+X2Q9GJ	Fondale
+X3K4AA	Aggiungi una riga a mano con “＋ Riga di log” (velatura, nota, foto, equipaggio). La scheda di un viaggio mostra la carta colorata per velocità, grafici e cifre chiave; esportazioni GPX, CSV, Excel e PDF. Ogni modifica è tracciata nel “Registro delle modifiche (audit)”, che non può essere cancellato.
+X3ds1j	In “Impostazioni › Lingua e aspetto”, “Aspetto” propone “Rilievo” (predefinito) o “Classico”: stesse funzioni, cambiando non si perde nulla. Il pulsante ◐ in alto passa tra giorno, notte e guardia rossa (preserva la visione notturna).
+YJMvMF	Un bersaglio rosso lampeggiante presenta un rischio di collisione: il CPA (distanza al punto di massimo avvicinamento) e il TCPA (tempo a quel punto) rientrano nelle tue soglie. Gli allarmi si regolano in “Impostazioni › Carta › Allarmi e visualizzazione AIS”.
+_Mz2yy	Zoom avanti / indietro (o pizzica con due dita).
 _ZVmGH	⚠️ Solo aiuto alla decisione. Il routing evita la terra e i fondali inferiori al pescaggio + margine secondo dati EMODnet indicativi (maglia grossolana, marea non considerata); non conosce gli altri pericoli: verifica sempre la rotta sulla carta ufficiale e aggiungi punti “Via” per aggirare le coste.
+ar3KVK	Vista 3D inclinata che segue la barca.
+boFhW5	Energia
+dxtny-	Zona di guardia: scegli un settore e due distanze; un allarme suona se un’eco vi resta per diversi giri d’antenna di seguito (un’eco fugace non fa scattare nulla). Strato sulla carta: pulsante “📡”; la trasparenza si regola in Impostazioni → Radar. Non è disponibile nella vista 3D.
+fCglTo	Ricentra sulla barca.
 fEQcQ7	“SEELONCE MAYDAY”: parlano solo la stazione in distress e quella che coordina. “SEELONCE FEENEE” (fine del silenzio) o “PRUDONCE” (ripresa parziale): il distress è terminato.
-knTZVP	Energia
+iFHdap	Tutto avviene SULLA CARTA. Il pulsante ⚓ (o “Impostazioni › Guardia all’ancora”) apre la scheda Carta con il pannello dell’assistente sopra: pannello laterale destro su Mac / tablet (da 1000 px di larghezza), pannello in basso richiudibile (freccia ▾) sul telefono. La carta resta visibile con i suoi strati (sfondi, profondità, segnalamenti, AIS) e si inquadra da sola a ogni passo per mostrare la barca e il cerchio di allarme (circa il 70 % della zona libera, mai sotto il pannello); si reinquadra se cambi la catena o se la barca esce dall’inquadratura. Disegno in scala: ancora, cerchio di brandeggio (linea continua), cerchio di poppa (puntinato fine), limite di allarme (tratteggiato, rosso in allarme), catena, scafo della barca orientato sulla prora, traccia delle posizioni, settore percorso, freccia del vento (se il dato è recente) e scala in metri. In allarme il cerchio e la barca diventano rossi con una freccia e la distanza di superamento. Se sposti o ingrandisci la carta a mano, l’inquadratura automatica va in pausa: “Ricentra sull’ancoraggio” la riprende (anche il pulsante ⌖). Puoi trascinare l’icona dell’ancora per correggerne la posizione (viene chiesta conferma) e la maniglia ◉ del cerchio rosso per regolare la catena. Senza rete la carta appare su fondo uniforme con il cerchio e la scala. Se lasci la scheda, la guardia continua; l’indicatore di Live riporta alla carta. “Salpa l’ancora” ferma la guardia e restituisce alla carta il comportamento abituale. Vista 3D (opzione “Vista: 2D / 3D” del pannello, disattivata per impostazione): la carta passa in prospettiva, il cerchio di allarme e la barca (scafo in volume, orientato sulla prora) restano interi nella zona libera; trascina per ruotare attorno all’ancora, pizzica o usa la rotella per ingrandire, “Ricentra” ripristina la vista. Lo spostamento dell’ancora e la maniglia del raggio sono riservati alla vista 2D (un tocco su di essi propone di tornare in 2D). In 3D lo sfondo della carta è sostituito da uno specchio d’acqua quadrettato in scala (senza tessere); i calcoli e l’allarme non dipendono dalla visualizzazione.
+iSzZtP	Energia ¦ Consumo motore e rifornimenti
+jIEtU3	Puoi creare, rinominare, duplicare e personalizzare i tuoi profili in “Impostazioni › Quadranti”; “Reimposta” riporta un profilo originale com’era. Sul telefono, “Altro ▾” apre il secondo pannello di “Live”: valori chiave, riquadri vento, barca, motore ed energia.
+mAYDkC	Bersagli AIS: mostra o nascondi (in grigio = nascosti).
+mG0Hd_	“Console di diagnostica YDWG” (in “Impostazioni › Barca e connessione”) mostra ciò che arriva davvero dal box: trame grezze ricevute (R) e trasmesse (T), formati rilevati, elenco dei PGN ricevuti con il loro contatore e un verdetto. Un PGN assente dall’elenco non è trasmesso sul bus: controlla il sensore o il gateway, non l’app.
+mjLOuG	I quadranti mostrano in diretta i dati della rete NMEA 2000: vento, velocità, prora, profondità, motore, energia, rollio e beccheggio. Scorri a sinistra o a destra (o usa ‹ ›) per cambiare quadrante. Un dato più vecchio di 15 secondi mostra “--” anziché un numero scaduto.
+oj6_RS	Il fondo dello schermo ha cinque voci: “Live”, “Carta”, “Logbook”, “Energia” e “Altro”. “Altro” apre “Routing”, “Meteo”, “Note”, “Statistiche”, “Guida” e “Impostazioni”. La freccia ‹ ripiega la barra per liberare i pulsanti MOB e viaggio.
+p-lv6g	Menu in basso e Impostazioni
+pG8HZt	Gavitello
 piqk6t	Ogni rotta calcolata è controllata con le profondità note: i tratti meno profondi della soglia (pescaggio più margine) o che attraversano la terra sono elencati in “Risultato” con i loro orari e tracciati in rosso sulla carta. Senza profondità disponibili, la schermata mostra “profondità non verificate”.
+qMEQqe	Registro: ogni ordine inviato, la sua conferma o il suo fallimento sono marcati con l’ora (pulsante “Diario”, esportabile in CSV) e, se è in corso un viaggio, aggiunti al giornale di bordo. In modalità demo il pilota è simulato: nulla viene emesso sulla rete.
+r0Lg_4	Storico: un punto ogni 5 minuti per 7 giorni, poi un punto all’ora per 90 giorni (minimo, media, massimo), salvato su questo dispositivo finché l’app è in funzione (niente viene registrato quando è chiusa). È incluso nel salvataggio JSON; l’esportazione CSV è in “⋯”. Per ora nessuna sincronizzazione con il Raspberry Pi.
 uFtbQi	Il routing è un aiuto alla decisione: si basa su previsioni che sbagliano e non conosce né tutti i pericoli, né le zone vietate, i dispositivi di separazione del traffico, i parchi eolici, le zone militari o di pesca. Verifica ogni rotta sulla carta ufficiale e leggi gli avvisi ai naviganti (AVURNAV/NAVTEX).
-l49s02	{1} giorno su {2} ha consumato più di quanto prodotto (deficit da colmare con il motore o la banchina).
-NguFkk	Cons.
-wNgj_l	Fondali letti dalle tue carte (maglia ≈ {1} m): fondali < {2} m evitati, canali segnalati seguiti vicino a partenza, tappe e arrivo (motore se il vento non lo permette). Marea non considerata, chiuse e ponti non gestiti: controlla il tracciato con le boe e la carta ufficiale.
-hqxrC5	Aggiungi un documento
+vWBq7A	Fonti, in ordine di priorità: 1) il Cerbo GX (Venus OS 2.80 o superiore), letto via MQTT su WebSocket con l’indirizzo inserito in “Barca e connessione”: ritrasmette SOLO i Ruuvi che ha abbinato lui stesso, e Victron Energy segnala che il Bluetooth integrato del Cerbo non è abbastanza affidabile per i Ruuvi (consigliato un adattatore USB); 2) il Bluetooth diretto (annunci Ruuvi, formato 5 “RAWv2”), se il dispositivo lo permette; 3) Signal K (percorsi environment.inside.*). La fonte usata è indicata per ogni sensore.
+w7p1jP	🔎 Vai a un luogo: scrivi il nome di un porto, di una città o di un’isola e la carta si sposta lì. Senza Internet l’app ritrova i luoghi già cercati e i nomi presenti nelle tue carte.
+wJbW2Q	La schermata VHF (icona radio nell’intestazione, foglio “Altro” o pulsante “Messaggi VHF pronti da leggere” del MOB) prepara il testo da leggere per: Mayday, Pan Pan, Sécurité, Mayday Relay, annullamento di un falso allarme, chiamata ordinaria (porto, chiusa, ponte, altra nave) e prova radio. Il testo è compilato con l’identità della barca, la posizione attuale letta in diretta, il numero di persone a bordo e la natura del pericolo. Un campo vuoto appare come uno spazio esplicito [nominativo] con un link per completarlo: non si inventa nulla.
+x0OxGy	Su un grande schermo (1000 px di larghezza o più: Mac, tablet) la navigazione passa a sinistra, ogni scheda sta nella finestra senza scorrere la pagina, e “Impostazioni” diventa un elenco di gruppi a sinistra (con ricerca) e il gruppo scelto a destra. Sul telefono è aperto un solo gruppo di “Impostazioni” alla volta.
+y6GT3J	Strato meteo della carta (vento, raffiche, onde, onda lunga, corrente, pressione): disegnato dall’app, senza servizi a pagamento. Si apre un pannello sulla carta; chiuso, una pastiglia indica l’ora della previsione. Particelle animate o frecce fisse (automatico: frecce sul telefono, in risparmio energetico, nel tema rosso o se è attivo “riduci le animazioni”; l’animazione va in pausa quando la carta è nascosta, l’app è in secondo piano o la guardia all’ancora è attiva). Tocca la carta per leggere il valore nel punto; il cursore del tempo è lo stesso della scheda Meteo.
+yMSRYY	Un cruscotto è un profilo: un elenco di quadranti e da 4 a 6 valori chiave mostrati in grande. Sono forniti sei profili: “Standard”, “Bolina”, “Poppa”, “Motore”, “Ancoraggio” e “Notte”. Tocca il suo nome nella barra in alto per cambiare tutta la schermata in un colpo.

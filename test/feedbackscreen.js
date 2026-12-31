@@ -1,9 +1,11 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Écran « Suggestions » : brouillon local, adresse du formulaire avec le texte dans le fragment, rien de personnel, hors ligne. */
 // nom de la plateforme « navigateur » dans la langue de l'interface
 const PF = { fr: 'navigateur', nl: 'browser', en: 'browser', de: 'Browser', es: 'navegador' };
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'), pause = ms => new Promise(r => setTimeout(r, ms));
+const HTML = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8'), VER = /APP_VERSION='([^']+)'/.exec(HTML)[1], BUILD = /APP_BUILD='([^']+)'/.exec(HTML)[1];   // numéros lus dans l'appli testée
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
 const LABEL = { fr: 'Signaler un problème ou proposer une idée', nl: 'Een probleem melden of een idee voorstellen', en: 'Report a problem or suggest an idea', de: 'Ein Problem melden oder eine Idee vorschlagen', es: 'Informar de un problema o proponer una idea' };
 const SUPPORT = { fr: 'Soutenir le projet', nl: 'Het project steunen', en: 'Support the project', de: 'Das Projekt unterstützen', es: 'Apoyar el proyecto' };
@@ -21,7 +23,7 @@ const SUPPORT = { fr: 'Soutenir le projet', nl: 'Het project steunen', en: 'Supp
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); await p.goto(U); await pause(2000);
     return { c, p, asked };
   };
-  const ctx = (pf, w) => `NOROHE 4.1 build 41.0 · ${pf} · ${w} px`;
+  const ctx = (pf, w) => `NOROHE ${VER} build ${BUILD} · ${pf} · ${w} px`;
   const want = (lang, kind, c, text) => `https://norohe.com/feedback?kind=${kind}&lang=${lang}` + (c ? '&ctx=' + encodeURIComponent(c) : '') + (text ? '#m=' + encodeURIComponent(text) : '');
   const TEXT = 'La carte reste noire <b>"test"</b> & javascript:alert(1) # 100 % é\nligne 2';
   const msg = p => p.textContent('#sgMsg');
@@ -54,11 +56,11 @@ const SUPPORT = { fr: 'Soutenir le projet', nl: 'Het project steunen', en: 'Supp
     await p.click('#sgClear'); assert.strictEqual(await p.inputValue('#sgText'), ''); assert.strictEqual(await p.evaluate(() => localStorage.getItem('suggDraft')), null);
     const s = p.locator('#supLink');
     assert.strictEqual((await s.textContent()).trim(), SUPPORT[lang]); assert.strictEqual(await s.getAttribute('href'), 'https://norohe.com/support?lang=' + lang);
-    assert.strictEqual(await p.textContent('#sgVer'), 'NOROHE · v4.1 (41.0)');
+    assert.strictEqual(await p.textContent('#sgVer'), `NOROHE · v${VER} (${BUILD})`);
     const pl = p.locator('#privLink');
     assert.strictEqual((await pl.textContent()).trim(), { fr: 'Confidentialité', nl: 'Privacy', en: 'Privacy', de: 'Datenschutz', es: 'Privacidad' }[lang]); assert.strictEqual(await pl.getAttribute('href'), 'https://norohe.com/privacy-app?lang=' + lang);
     // Réglages : un seul lien, qui mène à l'écran
-    await p.evaluate(() => go('set')); assert.strictEqual((await p.textContent('#fbGo')).trim(), LABEL[lang]); assert.strictEqual(await p.locator('#v-set a[href*="norohe.com/"]').count(), 0);
+    await p.evaluate(() => go('set')); assert.strictEqual((await p.textContent('#fbGo')).trim(), LABEL[lang]); assert.strictEqual(await p.locator('#v-set a[href*="norohe.com/"]:not(#mbtWeb)' /* lien voulu vers la page des cartes */).count(), 0);
     await p.click('#fbGo'); assert(await p.locator('#v-sugg').isVisible());
     ok(lang + ' : menu, traduction, adresse avec fragment, contexte limité, hors ligne, brouillon gardé puis effacé'); await c.close();
   }

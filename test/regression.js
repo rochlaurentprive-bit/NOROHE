@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Non-régression de l'appli commune (Android / web) SANS Signal K ni Raspberry Pi, et fonctions « signal bateau », référence du vent, provenance. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
@@ -20,7 +21,7 @@ const FAKE_WS = `(()=>{class W{constructor(u){this.u=u;setTimeout(()=>{this.onop
   let P = await mk({ src: 'demo', demoSpeed: 20, lang: 'fr' }); await P.goto(U); await pause(2500);
   assert(await P.evaluate(() => typeof window.PIBOX === 'undefined')); ok('aucun mode Pi');
   assert(await P.evaluate(() => $('#noBoat').classList.contains('hide') && $('#provBar').classList.contains('hide'))); ok('démo : ni bandeau « pas de signal », ni provenance');
-  await P.evaluate(() => { document.querySelector('#btnRec').click(); }); await pause(900);
+  await P.evaluate(() => { document.querySelector('#btnRec').click(); }); await P.waitForFunction(() => !!cur && cur.open, null, { timeout: 20000 }).catch(() => {});
   assert(await P.evaluate(() => !!cur && cur.open)); await pause(9000);
   assert(await P.evaluate(() => cur.points.length >= 2)); await P.evaluate(() => { document.querySelector('#btnRec').click(); }); await pause(1200);
   const st = await P.evaluate(async () => (await db.all('trips')).map(t => ({ o: t.open, p: t.points.length }))); assert(st.filter(t => !t.o && t.p >= 2).length === 1); ok('trajet : démarrage, trace, fin, rangement dans le téléphone (comme avant)');

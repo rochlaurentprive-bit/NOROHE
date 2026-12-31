@@ -1,4 +1,6 @@
 'use strict';
+require('./_ui1');   // ancienne interface
+const { montre } = require('./_ui');   // UI=2 : même test dans la nouvelle interface
 /* Pilote : assistants de barre (Lot 2). Conseil seulement : aucune trame sans appui de l'utilisateur.
    Calculs sur scénarios chiffrés (valeurs attendues calculées à la main dans les commentaires), données périmées, lecture seule,
    zéro émission spontanée (10 min simulées, tous assistants actifs et déclenchés), un appui = la ou les trames d'une touche,
@@ -35,7 +37,7 @@ const ALL = { asHold: true, asPolar: true, asGust: true, asHeel: true, asShift: 
     const P = await c.newPage(); P.errs = []; P.on('pageerror', e => P.errs.push(e.message)); P.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) P.errs.push('console ' + m.text()) });
     P.ctx = c; await P.goto(U); await pause(o.wait || 1300); return P;
   };
-  const click = async (P, sel) => { const b = await P.$(sel); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await P.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+  const click = async (P, sel) => { await montre(P, sel); const b = await P.$(sel); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await P.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
 
   /* ================================================ 1. calculs purs, valeurs exactes */
   console.log('Assistants : calculs sur scénarios chiffrés');

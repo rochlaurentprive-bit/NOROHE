@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Test des illustrations en relief des écrans vides (journal, documents). Usage : NODE_PATH=$(npm root -g) node test/visuels-relief.js
    Chrome : /usr/bin/google-chrome. Hors ligne : toute requête non locale est coupée et comptée. */
 const { chromium } = require('playwright'), path = require('path');

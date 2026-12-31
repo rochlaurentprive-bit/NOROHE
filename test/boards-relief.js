@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Écrans personnalisés : toutes les formes de la bibliothèque en relief, sans superposition ni texte tronqué.
    Pour chaque forme × (avec donnée, sans donnée) × (taille minimale, taille par défaut, grande) × (nuit, jour, rouge, classique) :
    aucun texte ne déborde de la tuile, aucun texte tronqué par des points de suspension (sauf titre de page et noms saisis), aucun texte ne touche un autre texte

@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Carte au téléphone : panneau météo et relecture repliables à la demande (choix mémorisé), rien de changé sur tablette et bureau. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');
 const WWW = path.join(__dirname, '..', 'www'), pause = ms => new Promise(r => setTimeout(r, ms));
@@ -52,7 +53,9 @@ let n = 0; const ok = m => { n++; console.log('  ✓ ' + m); };
   for (const [lang, [label, unit]] of Object.entries(L)) {
     const { c, p, errs } = await open(360, 740, lang); await scene(p); assert.strictEqual((await state(p)).label, label);
     await p.evaluate(() => $('#mOff').click()); await pause(600);
-    const t = await p.evaluate(async () => { await stoRender?.(); return document.body.textContent.match(/\d(\.\d)? (Mo|MB)\b/g) || []; }).catch(() => null);
+    const t = await p.evaluate(async () => { await stoRender?.();
+      /* textes de la page seulement : body.textContent rend aussi le code des <script>, dont un commentaire « environ 1 Mo par image » */
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('script,style,noscript,template') ? 2 : 1 }), o = []; while (w.nextNode()) o.push(...(w.currentNode.data.match(/\d(?:[.,]\d)? (?:Mo|MB)\b/g) || [])); return o; }).catch(() => null);
     const u = await p.evaluate(() => MU()); assert.strictEqual(u, unit); if (t) assert(!t.some(x => x.endsWith('Mo')), lang + ' ' + t);
     await p.evaluate(() => go('pilot')); await pause(1200);
     const cut = await p.evaluate(() => [...document.querySelectorAll('#v-pilot .apv small')].filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth).map(e => e.textContent));

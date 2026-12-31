@@ -21,12 +21,14 @@ for (const probe of ['window.PIBOX&&PIBOX.has(s)', 'window.PIBOX){/* version Ras
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.copyFileSync(path.join(root, 'www', 'manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
+fs.copyFileSync(path.join(root, 'www', 'fond-monde.js'), path.join(out, 'fond-monde.js'));
+fs.copyFileSync(path.join(root, 'www', 'aide-visuels.js'), path.join(out, 'aide-visuels.js'));
 fs.copyFileSync(path.join(root, 'icone-512.png'), path.join(out, 'icon.png'));
 /* icônes de la page et du manifeste : celles de l'appli commune (www/), aux couleurs de la marque */
 for (const f of fs.readdirSync(path.join(root, 'www')).filter((f) => /^icon-\d+\.png$/.test(f))) fs.copyFileSync(path.join(root, 'www', f), path.join(out, f));
 fs.writeFileSync(path.join(out, 'sw.js'), `const C='carnet-pi-${ver}';
 const TILE_HOSTS=['tile.openstreetmap.org','tiles.openseamap.org'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./pi-adapter.js','./manifest.webmanifest'])));self.skipWaiting()});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./pi-adapter.js','./manifest.webmanifest','./fond-monde.js','./aide-visuels.js'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('carnet-pi-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;

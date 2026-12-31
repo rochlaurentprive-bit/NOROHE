@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Version iOS : la copie adaptée par scripts/ios-web.js ne contient plus d'AES écrit en JavaScript, et le déchiffrement des
    annonces Victron Energy passe par crypto.subtle avec le même résultat que l'appli d'origine. */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
@@ -11,7 +12,7 @@ const WWW = path.join(__dirname, '..', 'www'); let n = 0; const ok = m => { n++;
   for (const mot of ['expandKey', 'encBlock', 'FIPS-197', 'SubBytes']) { assert(src.includes(mot), 'repère absent de la source : ' + mot); assert(!html.includes(mot), 'reste dans la copie iOS : ' + mot); }
   ok('la copie iOS ne contient plus l\'AES en JavaScript');
   assert(html.includes('crypto.subtle.importKey') && html.includes('const aesJs=null;') && html.includes('const decryptJs=null;')); ok('crypto.subtle conservé, repli remplacé');
-  const srv = http.createServer((q, r) => { const f = q.url.startsWith('/ios') ? copie : path.join(WWW, 'index.html'); r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(fs.readFileSync(f)); });
+  const srv = http.createServer((q, r) => { const js = /(fond-monde|aide-visuels)\.js/.exec(q.url), f = js ? path.join(WWW, js[0]) : q.url.startsWith('/ios') ? copie : path.join(WWW, 'index.html'); r.setHeader('content-type', (js ? 'text/javascript' : 'text/html') + '; charset=utf-8'); r.end(fs.readFileSync(f)); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;
   const b = await chromium.launch(); const errs = [];
   const run = async url => { const p = await b.newPage(); p.on('pageerror', e => errs.push(String(e))); await p.goto(base + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof VBLE !== 'undefined' && VBLE.VC);

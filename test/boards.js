@@ -1,4 +1,5 @@
 'use strict';
+require('./_ui1');   // ancienne interface
 /* Écrans personnalisés : bibliothèque, constructeur, historique, graphiques, régate, smartphone, performances.
    Captures dans $SHOTS (défaut /tmp/boards/shots). */
 const { chromium } = require('playwright'), assert = require('assert'), http = require('http'), fs = require('fs'), path = require('path');

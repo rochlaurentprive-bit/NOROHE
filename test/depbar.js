@@ -1,7 +1,8 @@
+require('./_ui1');   // ancienne interface : avant tout lancement du navigateur
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let ok=0,ko=0;const T=(n,c)=>{c?ok++:ko++;console.log((c?'✓ ':'✗ ')+n)};
 const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{localStorage.setItem('ackResp','1');localStorage.setItem('piInit','1');if(!localStorage.getItem('cfg'))localStorage.setItem('cfg',JSON.stringify({src:'demo',lang:'fr'}))});
-await p.goto('file:///home/claude/sailing-live-logbook/www/index.html');await p.waitForTimeout(2000);
+await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','www','index.html')).href);await p.waitForTimeout(2000);
 await p.evaluate(()=>startTrip(true));await p.waitForTimeout(700);
 T('bandeau affiché avec la croix',await p.evaluate(()=>{const e=document.getElementById('depBar');return e.offsetHeight>0&&!!e.querySelector('[data-depx]')}));
 const fit=await p.evaluate(()=>{const e=document.getElementById('depBar'),r=e.getBoundingClientRect(),x=e.querySelector('[data-depx]').getBoundingClientRect();return {in:x.right<=r.right+1&&x.left>=r.left,w:x.width,h:x.height,bh:Math.round(r.height)}});T('croix dans le bandeau, 44 px '+JSON.stringify(fit),fit.in&&fit.h>=44&&fit.bh<=62);

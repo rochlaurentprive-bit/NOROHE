@@ -1,3 +1,4 @@
+require('./_ui1');   // ancienne interface : avant tout lancement du navigateur
 // Laylines : calcul (cas chiffrés), prochain point de route, lissage, bascules, réglages, dessin
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let ok=0,ko=0;const T=(n,c)=>{c?ok++:ko++;console.log((c?'✓ ':'✗ ')+n)};
 const p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
