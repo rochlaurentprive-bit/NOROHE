@@ -8,18 +8,18 @@ S('rect',{x:-500,y:-500,width:C.w+1000,height:C.h+1000,fill:'url(#ch-sea)'},svg)
 var gr=S('g',{'class':'ch-grat'},svg),i;for(i=0;i<=C.w;i+=200)S('path',{d:'M'+i+' -200V'+(C.h+200)},gr);for(i=0;i<=C.h;i+=160)S('path',{d:'M-200 '+i+'H'+(C.w+200)},gr);
 /* fond en relief (Natural Earth, NOAA ETOPO1, côtes du site) : une image d'ensemble, et par-dessus celle de la vue choisie */
 var BOX={"all":[317.5,1035.1,2585.0,1938.7],"north":[1491.0,1872.2,318.0,238.5],"isles":[1221.8,1639.3,596.4,447.3],"atl":[1246.8,2065.1,466.4,349.8],"med":[1433.6,2017.7,932.8,699.6],"baltic":[1632.5,1411.4,734.9,551.2],"nordic":[1392.4,1066.3,1115.1,836.3],"islands":[783.3,2282.5,873.4,655.1]};
-function fond(k){var b=BOX[k];return S('image',{href:'/img/relief/'+k+'.webp',x:b[0],y:b[1],width:b[2],height:b[3],preserveAspectRatio:'none'},svg)}
+function fond(k){var b=BOX[k];return S('image',{href:'/img/relief/'+k+'.webp?v=2',x:b[0],y:b[1],width:b[2],height:b[3],preserveAspectRatio:'none'},svg)}
 fond('all');var zoom=fond('north');
 C.soon.forEach(function(r){S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:5,'class':'ch-soon'},svg)});
 var zg=S('g',{},svg),Z={};
 C.z.slice().sort(function(a,b){return b.r[2]*b.r[3]-a.r[2]*a.r[3]}).forEach(function(z,n){var g=S('g',{'class':z.o?'ch-zone ch-large':'ch-zone',tabindex:0,role:'button','aria-label':z[l]},zg),r=z.r;
- g.style.animationDelay=Math.min(n*.02,.8)+'s';var lb=null;S('rect',{x:r[0]+5,y:r[1]+8,width:r[2],height:r[3],rx:6,'class':'sh'},g);var up=S('g',{'class':'up'},g);S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:6},up);var tx=S('text',{x:r[0]+r[2]/2,y:r[1]+r[3]/2},up);tx.textContent=z[l].split(/,| et | and /)[0];Z[z.id]=g;
+ g.style.animationDelay=Math.min(n*.02,.8)+'s';var lb=null;S('rect',{x:r[0]+5,y:r[1]+8,width:r[2],height:r[3],rx:6,'class':'sh'},g);var up=S('g',{'class':'up'},g);S('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:6},up);var X=r[0],Y=r[1],W=r[2],H=r[3],n=Math.min(W,H)*.24;if(z.id.charAt(0)==='7')g.classList.add('ch-in');S('path',{'class':'co',d:'M'+X+' '+(Y+n)+'V'+Y+'h'+n+'M'+(X+W-n)+' '+Y+'h'+n+'v'+n+'M'+(X+W)+' '+(Y+H-n)+'v'+n+'h'+(-n)+'M'+(X+n)+' '+(Y+H)+'H'+X+'v'+(-n)},up);var tx=S('text',{x:r[0]+r[2]/2,y:r[1]+r[3]/2},up);tx.textContent=z[l].split(/,| et | and /)[0];Z[z.id]=g;
  g.onclick=function(){pick(z)};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(z)}};
  g.onpointermove=function(e){if(e.pointerType==='touch')return;var b=svg.parentNode.getBoundingClientRect();tip.hidden=false;tip.textContent=z[l];tip.style.left=(e.clientX-b.left+14)+'px';tip.style.top=(e.clientY-b.top+10)+'px'};
  g.onpointerleave=function(){tip.hidden=true}});
 var views=C.views;
-var vb=BOX.all.slice(),raf;
-function view(t,fast){zoom.style.display='';for(var q in C.views)if(C.views[q]===t){var b=BOX[q];zoom.setAttribute('href','/img/relief/'+q+'.webp');['x','y','width','height'].forEach(function(n,j){zoom.setAttribute(n,b[j])});t=b;}cancelAnimationFrame(raf);var f=vb.slice(),t0=performance.now();(function step(now){var k=fast||still?1:Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);vb=f.map(function(v,i){return v+(t[i]-v)*e});svg.setAttribute('viewBox',vb.join(' '));var sc=Math.max(vb[2]/(svg.clientWidth||800),vb[3]/(svg.clientHeight||600));svg.style.setProperty('--fs',(12*sc)+'px');C.z.forEach(function(z){var t=Z[z.id]&&Z[z.id].querySelector('text');if(t)t.style.display=(z.r[2]/sc<t.textContent.length*6.6&&!Z[z.id].classList.contains('on'))?'none':''});if(k<1)raf=requestAnimationFrame(step)})(t0)}
+var vb=BOX.all.slice(),raf,HB=[1280.8, 1855.6, 678.4, 508.8];
+function view(t,fast){zoom.style.display='';for(var q in C.views)if(C.views[q]===t){var b=BOX[q];zoom.setAttribute('href','/img/relief/'+q+'.webp?v=2');['x','y','width','height'].forEach(function(n,j){zoom.setAttribute(n,b[j])});t=b;}cancelAnimationFrame(raf);var f=vb.slice(),t0=performance.now();(function step(now){var k=fast||still?1:Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);vb=f.map(function(v,i){return v+(t[i]-v)*e});svg.setAttribute('viewBox',vb.join(' '));var sc=Math.max(vb[2]/(svg.clientWidth||800),vb[3]/(svg.clientHeight||600));svg.style.setProperty('--fs',(12*sc)+'px');C.z.forEach(function(z){var t=Z[z.id]&&Z[z.id].querySelector('text');if(t)t.style.display=(z.r[2]/sc<t.textContent.length*6.6&&!Z[z.id].classList.contains('on'))?'none':''});if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function frame(z){var r=z.r,w=Math.max(r[2]*2.4,360),h=Math.max(r[3]*2,300);return[r[0]+r[2]/2-w/2,r[1]+r[3]/2-h/2,w,h]}
 function files(z,style,title){var f=z.st[style];if(!f)return;var box=el('div','','ch-dl',panel);if(title)el('h3',title,'',box);
  if(f.pack)link(box,f.pack,u.pack,'ch-main')}
@@ -58,13 +58,16 @@ function sources(z){var f=l==='fr',i=z.id,s=[],a=[],q=[],T=function(x,y){return 
  if(i==='5-allemagne-nord')q.push(T('Elbe extérieure 2024, Elbe inférieure 2022, Weser 2021, Jade 2018 ; Ems : année non précisée.','Outer Elbe 2024, lower Elbe 2022, Weser 2021, Jade 2018; Ems: year not stated.'));
  if(i==='6-allemagne-baltique'||i==='kiel-canal')q.push(T('Elbe inférieure : 2022.','Lower Elbe: 2022.'));
  q.push(z.o?T('Côtes : OpenStreetMap, décembre 2026.','Coastline: OpenStreetMap, December 2026.'):T('Données OpenStreetMap : décembre 2026.','OpenStreetMap data: December 2026.'));
- var d=el('details','','ch-src',panel);el('summary',T('Données, sources et limites','Data, sources and limits'),'',d);var b=el('div','','',d);[[T('Dates des données','Data dates'),q],[T('D’après quoi','Built from'),s],[T('À savoir','Keep in mind'),a]].forEach(function(g){el('h3',g[0],'',b);var u=el('ul','','',b);g[1].forEach(function(t){el('li',t,'',u)})})}
+ var d=el('details','','ch-src',panel);d.open=true;el('summary',T('Données, sources et limites','Data, sources and limits'),'',d);var b=el('div','','',d);[[T('Dates des données','Data dates'),q],[T('D’après quoi','Built from'),s],[T('À savoir','Keep in mind'),a]].forEach(function(g){el('h3',g[0],'',b);var u=el('ul','','',b);g[1].forEach(function(t){el('li',t,'',u)})})}
 function link(p,f,t,c){var a=el('a','',c,p);a.setAttribute('data-href',f[0]);a.rel='noopener';el('span',t,'',a);el('small',(f[1]<10?f[1]:Math.round(f[1]))+' '+u.mb,'',a);gate(a)}
 function gate(a){if(ok){a.href=a.getAttribute('data-href');a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}}
 function pick(z,quiet){cur=z;for(var k in Z)Z[k].classList.toggle('on',k===z.id);Z[z.id].style.animation='none';Z[z.id].parentNode.appendChild(Z[z.id]);panel.textContent='';
  var h2=el('h2','','',panel);(z.c||[]).forEach(function(c){var i=el('img','','ch-flag',h2);i.src='/img/flags/pays/'+c+'.svg';i.alt='';i.width=26;i.height=19});h2.appendChild(document.createTextNode(z[l]));var lab=el('label','','ch-ok',panel),c=el('input','','',lab);c.type='checkbox';c.checked=ok;el('span',u.ok,'',lab);
  c.onchange=function(){ok=c.checked;panel.querySelectorAll('a[data-href]').forEach(gate)};
- if(z.d){var dd=z.d.split('-').reverse().join('/');el('p',(z.v?'Version '+z.v+' · ':'')+(l==='fr'?'publiée le ':'published ')+dd,'ch-ver',panel)}
+ var fr=l==='fr',F=el('dl','','ch-facts',panel),fact=function(k,v,w){var d=el('div','',w?'w':'',F);el('dt',k,'',d);el('dd',v,'',d)};
+ if(z.v)fact('Version',String(z.v));if(z.d)fact(fr?'Publiée le':'Published',z.d.split('-').reverse().join('/'));
+ var fin={'1-bretagne':'19 × 29 m','2-manche':'19 × 29 m','3-belgique-zelande':'9 × 14 m','atlantique-vendee-charentes':'20 × 29 m','atlantique-gascogne':'20 × 29 m','4-pays-bas':'20 m'}[z.id];
+ fact(fr?'Finesse des fonds':'Depth grid',z.id.charAt(0)==='7'?'20 m':z.o?(fr?'environ 900 m':'about 900 m'):fin?(fr?'environ 115 m ; par endroits jusqu’à ':'about 115 m; in places down to ')+fin:(fr?'environ 115 m':'about 115 m'),true);
  files(z,'standard','');
 var fg=el('figure','','ch-prev ch-mini');panel.insertBefore(fg,panel.firstChild),im=el('img','','',fg);im.width=578;im.height=433;im.loading='lazy';im.alt=(l==='fr'?'Aperçu de la carte : ':'Chart preview: ')+z[l];im.onerror=function(){fg.remove()};im.src='/img/cartes/'+z.id+'.jpg';
  el('figcaption',l==='fr'?'Aperçu d’un endroit de la zone, tel que l’application le dessine. © OpenStreetMap · EMODnet · GEBCO · Rijkswaterstaat · WSV':'One spot of the area, as drawn by the app. © OpenStreetMap · EMODnet · GEBCO · Rijkswaterstaat · WSV','',fg);
@@ -75,5 +78,5 @@ var fg=el('figure','','ch-prev ch-mini');panel.insertBefore(fg,panel.firstChild)
 document.querySelectorAll('.ch-views button').forEach(function(b){b.onclick=function(){view(views[b.dataset.v])}});
 el('h2',u.pick,'',panel);el('p',u.pickp,'',panel);el('h3',l==='fr'?'Aperçus du large':'Offshore overviews','',panel);var lg=el('div','','ch-near',panel);C.z.forEach(function(z){if(!z.o)return;var x=el('button',z[l],'',lg);x.type='button';x.onclick=function(){pick(z)}});
 var def=C.z.filter(function(z){return z.id==='1-bretagne'})[0];if(def){var h=panel.innerHTML;pick(def,true);var x=el('h3',u.pick,'',panel),lg2=el('div','','ch-near',panel);C.z.forEach(function(z){if(!z.o)return;var y=el('button',z[l],'',lg2);y.type='button';y.onclick=function(){pick(z)}})}
-svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.setAttribute('viewBox',vb.join(' '));view(views.north);if(def){var r=def.r;view([r[0]+r[2]/2-200,r[1]+r[3]/2-240,640,480],true);zoom.style.display='none'}
+svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.setAttribute('viewBox',vb.join(' '));view(views.north);if(def){view([1300,1870,640,480],true);zoom.setAttribute('href','/img/relief/home.webp?v=2');zoom.setAttribute('x',HB[0]);zoom.setAttribute('y',HB[1]);zoom.setAttribute('width',HB[2]);zoom.setAttribute('height',HB[3])}
 })();

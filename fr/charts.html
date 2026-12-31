@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="/css/site.css?v=4a006079"><link rel="stylesheet" href="/css/clip.css?v=1">
 <link rel="stylesheet" href="/css/noel.css?v=8d1b4935">
 <link rel="stylesheet" href="/css/depth-41.css">
-<link rel="stylesheet" href="/css/charts.css?v=232350ec">
+<link rel="stylesheet" href="/css/charts.css?v=52d17bab">
 <link rel="stylesheet" href="/css/story.css?v=a20951c7">
 <link rel="stylesheet" href="/css/app.css?v=b9336eba">
 <link rel="stylesheet" href="/css/feat.css?v=f043ece4">
@@ -86,13 +86,14 @@
 
 <script src="/js/noel.js?v=4884dbf2"></script>
 <main id="main">
-<section class="band dark ch-hero"><div class="wrap"><div class="mtxt"><h1>Choisissez votre mer<span class="newpill">New</span></h1><p>Touchez une zone et téléchargez son fichier. Une fois importé dans l’application, il fonctionne sans Internet.</p></div>
+<section class="band dark ch-hero"><div class="wrap"><div class="mtxt"><h1>Vos cartes, zone par zone<span class="newpill">New</span></h1><p>Touchez une zone et téléchargez son fichier. Une fois importé dans l’application, il fonctionne sans Internet.</p></div>
 <div class="ch-views" role="group"><button type="button" data-v="all">Toute l’Europe</button><button type="button" data-v="north">Mer du Nord et Manche</button><button type="button" data-v="isles">Îles britanniques</button><button type="button" data-v="atl">Atlantique</button><button type="button" data-v="med">Méditerranée</button><button type="button" data-v="baltic">Baltique</button><button type="button" data-v="nordic">Norvège</button><button type="button" data-v="islands">Canaries, Açores, Maroc</button></div>
 <div class="ch-grid"><div class="ch-stage"><div class="ch-map"><svg role="group" aria-label="Vos cartes, zone par zone"></svg><div class="ch-tip" hidden></div><ul class="ch-key"><li><i class="a"></i>disponible</li></ul></div></div>
 <aside class="ch-panel" aria-live="polite"></aside></div>
 <p class="ch-warn" role="note"><strong>Ne pas utiliser pour la navigation.</strong> Cartes indicatives, qui peuvent être incomplètes, fausses ou périmées. Elles ne remplacent ni les cartes marines officielles à jour, ni les avis aux navigateurs, ni la veille. Fournies gratuitement, sans aucune garantie. <a class="fb-vers" href="/fr/reliability">Sources, fiabilité par zone et limites de ces cartes</a>.</p>
 </div></section>
 
+<section class="band ch-build"><div class="wrap"><h2>Comment nos cartes sont construites</h2><p class="ch-bi">Nous assemblons des données ouvertes, zone par zone, en un seul fichier.</p><ul><li><h3>Côtes, bouées et feux</h3><p>La terre, le trait de côte, les bouées, les feux et les dangers viennent d’OpenStreetMap et d’OpenSeaMap.</p></li><li><h3>Profondeurs</h3><p>En mer : EMODnet, complété par GEBCO, avec une maille d’environ 115 m, à basse mer. Les aperçus du large sont beaucoup plus grossiers.</p></li><li><h3>Des relevés plus fins quand nous les avons</h3><p>Relevés officiels sur une partie des zones : Shom et IGN en France, Rijkswaterstaat aux Pays-Bas, relevés flamands en Belgique, modèles de terrain des voies navigables allemandes.</p></li><li><h3>Marées et courants</h3><p>Beaucoup de cartes là où la marée compte contiennent aussi les marées et les courants, à titre d’estimation.</p></li><li><h3>Ce que nous ne savons pas</h3><p>Là où la profondeur est inconnue, la carte affiche des hachures : cela ne veut pas dire eau profonde.</p></li><li><h3>Versions</h3><p>Chaque carte a une version et une date. Une carte corrigée en reçoit une nouvelle : remplacez l’ancien fichier.</p></li></ul><p class="ch-bi">Ce ne sont pas des cartes officielles. Le détail, zone par zone : <a href="/fr/reliability">sources, fiabilité et limites</a>.</p></div></section>
 <section class="band moment" id="c-dl"><div class="wrap"><div class="mtxt"><h2>Cartes à télécharger</h2><p>Téléchargez les cartes NOROHE gratuites directement dans l’appli, zone par zone, puis utilisez-les sans Internet.</p></div><figure class="scene sc-iso" data-scene="chartdl"><div class="stage3d iso3d" data-tilt="1"><div class="plate"><canvas role="img" aria-label="Téléchargez les cartes NOROHE gratuites directement dans l’appli, zone par zone, puis utilisez-les sans Internet."></canvas></div><div class="hud"><b class="v-pct">0 %</b></div></div><figcaption><span class="tagill">Illustration</span> Lieu inventé. Aide à la navigation : comparez toujours avec votre carte officielle.</figcaption></figure></div></section>
 <section class="band ch-how"><div class="wrap"><h2>Installer une carte</h2><p class="ch-need">Il faut NOROHE 40.3-x ou plus récent pour lire ce fichier unique. Cartes corrigées les 28 et 29/12/2026 : Bretagne (version 1), Vendée et Charentes (version 1), Gascogne (version 1), Manche (version 2), Belgique et Zélande (version 4), Pays-Bas (version 3), Allemagne, mer du Nord (version 2), eaux intérieures néerlandaises (version 2). Retéléchargez-les et supprimez les anciennes : elles montraient par endroits des fonds faux, parfois trop profonds, notamment dans l’Escaut occidental, en mer des Wadden, sur la côte française et dans des ports.</p>
 <div class="ch-howg"><ol class="ch-steps"><li><h3>Téléchargez</h3><p>Choisissez la zone sur la carte, cochez la case, puis téléchargez le fichier .norohe.mbtiles (jusqu’à environ 170 Mo). Ne le décompressez pas et ne le renommez pas. Sur Android, il arrive en principe dans « Téléchargements ».</p></li><li><h3>Ouvrez les réglages</h3><p>Dans NOROHE, touchez « Plus » puis « Réglages » (sur ordinateur : « Réglages », en bas à gauche), puis la rubrique « Carte ».</p></li><li><h3>Ajoutez le fichier</h3><p>Sous « Mes cartes (fichiers MBTiles) », touchez « Ajouter des fichiers » et choisissez-le. « Carte ajoutée » s’affiche.</p></li><li><h3>Regardez la carte</h3><p>Touchez « Voir sur la carte ». La zone s’affiche avec ses fonds, ses balises, ses dangers et les amers à terre (phares, clochers, châteaux d’eau, moulins), et fonctionne sans Internet.</p></li></ol>
@@ -114,6 +115,6 @@
 <script src="/js/scene-chartdl.js?v=994af7e8"></script>
 <script src="/js/scenes.js?v=dcbcd75c"></script>
 <script src="/js/charts-data.js?v=52"></script>
-<script src="/js/charts.js?v=96ec84f1"></script>
+<script src="/js/charts.js?v=f0ff63f9"></script>
 <script src="/js/appclip.js?v=fb7812dd"></script>
 </body></html>
