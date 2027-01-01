@@ -27,7 +27,8 @@
   "teaser-seabed-6.mp4",
   "teaser-day-6.mp4",
   "teaser-night-6.mp4",
-  "fabrication-6.mp4"
+  "fabrication-6.mp4",
+  "bandeau-1.mp4"
  ],
  "posters": [
   "fabrication-6.webp",
@@ -57,7 +58,8 @@
   "intro-large-6.webp",
   "teaser-seabed-6.webp",
   "teaser-day-6.webp",
-  "teaser-night-6.webp"
+  "teaser-night-6.webp",
+  "bandeau-1.webp"
  ],
  "texts": {
   "film-4-1c": "1",
@@ -102,6 +104,7 @@
   "accueil-6": "1",
   "teaser-seabed-6": "1",
   "teaser-day-6": "1",
-  "teaser-night-6": "1"
+  "teaser-night-6": "1",
+  "bandeau-1": "1"
  }
 }

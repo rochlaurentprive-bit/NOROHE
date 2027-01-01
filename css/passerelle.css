@@ -188,3 +188,5 @@ body.pz-simple .supage li:before{content:"";position:absolute;left:1rem;top:1.15
 body.pz-fn main>.phero .fan{width:100%;max-width:460px;margin-inline:auto}
 body.pz-fn main>.phero .fan figure{margin:0;width:min(260px,70%);max-width:none;perspective:none}
 body.pz-fn .band.moment .wrap{width:min(100% - 3rem,1220px)}
+
+.clip.duo .mf{justify-self:center}
