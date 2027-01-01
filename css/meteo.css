@@ -2,3 +2,5 @@
 .wxc li{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:1.1rem 1.2rem}.wxc h3{margin:0 0 .4rem;font-size:1.05rem;color:#f2b134}.wxc p{margin:0;line-height:1.55}
 .wxl{margin-top:1.4rem;line-height:1.6}.wxsrc .fine a{color:#4fb3e8}
 @media (max-width:600px){.wxc{grid-template-columns:1fr}}
+.wxg h3{text-align:center;margin:1.8rem 0 .8rem}.wxt{width:100%;border-collapse:collapse;table-layout:fixed}.wxt th,.wxt td{text-align:left;vertical-align:top;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.4;overflow-wrap:break-word;hyphens:auto}.wxt thead th{color:#f2b134}.wxt tbody th{color:#ffa45c}
+@media (max-width:600px){.wxt{font-size:.88rem}.wxt th:first-child,.wxt thead td{width:31%}}
