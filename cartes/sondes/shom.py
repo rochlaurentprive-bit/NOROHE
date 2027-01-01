@@ -35,7 +35,10 @@ def asc(f):
     with open(f) as h:
         e = {}
         while len(e) < 6 and (l := h.readline().split()): e[l[0].lower()] = float(l[1])
-        z = np.array(h.read().split(), "f4").reshape(int(e["nrows"]), int(e["ncols"]))
+        z = np.array(h.read().split(), "f4")
+        if z.size != int(e["nrows"]) * int(e["ncols"]):
+            print("DALLE ÉCARTÉE (valeurs manquantes)", os.path.basename(f), z.size, flush=True); e["nrows"] = e["ncols"] = 0; z = z[:0]
+        z = z.reshape(int(e["nrows"]), int(e["ncols"]))
     d = e["cellsize"]; x0 = e.get("xllcorner", e.get("xllcenter", 0) - d / 2); y0 = e.get("yllcorner", e.get("yllcenter", 0) - d / 2)
     return z, x0 + (np.arange(z.shape[1]) + .5) * d, y0 + (z.shape[0] - np.arange(z.shape[0]) - .5) * d
 
