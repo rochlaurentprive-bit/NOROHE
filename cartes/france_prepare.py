@@ -1,5 +1,5 @@
 """Relevés français du Shom ramenés au zéro des cartes marines (zéro hydrographique).
-Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,laser-bretagne,laser-aquitaine,laser-languedoc,laser-provence,modele}.npz (seulement les groupes présents dans le dossier)
+Usage : python3 france_prepare.py <dossier des .npz de sondes/shom.py>  -> cartes/france/{laser,laser-bretagne,laser-aquitaine,laser-languedoc,laser-provence,laser-corse,modele}.npz (seulement les groupes présents dans le dossier)
  - Litto3D : altitudes IGN69 ; le zéro hydrographique vient du tableau officiel du Shom (RAM 2025), port par port ;
  - modèles côtiers : hauteurs sous les plus basses mers (PBMA) ; même tableau pour repasser au zéro des cartes.
 Blocs de 256 mailles à 1/3840° (ligne depuis 90° N, colonne depuis Greenwich), profondeurs en décimètres."""
@@ -10,15 +10,15 @@ from scipy.ndimage import binary_dilation, find_objects, label
 
 ICI = os.path.dirname(os.path.abspath(__file__)); N, B, V, SURFACE = 3840, 256, -32768, -32767
 
-def stations(champ, med=False):
+def stations(champ, med=False, corse=False):
     r = []
     for x in csv.DictReader(open(os.path.join(ICI, "france", "ram2025.csv"), encoding="utf-8-sig"), delimiter="\t"):
         f = lambda c: float(x[c].replace(",", "."))
         try:
             la, lo, v = f("LATITUDE"), f("LONGITUDE"), f(champ)
         except ValueError: continue
-        if champ == "ZH_Ref" and x["REFERENCE"] != "IGN69": continue
-        if (2.9 < lo < 8 and la < 44.2) if med else (-6 < lo < 3 and 43 < la < 51.6): r.append((lo, la, v))
+        if champ == "ZH_Ref" and x["REFERENCE"] != ("IGN78" if corse else "IGN69"): continue      # la Corse est rattachée à IGN78
+        if (8 < lo < 10 and 41 < la < 43.5) if corse else (2.9 < lo < 8 and la < 44.2) if med else (-6 < lo < 3 and 43 < la < 51.6): r.append((lo, la, v))
     return np.array(r)
 
 def interpole(S, lon, lat):
@@ -70,11 +70,11 @@ def miroirs(S, med=False):
 
 def main(dossier):
     ZH, PB = stations("ZH_Ref"), stations("PBMA"); print(len(ZH), "ports rattachés,", len(PB), "ports avec PBMA")
-    for nom, motif in (("laser", "L3D_MAR_NHDF*.npz"), ("laser-bretagne", "LITTO3D_[BF]*.npz"), ("laser-aquitaine", "LITTO3D_N*.npz"), ("laser-languedoc", "L*3D*_LR_*.npz"), ("laser-provence", "LITTO3D_P*.npz"), ("modele", "MNT_*.npz")):
+    for nom, motif in (("laser", "L3D_MAR_NHDF*.npz"), ("laser-bretagne", "LITTO3D_[BF]*.npz"), ("laser-aquitaine", "LITTO3D_N*.npz"), ("laser-languedoc", "L*3D*_LR_*.npz"), ("laser-provence", "LITTO3D_P*.npz"), ("laser-corse", "L3D_MAR_CORSE*.npz"), ("modele", "MNT_*.npz")):
         S = {}; G = {}      # G : une grille par année de relevé, la plus récente l'emportera
         F = sorted(glob.glob(os.path.join(dossier, motif)), key=lambda f: "PORT" in f)
         if not F: continue
-        med = nom in ("laser-languedoc", "laser-provence"); ZH = stations("ZH_Ref", med)
+        med = nom in ("laser-languedoc", "laser-provence", "laser-corse"); ZH = stations("ZH_Ref", med, nom == "laser-corse")
         laser = nom != "modele"       # le modèle du port, plus fin, passe après
         lr = nom == "laser-languedoc"
         for f in sorted(F, key=lambda f: (re.findall(r"_((?:19|20)\d\d)", os.path.basename(f)) or ["0"])[0]) if lr else F:

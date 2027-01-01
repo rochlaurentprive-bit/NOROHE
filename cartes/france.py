@@ -18,9 +18,11 @@ CREDIT_LR = "Shom - IGN, Litto3D Languedoc-Roussillon 2009 et 2014-2015"
 
 CREDIT_PACA = "Shom - IGN, Litto3D PACA 2015"
 
+CREDIT_CORSE = "Shom-Collectivité de Corse-Dreal Corse, 2019"
+
 def lots():
     r = []
-    for n in ("modele", "laser", "laser-bretagne", "laser-aquitaine", "laser-languedoc", "laser-provence"):
+    for n in ("modele", "laser", "laser-bretagne", "laser-aquitaine", "laser-languedoc", "laser-provence", "laser-corse"):
         if not os.path.exists(os.path.join(ICI, "france", n + ".npz")): continue
         d = np.load(os.path.join(ICI, "france", n + ".npz")); q = d["q"]
         r.append((n, {(int(l), int(c)): q[i] for i, (l, c) in enumerate(zip(d["li"], d["co"]))}, len(d["parties"])))
@@ -126,7 +128,8 @@ def main(carte):
         assert abs(q[2]) < 1, "référence douteuse, rien n'est publié"
     M["attribution"] = M["attribution"].replace(", MNT côtiers et RAM 2025 (Licence ouverte)", "")      # l'appli coupe à 200 caractères
     for texte, cle, noms in ((CREDIT, "ROLNHDF", ("modele", "laser")), (CREDIT_BZH, "LITTO3D_BZH", ("laser-bretagne",)), (CREDIT_NAQ, "LITTO3D_NAQ", ("laser-aquitaine",)),
-                              (CREDIT_LR, "Languedoc", ("laser-languedoc",)), (CREDIT_PACA, "PACA", ("laser-provence",))):
+                              (CREDIT_LR, "Languedoc", ("laser-languedoc",)), (CREDIT_PACA, "PACA", ("laser-provence",)),
+                              (CREDIT_CORSE, "Dreal Corse", ("laser-corse",))):
         if cle not in M["attribution"] and vus & set(noms): M["attribution"] += " · " + texte
     db.execute("UPDATE metadata SET value=? WHERE name='attribution'", (M["attribution"],))
     db.execute("DELETE FROM metadata WHERE name IN ('france', 'estran')"); db.execute("INSERT INTO metadata(name, value) VALUES('france', ?)", (marque,))

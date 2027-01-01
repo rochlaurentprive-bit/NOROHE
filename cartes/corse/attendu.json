@@ -1,0 +1,58 @@
+{
+ "med-corse_balises_standard.mbtiles:metadata": [
+  12,
+  "0382c7d0f49d7aab"
+ ],
+ "med-corse_balises_standard.mbtiles:objets": [
+  634,
+  "51f6beddfa355586"
+ ],
+ "med-corse_balises_standard.mbtiles:tiles": [
+  178,
+  "136b703628fc8a16"
+ ],
+ "med-corse_dangers_standard.mbtiles:metadata": [
+  11,
+  "c2874b85dcf428ce"
+ ],
+ "med-corse_dangers_standard.mbtiles:objets": [
+  216,
+  "04ccb83a0bc87c9d"
+ ],
+ "med-corse_dangers_standard.mbtiles:tiles": [
+  92,
+  "afe81571c4b5096c"
+ ],
+ "med-corse_profondeurs_standard.mbtiles:cote": [
+  109,
+  "af3a9892ab50c348"
+ ],
+ "med-corse_profondeurs_standard.mbtiles:fond2": [
+  1033,
+  "0853fb0a4f7f5422"
+ ],
+ "med-corse_profondeurs_standard.mbtiles:grille": [
+  288,
+  "690ae19f9eb92bda"
+ ],
+ "med-corse_profondeurs_standard.mbtiles:metadata": [
+  15,
+  "a7cac8b88199736d"
+ ],
+ "med-corse_profondeurs_standard.mbtiles:tiles": [
+  389,
+  "0a3aebd9b5a44dae"
+ ],
+ "med-corse_zones_standard.mbtiles:metadata": [
+  12,
+  "9fecb4538307ce22"
+ ],
+ "med-corse_zones_standard.mbtiles:objets": [
+  180,
+  "67f3ff690501a21d"
+ ],
+ "med-corse_zones_standard.mbtiles:tiles": [
+  1350,
+  "d91aa0a6aa539f1e"
+ ]
+}
