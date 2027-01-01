@@ -66,3 +66,6 @@
 .lp-d6{--w:640px;--r:1}.lp-d6 .lcrop{aspect-ratio:480/480}
 .lp-d7{--w:640px;--r:1.04}.lp-d7 .lcrop{aspect-ratio:520/500}
 .lp-d8{--w:640px;--r:1.04}.lp-d8 .lcrop{aspect-ratio:520/500}
+/* Les neuf cadrans : le grand cadran descend au niveau de la bande des petits et les deux tiennent dans l'écran */
+.step.has-dials .loupe{width:min(100%,640px,max(300px,calc((100vh - 300px) * .968)));min-width:0;justify-self:center}
+@media (min-width:861px){.step.has-dials .loupe{align-self:end;margin-bottom:0}.step.has-dials .dials{margin-top:0}}

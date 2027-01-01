@@ -221,3 +221,4 @@ body.pz-fn .band.moment .wrap{width:min(100% - 3rem,1220px)}
 .pvid{margin:.4rem auto 1rem;width:min(100%,230px);text-align:center}.pvid h4{font-size:.95rem;margin:0 0 .6rem}.clip.duo .mf{justify-self:center}
 
 .chm-droits>p{margin:18px 0 0}
+@media(min-width:700px){.mf[data-video-wide]{width:min(100%,880px)}.mf[data-video-wide] .slot video{aspect-ratio:16/9}}
