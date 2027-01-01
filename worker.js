@@ -21,7 +21,7 @@ const TRANSLATED = new Set(['fr', 'nl', 'de', 'es', 'da', 'sv', 'nb', 'fi', 'it'
 const DOC5 = new Set(['fr', 'nl', 'en', 'de', 'es']);
 
 const DEMO_HOST = 'demo.norohe.com';
-const DEMO_FILES = new Set(['/app/', '/app/index.html', '/app/manifest.webmanifest', '/app/fond-monde.js', '/app/aide-visuels.js', '/app/icon-16.png', '/app/icon-32.png', '/app/icon-180.png', '/app/icon-512.png']);
+const DEMO_FILES = new Set(['/app/', '/app/index.html', '/app/manifest.webmanifest', '/app/fond-monde.js', '/app/aide-visuels.js', '/app/demo-carte.js', '/app/demo-bretagne.norohe.mbtiles', '/app/icon-16.png', '/app/icon-32.png', '/app/icon-180.png', '/app/icon-512.png']);
 const GO = location => new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': 'no-store' } });
 
 // The path as the assets would read it: decoded, single slashes, lower case. null = not decodable.
