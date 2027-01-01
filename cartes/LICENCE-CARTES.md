@@ -4,10 +4,14 @@
 périmées. Elles ne remplacent ni les cartes marines officielles à jour, ni les avis aux navigateurs.
 Elles sont fournies gratuitement, sans aucune garantie.
 
-Tu peux les utiliser et les partager, à condition de conserver ce fichier et les crédits ci-dessous.
+Tu peux les utiliser et les partager gratuitement, à condition de conserver ce fichier et les crédits ci-dessous.
+
+**L'usage commercial des cartes NOROHE n'est pas autorisé, sous réserve des droits accordés par les licences des données
+de tiers.** Toute personne qui les redistribue, les modifie ou les vend le fait sous sa seule responsabilité.
 
 ## Images des cartes (tuiles)
-Licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Crédit à afficher :
+Rendu NOROHE des cartes : licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) (pas d'usage
+commercial). Les données de tiers gardent leurs propres licences (voir Sources). Crédit à afficher :
 > Cartes NOROHE · Profondeurs : EMODnet Bathymetry Consortium (CC BY 4.0) · © OpenStreetMap contributors · Shom et IGN (Licence Ouverte 2.0) · Rijkswaterstaat · NSGI NLLAT2018 (CC BY 4.0) · Vlaamse Hydrografie (CC BY 4.0) via EMODnet · WSV, kuestendaten.de (dl-de/zero-2-0) · EMODnet Human Activities (CC BY 4.0)
 
 ## Fiches des objets (table `objets` dans les fichiers balises, dangers, zones)
