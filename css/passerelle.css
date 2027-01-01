@@ -219,3 +219,5 @@ body.pz-fn .band.moment .wrap{width:min(100% - 3rem,1220px)}
 
 /* films d’installation et du bandeau */
 .pvid{margin:.4rem auto 1rem;width:min(100%,230px);text-align:center}.pvid h4{font-size:.95rem;margin:0 0 .6rem}.clip.duo .mf{justify-self:center}
+
+.chm-droits>p{margin:18px 0 0}
