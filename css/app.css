@@ -6,7 +6,7 @@
 .tel{min-width:0;width:100%;max-width:320px;justify-self:center}
 .tel .ecr{position:relative;aspect-ratio:440/952;border-radius:38px;border:7px solid #05101a;background:#05101a;box-shadow:0 0 0 1px #4a677c,0 30px 60px -22px rgba(0,0,0,.85);overflow:hidden}
 .tel .ecr>*{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;opacity:0;transition:opacity .3s}
-.tel[data-v=film] .slot,.tel[data-v=app] .appv{visibility:visible;opacity:1}
+.tel:not([data-v]) .slot,.tel[data-v=film] .slot,.tel[data-v=app] .appv{visibility:visible;opacity:1}
 .tel .appv video{height:100%;border:0;border-radius:0;box-shadow:none}
 .clip.duo .tel .slot{inset:0;margin:auto;height:max-content;width:100%;aspect-ratio:9/16}.tel .slot .filmbox,.tel .slot.filmbox{border-radius:0}.tel .slot video{border:0;border-radius:0}
 .tel .bsc{display:flex;gap:4px;margin:1rem auto 0;padding:4px;width:max-content;max-width:100%;border-radius:999px;background:#0b2438;box-shadow:inset 0 0 0 1px #2c4a60}
