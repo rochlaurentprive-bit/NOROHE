@@ -756,7 +756,7 @@
       var lg = document.documentElement.lang || 'en';
       function f(v, d) { var x = v.toFixed(d); return lg === 'en' ? x : x.replace('.', ','); }
       /* the very figures that are on the phone screens (sitetools/v2/hero-shots.js): they do not move */
-      var v = { wind: f(14.8, 1) + ' kn', depth: f(10, 1) + ' m', speed: f(6.1, 1) + ' kn', batt: f(13.13, 2) + ' V', cabin: f(19.4, 1) + ' °C', ais: aisCard(t, lg, f) };
+      var v = { wind: f(14.8, 1) + ' kn', depth: f(10, 1) + ' m', speed: f(6.1, 1) + ' kn', batt: f(13.11, 2) + ' V', cabin: f(({fr:16.1,nl:15.6,de:15.5,es:15.6})[lg] || 16.2, 1) + ' °C', ais: aisCard(t, lg, f) };
       ORDER.forEach(function (k) {
         var e = vals[k] || (vals[k] = chips[k] && chips[k].querySelector('[data-v]'));
         if (!e) return;

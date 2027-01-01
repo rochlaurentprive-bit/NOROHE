@@ -13,6 +13,7 @@
   'use strict';
   document.querySelectorAll('.tel').forEach(function (t) {
     var B = t.querySelectorAll('.bsc button'), app = t.querySelector('.appv video');
+    if (!app) return;
     function montre(v) { t.setAttribute('data-v', v); B.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); var f = t.querySelector('.slot video'); if (v === 'app') { if (f) f.pause(); var p = app.play(); if (p && p.catch) p.catch(function () { app.controls = true; }); } else app.pause(); }
     B.forEach(function (b) { b.addEventListener('click', function () { montre(b.getAttribute('data-v')); }); });
     app.addEventListener('play', function () { if (t.getAttribute('data-v') === 'film') app.pause(); });
