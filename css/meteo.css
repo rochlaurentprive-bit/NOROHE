@@ -1,0 +1,4 @@
+.wxsrc .wrap{max-width:62rem}.wxsrc h2,.wxch{text-align:center}.wxc{list-style:none;padding:0;margin:1.6rem 0 2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.wxc li{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:1.1rem 1.2rem}.wxc h3{margin:0 0 .4rem;font-size:1.05rem;color:#f2b134}.wxc p{margin:0;line-height:1.55}
+.wxl{margin-top:1.4rem;line-height:1.6}.wxsrc .fine a{color:#4fb3e8}
+@media (max-width:600px){.wxc{grid-template-columns:1fr}}
