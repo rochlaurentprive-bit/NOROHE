@@ -4,3 +4,9 @@
 @media (max-width:600px){.wxc{grid-template-columns:1fr}}
 .wxg h3{text-align:center;margin:1.8rem 0 .8rem}.wxt{width:100%;border-collapse:collapse;table-layout:fixed}.wxt th,.wxt td{text-align:left;vertical-align:top;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.4;overflow-wrap:break-word;hyphens:auto}.wxt thead th{color:#f2b134}.wxt tbody th{color:#ffa45c}
 @media (max-width:600px){.wxt{font-size:.88rem}.wxt th:first-child,.wxt thead td{width:31%}}
+
+.wxv h3{text-align:center;margin:2.2rem 0 1rem}.wxv figure{margin:0 auto;max-width:40rem}.wxv svg{width:100%;height:auto;display:block}
+.wxv svg text{font-family:Manrope,sans-serif;fill:#EAF0EE}.wxv svg .b{font-weight:800;font-size:12px}.wxv svg .s{font-weight:450;font-size:10px;fill:#9fb6c8}.wxv svg .in{font-weight:800;font-size:10px;fill:#0A1D2E}
+.wxv figcaption{font-size:.8rem;color:#9fb6c8;margin-top:.6rem;text-align:center}.wxv figcaption i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin:0 .35rem 0 .8rem;vertical-align:-1px}
+.wxv i.f{background:#E8742A}.wxv i.m{background:#4FB3E8}.wxv i.g{background:#2E7FC0}.wxv i.r{background:#33526e}
+.wxv ol{list-style:none;padding:0;max-width:40rem;margin:0 auto}.wxv li{border-left:4px solid #E8742A;padding:.1rem 0 .1rem 1rem;margin:0 0 1.1rem}.wxv h4{margin:0 0 .3rem;font-size:1rem;color:#F2B134}.wxv li p{margin:0;line-height:1.5}.wxv li .n{color:#9fb6c8;font-size:.9rem}
