@@ -221,4 +221,6 @@ body.pz-fn .band.moment .wrap{width:min(100% - 3rem,1220px)}
 .pvid{margin:.4rem auto 1rem;width:min(100%,230px);text-align:center}.pvid h4{font-size:.95rem;margin:0 0 .6rem}.clip.duo .mf{justify-self:center}
 
 .chm-droits>p{margin:18px 0 0}
-@media(min-width:700px){.mf[data-video-wide]{width:min(100%,880px)}.mf[data-video-wide] .slot video{aspect-ratio:16/9}}
+@media(min-width:700px){.mf[data-video-wide]{width:100%;flex:0 0 100%;display:flex;flex-direction:column;align-items:center}.mf[data-video-wide] .slot{width:min(100%,880px)}.mf[data-video-wide] .slot video{aspect-ratio:16/9}}
+.mfnotes{max-width:880px;margin:1.6rem auto 0;padding-top:.9rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);text-align:center}
+.mfnotes .mfn{margin:0 0 .2rem}.mfnotes summary{cursor:pointer;min-height:32px;text-decoration:underline}.mfnotes details p{text-align:left;font-size:.74rem;margin:.4rem 0}
