@@ -2,7 +2,7 @@
  "1-bretagne": {"nom": "Bretagne", "emprise": [-6.0, 46.8, -1.5, 49.2], "classe": "maree", "produit": "nws", "fiabilite": "bonne"},
  "2-manche": {"nom": "Manche", "emprise": [-2.5, 48.4, 2.2, 51.2], "classe": "maree", "produit": "nws", "fiabilite": "bonne"},
  "3-belgique-zelande": {"nom": "Belgique et Zélande", "emprise": [1.8, 50.9, 4.6, 52.1], "classe": "maree", "produit": "nws", "fiabilite": "bonne"},
- "4-pays-bas": {"nom": "Pays-Bas", "emprise": [3.3, 51.9, 7.3, 53.7], "classe": "maree", "produit": "nws", "fiabilite": "bonne"},
+ "4-pays-bas": {"nom": "Pays-Bas", "emprise": [3.3, 51.9, 7.3, 54.5], "classe": "maree", "produit": "nws", "fiabilite": "bonne"},
  "5-allemagne-nord": {"nom": "Allemagne, mer du Nord", "emprise": [6.3, 53.2, 9.5, 55.1], "classe": "maree", "produit": "nws", "fiabilite": "bonne", "note": "estuaires de l'Elbe, de la Weser et de l'Ems : maille de 1,5 km, rien dans les fleuves étroits"},
  "6-allemagne-baltique": {"nom": "Allemagne, Baltique", "emprise": [9.4, 53.6, 14.5, 55.1], "classe": "negligeable", "raison": "Baltique : pas de marée sensible"},
  "7-eaux-interieures-nl": {"nom": "Eaux intérieures néerlandaises", "emprise": [3.3, 50.75, 7.3, 53.6], "classe": "negligeable", "raison": "eaux intérieures ; les eaux à marée de Zélande et des Wadden sont dans les atlas des cartes 3 et 4"},

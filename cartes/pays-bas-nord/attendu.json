@@ -1,0 +1,74 @@
+{
+ "4-pays-bas_balises_standard.mbtiles:metadata": [
+  12,
+  "786dc2f319e8aafd"
+ ],
+ "4-pays-bas_balises_standard.mbtiles:objets": [
+  40108,
+  "25daeb06358bb410"
+ ],
+ "4-pays-bas_balises_standard.mbtiles:tiles": [
+  1522,
+  "14e1245c8f6ce347"
+ ],
+ "4-pays-bas_dangers_standard.mbtiles:metadata": [
+  11,
+  "b0cdc1aaf238dd90"
+ ],
+ "4-pays-bas_dangers_standard.mbtiles:objets": [
+  427,
+  "e80ce1c903b7e87d"
+ ],
+ "4-pays-bas_dangers_standard.mbtiles:tiles": [
+  417,
+  "fc59a1e9152b8b88"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:cote": [
+  277,
+  "eaf27576d25714ce"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:courants": [
+  82,
+  "bb0d950d3b13037e"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:courants_meta": [
+  15,
+  "88a1761634405c8b"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:fond2": [
+  4021,
+  "d597ba801ef532b6"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:grille": [
+  459,
+  "d6c92a7513e8d5ce"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:marees": [
+  27,
+  "81fed3f44e340a4a"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:marees_meta": [
+  5,
+  "b6445b8a66bece15"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:metadata": [
+  19,
+  "98f834152fc82621"
+ ],
+ "4-pays-bas_profondeurs_standard.mbtiles:tiles": [
+  855,
+  "ae15550682ab50c5"
+ ],
+ "4-pays-bas_zones_standard.mbtiles:metadata": [
+  12,
+  "59f0293ad7876dcc"
+ ],
+ "4-pays-bas_zones_standard.mbtiles:objets": [
+  11036,
+  "900ddf1bfcea4a28"
+ ],
+ "4-pays-bas_zones_standard.mbtiles:tiles": [
+  4560,
+  "f760b21e3dd86a3b"
+ ]
+}
